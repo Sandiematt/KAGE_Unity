@@ -40,7 +40,7 @@ namespace Kage
         /// </summary>
         internal const float HeadBar = 0.055f;
 
-        internal static readonly HitPoint[] NearFist = { HitPoint.Fist }, Arms = { HitPoint.Fist, HitPoint.FistF, HitPoint.Hilt }, BarEnd = { HitPoint.Hilt }, Crown = { HitPoint.Head },
+        internal static readonly HitPoint[] NearFist = { HitPoint.Fist }, Arms = { HitPoint.Fist, HitPoint.FistF, HitPoint.Hilt, HitPoint.Ring }, BarEnd = { HitPoint.Hilt }, Crown = { HitPoint.Head },
             Heel = { HitPoint.FootN, HitPoint.ShinN }, Knee = { HitPoint.KneeN }, Leaf = { HitPoint.Fist, HitPoint.KneeN, HitPoint.Head };
 
         /// <summary>One of his arts: its beats, and when he may want it.</summary>

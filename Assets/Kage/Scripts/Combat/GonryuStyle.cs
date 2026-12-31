@@ -11,6 +11,7 @@ namespace Kage
         public override bool Familiar(StyleView v, MoveDef blow) => v.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 2) > 0;
         /// <summary>His windups are the longest there are: against a player he has read he lets the string pass before he begins one.</summary>
         public override bool PicksItsMoment => true;
+        public override bool MindsItsReach => true;
         public override bool ReactDuringFootwork => true;
 
         /// <summary>Kage stands, or could. Over a man who lies, falls or is getting up no rule of a phase holds (<see cref="KasaneStyle"/> has the same).</summary>
@@ -111,12 +112,12 @@ namespace Kage
         {
             bool near = v.Distance <= CloseQuarters.Far;
             if (v.Phase >= 1) return !near ? Swing : Ready(v, GonryuAbilities.OpenHand) ? Hand : null;
-            return !near ? Off : Ready(v, GonryuAbilities.WhoGoesThere) ? Who : null;
+            return !near ? Off : Ready(v, GonryuAbilities.BoltedTwice) ? Bolts : null;       // not Who Goes There: its cap goes past a Kage who touches him
         }
         const int Beat = 13;        // ParryTuning.subAnswerDelay
         static StyleResponse Answer(StyleStep step) => StyleResponse.String(StyleStep.Wait(Beat), step);
         static readonly StyleResponse Swing = Answer(StyleStep.Press(Btn.P)), Off = Answer(StyleStep.Press(Btn.P)),
-            Hand = Answer(StyleStep.Ability(GonryuAbilities.OpenHand)), Who = Answer(StyleStep.Ability(GonryuAbilities.WhoGoesThere));
+            Hand = Answer(StyleStep.Ability(GonryuAbilities.OpenHand)), Bolts = Answer(StyleStep.Ability(GonryuAbilities.BoltedTwice));
 
         /// <summary>He is behind a guard before he is behind a parry, the boards on or off. What he has seen often he does turn aside.</summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)

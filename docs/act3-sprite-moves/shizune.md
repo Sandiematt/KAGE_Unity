@@ -59,12 +59,12 @@ In The Examination the reader has one other use: *The Last Examination* saves fo
 | `shizune.turnThePage`<br>Turn the Page | 68 | 23–28 Mid 6 | 2.79, 1.14 | 21.7 | 38 | -0.64 | GS slash (3) f3-56 |
 | `shizune.wholeCircle`<br>**The Whole Circle**, signature | 106 | 46–54 High 10 | 3.13, 1.51 | 43.4 | 49 | +0.18 | Axe melee attack 360 high f9-65 |
 | `shizune.correction`<br>**The Correction** | 62 | none; catches one from the front on 3–34 | – | – | – | +0.00 | Axe block idle f1-24 |
-| `shizune.correction.answer`<br>and its answer | 66 | 18–24 Mid 8 | 2.61, 1.30 | 17.0 | 40 | +0.12 | Axe melee attack backhand f20-69 |
+| `shizune.correction.answer`<br>and its answer | 84 | 36–42 Mid 8, the haft too | 2.61, 1.30 | 17.0 | 40 | +0.12 | Axe melee attack backhand f20-69 |
 | `shizune.noted`<br>Noted, the knock | 30 | no blow | – | – | – | +0.00 | Axe idle f1-20 |
 | `shizune.eyesUp`<br>Eyes Up | 58 | 19–25 Mid 7 | 2.07, 3.10 | 17.9 | 31 | +0.02 | GS slash (2) f66-104 |
-| `shizune.footnote`<br>Footnote, *close* | 76 | 19–23 Low 3<br>41–46 Mid 5 | 0.79, 0.08<br>0.84, 1.25 | 17.9 | 28 | +0.08 | `closeup.py`; Axe kick ver. 2 f19-20, Stab f19-48 |
-| `shizune.sleeve`<br>Sleeve, *close* | 64 | 20–24 High 4 | 0.86, 1.60 | 18.9 | 38 | -0.08 | `closeup.py`; Stab f16-46 |
-| `shizune.yourDistance`<br>Your Distance, *shove* | 58 | 19–25 Mid 3 | 0.82, 1.79 | 17.9 | 31 | +0.02 | GS attack f1-37 |
+| `shizune.footnote`<br>Footnote, *close* | 76 | 19–23 Low 4<br>41–46 Mid 7 | 0.79, 0.08<br>0.84, 1.25 | 17.9 | 28 | +0.08 | `closeup.py`; Axe kick ver. 2 f19-20, Stab f19-48 |
+| `shizune.sleeve`<br>Sleeve, *close* | 64 | 20–24 High 6 | 0.86, 1.60 | 18.9 | 38 | -0.08 | `closeup.py`; Stab f16-46 |
+| `shizune.yourDistance`<br>Your Distance, *shove* | 58 | 19–25 Mid 5, forearms too | 0.82, 1.79 | 17.9 | 31 | +0.02 | GS attack f1-37 |
 
 | Move | How he sees it coming | What it does | What he can do besides guard |
 | --- | --- | --- | --- |
@@ -107,9 +107,9 @@ In The Examination the reader has one other use: *The Last Examination* saves fo
 | `shizune.overTheClass`<br>Over the Class | 102 | 58–64 Overhead 8 | 2.73, 1.14 | 49.2 | 32 | +0.00 | GS jump attack f6-52 |
 | `shizune.fullStop`<br>Full Stop | 116 | 52–58 Overhead 10<br>59–64 Low 4, a ring along the deck | 2.70, 1.04 | 44.1 | 49 | +0.00 | Axe melee run jump attack f17-104 |
 | `shizune.skyward`<br>Skyward | 60 | 19–26 Mid 6 | 2.07, 2.79 | 16.1 | 29 | +0.06 | GS slash (4) f15-55 |
-| `shizune.margin`<br>Margin, *close* | 78 | 19–23 High 3<br>42–47 Mid 5 | 0.78, 1.96<br>0.73, 1.04 | 16.1 | 26 | +0.02 | `closeup.py`; Stab f19-33, Axe kick ver. 2 f16-38 |
-| `shizune.dogEar`<br>Dog-Ear, *close* | 66 | 21–26 Overhead 6 | 0.72, 1.26 | 17.8 | 34 | -0.20 | `closeup.py`; Stab f16-46 |
-| `shizune.dismissed`<br>Dismissed, *shove* | 60 | 19–27 Mid 5 | 1.41, 1.16 | 16.1 | 28 | -0.04 | Axe melee attack kick ver. 1 f11-46 |
+| `shizune.margin`<br>Margin, *close* | 78 | 19–23 High 4<br>42–47 Mid 7 | 0.78, 1.96<br>0.73, 1.04 | 16.1 | 26 | +0.02 | `closeup.py`; Stab f19-33, Axe kick ver. 2 f16-38 |
+| `shizune.dogEar`<br>Dog-Ear, *close* | 66 | 21–26 Overhead 8 | 0.72, 1.26 | 17.8 | 34 | -0.20 | `closeup.py`; Stab f16-46 |
+| `shizune.dismissed`<br>Dismissed, *shove* | 60 | 18–27 Mid 7 | 1.41, 1.16 | 16.1 | 28 | -0.04 | Axe melee attack kick ver. 1 f11-46 |
 
 | Move | How he sees it coming | What it does | What he can do besides guard |
 | --- | --- | --- | --- |

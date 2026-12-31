@@ -203,7 +203,7 @@ namespace Kage
             _hitCounter = ApplyCounterHit(ref info);     // the parrier's answer: more damage, stun and posture (Fighter.Counter.cs)
             var rules = FairT;
             bool startup = !_hitCounter && rules.startupCounter && info.origin == HitOrigin.Melee &&
-                           info.attacker != null && info.attacker != this && InWindup();
+                           info.attacker != null && info.attacker != this && InWindup() && AIInputSource.Of(this)?.Braced(this) != true;
             if (startup)
             {
                 _hitCounter = true;

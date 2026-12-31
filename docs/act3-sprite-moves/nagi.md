@@ -107,7 +107,7 @@ Only in The Hush. In The Toll Nagi always knows where he is.
 | `nagi.eveningBell`<br>**Evening Bell**, signature | 190 | 44–52 High 9<br>92 ring High 5<br>120 ring Mid 5<br>148 ring Low 5 | 2.84, 1.59<br>rings from 0.8 | Axe melee attack 360 high f9-74 |
 | `nagi.coldRim`<br>Cold Rim, *close* | 78 | 20–24 Mid 3<br>44–48 Mid 6 | 1.3, 1.3<br>1.4, 1.3 | `closeup.py` over Magic 2H Cast Spell 01 f1-60 |
 | `nagi.byTheEar`<br>By the Ear, *close* | 70 | 22–26 High 6 | 1.3, 1.6 | `closeup.py` over Axe melee combo attack ver. 3 f8-60 |
-| `nagi.makeRoom`<br>Make Room, *shove* | 64 | 20–26 Mid 3, pushes him 2.6 m | 0.9, 1.2 | Magic 2H Magic Attack 02 f4-80 |
+| `nagi.makeRoom`<br>Make Room, *shove* | 64 | 20–26 Mid 5, pushes him 2.6 m | 0.9, 1.2 | Magic 2H Magic Attack 02 f4-80 |
 | `nagi.answer`<br>The Answer | 48 | 20 ring, only to a returned one | ring from 0.8, at its height | GS pack spell cast f1-32 |
 
 | Move | How he sees it coming | What it does | What he can do besides guard |
@@ -151,8 +151,8 @@ All three rings of the Evening Bell fly at 6 m/s, so they arrive as far apart as
 | `nagi.unheardLow`<br>Unheard, low | 72 | 28 ring Low 7 | ring from 0.7, 0.2 | 0 | Magic 2H Magic Attack 05 f10-46 |
 | `nagi.unheard`<br>Unheard | 72 | 28 ring Mid 7 | ring from 0.9, 1.2 | 0 | Magic 2H Magic Attack 05 f38-93 |
 | `nagi.updraught`<br>Updraught | 62 | 22–28 Mid 6 | 1.6, 2.2 | +0.1 | Magic 1H Magic Attack 03 f12-50 |
-| `nagi.tongue`<br>The Tongue, *close* | 74 | 22–25 Mid 4<br>42–46 High 5 | 0.7, 1.2<br>0.5, 1.7 | 0 | `closeup.py` over Axe melee combo attack ver. 3 f12-66 |
-| `nagi.lowTide`<br>Low Tide, *close* | 72 | 22–26 Low 4<br>43–47 Mid 5 | 1.0, 0.1<br>1.0, 1.5 | +0.2 | `closeup.py`; Axe melee attack kick ver. 2 f1-43 |
+| `nagi.tongue`<br>The Tongue, *close* | 74 | 22–25 Mid 5<br>42–46 High 7 | 0.7, 1.2<br>0.5, 1.7 | 0 | `closeup.py` over Axe melee combo attack ver. 3 f12-66 |
+| `nagi.lowTide`<br>Low Tide, *close* | 72 | 22–26 Low 5<br>43–47 Mid 7 | 1.0, 0.1<br>1.0, 1.5 | +0.2 | `closeup.py`; Axe melee attack kick ver. 2 f1-43 |
 | `nagi.beStill`<br>Be Still, *shove* | 66 | 22–28 Mid 4, pushes him 2.6 m | 1.0, 1.3 | +0.2 | Magic 2H Magic Attack 04 f10-92 |
 | `nagi.listen`<br>Listening | 70 | no blow; lays the hush again | – | 0 | Magic Idle To Crouch, Crouch Idle, Crouch To Standing Idle |
 

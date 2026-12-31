@@ -141,23 +141,26 @@ namespace Kage
             m.counterFrom = 3;
             m.counterTo = 34;
             m.counterFrontOnly = true;
-            m.counterAnswer = GonryuCues.Beats(Corrected(), 15);
+            m.counterAnswer = GonryuCues.Beats(Corrected(), 33);
             return m;
         }
 
-        /// <summary>One cut from the deck to over his head, in one hand. It has a tell of its own, so his guard is back before it lands.</summary>
-        static MoveDef Corrected() => new MoveDef(CorrectionAnswer, "Corrected", 66)
+        /// <summary>
+        /// One cut from the deck to over his head, in one hand. It has a tell of its own, so his guard is back before it lands: he reels for 28 frames at the shut door. The haft strikes too, because at the door
+        /// he stands nearer than the blade.
+        /// </summary>
+        static MoveDef Corrected() => new MoveDef(CorrectionAnswer, "Corrected", 84)
             .Key(7, One(Low(), 0.10f, 0.84f, -26f, -0.12f, 0.98f), Ease.OutQuad)
-            .Key(15, One(Low(), 0.06f, 0.80f, -28f, -0.14f, 0.98f))
-            .Key(18, One(Drive().Chest(-10f), 0.44f, 0.90f, 4f, -0.17f, 0.99f), Ease.OutExpo)
-            .Key(21, One(Drive().Chest(-4f), 0.46f, 1.24f, 34f, -0.17f, 1.00f), Ease.Linear)
-            .Key(24, One(Tall().Hip(0.05f, -0.03f), 0.38f, 1.56f, 56f, -0.17f, 1.00f), Ease.Linear)
-            .Key(38, One(Tall(), 0.30f, 1.64f, 66f, -0.17f, 1.00f))
-            .Key(66, Lesson(), Ease.InOutQuad)
-            .Travel(10, 17, 0.24f).Travel(42, 54, -0.12f)
-            .Hit(18, 24, Edge, 8, HitLevel.Mid, new Vector2(1.8f, 5.0f), stun: 27, hitstop: 9, shake: 0.26f, launch: true, heavy: true, radius: 0.09f, postureMul: 1.3f)
-            .Vector(StrikeVector.Upward).Segment(Cuts, 1f)
-            .Gust(18, new Vector2(4f, 9f), 0.20f).Fx(3, 3, FxKind.Glint).Fx(16, 25, FxKind.TrailBlade).Fx(18, 18, FxKind.Dust).Sword();
+            .Key(33, One(Low(), 0.06f, 0.80f, -28f, -0.14f, 0.98f))
+            .Key(36, One(Drive().Chest(-10f), 0.44f, 0.90f, 4f, -0.17f, 0.99f), Ease.OutExpo)
+            .Key(39, One(Drive().Chest(-4f), 0.46f, 1.24f, 34f, -0.17f, 1.00f), Ease.Linear)
+            .Key(42, One(Tall().Hip(0.05f, -0.03f), 0.38f, 1.56f, 56f, -0.17f, 1.00f), Ease.Linear)
+            .Key(56, One(Tall(), 0.30f, 1.64f, 66f, -0.17f, 1.00f))
+            .Key(84, Lesson(), Ease.InOutQuad)
+            .Travel(28, 35, 0.24f).Travel(60, 72, -0.12f)
+            .Hit(36, 42, Edge, 8, HitLevel.Mid, new Vector2(1.8f, 5.0f), stun: 27, hitstop: 9, shake: 0.26f, launch: true, heavy: true, radius: 0.09f, postureMul: 1.3f)
+            .Vector(StrikeVector.Upward)
+            .Gust(36, new Vector2(4f, 9f), 0.20f).Fx(3, 3, FxKind.Glint).Fx(34, 43, FxKind.TrailBlade).Fx(36, 36, FxKind.Dust).Sword();
 
         /// <summary>Noted: the foot of the haft knocks on the deck. A string she has seen often enough is known from this blow on, and never without it.</summary>
         static MoveDef Tap() => new MoveDef(Noted, "Noted", 30)

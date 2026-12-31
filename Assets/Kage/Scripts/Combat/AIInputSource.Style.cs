@@ -188,6 +188,7 @@ namespace Kage
                 if (antiAir && !CanAntiAir(opp)) continue;
                 if (!r.Holds(v) || !r.response.CanStart(self, opp)) continue;
                 if (!r.ownRisk && WouldBeCut(self, opp, dist, r.response)) continue;       // not now: he would be first (AIInputSource.Defence.cs)
+                if (GoesOver(self, opp, dist, r.response) || TooSlow(self, opp, dist, r.response)) continue;                       // nor this: he would stand inside it
                 if (antiAir) _airSpent = true;
                 if (!v.Chance(r.chance)) continue;
                 r.readyAt = now + r.cooldownFrames;
@@ -259,8 +260,11 @@ namespace Kage
                 }
                 _gateWaited = 0;
                 // its string is over when he would be first now: what was safe to begin is not always safe to go on with (AIInputSource.Defence.cs)
-                if (s.ability > 0 && opp != null && WouldBeCut(self, opp, Mathf.Abs(opp.Pos.x - self.Pos.x), self.AbilityMove(self.AbilityIds[s.ability - 1]))) { _plan.Clear(); return false; }
+                if (s.ability > 0 && opp != null && !_answerAsked && WouldBeCut(self, opp, Mathf.Abs(opp.Pos.x - self.Pos.x), self.AbilityMove(self.AbilityIds[s.ability - 1]))) { _plan.Clear(); return false; }
             }
+            // nor is a link that would go over him
+            if (s.style && opp != null && SpamStage > 0 && (s.btn != Btn.None ? self.moves.Select(s.btn, s.fwd, s.dy, !self.Grounded, self) : s.ability > 0 ? self.AbilityMove(self.AbilityIds[s.ability - 1]) : null) is { } link &&
+                GoesOver(self, opp, Mathf.Abs(opp.Pos.x - self.Pos.x), link)) { _plan.Clear(); return false; }
             if (s.style && s.btn != Btn.None) { _stylePressMove = self.IsAttacking ? self.move : null; _stylePressFrame = self.moveFrame; }
             return true;
         }

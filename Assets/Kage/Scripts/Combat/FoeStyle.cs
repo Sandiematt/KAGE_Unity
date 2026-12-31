@@ -78,6 +78,12 @@ namespace Kage
         /// </summary>
         public virtual bool PicksItsMoment => false;
 
+        /// <summary>
+        /// Its weapon is long and hurts nobody who stands inside it. Against a player it has read, who comes in and swings, it begins no blow that would pass over him where he will stand by then
+        /// (<see cref="AIInputSource.GoesOver(Fighter, Fighter, float, MoveDef, int)"/>), and answers his spent string with what it has chest to chest. Act III's sub-bosses.
+        /// </summary>
+        public virtual bool MindsItsReach => false;
+
         /// <summary>Whether an every-frame rule can interrupt a standalone walk or wait in this style.</summary>
         public virtual bool ReactDuringFootwork => false;
 

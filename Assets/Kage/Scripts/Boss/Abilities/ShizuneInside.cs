@@ -10,7 +10,7 @@ namespace Kage
     /// </summary>
     static class ShizuneInside
     {
-        static readonly HitPoint[] NearFist = { HitPoint.Fist }, Foot = { HitPoint.Hilt }, Heel = { HitPoint.FootN, HitPoint.ShinN }, Knee = { HitPoint.KneeN }, Hands = { HitPoint.Fist, HitPoint.FistF },
+        static readonly HitPoint[] NearFist = { HitPoint.Fist }, Foot = { HitPoint.Hilt }, Heel = { HitPoint.FootN, HitPoint.ShinN }, Knee = { HitPoint.KneeN }, Hands = { HitPoint.Fist, HitPoint.FistF, HitPoint.Ring },
             Leg = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
 
         static MoveDef Light(this MoveDef m, int from, int to, HitPoint[] with, int dmg, HitLevel level, StrikeVector way, float radius = .14f, int stun = 21) => m
@@ -36,8 +36,8 @@ namespace Kage
                 .Key(46, Drive().HandF(0.62f, 0.96f).Blade(177f).HandN(-0.20f, 0.98f))
                 .Key(76, Lesson(), Ease.InOutQuad)
                 .Travel(9, 17, 0.18f).Travel(32, 40, 0.16f).Travel(52, 66, -0.26f)
-                .Light(19, 23, Heel, 3, HitLevel.Low, StrikeVector.Low)
-                .Heavy(41, 46, Foot, 5, HitLevel.Mid, StrikeVector.Thrust, 2.5f, .16f)
+                .Light(19, 23, Heel, 4, HitLevel.Low, StrikeVector.Low)
+                .Heavy(41, 46, Foot, 7, HitLevel.Mid, StrikeVector.Thrust, 2.5f, .16f)
                 .Fx(3, 3, FxKind.Glint).Fx(18, 24, FxKind.TrailFootN).Fx(19, 19, FxKind.Dust).Fx(28, 28, FxKind.Glint).Sword(), 16, 3.4);
 
             // The wide sleeve between their faces, and the back of the hand out of it. Below it she is open.
@@ -49,7 +49,7 @@ namespace Kage
                 .Key(34, One(Level(), 0.12f, 1.14f, 98f, 0.40f, 1.20f, -0.30f))
                 .Key(64, Lesson(), Ease.InOutQuad)
                 .Travel(10, 18, 0.22f).Travel(38, 52, -0.30f)
-                .Hit(20, 24, NearFist, 4, HitLevel.High, new Vector2(1.8f, .2f), stun: 23, hitstop: 7, shake: .17f, heavy: true, radius: .10f, postureMul: 1.3f).Vector(StrikeVector.Mid)
+                .Hit(20, 24, NearFist, 6, HitLevel.High, new Vector2(1.8f, .2f), stun: 23, hitstop: 7, shake: .17f, heavy: true, radius: .10f, postureMul: 1.3f).Vector(StrikeVector.Mid)
                 .Fx(3, 3, FxKind.Glint).Fx(19, 25, FxKind.TrailFist).Sword(), 17, 2.8);
 
             // The haft level in both hands, for the only time in this phase, and out: he is where she wants him.
@@ -60,7 +60,7 @@ namespace Kage
                 .Key(25, Two(Drive(), 0.60f, 0.98f, 84f, -0.10f, 0.36f))
                 .Key(58, Lesson(), Ease.InOutQuad)
                 .Travel(10, 18, .26f).Travel(32, 46, -.24f)
-                .Fx(18, 26, FxKind.TrailFist).Sword(), 19, 25, Hands, 3, PushAway.Shove + .4f, .16f), 17), 1.4f);
+                .Fx(18, 26, FxKind.TrailFist).Sword(), 19, 25, Hands, 5, PushAway.Shove + .4f, .16f), 17), 1.4f);
 
             // ---------------------------------------------------------------- The Examination
             // The haft up under his jaw, then the knee.
@@ -75,8 +75,8 @@ namespace Kage
                 .Key(47, Two(P().Hip(0.18f, -0.01f, 6f).Chest(8f).Head(-4f).LegN(104f, -116f, 10f).FootF(-0.06f, 0.14f, -18f), 0.22f, 1.18f, 106f, -0.10f, 0.32f))
                 .Key(78, Exam(), Ease.InOutQuad)
                 .Travel(9, 17, 0.20f).Travel(33, 41, 0.18f).Travel(54, 68, -0.36f)
-                .Light(19, 23, Hands, 3, HitLevel.High, StrikeVector.Upward, .10f)
-                .Heavy(42, 47, Knee, 5, HitLevel.Mid, StrikeVector.Upward, 2.5f, .17f)
+                .Light(19, 23, Hands, 4, HitLevel.High, StrikeVector.Upward, .10f)
+                .Heavy(42, 47, Knee, 7, HitLevel.Mid, StrikeVector.Upward, 2.5f, .17f)
                 .Fx(3, 3, FxKind.Glint).Fx(18, 24, FxKind.TrailFist).Fx(30, 30, FxKind.Glint).Fx(41, 48, FxKind.TrailFootN).Sword(), 16, 3.2);
 
             // The elbow goes up beside her head, and straight down.
@@ -88,7 +88,7 @@ namespace Kage
                 .Key(36, One(Drive(), -0.14f, 1.22f, 166f, 0.38f, 0.94f))
                 .Key(66, Exam(), Ease.InOutQuad)
                 .Travel(10, 19, 0.24f).Travel(40, 54, -0.44f)
-                .Heavy(21, 26, NearFist, 6, HitLevel.Overhead, StrikeVector.HighOverhead, 2.0f, .16f)
+                .Heavy(21, 26, NearFist, 8, HitLevel.Overhead, StrikeVector.HighOverhead, 2.0f, .16f)
                 .Fx(3, 3, FxKind.Glint).Fx(20, 27, FxKind.TrailFist).Sword(), 18, 2.8);
 
             // The knee to her belt, both hands on the haft, and a sole in his chest.
@@ -99,7 +99,7 @@ namespace Kage
                 .Key(27, Two(P().Hip(0.40f, -0.02f, 14f).Chest(13f).Head(-7f).LegN(99f, -4f, 14f).FootF(0.02f, 0.13f), 0.02f, 1.36f, 48f))
                 .Key(60, Exam(), Ease.InOutQuad)
                 .Travel(9, 17, .20f).Travel(32, 46, -.24f)
-                .Fx(19, 28, FxKind.TrailFootN).Sword(), 19, 27, Leg, 5, PushAway.Shove + .8f), 18), 1.5f);
+                .Fx(19, 28, FxKind.TrailFootN).Sword(), 18, 27, Leg, 7, PushAway.Shove + .8f), 18), 1.5f);
         }
 
         internal static void Strings(SubBossTier rung)

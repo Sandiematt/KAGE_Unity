@@ -11,6 +11,9 @@ namespace Kage
     /// </summary>
     static class MoroInside
     {
+        /// <summary>The great arm from the elbow on: a Kage who touches him stands inside the fist.</summary>
+        static readonly HitPoint[] NearArm = { HitPoint.FistF, HitPoint.Hilt, HitPoint.Ring };
+
         static MoveDef Light(this MoveDef m, int from, int to, HitPoint[] with, int dmg, HitLevel level, StrikeVector way, float radius = .14f, int stun = 22) => m
             .Hit(from, to, with, dmg, level, new Vector2(.4f, 0f), stun: stun, hitstop: 6, shake: .13f, radius: radius).Vector(way);
 
@@ -34,8 +37,8 @@ namespace Kage
                 .Key(48, Hands(Drive(), 0.76f, 0.88f, 6f, -0.12f, 0.98f))
                 .Key(78, Slack(), Ease.InOutQuad)
                 .Travel(10, 18, .26f).Travel(34, 43, .16f).Travel(56, 70, -.24f)
-                .Light(19, 23, GreatArm, 4, HitLevel.High, StrikeVector.Mid, .13f)
-                .Heavy(43, 48, GreatArm, 6, HitLevel.Mid, StrikeVector.Mid, 2.8f, .17f)
+                .Light(19, 23, NearArm, 4, HitLevel.High, StrikeVector.Mid, .13f)
+                .Heavy(43, 48, NearArm, 6, HitLevel.Mid, StrikeVector.Mid, 2.8f, .17f)
                 .Fx(3, 3, FxKind.Glint).Fx(18, 24, FxKind.TrailBlade).Fx(30, 30, FxKind.Glint).Fx(42, 49, FxKind.TrailBlade).Fx(43, 43, FxKind.Dust).Sword(), 16, 3.2);
 
             // His answer to a spent string: the porcelain on Kage's foot, and the small fist with the copper in it.
@@ -78,7 +81,7 @@ namespace Kage
                 .Key(25, Hands(Drive(), 0.80f, 0.94f, 80f, -0.12f, 0.98f))
                 .Key(62, Slack(), Ease.InOutQuad)
                 .Travel(11, 19, .22f).Travel(34, 48, -.22f)
-                .Fx(18, 26, FxKind.TrailBlade).Fx(19, 19, FxKind.Dust).Sword(), 19, 25, GreatArm, 4, PushAway.Shove + .6f, .18f), 18), 1.5f);
+                .Fx(18, 26, FxKind.TrailBlade).Fx(19, 19, FxKind.Dust).Sword(), 19, 25, NearArm, 4, PushAway.Shove + .6f, .18f), 18), 1.5f);
 
             // ---------------------------------------------------------------- Short Circuit
             // A knee, and a copper from either side at the height of a head.
@@ -94,7 +97,7 @@ namespace Kage
                 .Key(82, Reared(), Ease.InOutQuad)
                 .Travel(10, 19, .30f).Travel(36, 45, .20f).Travel(58, 72, -.26f)
                 .Light(20, 24, Knee, 4, HitLevel.Mid, StrikeVector.Upward, .17f)
-                .Heavy(46, 52, GreatArm, 7, HitLevel.High, StrikeVector.Mid, 2.6f, .12f)
+                .Heavy(46, 52, NearArm, 7, HitLevel.High, StrikeVector.Mid, 2.6f, .12f)
                 .Mark(47, MoroCues.CoppersMeet)
                 .Fx(3, 3, FxKind.Glint).Fx(19, 25, FxKind.TrailFootN).Fx(30, 30, FxKind.Glint).Fx(45, 53, FxKind.TrailBlade).Sword(), 17, 3.2);
 

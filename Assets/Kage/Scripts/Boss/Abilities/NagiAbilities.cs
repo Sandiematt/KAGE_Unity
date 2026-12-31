@@ -36,7 +36,7 @@ namespace Kage
         public static readonly string[] TollKit = { TollLow, TollMid, TollHigh, TwoTolls, Nightfall, EveningBell, ColdRim, ByTheEar, MakeRoom };
         public static readonly string[] HushKit = { DeadCalm, Plummet, LongBreath, WhereYouStood, UnheardLow, Unheard, Listen, TheTongue, LowTide, BeStill };
 
-        internal static readonly HitPoint[] Palm = { HitPoint.Fist }, BellInHand = { HitPoint.Blade, HitPoint.Hilt }, BothPalms = { HitPoint.Fist, HitPoint.FistF }, Heel = { HitPoint.FootN, HitPoint.ShinN },
+        internal static readonly HitPoint[] Palm = { HitPoint.Fist }, BellInHand = { HitPoint.Blade, HitPoint.Hilt }, BothPalms = { HitPoint.Fist, HitPoint.FistF, HitPoint.Ring }, Heel = { HitPoint.FootN, HitPoint.ShinN },
             Shoulder = { HitPoint.Fist, HitPoint.Head, HitPoint.KneeN };
 
         static NagiTuning T => Tuning.Get<NagiTuning>();

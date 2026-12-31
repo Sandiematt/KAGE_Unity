@@ -17,6 +17,7 @@ namespace Kage
         public override bool UsesDelayedReads => true;
         public override bool Familiar(StyleView v, MoveDef blow) => v.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 2) > 0;
         public override bool PicksItsMoment => true;
+        public override bool MindsItsReach => true;
         public override bool ReactDuringFootwork => true;
 
         /// <summary>Kage stands, or could. Over a man who lies, falls or is getting up no rule of a phase holds (<see cref="KasaneStyle"/> has the same).</summary>

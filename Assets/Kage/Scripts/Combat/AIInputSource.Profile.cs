@@ -222,6 +222,9 @@ namespace Kage
             _nextMeet = Mathf.Max(_nextMeet, _polls + T.spamAnswer);
             var answer = Style?.AfterParry(View(self, self.opponent, dist));
             bool read = SpamStage > 0;           // a player he has read is always answered
+            if (read && (answer == null || GoesOver(self, self.opponent, dist, answer)) && CloseAnswer(self, self.opponent, dist, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)) is { } near) answer = near;
+            else if (read && answer != null && GoesOver(self, self.opponent, dist, answer)) answer = StayBehind;        // nothing it has touches him there: the guard goes up again
+            _answerAsked = answer != null && Style?.MindsItsReach == true && SpamStage >= 2;        // Kage is still getting over it: the answer is not given up, and not stopped (MakesRoomWith)
             if (answer == null && !read && (!SharedPresses || R() >= T.answerChance)) return false;
             _plan.Clear(); _curLeft = 0; _think = 0;
             _guardFrames = 0; _parryTry = false; ParryAttempt = false; _parryWait = 0; _stance = false; _stanceRepress = 0;
@@ -242,6 +245,8 @@ namespace Kage
             else if (!QuickAttack(self, dist)) Attack(self, dist);
             return true;
         }
+
+        static readonly StyleResponse StayBehind = StyleResponse.Guard(30);
 
         /// <summary>The distance at which a run-in (<see cref="runInBeyond"/>) stops: the profile's fighting range, a little beyond melee reach.</summary>
         float PursueStop() => _comesIn > 0 ? T.insideReach - .05f : Mathf.Max(T.meleeReach + T.pursueMeleeMargin, Profiled ? PreferredRange + T.pursuePreferredMargin : 0f);
@@ -271,7 +276,7 @@ namespace Kage
             forward = 0;
             if (MoveReach)
             {
-                bool Reaches(Btn b, int fwd) => self.CanPoke(self.moves.Select(b, fwd, 0, false, self), self.opponent, dist);
+                bool Reaches(Btn b, int fwd) => self.moves.Select(b, fwd, 0, false, self) is var m && self.CanPoke(m, self.opponent, dist) && !GoesOver(self, self.opponent, dist, m);
                 if (dist < T.closeReach && Reaches(Btn.P, 0)) button = Btn.P;
                 else if (!Reaches(Btn.S, 0))
                 {
@@ -462,6 +467,12 @@ namespace Kage
         /// <summary>One string's first attack, by distance (the legacy bands with the throw and the retreats left to the other branches); the rest of the string chains on hit.</summary>
         void Attack(Fighter self, float dist)
         {
+            // against one it knows, a style that minds its reach presses nothing that would go over him
+            if (SpamStage > 0 && Style?.MindsItsReach == true)
+            {
+                if (CloseAnswer(self, self.opponent, dist, 0) is { } close) PlayStyle(self, close); else HoldStance(T.holdGuardMin);
+                return;
+            }
             var t = T;
             float r = R();
             if (dist < t.closeReach)
@@ -556,7 +567,7 @@ namespace Kage
                     if (!kit || self.AbilitySeen(a.id) || self.FramesWithAbilities < T.kitGraceFrames) continue;
                 }
                 else if (a.when != null && !a.when(self, self.opponent)) continue;
-                if (WouldBeCut(self, self.opponent, dist, self.AbilityMove(a.id))) continue;
+                if (WouldBeCut(self, self.opponent, dist, self.AbilityMove(a.id)) || GoesOver(self, self.opponent, dist, self.AbilityMove(a.id)) || TooSlow(self, self.opponent, dist, self.AbilityMove(a.id))) continue;
                 _abilityPick.Add(i + 1);
             }
             if (_abilityPick.Count == 0) return false;
@@ -728,7 +739,7 @@ namespace Kage
             if (!whiff && AtArmsLength && FightInside(self, opp, dist)) return false;
             var ids = self.AbilityIds;
             bool kitLeft = KitLeft(self);
-            int pick = 0;
+            int pick = 0, beat = Style?.MindsItsReach == true && from.chainBeat != null ? from.chainBeat(self) : 0;
             foreach (var id in from.chain)
             {
                 int s = IndexOf(ids, id) + 1;
@@ -736,6 +747,7 @@ namespace Kage
                 if (s <= 0 || a == null || !self.AbilityReady(s)) continue;
                 if (dist < a.range.x - ChainRangeSlack || dist > a.range.y + ChainRangeSlack) continue;
                 if (a.when != null && !a.when(self, opp)) continue;
+                if (self.AbilityMove(id) is var next && (GoesOver(self, opp, dist, next, beat) || TooSlow(self, opp, dist, next))) continue;
                 if (!kitLeft || !self.AbilitySeen(a.id)) { pick = s; break; }       // a whole-kit phase takes a follow-up it has not shown first
                 if (pick == 0) pick = s;
             }

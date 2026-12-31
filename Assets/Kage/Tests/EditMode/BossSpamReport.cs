@@ -200,7 +200,7 @@ namespace Kage.Tests
             using var w = new StreamWriter($"Logs/spam-{label}.txt");
             foreach (string id in Bosses.Concat(Others))
             {
-                float level = id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or Akari.Id ? .8f : .7f;
+                float level = LevelOf(id);
                 foreach (var (name, player) in new (string, System.Func<int, IInputSource>)[]
                     { ("S S S S", _ => new Spammer("S")), ("PPKS", _ => new Spammer("PPKS")), ("mixed", s => new Mixer(900 + s)) })
                 {
@@ -223,12 +223,48 @@ namespace Kage.Tests
             var ids = System.Environment.GetEnvironmentVariable("KAGE_IDS")?.Split(',') ?? Bosses;
             int fights = int.TryParse(System.Environment.GetEnvironmentVariable("KAGE_FIGHTS"), out int n) ? n : 60;
             int phase = int.TryParse(System.Environment.GetEnvironmentVariable("KAGE_PHASE"), out int p) ? p : 0;
+            Openings(label, ids, fights, phase, new[] { "S", "PPKS", "mixed" });
+        }
+
+        /// <summary>
+        /// The same without the test runner, in every phase: Logs/openings-LABEL-PHASE.csv and Logs/fights-LABEL-PHASE.csv.
+        /// <code>py Tools/kage_unity.py openings -executeMethod Kage.Tests.BossSpamReport.OpeningsCommandLine -ids gonryu,kasane -fights 8 -keys S,PPKS -label now</code>
+        /// </summary>
+        public static void OpeningsCommandLine()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            string One(string name, string none) { int i = System.Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1].Trim() : none; }
+            var ids = One("-ids", Kasane.Id).Split(',');
+            try
+            {
+                for (int phase = 0; phase < 2; phase++)
+                    Openings($"{One("-label", "now")}-{phase + 1}", ids, int.Parse(One("-fights", "8")), phase, One("-keys", "S,PPKS,mixed").Split(','));
+            }
+            catch (System.Exception e) { Debug.LogException(e); UnityEditor.EditorApplication.Exit(1); return; }
+            UnityEditor.EditorApplication.Exit(0);
+        }
+
+        static float LevelOf(string id) => ActTwoSubBossLadder.Ladder.Any(t => t.id == id) || ActThreeSubBossLadder.Ladder.Any(t => t.id == id) || id == Akari.Id ? .8f : .7f;
+
+        const System.Reflection.BindingFlags Inner = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        static readonly System.Reflection.MethodInfo StrikeBoxOf = typeof(Fighter).GetMethod("StrikeBox", Inner), LoggedBy = typeof(Fighter).GetMethod("Logged", Inner);
+        static readonly System.Reflection.PropertyInfo StunOf = typeof(Fighter).GetProperty("StunLeft", Inner);
+        static bool Met(Fighter foe, HitWindow window, Fighter kage) => (bool)LoggedBy.Invoke(foe, new object[] { window, kage });
+
+        static void Openings(string label, string[] ids, int fights, int phase, string[] buttons)
+        {
             using var hits = new StreamWriter($"Logs/openings-{label}.csv");
             using var sums = new StreamWriter($"Logs/fights-{label}.csv");
+            using var moves = new StreamWriter($"Logs/moves-{label}.csv");       // each move he began: how often, how often it was cut off before its last blow, and what it did to Kage
+            moves.WriteLine("id,keys,move,begun,cut,landed,damage");
+            // each blow of his that came out: how far off Kage was, what it swept (his root space, up to where the bodies are), what Kage was doing, and whether it met him
+            using var blows = new StreamWriter($"Logs/blows-{label}.csv");
+            blows.WriteLine("id,keys,move,blow,apart,ahead,from,to,low,high,kage,kagemove,kageframe,stunleft,met");
+            var did = new SortedDictionary<string, (int begun, int cut, int landed, float damage)>();
             hits.WriteLine("id,keys,fight,frame,move,window,damage,crit,counter,punish,run,state,his,at,first,last,total,guard,posture,apart,stage");
-            sums.WriteLine("id,keys,fight,health,dealt,taken,landed,stopped,parried,longest,reeling,broken,shoves,known,knownframes");
+            sums.WriteLine("id,keys,fight,health,dealt,taken,landed,stopped,parried,longest,reeling,broken,shoves,known,knownframes,free,guard,windup,strikes,open,begun,cut,shovecut");
             foreach (string id in ids)
-                foreach (string keys in new[] { "S", "PPKS", "mixed" })
+                foreach (string keys in buttons)
                     for (int fight = 0; fight < fights; fight++)
                     {
                         var root = new GameObject("Openings");
@@ -238,7 +274,7 @@ namespace Kage.Tests
                             var b = new FightBuilder(root.transform, 700 + fight, manualClock: true);
                             b.AddGround();
                             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, keys == "mixed" ? new Mixer(900 + fight) : new Spammer(keys));
-                            var foe = b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or Akari.Id ? .8f : .7f });
+                            var foe = b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = LevelOf(id) });
                             var ctx = b.Build();
                             ctx.Begin();
                             kage.ResetForRound(-1f, 1f); kage.BeginFight();
@@ -253,16 +289,25 @@ namespace Kage.Tests
                             float dealt = 0f, taken = 0f, posture = 0f;
                             var state = foe.state;
                             MoveDef his = null;
+                            var swung = new Dictionary<HitWindow, string>();
                             int at = 0;
                             bool guard = false;
                             // by name, so that a state of the code without it can be measured too
                             var known = typeof(AIInputSource).GetProperty("SpamStage");
                             int stage = 0, knownFrames = 0;
                             float afterwards = 0f;
+                            // how he spends the fight, frames: free, behind his guard, before his first blow, from that to his last, and open after it. And the moves he began, those cut off before their first blow
+                            int free = 0, guarding = 0, windup = 0, strikes = 0, open = 0, begun = 0, cut = 0, shoveCut = 0;
                             ctx.Events.Published += e =>
                             {
                                 if (e.Type == CombatEventType.MoveStarted && e.Source == foe && (e.MoveId?.Contains("Shove") == true || e.MoveId == "utsushi.emptyPalm" || e.MoveId is AkariFight.RingRepulseId)) shoves++;
                                 if (e.Type == CombatEventType.GuardBroken && e.Target == foe) broken++;
+                                if (e.Source == foe && e.Type is CombatEventType.MoveStarted or CombatEventType.Hit && e.Source == foe)
+                                {
+                                    string key = $"{id},{keys},{e.MoveId}";
+                                    var d = did.GetValueOrDefault(key);
+                                    did[key] = e.Type == CombatEventType.Hit ? (d.begun, d.cut, d.landed + 1, d.damage + e.Damage) : (d.begun + 1, d.cut, d.landed, d.damage);
+                                }
                                 if (e.Source == foe && e.Target == kage && e.Type is CombatEventType.Hit or CombatEventType.Blocked) run = 0;
                                 if (e.Source != kage || e.Target != foe) return;
                                 if (e.Type == CombatEventType.Blocked) { stopped++; run = 0; }
@@ -275,7 +320,42 @@ namespace Kage.Tests
                             };
                             for (; frame < 60 * 20; frame++)
                             {
+                                var before = his;
+                                int beforeAt = at;
                                 (state, his, at, guard, posture) = (foe.state, foe.IsAttacking ? foe.move : null, foe.moveFrame, foe.IsGuarding, foe.PostureFill);
+                                if (his != null && his.hits.Count > 0)
+                                {
+                                    int from = his.hits.Min(h => h.from), to = his.hits.Max(h => h.to);
+                                    if (at < from) windup++; else if (at <= to) strikes++; else open++;
+                                    if (his != before || at < beforeAt) begun++;
+                                }
+                                else if (guard || state == FState.Blockstun) guarding++;
+                                else if (his == null && state is FState.Idle or FState.Walk or FState.Run) free++;
+                                if (before != null && before.hits.Count > 0 && beforeAt < before.hits.Min(h => h.from) && state is FState.Hitstun or FState.Launched or FState.Down)
+                                {
+                                    cut++;
+                                    string key = $"{id},{keys},{before.id}";
+                                    var d = did.GetValueOrDefault(key);
+                                    did[key] = (d.begun, d.cut + 1, d.landed, d.damage);
+                                    if (AbilityCatalog.Get(before.id)?.pushAway == true) shoveCut++;
+                                }
+                                if (his != null)
+                                    for (int w = 0; w < his.hits.Count; w++)
+                                    {
+                                        var window = his.hits[w];
+                                        if (at < window.from) { swung.Remove(window); continue; }
+                                        if (swung.TryAdd(window, null))
+                                        {
+                                            var box = (Rect)StrikeBoxOf.Invoke(foe, new object[] { his, window });
+                                            swung[window] = System.FormattableString.Invariant($"{id},{keys},{his.id},{w},{Mathf.Abs(kage.Pos.x - foe.Pos.x):0.00},{(kage.Pos.x - foe.Pos.x) * foe.facing:0.00},{box.xMin:0.00},{box.xMax:0.00},{box.yMin:0.00},{box.yMax:0.00},{kage.state},{(kage.IsAttacking ? kage.move?.id : "")},{kage.moveFrame},{StunOf.GetValue(kage)}");
+                                        }
+                                        if (swung[window] != "" && (at >= window.to || Met(foe, window, kage)))
+                                        {
+                                            blows.WriteLine($"{swung[window]},{(Met(foe, window, kage) ? 1 : 0)}");
+                                            swung[window] = "";
+                                        }
+                                    }
+                                else swung.Clear();
                                 stage = known != null ? (int)known.GetValue(foe.input) : 0;
                                 float mine = kage.health, left = foe.health;
                                 b.Loop.StepHeadless();
@@ -286,10 +366,11 @@ namespace Kage.Tests
                                 foe.health = hold;
                                 if (foe.state is FState.Hitstun or FState.Launched or FState.Down) reeling++;
                             }
-                            sums.WriteLine(System.FormattableString.Invariant($"{id},{keys},{fight},{foe.maxHealth:0},{dealt * 3:0.0},{taken * 3:0.0},{landed * 3},{stopped * 3},{parried * 3},{longest},{reeling / 12f:0.0},{broken * 3},{shoves * 3},{afterwards:0.0},{knownFrames}"));
+                            sums.WriteLine(System.FormattableString.Invariant($"{id},{keys},{fight},{foe.maxHealth:0},{dealt * 3:0.0},{taken * 3:0.0},{landed * 3},{stopped * 3},{parried * 3},{longest},{reeling / 12f:0.0},{broken * 3},{shoves * 3},{afterwards:0.0},{knownFrames},{free / 12f:0.0},{guarding / 12f:0.0},{windup / 12f:0.0},{strikes / 12f:0.0},{open / 12f:0.0},{begun * 3},{cut * 3},{shoveCut * 3}"));
                         }
                         finally { Object.DestroyImmediate(root); GameFeel.ManualClock = null; Physics2D.simulationMode = simulation; }
                     }
+            foreach (var (key, d) in did) moves.WriteLine(System.FormattableString.Invariant($"{key},{d.begun},{d.cut},{d.landed},{d.damage:0}"));
         }
 
         /// <summary>
@@ -303,6 +384,15 @@ namespace Kage.Tests
             foreach (string fight in (System.Environment.GetEnvironmentVariable("KAGE_FIGHT") ?? "garan:PPKS:700").Split(',')) Trace(w, fight.Split(':'));
         }
 
+        /// <summary>The same without the test runner, a fight's phase as a fourth word: -fight shizune:S:700:1. Written to Logs/spam-trace.txt.</summary>
+        public static void TraceCommandLine()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            using (var w = new StreamWriter("Logs/spam-trace.txt"))
+                foreach (string fight in args[System.Array.IndexOf(args, "-fight") + 1].Trim().Split(',')) Trace(w, fight.Split(':'));
+            UnityEditor.EditorApplication.Exit(0);
+        }
+
         static void Trace(StreamWriter w, string[] ask)
         {
             w.WriteLine("==== " + string.Join(" ", ask));
@@ -313,19 +403,21 @@ namespace Kage.Tests
                 var b = new FightBuilder(root.transform, int.Parse(ask[2]), manualClock: true);
                 b.AddGround();
                 var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new Spammer(ask[1]));
-                var ai = new AIInputSource { level = ask[0] is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or Akari.Id ? .8f : .7f };
+                var ai = new AIInputSource { level = LevelOf(ask[0]) };
                 var foe = b.Spawn(CharacterCatalog.Get(ask[0]), 1, ai);
                 var ctx = b.Build();
                 ctx.Begin();
                 kage.ResetForRound(-1f, 1f); kage.BeginFight();
                 foe.ResetForRound(1f, -1f); foe.BeginFight();
+                float full = foe.maxHealth;
+                if (ask.Length > 3 && foe.Phases != null && int.Parse(ask[3]) > 0) { foe.Phases.JumpTo(int.Parse(ask[3])); full *= Mathf.Min(foe.Phases.Current.at, 1f); }
                 int frame = 0;
                 ctx.Events.Published += e =>
                 {
                     if (e.Type is CombatEventType.MoveStarted or CombatEventType.Hit or CombatEventType.Blocked or CombatEventType.Parried or CombatEventType.Countered or CombatEventType.GuardBroken)
                         w.WriteLine($"{frame,4} {(e.Source == kage ? "Kage" : ask[0]),-8} {e.Type,-11} {e.MoveId,-24} stage {ai.SpamStage} one {ai.ReadsOneButton} string {ai.ReadsString} foe {foe.state} posture {foe.PostureFill:0.00} apart {Mathf.Abs(kage.Pos.x - foe.Pos.x):0.00} hits {foe.HitsTakenInARow} guard {foe.IsGuarding} | {ai.LastStyleRule} | Kage {kage.state} {kage.moveFrame}");
                 };
-                for (; frame < 60 * 14; frame++) { b.Loop.StepHeadless(); kage.health = kage.maxHealth; foe.health = foe.maxHealth; }
+                for (; frame < 60 * 14; frame++) { b.Loop.StepHeadless(); kage.health = kage.maxHealth; foe.health = full; }
             }
             finally { Object.DestroyImmediate(root); GameFeel.ManualClock = null; Physics2D.simulationMode = simulation; }
         }

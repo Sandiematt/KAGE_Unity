@@ -142,7 +142,7 @@ namespace Kage
             // shared presses gets up in its own time too: the input queue keeps the mashed Punch through the get-up and plays it as the family's
             // jab (Akari's "twin.jab", 2026-12-14). The roll stays first, so the AI's random stream is unchanged.
             if (self.state == FState.Down) { if (!waiting && R() < 0.08f * Level && SharedPresses) o.p = true; return o; }
-            if (self.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.KO) { _plan.Clear(); _curLeft = 0; _parryTry = ParryAttempt = false; _stance = false; _stanceRepress = 0; DropChain(); return o; }
+            if (self.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.KO) { _plan.Clear(); _curLeft = 0; _parryTry = ParryAttempt = false; _stance = false; _stanceRepress = 0; _answerAsked = false; DropChain(); return o; }
 
             // Kage is still in the last beats of a rage art: nothing touches him, so nobody swings at him.
             if (opp.Art != null) { DropGuard(); DropPattern(); _plan.Clear(); _curLeft = 0; DropChain(); return o; }
@@ -295,7 +295,7 @@ namespace Kage
                     _why = "decided";
                     // the foe style's rules first (ADR-0012); when none fires, the shared AI decides as it always has
                     // chest to chest a foe with attacks for it fights there before anything else (AIInputSource.Pressure.cs)
-                    if (!AnswersSlip(self, opp, dist) && !FightInside(self, opp, dist) && !ComesIn(self, opp, dist) && !PressStyle(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false))
+                    if (!AnswersSlip(self, opp, dist) && !FightInside(self, opp, dist) && !ComesIn(self, opp, dist) && !PressStyle(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false) && !ReachesIn(self, opp, dist))
                     {
                         if (Profiled) DecideProfiled(self, opp, dist); else Decide(self, opp, dist);
                         Restrain(self, opp, dist);
@@ -306,6 +306,14 @@ namespace Kage
             if (_curLeft > 0)
             {
                 bool first = _curLeft == _cur.frames;
+                if (first && _cur.btn != Btn.None && SpamStage > 0 && !self.Busy && GoesOver(self, opp, dist, self.moves.Select(_cur.btn, _cur.fwd, _cur.dy, !self.Grounded, self)))
+                {
+                    // whoever pressed it, it would pass over him (FoeStyle.MindsItsReach)
+                    _plan.Clear();
+                    _curLeft = _comboLeft = 0;
+                    HoldStance(T.holdGuardMin);
+                    return o;
+                }
                 _curLeft--;
                 o.dx = (int)(_cur.fwd * face);
                 o.dy = _cur.dy;

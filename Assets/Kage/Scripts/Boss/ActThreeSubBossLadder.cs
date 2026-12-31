@@ -15,19 +15,19 @@ namespace Kage
         {
             id = "gonryu", rank = 1,
             groundSpeed = 1.42f, runInBeyond = 3.7f, skill = 0.34f,
-            moveRate1 = 0.98f, moveRate2 = 1.12f, damage1 = 1.62f, damage2 = 1.80f, cooldown1 = 0.62f, cooldown2 = 0.50f, phase2Speed = 1.20f,
+            moveRate1 = 0.98f, moveRate2 = 1.12f, damage1 = 1.78f, damage2 = 1.80f, cooldown1 = 0.62f, cooldown2 = 0.50f, phase2Speed = 1.20f,
         };
 
         // ---- 2: Shizune (SAN-343)
         /// <summary>
         /// She waits, and then she doesn't: a slow first phase of single blows, and a second in which she is quicker than Gonryu ever is and goes from one string into the next. Over him in how well
-        /// she reads and how fast she moves, under him in what one blow costs.
+        /// she reads and how fast she moves, and with lighter blows than his, which this rung has to make up for: what one of them costs comes out about the same.
         /// </summary>
         public static readonly SubBossTier Shizune = new()
         {
             id = "shizune", rank = 2,
             groundSpeed = 1.62f, runInBeyond = 3.4f, skill = 0.38f,
-            moveRate1 = 1.06f, moveRate2 = 1.18f, damage1 = 1.52f, damage2 = 1.70f, cooldown1 = 0.62f, cooldown2 = 0.48f, phase2Speed = 1.22f,
+            moveRate1 = 1.06f, moveRate2 = 1.18f, damage1 = 1.80f, damage2 = 2.05f, cooldown1 = 0.62f, cooldown2 = 0.48f, phase2Speed = 1.22f,
         };
 
         // ---- 3: Moro (SAN-344)

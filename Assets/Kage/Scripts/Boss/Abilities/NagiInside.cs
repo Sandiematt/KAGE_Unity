@@ -65,7 +65,7 @@ namespace Kage
                 .Hold(26, Hands(Leaning().Hip(0.16f, -0.12f, -10f), 0.62f, 0.96f, 30f, 0.64f, 0.92f))
                 .Home(64, Stilled())
                 .Travel(11, 20, .22f).Travel(36, 50, -.20f)
-                .Fx(19, 27, FxKind.TrailFist).Fx(20, 20, FxKind.Dust).Sword(), 20, 26, BothPalms, 3, PushAway.Shove, .18f), 19), 1.5f);
+                .Fx(19, 27, FxKind.TrailFist).Fx(20, 20, FxKind.Dust).Sword(), 20, 26, BothPalms, 5, PushAway.Shove, .18f), 19), 1.5f);
 
             // ---------------------------------------------------------------- The Hush
             // The iron out of the belt: into the ribs, and up under the jaw. A parry of the first ends it.
@@ -80,8 +80,8 @@ namespace Kage
                 .Hold(46, Hands(Upright(), -0.28f, 0.92f, 214f, 0.48f, 1.32f))
                 .Home(74, Hushed())
                 .Travel(10, 20, .18f).Travel(52, 64, -.16f)
-                .First(22, 25, Palm, 4, HitLevel.Mid, StrikeVector.Thrust, .16f, 21)
-                .Full(42, 46, Palm, 5, HitLevel.High, StrikeVector.Upward, 2.4f, .13f)
+                .First(22, 25, Palm, 5, HitLevel.Mid, StrikeVector.Thrust, .16f, 21)
+                .Full(42, 46, Palm, 7, HitLevel.High, StrikeVector.Upward, 2.4f, .13f)
                 .Mark(8, NagiCues.IronDrawn)
                 .Fx(8, 8, FxKind.Glint).Fx(21, 26, FxKind.TrailFist).Fx(41, 47, FxKind.TrailFist).Sword(), 18, 3.0);
             tongue.weight = 1.1f;
@@ -97,8 +97,8 @@ namespace Kage
                 .Hold(47, Hands(Lunged().Hip(0.26f, -0.26f, -14f), -0.30f, 0.80f, 208f, 0.36f, 0.96f))
                 .Home(72, Hushed())
                 .Travel(11, 20, .16f).Travel(37, 44, .20f).Travel(54, 66, -.18f)
-                .First(22, 26, Heel, 4, HitLevel.Low, StrikeVector.Low, .15f, 21)
-                .Full(43, 47, Shoulder, 5, HitLevel.Mid, StrikeVector.Thrust, 2.4f, .16f)
+                .First(22, 26, Heel, 5, HitLevel.Low, StrikeVector.Low, .15f, 21)
+                .Full(43, 47, Shoulder, 7, HitLevel.Mid, StrikeVector.Thrust, 2.4f, .16f)
                 .Fx(3, 3, FxKind.Glint).Fx(21, 27, FxKind.TrailFootN).Fx(22, 22, FxKind.Dust).Fx(43, 43, FxKind.Dust).Sword(), 19, 3.0);
 
             // Both palms to Nagi's own breast, and then to his. The noise he makes sliding away is his.
