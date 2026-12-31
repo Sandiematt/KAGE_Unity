@@ -277,7 +277,7 @@ namespace Kage
             var primary = new[] { "ENTER", CardShown && view.Card.CanStart ? view.Card.Action : "Select" };
             var back = new[] { "ESC", "Back" };
             var chapter = new[] { "Q / E", "Chapter" };
-            if (fortress) UiParts.Keys(keysHolder, 40, 812, look.Banner, look.Moon, look.Accent, primary, back, chapter);
+            if (fortress) UiParts.Keys(keysHolder, 40, 812, look.Banner, ActLook.SkyInk, look.Accent, primary, back, chapter);
             else UiParts.Keys(keysHolder, actTwo ? 28 : 40, actTwo ? 835 : 812, primary, back, chapter);
         }
 
@@ -315,7 +315,7 @@ namespace Kage
                 Ui.Grad(p, 0, 0, 1600, 900, palette.SkyTop, palette.SkyLow, false, palette.SkyMid);
                 Ui.Glow(p, 1320, y, 420, Ui.A(day ? palette.Moon : palette.Accent, day ? 0.45f : 0.35f), 1.2f);
                 Ui.Disc(p, 1320, y, 130, palette.Moon);
-                Ui.Ground2(p, BackdropGround, 900, day ? palette.GroundLight : palette.Ground, palette.Ground);
+                Ui.Ground2(p, BackdropGround, 900, palette.GroundLight, day ? FortressNearRidgeColor : palette.Ground);
             }
             if (palette.PetalLight.a > 0f) Petals(p, "Petals", 30, 14f, 10f, palette);
         }
@@ -453,8 +453,7 @@ namespace Kage
             var map = Ui.Node(Root, "Map", MapX, MapY, mw, mh);
             if (enterMap) UiFx.In(map, UiAnims.WFade(.5f));
             if (actTwo) SakuraArt.MapBack(map, mw, mh);
-            else if (fortress)
-                Ui.Grad(map, 0, 0, mw, mh, Ui.Hex("#58451a"), Ui.Hex("#403211"), false, look.Ground);
+            else if (fortress) FortressMapBack(map, mw, mh);
             else
             {
                 Color dusk = look.Accent, moon = look.Edge;
@@ -480,8 +479,10 @@ namespace Kage
             }
 
             // title block
-            Ui.Label(map, (view.Chapter.Name + " · " + view.Chapter.Place).ToUpperInvariant(), UiFont.Title, 14, look.Banner, actTwo ? 35 : 36, 30, 620, 20, TextAnchor.MiddleLeft, 4.2f);
-            Ui.Label(map, view.Chapter.Title, UiFont.Mincho, 46, fortress ? look.Moon : Ui.Bone, actTwo ? 35 : 36, 52, 620, 56, TextAnchor.MiddleLeft);
+            Color mapBanner = fortress ? ActLook.SkyInkSoft : look.Banner;
+            Color mapTitle = fortress ? ActLook.SkyInk : Ui.Bone;
+            Ui.Label(map, (view.Chapter.Name + " · " + view.Chapter.Place).ToUpperInvariant(), UiFont.Title, 14, mapBanner, actTwo ? 35 : 36, 30, 620, 20, TextAnchor.MiddleLeft, 4.2f);
+            Ui.Label(map, view.Chapter.Title, UiFont.Mincho, 46, mapTitle, actTwo ? 35 : 36, 52, 620, 56, TextAnchor.MiddleLeft);
             float frac = view.Chapter.Total == 0 ? 0 : view.Chapter.Done / (float)view.Chapter.Total;
             if (actTwo)
             {
@@ -492,14 +493,23 @@ namespace Kage
                 Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, Ui.Bone, 36 + bw + 18, 114, 80, 24, TextAnchor.MiddleLeft);
                 Ui.Frame(map, 0, 0, mw, mh, 1.5f, Ui.A(Ui.Gold, 0.95f));
             }
+            else if (fortress)
+            {
+                Ui.Box(map, 36, 124, 420, 4, Ui.A(ActLook.SkyInk, 0.22f));
+                if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, ActLook.SkyInk, ActLook.SkyInkSoft, true);
+                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, ActLook.SkyInk, 470, 114, 80, 24, TextAnchor.MiddleLeft);
+                Ui.Box(map, 0, 0, mw, 2, ActLook.SkyInk);
+                Ui.Frame(map, 0, 0, mw, mh, 1.5f, Ui.A(ActLook.SkyInkSoft, 0.85f));
+                Ui.Frame(map, 4, 4, mw - 8, mh - 8, 1f, Ui.A(ActLook.SkyInk, 0.16f));
+            }
             else
             {
-                Ui.Box(map, 36, 124, 420, 4, fortress ? Ui.A(look.Edge, 0.22f) : new Color(0.925f, 0.898f, 0.827f, 0.16f));
-                if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, fortress ? look.Accent : Ui.Hex("#e2b56a"), look.Banner, true);
-                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, fortress ? look.Moon : Ui.Bone, 470, 114, 80, 24, TextAnchor.MiddleLeft);
+                Ui.Box(map, 36, 124, 420, 4, new Color(0.925f, 0.898f, 0.827f, 0.16f));
+                if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, Ui.Hex("#e2b56a"), look.Banner, true);
+                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, Ui.Bone, 470, 114, 80, 24, TextAnchor.MiddleLeft);
                 Ui.Box(map, 0, 0, mw, 2, look.Banner);
-                Ui.Frame(map, 0, 0, mw, mh, 1.5f, fortress ? Ui.A(look.Accent, 0.90f) : Ui.A(Ui.GoldDim, 0.85f));
-                Ui.Frame(map, 4, 4, mw - 8, mh - 8, 1f, fortress ? Ui.A(look.Edge, 0.14f) : Ui.A(Ui.Bone, 0.05f));
+                Ui.Frame(map, 0, 0, mw, mh, 1.5f, Ui.A(Ui.GoldDim, 0.85f));
+                Ui.Frame(map, 4, 4, mw - 8, mh - 8, 1f, Ui.A(Ui.Bone, 0.05f));
             }
 
             // layout of the nodes
@@ -524,11 +534,12 @@ namespace Kage
                 bool intoBoss = actTwo && view.Stages[i + 1].Kind == "boss";
                 Color road = ok ? Ui.Acc : intoBoss ? Ui.A(Ui.Hot, 0.95f) : actTwo ? Ui.A(Ui.Hex("#dcbcc4"), 0.55f) : Ui.A(Ui.Muted, 0.5f);
                 float width = ok ? 3f : intoBoss ? 2.2f : actTwo ? 1.6f : 2f, dash = actTwo ? 6f : 8f;
-                if (pos == FortressSlots)
+                if (fortress)
                 {
                     bool pair = view.Stages[i].Big && view.Stages[i + 1].Big;
                     bool intoFortressBoss = view.Stages[i + 1].Kind == StageKind.Boss;
-                    road = ok ? look.Accent : Ui.A(look.Edge, pair || intoFortressBoss ? .82f : .52f);
+                    // Cleared road in solid dark ink; uncleared road in lighter warm brown dashes.
+                    road = ok ? ActLook.SkyInk : Ui.A(Ui.Hex("#7d642b"), pair || intoFortressBoss ? .92f : .72f);
                     if (pair || intoFortressBoss) { width += 1f; dash = 5f; }
                 }
                 var line = Ui.Line(map, path.ToArray(), width, road, ok ? 0f : dash, dash);
@@ -552,6 +563,37 @@ namespace Kage
             return pos;
         }
 
+        // Low pale ridges at the foot of the Fortress map panel (flat shapes matching FortressBackdrop: #DCC27A far, #C4A55A near).
+        // The near ridge dips smoothly beneath the two lowest labels (The Last Stair at x=214, Takashi at x=556) so names sit on the
+        // paler far ridge and type lines sit cleanly on the near ridge (all text >= 4.66:1).
+        static readonly Color FortressFarRidgeColor = Ui.Hex("#dcc27a"), FortressNearRidgeColor = Ui.Hex("#c4a55a");
+        static readonly float[] FortressFarRidge =
+        {
+            0, 648, 50, 640, 100, 636, 155, 644, 214, 650, 275, 654, 340, 644, 410, 634, 480, 640, 556, 650, 620, 642, 680, 646,
+        };
+        static readonly float[] FortressNearRidge =
+        {
+            0, 688, 55, 692, 110, 698, 165, 706, 214, 710, 270, 706, 330, 694, 400, 684, 465, 692, 515, 706, 556, 710, 615, 704, 680, 692,
+        };
+
+        void FortressMapBack(Transform map, float mw, float mh)
+        {
+            var pane = Ui.Node(map, "FortressSky", 0, 0, mw, mh);
+            pane.gameObject.AddComponent<RectMask2D>();
+            Ui.Grad(pane, 0, 0, mw, mh, look.SkyTop, look.SkyLow, false, look.SkyMid);
+            FortressRidge(pane, mw, mh, FortressFarRidge, FortressFarRidgeColor, "FarRidge");
+            FortressRidge(pane, mw, mh, FortressNearRidge, FortressNearRidgeColor, "NearRidge");
+        }
+
+        static void FortressRidge(Transform p, float mw, float mh, float[] xy, Color c, string name)
+        {
+            var pts = new List<Vector2>(xy.Length / 2 + 2);
+            for (int i = 0; i < xy.Length; i += 2) pts.Add(new Vector2(xy[i], xy[i + 1]));
+            pts.Add(new Vector2(mw, mh));
+            pts.Add(new Vector2(0, mh));
+            Ui.Shape(p, 0, 0, mw, mh, pts.ToArray(), c, c, null, false, name);
+        }
+
         // Fixed name and type boxes keep every turn clear even when the frontier moves or a card opens.
         // Takashi (boss, index 13) sits in (478, 580, 156, 148), centre (556, 630), as a large waiting boss diamond.
         void FortressNode(Transform map, StageView st, Vector2 p, int index)
@@ -564,32 +606,42 @@ namespace Kage
             var rt = Ui.Node(map, "Node_" + st.Id, p.x - cx, p.y - cy, w, half + offset + block);
 
             bool done = st.State == StageState.Cleared, locked = st.State == StageState.Locked;
-            Color fill = boss ? Ui.Hex("#5c481b") : done ? look.Accent : checkpoint ? ActLook.SkyInk : look.Ground;
-            Color edge = boss ? look.Edge : st.IsNext ? look.Banner : !checkpoint ? look.Accent : Ui.A(look.Edge, locked ? .62f : 1f);
+            // Dark nodes with a gold rim stand cleanly off the light yellow sky; locked nodes sit in softer dark ochre.
+            Color fill = boss ? Ui.Hex("#2b200a") : st.IsNext || done ? ActLook.SkyInk : locked ? ActLook.SkyInkSoft : Ui.Hex("#33270d");
+            Color edge = boss || st.IsNext || done ? look.Accent : Ui.Hex("#c9a45c");
+            Color chosenEdge = look.Moon;
             float ds = boss ? 56 : st.IsNext ? 46 : checkpoint ? 44 : 34;
             if (boss)
             {
-                Ui.Glow(rt, cx, cy, 46, Ui.A(look.Accent, 0.30f), 1.6f);
-                Ui.Diamond(rt, cx, cy, ds * 1.16f, Color.clear, Ui.A(look.Edge, 0.65f), 1.5f, true);
+                Ui.Glow(rt, cx, cy, 48, Ui.A(look.Moon, 0.35f), 1.6f);
+                Ui.Diamond(rt, cx, cy, ds * 1.16f, Color.clear, Ui.A(ActLook.SkyInk, 0.65f), 1.5f, true);
             }
-            if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 42, Color.clear, Ui.A(look.Accent, .42f), 1, true).transform, UiAnims.CpHalo());
-            var diamond = Ui.Diamond(rt, cx, cy, ds, fill, edge, boss || st.IsNext ? 2 : 1.5f, true);
-            var chosen = Ui.Diamond(rt, cx, cy, ds * (boss ? 1.28f : 1.32f), Color.clear, look.Banner, 1.5f, true);
-            Ui.Label(rt, st.Glyph, checkpoint ? UiFont.Title : UiFont.Mincho, boss ? 30 : 20, done ? ActLook.SkyInk : look.Moon,
+            if (st.IsNext)
+            {
+                Ui.Glow(rt, cx, cy, 42, Ui.A(look.Moon, 0.45f), 1.6f);
+                UiFx.Loop(Ui.Diamond(rt, cx, cy, 42, Color.clear, Ui.A(ActLook.SkyInk, 0.72f), 1.8f, true).transform, UiAnims.CpHalo());
+            }
+            var diamond = Ui.Diamond(rt, cx, cy, ds, fill, edge, boss || st.IsNext ? 2.5f : done ? 2f : 1.8f, true);
+            var chosen = Ui.Diamond(rt, cx, cy, ds * (boss ? 1.26f : 1.32f), Color.clear, ActLook.SkyInk, 2.5f, true);
+            Color glyphColor = boss || st.IsNext ? look.Moon : done || locked ? look.Accent : look.Moon;
+            Ui.Label(rt, st.Glyph, checkpoint ? UiFont.Title : UiFont.Mincho, boss ? 30 : 20, glyphColor,
                 cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
 
             float y = above ? 0 : cy + offset;
-            Color name = st.IsNext ? look.Accent : locked ? Ui.A(look.Edge, .85f) : look.Moon;
+            Color name = locked ? ActLook.SkyInkSoft : ActLook.SkyInk;
             // Keep the last word on the second line even when a different canvas scale changes glyph rounding.
             int split = checkpoint && builtChapter == "act3" ? st.Label.LastIndexOf(' ') : -1;
             string title = split > 0 ? st.Label.Remove(split, 1).Insert(split, "\n") : st.Label;
             var label = Ui.Label(rt, title, UiFont.Title, checkpoint ? 15 : 17, name, 0, y, w, nh, TextAnchor.MiddleCenter, 0, false, .9f);
-            Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 13, st.IsNext || boss ? look.Accent : Ui.A(look.Edge, .78f),
+            Color typeColor = st.IsNext || boss ? ActLook.SkyInk : ActLook.SkyInkSoft;
+            var typeLabel = Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 13, typeColor,
                 0, y + nh, w, 18, TextAnchor.MiddleCenter, 1.6f);
             BindNode(rt, st, index, diamond.rectTransform, on =>
             {
                 chosen.gameObject.SetActive(on);
-                label.color = on ? look.Accent : name;
+                diamond.SetColors(fill, on ? chosenEdge : edge);
+                label.color = on ? ActLook.SkyInk : name;
+                typeLabel.color = on ? ActLook.SkyInk : typeColor;
             });
         }
 

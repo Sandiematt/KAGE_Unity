@@ -12,6 +12,8 @@ Animation is part of "ported": a row says "ported now" when its motion was added
 
 The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.js`, the opening in `65-splash.js`, the story in `68-story.js` and `52-story-art.js`, the scene tables in `12-scenes.js`, and the HUD markup in `70-ui.js` (`showHud`, `hud.update`).
 
+Bundled CJK font subsets in `Assets/Kage/Content/CoreUI/UI/Fonts` are rebuilt with `py Tools/ui_fonts/subset.py` (`fontTools.subset`, unhinted, preserving tables/metrics/names from Google Fonts' SIL OFL TTFs cached outside the repo): `yuji_kanji.ttf` (Yuji Boku 400, 79 chars: space + `不凪刃刈剣千参圧壁壱天導山岩崩嵐巨師幻弐引弾影心怒打払投撃敗斬日時月極水決波火灰炎烈父牙猫盾眼知砕破神突終蝕裂読貫賢返連道避鉄鎖門閂開闘隙雀雲雷震霧風黒黙龍`), `mincho_400.ttf` / `mincho_700.ttf` (Shippori Mincho B1 400/700, 191 chars: ASCII/Latin punctuation & accents + `、きぎてでのまよれ゙不兄光兜凪刃器天定対導山岩師度弟影後憶戦斬日昇易最月武残流火燕父牙猫眼知砕神終者蛟蝕計記設鉄鎌鎧門閂閃開闇雀難雲雷静音響鬼黒黙龍`), and `syuku_kanji.ttf` (Yuji Syuku 400, 74 chars: space + `、きぎてでのまよれ不兄光兜凪刃器天定対導山岩師度弟影後憶戦斬日昇易最月武残流火燕父牙猫眼知砕神終者蛟蝕計記設鉄鎌鎧門閂閃開闇雀難雲雷静音響鬼黒黙龍`).
+
 ## Boot, transitions and shared widgets
 
 | JS element | JS file and function | Unity class | Status |

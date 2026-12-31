@@ -1,0 +1,161 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// Pictures of the climbing arenas (SAN-315, SAN-341), without the test runner: an arena with Kage and four foes on its levels and the things to throw lying about, a
+    /// climb and a drop through a ledge as a row of moments, and a road's wave before its own background. What each fighter does is told, as in <see cref="ActTwoGalleryStage"/>.
+    /// <code>py Tools/kage_unity.py arenas -executeMethod Kage.Tests.ArenaGalleryRender.CommandLine -out DIR [-arenas dev.steps,act3.stretch1] [-climb dev.arena]</code>
+    /// The log has a line for each moment of the climb: his height, his state and the floor under him.
+    /// </summary>
+    public static class ArenaGalleryRender
+    {
+        const string Tag = "[Arenas] ";
+        const int W = 1920, H = 1080;
+
+        /// <summary>The keys held on each frame of a scene.</summary>
+        sealed class Keys : IInputSource
+        {
+            public Func<int, FrameInput> at;
+            int _frame;
+            public void Sample() { }
+            public FrameInput Poll(Fighter self) => at(_frame++);
+        }
+
+        public static void CommandLine()
+        {
+            int code = 0;
+            string folder = Path.GetFullPath(One("-out") ?? Path.Combine(Application.dataPath, "..", "output", "arenas"));
+            Directory.CreateDirectory(folder);
+            void Try(string what, Action draw)
+            {
+                try { draw(); }
+                catch (Exception e) { code = 1; Debug.LogError($"{Tag}{what} FAILED: {e}"); }
+            }
+            foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
+            if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
+            EditorApplication.Exit(code);
+        }
+
+        static string One(string name)
+        {
+            var all = Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(all, name);
+            return at >= 0 && at + 1 < all.Length ? all[at + 1].Trim() : null;
+        }
+
+        /// <summary>The road with its first arena shut, its ledges under everybody's feet, and the camera as CameraRig.FrameArena has it.</summary>
+        static (ActTwoGalleryStage stage, ArenaFloors floors) Open(string id)
+        {
+            var stage = new ActTwoGalleryStage(id);
+            var road = stage.Road;
+            float left = (float)road.ArenaLeft(0), right = (float)road.Encounters[0].Gate;
+            stage.Ground(left, right);
+            stage.Scenery.SetGate(0, true);
+            var floors = ArenaFloors.Build(stage.Hero.transform.parent, road);
+            stage.Fight.Floors = floors;
+            float high = floors == null ? 0f : floors.Ledges.Max(l => l.Top) + 2.85f, width = right - left + 2f * StretchSession.CameraMargin;
+            float size = .5f * Mathf.Max(floors == null ? 6.2f : width * H / W, high / .73f);
+            stage.Look(new Vector2((left + right) / 2f, size * (floors == null ? .64f : .8f)), size);
+            return (stage, floors);
+        }
+
+        static void On(ActTwoGalleryStage stage, Fighter f, float x, float y, float face, IInputSource input)
+        {
+            stage.Stand(f, x, face, input);
+            f.rb.position = new Vector2(x, y + .02f);
+            f.transform.position = new Vector3(x, y + .02f, 0f);
+        }
+
+        static void Arena(string id, string folder)
+        {
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var foes = stage.Road.Encounters[0].Waves.OrderBy(w => w.Length).Last();
+                foreach (string foe in foes) stage.Enter(Rules.GameRules.StageCharacterId(stage.Road.Chapter, foe));
+                float middle = stage.X;
+                var spots = new System.Collections.Generic.List<Vector2>();
+                if (floors != null) foreach (var l in floors.Ledges.OrderByDescending(l => l.Top)) { spots.Add(new Vector2(l.Middle - .7f, l.Top)); spots.Add(new Vector2(l.Middle + .9f, l.Top)); }
+                spots.AddRange(new[] { new Vector2(middle - 1.2f, 0f), new Vector2(middle + 1.6f, 0f), new Vector2(middle - 4f, 0f), new Vector2(middle + 4.4f, 0f), new Vector2(middle + 5.6f, 0f) });
+                if (floors == null) spots.Insert(0, new Vector2(middle, 0f));
+                On(stage, stage.Hero, spots[0].x, spots[0].y, 1f, new ScriptedInput());
+                for (int i = 0; i < stage.Foes.Count; i++)
+                {
+                    var at = spots[Mathf.Min(1 + i * (floors == null ? 1 : 2), spots.Count - 1)];
+                    On(stage, stage.Foes[i], at.x, at.y, Mathf.Sign(stage.Hero.Pos.x - at.x), stage.Still(stage.Foes[i]));
+                }
+                var things = new[] { ("crate", ArenaPropState.Whole), ("lantern", ArenaPropState.Whole), ("jar", ArenaPropState.Whole), ("keg", ArenaPropState.Burning), ("crate", ArenaPropState.Broken), ("jar", ArenaPropState.Broken) };
+                for (int i = 0; floors != null && i < things.Length; i++)
+                {
+                    var (root, size) = ArenaPropArt.Build(things[i].Item1, things[i].Item2, stage.Hero.transform.parent);
+                    root.position = new Vector3(middle - 5.4f + i * 2.1f, size.y / 2f, 0f);
+                }
+                for (int i = 0; i < 16; i++) stage.Step();
+                foreach (var f in stage.Foes.Append(stage.Hero)) Debug.Log($"{Tag}{id}: {f.CharacterId} at {f.Pos.x:0.00}, {f.Pos.y:0.00} floor {f.Floor:0.00} grounded {f.Grounded} {f.state}");
+                if (stage.Foes.Count > 0 && stage.Foes[0].moves.All.FirstOrDefault(m => m.hits.Count > 0 && !m.airborne && !m.isThrow && m.hits[0].from > 10) is { } blow) stage.Foes[0].StartMove(blow);
+                for (int i = 0; i < 9; i++) stage.Step();
+                Save(stage.Shoot(W, H), Path.Combine(folder, id + ".png"));
+            }
+        }
+
+        /// <summary>From the floor up the first climb, over the top onto its ledge, and down through it again.</summary>
+        static void Climb(string id, string folder)
+        {
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var climb = floors.Climbs[0];
+                int top = -1, frame = 0;
+                var kage = stage.Hero;
+                On(stage, kage, climb.X, climb.Foot, 1f, new Keys
+                {
+                    at = n =>
+                    {
+                        if (n < 12) return default;
+                        if (top < 0) return new FrameInput { dy = 1 };
+                        int since = frame - top;
+                        return since < 20 ? default : since < 32 ? new FrameInput { dy = -1 } : since == 32 ? new FrameInput { dy = -1, jump = true } : default;
+                    },
+                });
+                const int w = 640, h = 540, columns = 6, rows = 2;
+                var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
+                int shots = 0, landed = -1;
+                bool dropped = false, over = false;
+                for (; frame < 600 && shots < columns * rows; frame++)
+                {
+                    stage.Step();
+                    if (top < 0 && frame > 14 && kage.state != FState.Climb && kage.Floor > climb.Top - .1f) top = frame;
+                    if (top >= 0 && kage.state == FState.Air) dropped = true;
+                    if (dropped && landed < 0 && kage.Grounded) landed = frame;
+                    bool now = top < 0 ? frame == 6 || (frame >= 20 && (frame - 20) % 28 == 0) || (!over && kage.state == FState.Climb && kage.Pos.y > climb.Top - .35f && (over = true))
+                        : frame == top + 8 || frame == top + 30 || (dropped && landed < 0 && (frame - top) % 14 == 0) || (landed >= 0 && frame == landed + 10);
+                    if (!now) { if (landed >= 0 && frame > landed + 10) break; continue; }
+                    Debug.Log($"{Tag}climb, frame {frame}: at {kage.Pos.x:0.00}, {kage.Pos.y:0.00} {kage.state} floor {kage.Floor:0.00} grounded {kage.Grounded}");
+                    var shot = stage.Shoot(W, H);
+                    var part = shot.GetPixels(Mathf.Clamp((int)((climb.X - stage.X) / (stage.Rig.overrideSize * 2f * W / H) * W + W / 2f) - w * 3 / 4, 0, W - w * 3 / 2), 0, w * 3 / 2, H);
+                    var cut = new Texture2D(w * 3 / 2, H, TextureFormat.RGB24, false);
+                    cut.SetPixels(part); cut.Apply();
+                    int column = shots % columns, row = rows - 1 - shots / columns;
+                    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) sheet.SetPixel(column * w + x, row * h + y, cut.GetPixelBilinear((x + .5f) / w, (y + .5f) / h));
+                    Object.DestroyImmediate(cut); Object.DestroyImmediate(shot);
+                    shots++;
+                }
+                Debug.Log($"{Tag}climb: top at frame {top}, down again at {landed}, on floor {kage.Floor:0.00} at {kage.Pos.y:0.00}");
+                Save(sheet, Path.Combine(folder, "climb-" + id + ".png"));
+            }
+        }
+
+        static void Save(Texture2D shot, string file)
+        {
+            File.WriteAllBytes(file, shot.EncodeToPNG());
+            Object.DestroyImmediate(shot);
+            Debug.Log(Tag + "wrote " + file);
+        }
+    }
+}

@@ -8,6 +8,9 @@ namespace Kage
         /// <summary>Dark ink for text standing on a light sky or bright yellow fill (WCAG >= 8:1 on Act III's sky).</summary>
         public static readonly Color SkyInk = Ui.Hex("#241b0a");
 
+        /// <summary>Softer dark ink for secondary labels on a light yellow sky (WCAG >= 4.66:1 across sky and pale ridges).</summary>
+        public static readonly Color SkyInkSoft = Ui.Hex("#4a3a14");
+
         public readonly Color SkyTop, SkyMid, SkyLow, Moon, Ground, GroundLight, PetalLight, PetalDeep;
         public readonly Color Accent, Edge, Banner, Light, Turn;
 
@@ -34,7 +37,7 @@ namespace Kage
         static ActLook FortressLook()
         {
             Color mid = Ui.Hex("#ebd488"), sun = Ui.Hex("#fffbea"), light = Ui.Hex("#fff1c2"), deep = Ui.Hex("#e8c766");
-            return new ActLook(Ui.Hex("#d2ae4f"), mid, Ui.Hex("#f6eab8"), sun, Ui.Hex("#4a3a14"), Ui.Hex("#6b5522"), light, deep,
+            return new ActLook(Ui.Hex("#d2ae4f"), mid, Ui.Hex("#f6eab8"), sun, Ui.Hex("#4a3a14"), Ui.Hex("#dcc27a"), light, deep,
                 deep, light, light, Ui.A(sun, .95f), Ui.A(mid, .9f));
         }
 

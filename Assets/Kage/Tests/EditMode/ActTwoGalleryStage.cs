@@ -110,7 +110,7 @@ namespace Kage.Tests
                 Fight = _builder.Context;
                 Fight.SpriteFighters = Fight.SimulateVisuals = true;
                 Fight.Camera = Rig;
-                Road = StretchData.FromStage(id);
+                Road = StretchData.FromId(id);
                 if (Road != null)
                 {
                     Scenery = StretchRoad.Build(_arena, Road, Fight.Bounds, Rig);
