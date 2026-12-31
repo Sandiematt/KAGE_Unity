@@ -51,7 +51,7 @@ namespace Kage
         public void Attach(FighterRig rig, string weaponId)
         {
             rig.ClearFamilyParts();                  // idempotent: never add the parts twice
-            if (rig.def.name is "ORDER HALBERDIER" or "GONRYU" or "SHIZUNE" or "NAGI")
+            if (rig.def.name is "ORDER HALBERDIER" or "GONRYU" or "SHIZUNE" or "MORO" or "NAGI")
             {
                 rig.SetSwordAlwaysFront(true);       // the part set already carries the full-length halberd
                 return;

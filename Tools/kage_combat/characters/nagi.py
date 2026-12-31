@@ -9,6 +9,7 @@ import importlib
 from pathlib import Path
 from characters import breath
 from characters.nagi_timing import TIMING
+from stance import KAGE
 
 TABLES = ('nagi_states', 'nagi_attacks', 'nagi_note', 'nagi_arts')
 
@@ -77,6 +78,8 @@ CHARACTER = dict(
     dest='Roster/Nagi',
     manifest='nagi_anims.json',
     clips=CLIPS,
+    # Nagi's own turn toward the camera in the two stances. The other clips are held to Kage's
+    stance={**KAGE,'Idle':(44,34,1),'Idle@hush':(40,26,1),'Walk':(30,32,3),'Walk@hush':(20,22,3),'Block':(47,40,7),'Block@hush':(66,56,7)},
     dress=('characters.nagi_parts','NagiCostume'),
     weapon=dict(model='bell', hilt=(0,0), tip=(MOUTH,0)),
     portrait=(.08,-.004,.0),

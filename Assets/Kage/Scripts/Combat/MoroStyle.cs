@@ -63,23 +63,27 @@ namespace Kage
             Rule("Across the line: short circuit", StyleResponse.Ability(MoroAbilities.ShortCircuit))
                 .When(v => v.Phase >= 1 && Across(v)).Within(1.6f, 3.3f).Chance(AcrossInCircuit).Cooldown(110);
 
-            // ---- chest to chest, and never a hole in it
+            // ---- chest to chest, and never a hole in it. His tells are long, so within an arm's length he never waits behind one: he stands behind the pipe, and what he throws out of it is short.
+            Rule("In the flurry: the pipe, then the joint", StyleResponse.String(StyleStep.Guard(14), StyleStep.Ability(MoroAbilities.PipeElbow)))
+                .KageMashing(3).When(v => Line(v) && Ready(v, MoroAbilities.PipeElbow)).Within(0f, 1.3f).AtOwnRisk().Chance(0.6f).Cooldown(90);
+            Rule("In the flurry: the pipe, then both hands", StyleResponse.String(StyleStep.Guard(12), StyleStep.Ability(MoroAbilities.BetweenHands)))
+                .KageMashing(3).When(v => Circuit(v) && Ready(v, MoroAbilities.BetweenHands)).Within(0f, 1.3f).AtOwnRisk().Chance(0.6f).Cooldown(80);
             Rule("His string is spent: porcelain", StyleResponse.Ability(MoroAbilities.Porcelain))
-                .When(v => Line(v) && ActTwoTempo.Guarded(v)).Within(0f, 1.15f).Chance(0.28f).Cooldown(80).EveryFrame();
+                .When(v => Line(v) && ActTwoTempo.Guarded(v)).Within(0f, 1.3f).AtOwnRisk().Chance(0.45f).Cooldown(56).EveryFrame();
             Rule("Crowded: stand clear", StyleResponse.Ability(MoroAbilities.StandClear))
-                .When(v => Line(v) && ActTwoTempo.Crowds(v)).Within(0f, 1.3f).AtOwnRisk().Chance(0.07f).Cooldown(200).EveryFrame();
+                .When(v => Line(v) && ActTwoTempo.Crowds(v)).Within(0f, 1.4f).AtOwnRisk().Chance(0.14f).Cooldown(130).EveryFrame();
             Rule("Too long: the pipe elbow", StyleResponse.Ability(MoroAbilities.PipeElbow))
-                .When(v => Line(v) && Late(v, 60)).Within(0f, 1.1f).AtOwnRisk().Chance(0.5f).Cooldown(50).EveryFrame();
+                .When(v => Line(v) && Late(v, 48)).Within(0f, 1.2f).AtOwnRisk().Chance(0.5f).Cooldown(50).EveryFrame();
             Rule("Too long: porcelain", StyleResponse.Ability(MoroAbilities.Porcelain))
-                .When(v => Line(v) && Late(v, 60)).Within(0f, 1.1f).AtOwnRisk().Cooldown(50).EveryFrame();
+                .When(v => Line(v) && Late(v, 48)).Within(0f, 1.2f).AtOwnRisk().Cooldown(50).EveryFrame();
             Rule("Too long: dead weight", StyleResponse.Ability(MoroAbilities.DeadWeight))
-                .When(v => Line(v) && Late(v, 60)).Within(0.8f, 1.6f).AtOwnRisk().Chance(0.6f).Cooldown(60).EveryFrame();
+                .When(v => Line(v) && Late(v, 60)).Within(1.1f, 1.7f).AtOwnRisk().Chance(0.6f).Cooldown(60).EveryFrame();
             Rule("Too long: tap", StyleResponse.Move(Btn.P))
                 .When(v => Line(v) && Late(v, 60)).Within(1.4f, 2.8f).AtOwnRisk().Cooldown(50).EveryFrame();
             Rule("His string is spent: the breaker", StyleResponse.Ability(MoroAbilities.Breaker))
-                .When(v => Circuit(v) && ActTwoTempo.Guarded(v)).Within(0f, 1.2f).Chance(0.3f).Cooldown(70).EveryFrame();
+                .When(v => Circuit(v) && ActTwoTempo.Guarded(v)).Within(0f, 1.3f).AtOwnRisk().Chance(0.48f).Cooldown(50).EveryFrame();
             Rule("Crowded: surge", StyleResponse.Ability(MoroAbilities.Surge))
-                .When(v => Circuit(v) && ActTwoTempo.Crowds(v)).Within(0f, 1.3f).AtOwnRisk().Chance(0.07f).Cooldown(180).EveryFrame();
+                .When(v => Circuit(v) && ActTwoTempo.Crowds(v)).Within(0f, 1.4f).AtOwnRisk().Chance(0.15f).Cooldown(120).EveryFrame();
             Rule("Too long: between my hands", StyleResponse.Ability(MoroAbilities.BetweenHands))
                 .When(v => Circuit(v) && Late(v, 38)).Within(0f, 1.1f).AtOwnRisk().Chance(0.6f).Cooldown(40).EveryFrame();
             Rule("Too long: the breaker", StyleResponse.Ability(MoroAbilities.Breaker))
@@ -92,18 +96,19 @@ namespace Kage
             // ---- Live Line: he takes the ground away, and waits for what is left of it
             Rule("Charge the deck", StyleResponse.Ability(MoroAbilities.LayTheLine)).When(v => Line(v) && MayLay(v)).Within(1.4f, 4.0f).Chance(0.62f).Cooldown(200);
             Rule("The standing guard: trip wire", StyleResponse.Move(Btn.S, dy: -1))
-                .KageGuarding().When(v => Line(v) && !v.Kage.LowGuard).Within(0.9f, 2.5f).Chance(0.7f).Cooldown(90);
+                .KageGuarding().When(v => Line(v) && !v.Kage.LowGuard).Within(1.2f, 2.5f).Chance(0.7f).Cooldown(90);
             Rule("The low guard: long span", StyleResponse.Ability(MoroAbilities.LongSpan))
                 .KageGuarding().When(v => Line(v) && v.Kage.LowGuard).Within(1.5f, 3.0f).Cooldown(70);
             Rule("The low guard: dead weight", StyleResponse.Ability(MoroAbilities.DeadWeight))
-                .KageGuarding().When(v => Line(v) && v.Kage.LowGuard).Within(0.6f, 1.6f).Cooldown(70);
+                .KageGuarding().When(v => Line(v) && v.Kage.LowGuard).Within(1.0f, 1.6f).Cooldown(70);
             InLine("The failing guard: long span", StyleResponse.Ability(MoroAbilities.LongSpan)).KagePostureAtLeast(0.55f).Within(1.5f, 3.0f).Cooldown(120);
             Rule("Stop the approach", StyleResponse.Move(Btn.P)).Within(1.8f, 2.8f).When(v => Line(v) && v.KageApproaching).Chance(0.6f).Cooldown(90);
-            InLine("Slack wire", StyleResponse.Ability(MoroAbilities.SlackWire)).Within(1.1f, 2.7f).Chance(0.36f).Cooldown(110);
+            InLine("Slack wire", StyleResponse.Ability(MoroAbilities.SlackWire)).Within(1.3f, 2.7f).Chance(0.36f).Cooldown(110);
             InLine("Take up the slack", StyleResponse.Ability(MoroAbilities.TakeUpSlack)).Within(1.8f, 3.0f).Chance(0.32f).Cooldown(170);
             InLine("Long span", StyleResponse.Ability(MoroAbilities.LongSpan)).Within(1.6f, 3.0f).Chance(0.28f).Cooldown(200);
             Rule("The ribs, then the feet", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.S))).When(Line).Within(1.4f, 2.6f).Chance(0.32f).Cooldown(130);
-            InLine("Behind the pipe", StyleResponse.Guard(22)).Within(1.3f, 2.6f).Chance(0.16f).Cooldown(120);
+            InLine("Behind the pipe, with Kage on him", StyleResponse.Guard(24)).Within(0f, 1.4f).Chance(0.5f).Cooldown(56);
+            InLine("Behind the pipe", StyleResponse.Guard(22)).Within(1.4f, 2.6f).Chance(0.2f).Cooldown(110);
             InLine("Give a step, keep the line", StyleResponse.StepOut(14)).Within(0.8f, 1.6f).Chance(0.30f).Cooldown(110);
             InLine("Drag himself nearer", StyleResponse.StepIn(14)).Within(3.0f, 4.4f).Chance(0.7f);
 
@@ -113,16 +118,17 @@ namespace Kage
             Rule("He is behind him: both ways", StyleResponse.Ability(MoroAbilities.BothWays))
                 .When(v => Circuit(v) && (v.Kage.Pos.x - v.Self.Pos.x) * v.Self.facing < 0f).Within(0f, 2.4f).Chance(0.7f).Cooldown(60).EveryFrame();
             Rule("The low guard: over the hump", StyleResponse.Ability(MoroAbilities.OverTheHump))
-                .KageGuarding().When(v => Circuit(v) && v.Kage.LowGuard).Within(1.0f, 2.6f).Cooldown(80);
+                .KageGuarding().When(v => Circuit(v) && v.Kage.LowGuard).Within(1.25f, 2.6f).Cooldown(80);
             Rule("The standing guard: high, low", StyleResponse.Ability(MoroAbilities.HighLow))
-                .KageGuarding().When(v => Circuit(v) && !v.Kage.LowGuard).Within(1.0f, 2.8f).Chance(0.7f).Cooldown(90);
+                .KageGuarding().When(v => Circuit(v) && !v.Kage.LowGuard).Within(1.25f, 2.8f).Chance(0.7f).Cooldown(90);
             InCircuit("The failing guard: short circuit", StyleResponse.Ability(MoroAbilities.ShortCircuit)).KagePostureAtLeast(0.5f).Within(1.4f, 3.1f).Chance(0.7f).Cooldown(130);
             InCircuit("Short circuit", StyleResponse.Ability(MoroAbilities.ShortCircuit)).Within(1.4f, 3.1f).Chance(0.40f).Cooldown(190);
             Rule("Two circuits", StyleResponse.Ability(MoroAbilities.TwoCircuits)).When(v => Circuit(v) && MayLay(v)).Within(0.9f, 3.2f).Chance(0.42f).Cooldown(220);
-            InCircuit("Crossover", StyleResponse.Move(Btn.P)).Within(1.1f, 2.6f).Chance(0.38f).Cooldown(90);
-            InCircuit("Backlash", StyleResponse.Ability(MoroAbilities.Backlash)).Within(0.9f, 2.3f).Chance(0.34f).Cooldown(150);
-            InCircuit("High, low", StyleResponse.Ability(MoroAbilities.HighLow)).Within(1.0f, 2.8f).Chance(0.36f).Cooldown(120);
+            InCircuit("Crossover", StyleResponse.Move(Btn.P)).Within(1.3f, 2.6f).Chance(0.38f).Cooldown(90);
+            InCircuit("Backlash", StyleResponse.Ability(MoroAbilities.Backlash)).Within(1.2f, 2.3f).Chance(0.34f).Cooldown(150);
+            InCircuit("High, low", StyleResponse.Ability(MoroAbilities.HighLow)).Within(1.3f, 2.8f).Chance(0.36f).Cooldown(120);
             InCircuit("Reel in", StyleResponse.Ability(MoroAbilities.ReelIn)).Within(2.6f, 4.4f).Chance(0.55f).Cooldown(150);
+            InCircuit("Behind the pipe", StyleResponse.Guard(20)).Within(0f, 1.5f).Chance(0.42f).Cooldown(60);
             InCircuit("Come on", StyleResponse.StepIn(12)).Within(2.3f, 4.2f).Chance(0.8f);
         }
 

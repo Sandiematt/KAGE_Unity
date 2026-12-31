@@ -74,9 +74,9 @@ CLIPS = {
     # ================================================================ The Toll
     # The cord slips through the fist and the bell sinks behind the hem. Then the whole weight of it comes round and up.
     'nagi.weight': toll(BACKHAND, [9,13,17,20,21,27,34,36,39,45,52,59,67], {
-        17: dict(a=(-50,-10,-150,-168), chest=62, hips=52, spine=-10, neck=6, cord=30, loose=0, swing=-52, round=150, f=8, b=8, r=.985, wind=.2),
-        21: dict(a=(-46,-4,-158,-176), chest=66, hips=54, spine=-11, neck=7, cord=34, loose=0, swing=-48, round=172, f=9, b=9, r=.98, wind=.15),
-        27: dict(a=(-60,-20,-80,-40), chest=30, hips=44, spine=0, cord=38, swing=-24, round=88, f=12, b=10, r=.97, wind=.5),
+        17: dict(a=(-116,-34,-150,-168), chest=62, hips=52, spine=-10, neck=6, cord=30, loose=0, swing=-52, round=150, f=8, b=8, r=.985, wind=.2),
+        21: dict(a=(-120,-38,-158,-176), chest=66, hips=54, spine=-11, neck=7, cord=34, loose=0, swing=-48, round=172, f=9, b=9, r=.98, wind=.15),
+        27: dict(a=(-92,-30,-80,-40), chest=30, hips=44, spine=0, cord=38, swing=-24, round=88, f=12, b=10, r=.97, wind=.5),
         34: dict(a=(-130,-150,-8,2), chest=-4, hips=34, spine=8, neck=0, cord=42, swing=-1, round=8, f=16, b=13, r=.955, wind=.8),
         36: dict(a=(-134,-156,-4,4), chest=-8, hips=32, spine=7, cord=43, swing=2, round=-6, f=16, b=13, r=.955, wind=.8),
         45: dict(a=(-118,-120,-20,10), chest=8, hips=36, spine=2, cord=34, loose=.2, swing=-40, round=-30, f=13, b=11, r=.965, wind=.5),
@@ -233,9 +233,9 @@ CLIPS = {
     'nagi.unheardLow': hush(RINGS, [10,13,16,19,21,25,29,33,37,41,46], {
         13: dict(a=(-120,-60,-30,-20), chest=26, spine=16, holds='left', left='fist', right='open', cord=12, loose=1),
         16: dict(a=(-126,0,-60,-46), chest=36, spine=20, neck=2, cord=SHORT, set=1, set_at=26, f=24, b=32, r=.935),
-        21: dict(a=(-140,30,-62,-50), chest=42, spine=18, neck=4, cord=SHORT, set=1, set_at=26, f=23, b=33, r=.94),
-        25: dict(a=(-74,-40,-62,-50), chest=16, spine=30, neck=-2, cord=SHORT, set=1, set_at=26, f=23, b=33, r=.94, wind=.4),
-        33: dict(a=(-72,-38,-62,-50), chest=16, spine=30, neck=0, cord=SHORT, set=1, set_at=26, f=23, b=33, r=.94),
+        21: dict(a=(-140,30,-62,-50), chest=42, spine=18, neck=4, cord=SHORT, set=1, set_at=26, f=23, b=33, r=.955),
+        25: dict(a=(-74,-40,-62,-50), chest=16, spine=30, neck=-2, cord=SHORT, set=1, set_at=26, f=23, b=33, r=.955, wind=.4),
+        33: dict(a=(-72,-38,-62,-50), chest=16, spine=30, neck=0, cord=SHORT, set=1, set_at=26, f=23, b=33, r=.955),
         37: dict(a=(-100,-80,-40,-20), chest=22, spine=22, holds='right', left='open', right='fist', cord=16, set=0, set_at=20, f=27, b=30, r=.91)}, [4], kind='palm', cancel=8),
     # The bound bell drawn up against the breast.
     'nagi.unheard': hush(RINGS, [38,43,48,53,56,62,66,70,76,82,93], {
@@ -275,9 +275,9 @@ CLIPS = {
         13: dict(a=(-154,-168,4,24), chest=36, spine=5, f=12, b=27, r=.915),
         17: dict(a=(-150,-164,-10,14), chest=20, hips=30, spine=-4, neck=6, f=34, b=16, r=.985, wind=.6),
         20: dict(a=(-150,-164,-12,14), chest=18, hips=28, spine=-5, neck=6, f=34, b=16, r=.98, wind=.5),
-        28: dict(a=(-154,-170,-60,10), chest=36, spine=12, neck=4, f=28, b=26, r=.90),
-        33: dict(a=(-150,-166,-100,-60), chest=78, hips=52, spine=26, neck=0, f=28, b=32, r=.93, wind=.7),
-        36: dict(a=(-150,-166,-104,-66), chest=80, hips=52, spine=27, neck=0, f=28, b=32, r=.93, wind=.5)}, [5,10], kind='kick', cancel=12, limbs=[('LeftFoot',.6)]*8+[('LeftArm',.2)]*6),
+        28: dict(a=(-154,-170,-64,96), chest=36, spine=12, neck=4, f=28, b=26, r=.90),
+        33: dict(a=(-150,-166,-14,138), chest=70, hips=50, spine=24, neck=0, f=28, b=32, r=.93, wind=.7),
+        36: dict(a=(-150,-166,-12,140), chest=72, hips=50, spine=25, neck=0, f=28, b=32, r=.93, wind=.5)}, [5,10], kind='kick', cancel=12, limbs=[('LeftFoot',.6)]*8+[('LeftArm',1.)]*6),
     # Both palms to Nagi's own breast, and then to his.
     'nagi.beStill': hush(PUSH, [10,14,18,22,23,31,36,44,62,79,84,88,92], {
         14: dict(a=(-130,-100,-60,60), chest=30, spine=10, right='open', cord=14),

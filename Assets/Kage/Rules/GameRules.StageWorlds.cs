@@ -47,7 +47,6 @@ namespace Kage.Rules
         public static string StageCharacterId(string chapter, string foe) => chapter != "act3" && chapter != "interlude2" ? foe : foe switch
         {
             "moro" => "kasane",
-            "nagi" => "tsugumi",
             "soma" => "sayo",
             "order_stalker" => "hollow_flicker",
             "order_powder" => "order_chainthrower",

@@ -1,0 +1,1456 @@
+fileFormatVersion: 2
+guid: 2ce2c8f580ba2054687d050a0fd0d1c4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Idle@hush_00
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57969797, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44ae8eb86d898e54eb718eb448892427
+      internalID: 2000663856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_01
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57969797, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7b5358309b3b2f429899cf538696f07
+      internalID: -1923624002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_02
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57969797, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0a129d0c840b44b97b6d13c3e54a1e
+      internalID: -1018471026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_03
+      rect:
+        serializedVersion: 2
+        x: 2124
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57969797, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9a461b659265ef4e85648378242b704
+      internalID: 920904761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_04
+      rect:
+        serializedVersion: 2
+        x: 2426
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58137584, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78fb3d157a28ab84b85b22dbe2ad9c03
+      internalID: 711164213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_05
+      rect:
+        serializedVersion: 2
+        x: 2728
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58137584, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14630bc73701533448cc28a237265987
+      internalID: 1495327433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_06
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 740
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58137584, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e776abe89350614ab94a144cc9ba7c8
+      internalID: 294793987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 984
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5830537, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9881a7d175f602347ad6006bd4e24fee
+      internalID: -499309388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_08
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 984
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5830537, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1fa421c3e806c946bb12e4e92636431
+      internalID: 17732440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_09
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5808333, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fef23fc5125b0e546a39f9dab002d46a
+      internalID: -1483477241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_10
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5825, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dc6f9f676bc4554b9aa04d252399a36
+      internalID: 8291396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_11
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5825, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e320c3e8977f8543833e25cf8794fcb
+      internalID: 1392542957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_12
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5825, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fea3b776694cf964297ab056afbcf68c
+      internalID: 1018857021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_13
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58416665, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed150c97a8b740d49a1dfe912da02180
+      internalID: -1282652125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_14
+      rect:
+        serializedVersion: 2
+        x: 2042
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58416665, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c0069be9b75d7848be4e1cf10bc1eea
+      internalID: -475428704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_15
+      rect:
+        serializedVersion: 2
+        x: 2346
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58416665, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 717aaf45434ccaf4889628cc7296d826
+      internalID: 283508728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_16
+      rect:
+        serializedVersion: 2
+        x: 2650
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58416665, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7e734a9aaaa68c429e4009397ed7fc9
+      internalID: 1266818296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_17
+      rect:
+        serializedVersion: 2
+        x: 2954
+        y: 494
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58416665, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5802a2ffad768a499bdbebfdf9bf475
+      internalID: 251744296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 740
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5825, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2230a21121dd3348969883976205586
+      internalID: -1048860406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_19
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 740
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5808333, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eba0d8de04b1c2743b8862e3a0c49219
+      internalID: 219598835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_20
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 740
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5808333, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6a6739ec1c61c24a9b0b34499cb23c7
+      internalID: 2064142320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_21
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 740
+        width: 300
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57916665, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11d32643fd5294c4795de17fa63ecfdc
+      internalID: 1483799875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_22
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 984
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57969797, y: 0.0121875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a77a9b6e0aa861443aef97bb63f2696d
+      internalID: 987401859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_23
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 984
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57969797, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bc7f1292caced64b82cd899b93755f1
+      internalID: -113730176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_24
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 984
+        width: 298
+        height: 240
+      alignment: 9
+      pivot: {x: 0.57802016, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 366e1b4bd5fdf1d44a38904bd31864f1
+      internalID: -1591865853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_25
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 984
+        width: 296
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5785473, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 073830c5920e91a40a0cfe0c604e9acc
+      internalID: -1135877081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_26
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 984
+        width: 296
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5768581, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39bd09ada880b8843bfac4f3f5326157
+      internalID: 1167000381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_27
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 984
+        width: 296
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5734797, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6668c3c5a1aa5df47ae51f979345b7b1
+      internalID: -110434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_28
+      rect:
+        serializedVersion: 2
+        x: 2412
+        y: 984
+        width: 294
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5722789, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab5f9e755580234478e14a00198f415b
+      internalID: 996958557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_29
+      rect:
+        serializedVersion: 2
+        x: 2710
+        y: 984
+        width: 292
+        height: 240
+      alignment: 9
+      pivot: {x: 0.572774, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3f8f9dda1eb58741a0ed933c3c5a292
+      internalID: -870372878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_30
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 984
+        width: 292
+        height: 240
+      alignment: 9
+      pivot: {x: 0.56763697, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a708adea3687c2b4d8bc5c65dd5f13f7
+      internalID: -1066648563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 290
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5646552, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1564fdc1513ff47488271aa8d6dec21b
+      internalID: 1323966861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_32
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 2
+        width: 288
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5616319, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d09fdab33320dd4db2eeb2a8d3705ef
+      internalID: 427624387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_33
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 2
+        width: 284
+        height: 242
+      alignment: 9
+      pivot: {x: 0.55897886, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e68e2ab4f596ad54da6c26b27334fb72
+      internalID: 1959851535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_34
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 2
+        width: 282
+        height: 242
+      alignment: 9
+      pivot: {x: 0.552305, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65364f94e10cd51418ecba2b9064f40e
+      internalID: -1820905916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_35
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 2
+        width: 278
+        height: 242
+      alignment: 9
+      pivot: {x: 0.54766184, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a6fb7b40cf4cc64abdaabc91cb91140
+      internalID: 1560988246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_36
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 2
+        width: 274
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5428832, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969f5993f628596408304287f015a852
+      internalID: -256483259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_37
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 2
+        width: 270
+        height: 242
+      alignment: 9
+      pivot: {x: 0.537963, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 011a40fc8dfd4f9489f262a08d7fa616
+      internalID: 274024168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_38
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 2
+        width: 268
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5307836, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 856e81539d7fac045a7392897ea15b2b
+      internalID: 1029723023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_39
+      rect:
+        serializedVersion: 2
+        x: 2268
+        y: 2
+        width: 266
+        height: 242
+      alignment: 9
+      pivot: {x: 0.52537596, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b64174119ac41f4486cd85ebe92fc41
+      internalID: 1171490547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_40
+      rect:
+        serializedVersion: 2
+        x: 2538
+        y: 2
+        width: 264
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5217803, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82329ca28e0370e4993513e95d59477b
+      internalID: 1182482672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_41
+      rect:
+        serializedVersion: 2
+        x: 2806
+        y: 2
+        width: 262
+        height: 242
+      alignment: 9
+      pivot: {x: 0.51812977, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6a8edcaf8caa0b40b33f82c83e7a7df
+      internalID: -605921405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_42
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2
+        width: 260
+        height: 242
+      alignment: 9
+      pivot: {x: 0.51634616, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9ebd13042642c49b32c49e5afc3dfd
+      internalID: -1626624594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_43
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5164729, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6533d67419ffc14d868f89de0f66406
+      internalID: 1293632772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_44
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5145349, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87b2348c5de52d647b9542c88b9e68c2
+      internalID: -939505794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_45
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5106589, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d65fc56c1c548cd4990ad6590a4b977c
+      internalID: 1570542557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_46
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5106589, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 504e114937af45149822af2361b4d9cb
+      internalID: 1337579825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_47
+      rect:
+        serializedVersion: 2
+        x: 2622
+        y: 248
+        width: 256
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5126953, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de7ecfdfbd7f64b4c8195607fc0c4104
+      internalID: -482322783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_48
+      rect:
+        serializedVersion: 2
+        x: 2882
+        y: 248
+        width: 256
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5126953, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 659690f0f1d4e814cae502948e286aff
+      internalID: 1759424901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_49
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 494
+        width: 256
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5126953, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84adfb1b062d3454d8234a69f1285781
+      internalID: 410800382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_50
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 494
+        width: 256
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5126953, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2a110cc85e3b0348b6b80af78ee3678
+      internalID: 1657630001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_51
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5106589, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63611ff0342d75c4f8a3d9e7e8b5f503
+      internalID: -1003821232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_52
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5125969, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c02d7342439c25e4db5d64a5ea8bca65
+      internalID: 2105199263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_53
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5125969, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6468f0353d479948a84cd41f8ead973
+      internalID: 1754001329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_54
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5125969, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48ae02b06eba0d9429e5e8b9b0e45a91
+      internalID: 2103569747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_55
+      rect:
+        serializedVersion: 2
+        x: 2098
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5125969, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ca9717dd89e4b942b4788303a23cc4d
+      internalID: -1577011937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle@hush_56
+      rect:
+        serializedVersion: 2
+        x: 2360
+        y: 248
+        width: 258
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5145349, y: 0.022417355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dad9f77f98e97941bc75ec65c133284
+      internalID: -397248930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9620378bfa682bb4aab5e4c97bcfd0af
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Idle@hush_00: 2000663856
+      Idle@hush_01: -1923624002
+      Idle@hush_02: -1018471026
+      Idle@hush_03: 920904761
+      Idle@hush_04: 711164213
+      Idle@hush_05: 1495327433
+      Idle@hush_06: 294793987
+      Idle@hush_07: -499309388
+      Idle@hush_08: 17732440
+      Idle@hush_09: -1483477241
+      Idle@hush_10: 8291396
+      Idle@hush_11: 1392542957
+      Idle@hush_12: 1018857021
+      Idle@hush_13: -1282652125
+      Idle@hush_14: -475428704
+      Idle@hush_15: 283508728
+      Idle@hush_16: 1266818296
+      Idle@hush_17: 251744296
+      Idle@hush_18: -1048860406
+      Idle@hush_19: 219598835
+      Idle@hush_20: 2064142320
+      Idle@hush_21: 1483799875
+      Idle@hush_22: 987401859
+      Idle@hush_23: -113730176
+      Idle@hush_24: -1591865853
+      Idle@hush_25: -1135877081
+      Idle@hush_26: 1167000381
+      Idle@hush_27: -110434
+      Idle@hush_28: 996958557
+      Idle@hush_29: -870372878
+      Idle@hush_30: -1066648563
+      Idle@hush_31: 1323966861
+      Idle@hush_32: 427624387
+      Idle@hush_33: 1959851535
+      Idle@hush_34: -1820905916
+      Idle@hush_35: 1560988246
+      Idle@hush_36: -256483259
+      Idle@hush_37: 274024168
+      Idle@hush_38: 1029723023
+      Idle@hush_39: 1171490547
+      Idle@hush_40: 1182482672
+      Idle@hush_41: -605921405
+      Idle@hush_42: -1626624594
+      Idle@hush_43: 1293632772
+      Idle@hush_44: -939505794
+      Idle@hush_45: 1570542557
+      Idle@hush_46: 1337579825
+      Idle@hush_47: -482322783
+      Idle@hush_48: 1759424901
+      Idle@hush_49: 410800382
+      Idle@hush_50: 1657630001
+      Idle@hush_51: -1003821232
+      Idle@hush_52: 2105199263
+      Idle@hush_53: 1754001329
+      Idle@hush_54: 2103569747
+      Idle@hush_55: -1577011937
+      Idle@hush_56: -397248930
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

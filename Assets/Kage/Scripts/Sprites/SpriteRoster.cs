@@ -204,6 +204,7 @@ namespace Kage
             ["hollow_ward"] = (61, 28),
             ["kasane"] = (162, 73),
             ["kuroe"] = (79, 36),
+            ["nagi"] = (190, 85),
             ["order_breaker"] = (58, 26),
             ["order_chainthrower"] = (14, 7),
             ["order_footman"] = (18, 8),

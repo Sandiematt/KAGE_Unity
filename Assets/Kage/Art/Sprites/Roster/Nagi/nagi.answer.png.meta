@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: 23bc2590a72ba724f9997dbc8754203c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nagi.answer_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 224
+        height: 314
+      alignment: 9
+      pivot: {x: 0.47433037, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2ca13a89b9f9854f9594e8501b43a82
+      internalID: 1683315485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_01
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2
+        width: 222
+        height: 312
+      alignment: 9
+      pivot: {x: 0.47635135, y: 0.007772436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1635f09924f6c14f82603cd09d2febe
+      internalID: -1585061012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_02
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 2
+        width: 224
+        height: 312
+      alignment: 9
+      pivot: {x: 0.48995537, y: 0.007772436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41da7359965368b45970383eea1a6d79
+      internalID: 1483518786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_03
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 2
+        width: 238
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5052521, y: 0.007772436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32db50a6f38179a4cb65f223d67685bc
+      internalID: -1917799879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_04
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 2
+        width: 248
+        height: 312
+      alignment: 9
+      pivot: {x: 0.51310486, y: 0.007772436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86fe581a47c5abe45b8da6e38f4a9eb3
+      internalID: -2078530787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_05
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 2
+        width: 260
+        height: 312
+      alignment: 9
+      pivot: {x: 0.51634616, y: 0.010977564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e5cd3c47c9167a43ad4750171d925cf
+      internalID: 2048032026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 320
+        width: 268
+        height: 310
+      alignment: 9
+      pivot: {x: 0.5233209, y: 0.007822581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76aff1a4b49f00b44a89ded2fef8a231
+      internalID: -25266581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_07
+      rect:
+        serializedVersion: 2
+        x: 2106
+        y: 2
+        width: 276
+        height: 310
+      alignment: 9
+      pivot: {x: 0.5298913, y: 0.011048387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e7f67853bcd75b4cb3bfe6f114f4b71
+      internalID: 2061172309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_08
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 320
+        width: 282
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5363475, y: 0.007873377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4aa7167091ca7bd43ab155fca80e73f5
+      internalID: 1702736328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_09
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 320
+        width: 284
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5378521, y: 0.01112013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb788237cc42ff42afe9da4ce9174a6
+      internalID: -1899282740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 634
+        width: 288
+        height: 306
+      alignment: 9
+      pivot: {x: 0.5373264, y: 0.009558824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad67b3126122aec43892636985d265b4
+      internalID: -1048547949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_11
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 634
+        width: 294
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5382653, y: 0.0096217105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6c08b45a871d7144aa4e8d2544e6120
+      internalID: 37514552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_12
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 634
+        width: 296
+        height: 302
+      alignment: 9
+      pivot: {x: 0.5396959, y: 0.008029802}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c89fc5d9e3c87e4eb394c155acd0207
+      internalID: 1704686669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_13
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 634
+        width: 298
+        height: 302
+      alignment: 9
+      pivot: {x: 0.5192953, y: 0.0129966885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3575b46d63950a74ab8ef0996e8264a7
+      internalID: -61954771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_14
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 944
+        width: 298
+        height: 298
+      alignment: 9
+      pivot: {x: 0.49244967, y: 0.008137584}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c43e771e90e61f4abeb3c41879b513f
+      internalID: -1304259897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_15
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 944
+        width: 298
+        height: 298
+      alignment: 9
+      pivot: {x: 0.46895972, y: 0.011493289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d99512171edf7d48a0c9a8e9379aaac
+      internalID: -1165774780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_16
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 944
+        width: 298
+        height: 296
+      alignment: 9
+      pivot: {x: 0.4488255, y: 0.008192567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d23146755f092a7499bbc3ccc10b7150
+      internalID: 1627853069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_17
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 944
+        width: 294
+        height: 296
+      alignment: 9
+      pivot: {x: 0.43112245, y: 0.011570946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f10e14cf57e83254bbcc4277d4b6a636
+      internalID: -70204324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_18
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 944
+        width: 286
+        height: 296
+      alignment: 9
+      pivot: {x: 0.4256993, y: 0.008192567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c92fae65533c8c46ae9b1194a19f00a
+      internalID: -688458700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_19
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 944
+        width: 280
+        height: 298
+      alignment: 9
+      pivot: {x: 0.43125, y: 0.011493289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3179e60a622786b4f85a64f95e11405c
+      internalID: -498512881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 944
+        width: 276
+        height: 300
+      alignment: 9
+      pivot: {x: 0.4393116, y: 0.013083333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee1abf4cf18f89f418def0111e2fee4e
+      internalID: 160293637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 944
+        width: 274
+        height: 300
+      alignment: 9
+      pivot: {x: 0.4498175, y: 0.008083333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cad3b620b4979f43bcb09633742c50e
+      internalID: 492856444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_22
+      rect:
+        serializedVersion: 2
+        x: 2030
+        y: 634
+        width: 274
+        height: 302
+      alignment: 9
+      pivot: {x: 0.4589416, y: 0.009685431}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3125d1627889a92418f6f87ed71f2dd2
+      internalID: -1627133184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_23
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 634
+        width: 276
+        height: 304
+      alignment: 9
+      pivot: {x: 0.45742753, y: 0.011266448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9850836dbed9fdf44a39c7a4b216342d
+      internalID: 1418661905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_24
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 634
+        width: 276
+        height: 304
+      alignment: 9
+      pivot: {x: 0.45018116, y: 0.007976973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3a907661ca94db4f8f94b364d2645d7
+      internalID: -1102825744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_25
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 634
+        width: 272
+        height: 306
+      alignment: 9
+      pivot: {x: 0.46415442, y: 0.009558824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cc19c0f7ef2dfd4f87f035d5e9eb4ff
+      internalID: 642695671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_26
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 320
+        width: 272
+        height: 308
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.01112013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bdcaa81ea5cd02439d31e8b094ae17f
+      internalID: -248251410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_27
+      rect:
+        serializedVersion: 2
+        x: 1900
+        y: 320
+        width: 270
+        height: 308
+      alignment: 9
+      pivot: {x: 0.51944447, y: 0.007873377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13859bb732d8252499bd097752fb7909
+      internalID: 462870006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_28
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 320
+        width: 266
+        height: 310
+      alignment: 9
+      pivot: {x: 0.55921054, y: 0.01266129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0ed82008e5bc394790a71eef5083c50
+      internalID: -363931454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_29
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 320
+        width: 260
+        height: 310
+      alignment: 9
+      pivot: {x: 0.56634617, y: 0.01266129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd0038b072da56d43b6c04288ebfd8c5
+      internalID: 1633065305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_30
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 320
+        width: 238
+        height: 310
+      alignment: 9
+      pivot: {x: 0.56407565, y: 0.009435484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c0d7df40926166449aa8784aacd40c7
+      internalID: -399810759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_31
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 2
+        width: 220
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5511364, y: 0.012580128}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4b37d45d917fa345a5a1544fdd817d7
+      internalID: 230808861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_32
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 2
+        width: 212
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5247642, y: 0.007772436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a60a2f14aa4a71342b34faf7acbc9cc6
+      internalID: 325415960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nagi.answer_33
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 2
+        width: 220
+        height: 314
+      alignment: 9
+      pivot: {x: 0.48977274, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7d182bc44206144681fc968143d88f2
+      internalID: 2005458765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3220e94aea0d6cc4184d421d72c95a24
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nagi.answer_00: 1683315485
+      nagi.answer_01: -1585061012
+      nagi.answer_02: 1483518786
+      nagi.answer_03: -1917799879
+      nagi.answer_04: -2078530787
+      nagi.answer_05: 2048032026
+      nagi.answer_06: -25266581
+      nagi.answer_07: 2061172309
+      nagi.answer_08: 1702736328
+      nagi.answer_09: -1899282740
+      nagi.answer_10: -1048547949
+      nagi.answer_11: 37514552
+      nagi.answer_12: 1704686669
+      nagi.answer_13: -61954771
+      nagi.answer_14: -1304259897
+      nagi.answer_15: -1165774780
+      nagi.answer_16: 1627853069
+      nagi.answer_17: -70204324
+      nagi.answer_18: -688458700
+      nagi.answer_19: -498512881
+      nagi.answer_20: 160293637
+      nagi.answer_21: 492856444
+      nagi.answer_22: -1627133184
+      nagi.answer_23: 1418661905
+      nagi.answer_24: -1102825744
+      nagi.answer_25: 642695671
+      nagi.answer_26: -248251410
+      nagi.answer_27: 462870006
+      nagi.answer_28: -363931454
+      nagi.answer_29: 1633065305
+      nagi.answer_30: -399810759
+      nagi.answer_31: 230808861
+      nagi.answer_32: 325415960
+      nagi.answer_33: 2005458765
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

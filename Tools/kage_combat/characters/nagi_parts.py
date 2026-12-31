@@ -15,6 +15,7 @@ THE BELL hangs by a loop from a cord that one hand holds. Every number is one va
 THE DRESS
   bare     0 to 1: the right arm out of its sleeve and the shoulder bared. 1 in every clip whose stance is 'hush'
   tuck     0 to 1: the robe tucked up to the knee, so that the legs show. The same default
+  drape    1: the long robe lies over a leg that swings out. 0: it falls between them, for one who kneels
   hood     1 on the head, 0 fallen back between the shoulders. 1 in The Toll
   bound    0 or 1: the surplice is off the shoulder and wound round the bell. The same default as bare
   left, right   what an empty hand does: 'fist', 'loose' or 'open'
@@ -41,7 +42,7 @@ from characters.nagi import LONG, MOUTH, PAINT, SHORT, TONES
 
 INNER, OUTER = .32, .92         # the ink: thin lines inside, one strong contour round the whole
 HAND = 1.0
-NUMBERS = dict(bare=None, tuck=None, bound=None, hood=None, cord=None, loose=1., swing=-90., bow=0., round=0., near=0., set=0., set_at=20., air=0., grip=None)
+NUMBERS = dict(bare=None, tuck=None, bound=None, hood=None, cord=None, loose=1., swing=-90., bow=0., round=0., near=0., set=0., set_at=20., air=0., grip=None, drape=1.)
 WORDS = dict(holds=None, left='loose', right='loose', iron='belt')
 
 
@@ -406,6 +407,30 @@ def laid(line, size):
     return np.stack([np.interp(at,along,line[:,k]) for k in range(3)],1)
 
 
+def before(points, sheet, most, gap=.7, cell=.8):
+    """How far each point has to come toward the camera (it looks along X) to lie in front of a sheet, a grid of points. Nothing for what lies further behind it than most: that is
+    the far side. The picture keeps every outline: only what hides what is changed."""
+    fine = np.asarray(sheet,float)
+    for axis in (0,1):
+        a, b = (np.take(fine,range(*r),axis) for r in ((0,fine.shape[axis]-1),(1,fine.shape[axis])))
+        fine = np.concatenate([fine]+[a+(b-a)*t for t in (.2,.4,.6,.8)],axis)
+    fine = fine.reshape(-1,3)
+    low = fine[:,1:].min(0)-2*cell
+    size = ((fine[:,1:].max(0)-low)/cell).astype(int)+4
+    depth = np.full(size,1e6)
+    np.minimum.at(depth,tuple(((fine[:,1:]-low)/cell).astype(int).T),fine[:,0])
+    wide = depth.copy()
+    for i in (-1,0,1):
+        for j in (-1,0,1):
+            wide = np.minimum(wide,np.roll(depth,(i,j),(0,1)))
+    p = np.asarray(points,float)
+    at = ((p[...,1:]-low)/cell).astype(int)
+    held = (at>=0).all(-1) & (at<size).all(-1)
+    at = np.clip(at,0,size-1)
+    need = p[...,0]-(wide[at[...,0],at[...,1]]-gap)
+    return np.where(held & (need>0) & (need<most),need,0.)
+
+
 def ease(t):
     t = min(1,max(0,t))
     return t*t*(3-2*t)
@@ -433,7 +458,8 @@ class NagiCostume(ShizuneCostume):
             self.share(ob,model.ink)
         self.models, self.casts, self.caught = {}, {}, None
         self.weights, self.sheets, self.steel, self.scabbard_way, self.corners = {}, {}, None, None, None
-        self.outside = None
+        self.outside = self.cover = None
+        self.cuffs = {}
 
     # ---- fields ----
     @staticmethod
@@ -517,14 +543,14 @@ class NagiCostume(ShizuneCostume):
         back = self.position('Neck')+chest@V((0,14.0,-3.0))
         # Its crown is down and behind. When the back is bent it does not stand up with it: it hangs.
         # And it never shows its hollow: when the breast is toward us its crown would point away, so there it stays level with the picture.
-        ahead = chest@Y
+        ahead = (chest@Y)*(chest@Z).z-(chest@Z)*(chest@Y).z          # level, however low the breast is bowed
         level = Matrix.Rotation(max(radians(18),atan2(-ahead.x,ahead.y)),3,'Z').to_quaternion()
         fallen = level@Matrix.Rotation(radians(-118),3,'X').to_quaternion()@Matrix.Rotation(radians(95),3,'Z').to_quaternion()
         turn = fallen.slerp(q,on)
         head = at+q@(self.skull+V((0,0,.2)))
         spot = back.lerp(head,on)+X*(5.*(1-on))
         # Whoever lies on his back has the fallen hood past his head and not under him.
-        flat = ease(1-(chest@Z).z/.62)*(1-on)
+        flat = ease(1-(chest@Z).z/.62)*ease(-(chest@Y).z/.45)*(1-on)         # a deep bow is not lying down
         away = head-self.position('Hips')
         away = V((away.x,away.y,0)).normalized() if hypot(away.x,away.y)>1 else Y
         if flat>0:
@@ -538,9 +564,17 @@ class NagiCostume(ShizuneCostume):
         long = np.maximum(0,3.-co[:,2])
         axis = -(turn@Z)
         sag = .62*on*ease((-axis.z+.05)/.45)                    # none for one who lies
+        sag *= 1-.8*ease(((turn@Z).normalized().dot(-(q@Y))-.04)/.25)     # on a bowed head it stands off the shoulders
         hang = axis.lerp(-Z,sag)
         at_ += np.outer(long,np.array(tuple(hang.normalized()*axis.length-axis)))
         at_[:,2] = np.where(at_[:,2]<1.4,.5+.9*np.exp(np.minimum(0,at_[:,2]-1.4)*.35),at_[:,2])
+        # The top of a sleeve goes under the straw, unless the arm is raised past it.
+        for side,sleeve in self.cuffs.items():
+            if sleeve is None or on<.5:
+                continue
+            shoulder, elbow = self.arms_now[side][:2]
+            hangs = 1-ease(((elbow-shoulder).normalized().z-.12)/.35)
+            at_[:,0] -= hangs*before(at_,sleeve,11.)
         ob.data.vertices.foreach_set('co',((at_-o)@np.linalg.inv(m).T).astype(np.float32).ravel())
         ob.data.update()
 
@@ -655,7 +689,7 @@ class NagiCostume(ShizuneCostume):
             # Over the legs and never through between them.
             ways = np.array([tuple((o-down*o.dot(down)).normalized()) for o in (q@radial(radians(-360*x)) for x in u)])
             ways = np.repeat(ways[:,None],LOWER-1,1)
-            outer[:,UPPER:] += ways*tent(over(outer[:,UPPER:],ways,spec['limbs_here']))[...,None]
+            outer[:,UPPER:] += ways*tent(np.minimum(over(outer[:,UPPER:],ways,spec['limbs_here']),spec['most']))[...,None]
             if name!='Robe' and self.outside is not None:
                 # And over the robe, at every point over the same length of it.
                 long = np.array([spec['size'](max(0,-cos(tau*x)),max(0,cos(tau*x)),-sin(tau*x)) for x in u])/53.5
@@ -665,7 +699,16 @@ class NagiCostume(ShizuneCostume):
                 robe = self.outside[:,UPPER-1:]
                 col = np.arange(COLUMNS)[:,None]
                 lies = robe[col,low_]*(1-part)+robe[col,low_+1]*part
-                outer[:,UPPER:] += ways*tent(np.clip(((lies-outer[:,UPPER:])*ways).sum(-1)+1.1,0,14))[...,None]
+                need = np.clip(((lies-outer[:,UPPER:])*ways).sum(-1)+1.6,0,None)
+                # The robe may bulge beside that point: whatever of it lies right behind the cloth counts.
+                for dc in (-4,-2,0,2,4):
+                    for dr in (-6,-3,0,3,6):
+                        d = robe[(col+dc)%COLUMNS,np.clip(low_+dr,0,robe.shape[1]-1)]-outer[:,UPPER:]
+                        along = (d*ways).sum(-1)
+                        need = np.maximum(need,np.where((d*d).sum(-1)-along**2<4.,along+1.3,0))
+                outer[:,UPPER:] += ways*tent(np.minimum(need,6))[...,None]
+                outer[...,0] -= tent(before(outer,self.outside,16.),.9)
+                self.cover = outer
         else:
             outer = shove(outer,spec['limbs_here'])
         inner = outer-way*.75
@@ -696,7 +739,7 @@ class NagiCostume(ShizuneCostume):
         limbs, here = self.capsules_of(travel,1.1), self.capsules_of(V(),1.0)
         bell_ = lambda t,behind: (.24+.20*t+.60*max(0,(t-.62)/.38)**1.6+.06*behind)*(1-tuck)+(.34+.26*t)*tuck
         spec = dict(bare=self.fields['bare'], off=2.6, flare=bell_, folds=1., paint='robe', lining='lining', cut=WAIST+(1-WAIST)*.44*tuck, band=2.4, edge=['lining','soot','soot','soot','soot','lining'],
-                    size=lambda behind,front,s: (53.5+2.0*behind)*(1-tuck)+(29.+5.*behind)*tuck, limbs=limbs, limbs_here=here, tuck=tuck)
+                    size=lambda behind,front,s: (53.5+2.0*behind)*(1-tuck)+(29.+5.*behind)*tuck, limbs=limbs, limbs_here=here, tuck=max(tuck,1-self.fields['drape']), most=14.)
         found = self.sheet('Robe',frame,travel,speed,spin,draw,spec)
         if found is not None:
             self.outside = found
@@ -706,7 +749,7 @@ class NagiCostume(ShizuneCostume):
         shown = self.fields['bound']<.5 and self.fields['bare']<.5
         limbs = [(a,b,r+1.6) for a,b,r in self.capsules_of(travel,1.1)]
         spec = dict(bare=1., off=4.0, flare=lambda t,behind: .33+.22*t+.05*behind, folds=.8, paint='kesa', lining='soot', cut=WAIST, band=1.9, edge=['soot','soot','gold','soot','soot','soot'],
-                    size=lambda behind,front,s: 27.+5.*behind+3.*s, tuck=self.fields['tuck'], limbs=limbs, limbs_here=[(a,b,r+1.6) for a,b,r in self.capsules_of(V(),1.0)])
+                    size=lambda behind,front,s: 27.+5.*behind+3.*s, tuck=max(self.fields['tuck'],1-self.fields['drape']), most=6., limbs=limbs, limbs_here=[(a,b,r+1.6) for a,b,r in self.capsules_of(V(),1.0)])
         self.sheet('Surplice',frame,travel,speed,spin,draw and (shown or 'Surplice' not in self.parts),spec)
         if draw:
             for name in ('Surplice','Surplice edge'):
@@ -861,6 +904,13 @@ class NagiCostume(ShizuneCostume):
             # Where the arm is folded or raised, the cloth from the wrist lies over the cloth from the elbow, and not in it.
             t_out = np.concatenate([ts,[1,1,1]])
             rings = rings+outward[None,None,:]*(3.2*t_out-4.5*f['hood']*np.clip(1-t_out/.22,0,1))[:,None,None]        # and its top lies under the hood
+            if sign<0 and self.cover is not None and not self.parts['Surplice'].hide_render:
+                # The near sleeve hangs in front of the dark cloth and its rolled edge.
+                need = before(rings,self.cover,7.,1.9).max(1)
+                for _ in range(6):
+                    need = np.maximum(need,np.maximum(np.roll(need,1),np.roll(need,-1))-1.)
+                rings = rings-np.array(tuple(X))[None,None,:]*need[:,None,None]
+        self.cuffs[side] = None if off else rings
         lit = np.concatenate([np.full(m,.0),.30*np.sin(np.linspace(0,pi,arch)),np.full(m,.0)])[None,:]
         wash = np.clip(fold*.95+lit-.10*s_+.08,-1,1)
         wash[count:] = -.55
@@ -1085,6 +1135,7 @@ class NagiCostume(ShizuneCostume):
         """Dark hose to the knee, and from there to the sandal ivory cloth wound round the shin."""
         top, knee, ankle = self.legs_now[side]
         size, hip = self.who['limbs']['thigh'], self.position('Hips')
+        knee = V((knee.x,knee.y,max(knee.z,size+.7)))         # one who kneels does so on the deck and not in it
         on, down = (ankle-knee).normalized(), (knee-top).normalized()
         path = smooth([hip.lerp(top,.6),top.lerp(knee,.25),top.lerp(knee,.6),knee-down*1.2,knee+on*1.6,knee.lerp(ankle,.24)])
         n = len(path)

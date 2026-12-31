@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 14cdfd7730f54bc42a86bc030916725f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walk@hush_00
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 544
+        width: 260
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6048077, y: 0.016889313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2177158892996124a8c215c1c53f881b
+      internalID: 2013244373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_01
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 274
+        width: 260
+        height: 264
+      alignment: 9
+      pivot: {x: 0.6048077, y: 0.018655304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a89a64cec97831044953e7d610377533
+      internalID: 1997809003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_02
+      rect:
+        serializedVersion: 2
+        x: 2126
+        y: 274
+        width: 262
+        height: 264
+      alignment: 9
+      pivot: {x: 0.60209924, y: 0.016761364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e26e26fb7427e45acb7b898c7e9bc3
+      internalID: 1581521289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 274
+        width: 262
+        height: 266
+      alignment: 9
+      pivot: {x: 0.60209924, y: 0.022274436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cf05b8a836d9db4eb8c3ccb1be354b1
+      internalID: -1446439404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_04
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 274
+        width: 260
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5990385, y: 0.018515037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d47f603495cc81d4ca77f30110468632
+      internalID: -1456487379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_05
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 274
+        width: 260
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5951923, y: 0.020394737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0637ff22e3372148a4f69b06061c795
+      internalID: 1813031111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_06
+      rect:
+        serializedVersion: 2
+        x: 2666
+        y: 2
+        width: 264
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5842803, y: 0.018515037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68d17b549f6f650419e36e45ad9477e8
+      internalID: -695526712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_07
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 2
+        width: 270
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5675926, y: 0.018515037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00cc791fb92755d41b436acc9ead0613
+      internalID: -537468417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_08
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 2
+        width: 286
+        height: 266
+      alignment: 9
+      pivot: {x: 0.53409094, y: 0.018515037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd367b8a10672b94e8ac2c6c4330766b
+      internalID: -205860896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_09
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 2
+        width: 286
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5305944, y: 0.022274436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8892098c82a139c4f8d3c2af4c278cd0
+      internalID: 1329094471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_10
+      rect:
+        serializedVersion: 2
+        x: 2102
+        y: 2
+        width: 286
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5305944, y: 0.024154136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5372afddf946fe840aa184930ef11e6f
+      internalID: -563965666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_11
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 274
+        width: 282
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5363475, y: 0.02244318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac6ca2639d8b879479bfa61d6b775745
+      internalID: -610166370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_12
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 544
+        width: 278
+        height: 262
+      alignment: 9
+      pivot: {x: 0.54406476, y: 0.020706106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a239228fd4beab40bcd05da88c29bca
+      internalID: 271515292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_13
+      rect:
+        serializedVersion: 2
+        x: 2568
+        y: 812
+        width: 268
+        height: 258
+      alignment: 9
+      pivot: {x: 0.5606343, y: 0.0152131785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d14191468853ad84d96cf3d8bfac87fa
+      internalID: -1191117605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_14
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 812
+        width: 266
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5648496, y: 0.020865384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb436272aba43c478189a59277517fb
+      internalID: 949002287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_15
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 812
+        width: 262
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5753817, y: 0.020865384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0987d5d907a2c1d4b87f026f44e9053a
+      internalID: 249734635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_16
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 812
+        width: 258
+        height: 260
+      alignment: 9
+      pivot: {x: 0.59205425, y: 0.020865384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca23251ecf6dd88479d135a54cdc68b0
+      internalID: -2102681425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_17
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 812
+        width: 258
+        height: 260
+      alignment: 9
+      pivot: {x: 0.59399223, y: 0.018942308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8935d6c6cdeb77e4f911a1bf5315a6c8
+      internalID: -1629510470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_18
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 812
+        width: 258
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5978682, y: 0.01701923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c67b952ed9df205418d9aecc6482a219
+      internalID: -1391695558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_19
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 812
+        width: 260
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5990385, y: 0.015096154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04210603f766bbf4f94adfd9207560ad
+      internalID: 1205354302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_20
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 544
+        width: 260
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5990385, y: 0.016889313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aae8ace13b44fc141841fda5b4906562
+      internalID: 1322814823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_21
+      rect:
+        serializedVersion: 2
+        x: 2656
+        y: 274
+        width: 258
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5959302, y: 0.016761364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8690bf1b9e56fd489cbaf183b69d589
+      internalID: 1832443993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 544
+        width: 256
+        height: 264
+      alignment: 9
+      pivot: {x: 0.59472656, y: 0.016761364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a85f9235d9f344e8c57edfcf7e803f
+      internalID: -872638059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_23
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 274
+        width: 254
+        height: 266
+      alignment: 9
+      pivot: {x: 0.59350395, y: 0.018515037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbbbc11886ae3d145a42858ebcccb5f4
+      internalID: -713182093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 250
+        height: 268
+      alignment: 9
+      pivot: {x: 0.593, y: 0.022108208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e25802a3f8eee245982500aa295227b
+      internalID: 1606198396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_25
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 2
+        width: 248
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5917339, y: 0.020242536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a838fc32f4bf2f4f8b3987f66e981ad
+      internalID: -1416589826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 2
+        width: 250
+        height: 268
+      alignment: 9
+      pivot: {x: 0.589, y: 0.020242536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7904ea003803d144f95d4cd1b19e820f
+      internalID: 1820566448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_27
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 2
+        width: 250
+        height: 268
+      alignment: 9
+      pivot: {x: 0.591, y: 0.02397388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04e29020fc07abe40866092375e120eb
+      internalID: 1830475184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_28
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 2
+        width: 248
+        height: 268
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.022108208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c72079958b98ff4a868adfcc0096a2a
+      internalID: 2130444714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_29
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 2
+        width: 250
+        height: 268
+      alignment: 9
+      pivot: {x: 0.583, y: 0.022108208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867f541d3721ec843b364418549a7059
+      internalID: -1919312103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_30
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 274
+        width: 258
+        height: 266
+      alignment: 9
+      pivot: {x: 0.56298447, y: 0.016635338}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 414f6ee33ae748b4a9009b9a17a1eea8
+      internalID: -1212698852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_31
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 274
+        width: 258
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5513566, y: 0.018515037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cac3313fe152ef448ab971d9c16c6dd
+      internalID: 776173865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_32
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 274
+        width: 258
+        height: 266
+      alignment: 9
+      pivot: {x: 0.54748064, y: 0.020394737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84838eeefa379bd4c9b09c3a258e5c8d
+      internalID: 1615767369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_33
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 544
+        width: 256
+        height: 264
+      alignment: 9
+      pivot: {x: 0.54589844, y: 0.018655304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 704e3782e8e071045af39773f74d2ff6
+      internalID: 455048091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_34
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 544
+        width: 252
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5505952, y: 0.02244318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7239a00e963845644ae077b7fd3895b1
+      internalID: -497173975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_35
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 544
+        width: 244
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5645492, y: 0.0245229}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a084822d1bbb094d94daf5bb3748131
+      internalID: 1259143114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_36
+      rect:
+        serializedVersion: 2
+        x: 2326
+        y: 812
+        width: 238
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5829832, y: 0.018942308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d781a509ff14150438ae4a19e5244420
+      internalID: 2140767063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_37
+      rect:
+        serializedVersion: 2
+        x: 2082
+        y: 812
+        width: 240
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5864583, y: 0.020865384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d14f5bc7974cff84bbf059738c4d4f96
+      internalID: -1538864969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_38
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 812
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5878099, y: 0.020865384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab4e3529f3bece348b9ac0c0ed2a50d8
+      internalID: -2021168701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_39
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 812
+        width: 244
+        height: 262
+      alignment: 9
+      pivot: {x: 0.59118855, y: 0.026431298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ef136f49e6a824a89030bc94293202
+      internalID: -1446689476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_40
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 544
+        width: 248
+        height: 262
+      alignment: 9
+      pivot: {x: 0.58971775, y: 0.026431298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9832ec5ac7e013499dfe334ef0891f2
+      internalID: 1928325906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_41
+      rect:
+        serializedVersion: 2
+        x: 2108
+        y: 544
+        width: 252
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5922619, y: 0.0245229}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4cdef7c59cf3f7438756aa85429dcdc
+      internalID: 2067556412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_42
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 544
+        width: 254
+        height: 262
+      alignment: 9
+      pivot: {x: 0.59547246, y: 0.022614503}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c59014c9b2a921c4fa5ea248cd32e4a1
+      internalID: -478154056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@hush_43
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 544
+        width: 258
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6017442, y: 0.01879771}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 529f803108751a448bd85536fc21ed37
+      internalID: -1900364514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ffc541ed95c8be547a05b2bc82e664e3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Walk@hush_00: 2013244373
+      Walk@hush_01: 1997809003
+      Walk@hush_02: 1581521289
+      Walk@hush_03: -1446439404
+      Walk@hush_04: -1456487379
+      Walk@hush_05: 1813031111
+      Walk@hush_06: -695526712
+      Walk@hush_07: -537468417
+      Walk@hush_08: -205860896
+      Walk@hush_09: 1329094471
+      Walk@hush_10: -563965666
+      Walk@hush_11: -610166370
+      Walk@hush_12: 271515292
+      Walk@hush_13: -1191117605
+      Walk@hush_14: 949002287
+      Walk@hush_15: 249734635
+      Walk@hush_16: -2102681425
+      Walk@hush_17: -1629510470
+      Walk@hush_18: -1391695558
+      Walk@hush_19: 1205354302
+      Walk@hush_20: 1322814823
+      Walk@hush_21: 1832443993
+      Walk@hush_22: -872638059
+      Walk@hush_23: -713182093
+      Walk@hush_24: 1606198396
+      Walk@hush_25: -1416589826
+      Walk@hush_26: 1820566448
+      Walk@hush_27: 1830475184
+      Walk@hush_28: 2130444714
+      Walk@hush_29: -1919312103
+      Walk@hush_30: -1212698852
+      Walk@hush_31: 776173865
+      Walk@hush_32: 1615767369
+      Walk@hush_33: 455048091
+      Walk@hush_34: -497173975
+      Walk@hush_35: 1259143114
+      Walk@hush_36: 2140767063
+      Walk@hush_37: -1538864969
+      Walk@hush_38: -2021168701
+      Walk@hush_39: -1446689476
+      Walk@hush_40: 1928325906
+      Walk@hush_41: 2067556412
+      Walk@hush_42: -478154056
+      Walk@hush_43: -1900364514
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

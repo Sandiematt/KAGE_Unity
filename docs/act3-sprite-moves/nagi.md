@@ -90,7 +90,7 @@ Only in The Hush. In The Toll Nagi always knows where he is.
 - **Frames** are the move's, 60 a second at speed 1. The first number of the blow is the tell. The phases play at 1.06 and 1.18. No tell is shorter than 18 in the fight.
 - **Lands** is metres ahead of the middle of the feet and metres over the deck. Kage standing: top of the head 1.64, chest 1.19, hips 0.81. Crouched, his head is at 1.40.
 - On the sling only the bell strikes, from about 1.4 m on. The cord does nothing.
-- Damage is before the rung. *Magic* is Pro Magic Pack/Standing, *Axe* is Pro Melee Axe Pack/standing, *GS* is Great Sword Pack/great sword.
+- Damage is before the rung. *Magic* is Pro Magic Pack/Standing, *Axe* is Pro Melee Axe Pack/standing, *GS* is Great Sword Pack/great sword. Most moves are posed by hand, exposure by exposure, over the take that is named. `render.py` plays a take that a clip gives as a list only between keys up to 40 frames apart; over a longer range it blends the two end poses, and what lies between is by hand alone.
 
 ## Phase 1: The Toll
 
@@ -168,7 +168,7 @@ All three rings of the Evening Bell fly at 6 m/s, so they arrive as far apart as
 | Unheard | Nagi draws the bound bell up against the breast with both arms. | An upright ring, as silent. | **Parry it.** It goes back, and it rings aloud: Nagi is deaf for two seconds, and he counts as lost. |
 | Updraught | Only at a Kage in the air. The sling goes down behind the heel. | The bell straight up on its cord. | Air dash to the side. |
 | The Tongue | The left hand goes to the belt. Black iron shows between the fingers. | The torn-out tongue into the ribs, then up under the jaw. | **Parry the first**, there is no second then. Or duck the second: 17 frames between them. |
-| Low Tide | The front heel draws a line on the deck. | His foot swept away, then a shoulder. | **Hop** the heel and strike down. |
+| Low Tide | The front heel draws a line on the deck. | His foot swept away, then the shoulder behind a folded arm. | **Hop** the heel and strike down. |
 | Be Still | Both palms go to Nagi's own breast. | Then to his. He slides away, and the noise of it (+20) is his. | **Step past it**, or parry. |
 | Listening | One ear and one palm on the deck. | Nothing. If the hush is lifted it is laid again from here, at frame 24. | **Strike.** It is an open door for 70 frames, and any blow opens it: but for that he has to get there quietly. Over 60 on the way there, Nagi is up again in 12 (`nagi.listen.up`). |
 
@@ -204,3 +204,17 @@ Once, below a quarter of the health. Six clips, because its rings come in any or
 - **Saffron `#E09A1A`** is the robe alone. Its second colour is soot with green in it. The bronze and its verdigris are found on nobody else in the act, and the rings have the same green.
 - **The waves on the hem** become level lines higher up: the calm.
 - **Dignity.** The eyes are two closed white lines, without bandage or scar. No sign of a real faith is on the robe or the bell: a flower of eight petals, bosses, straw, patched cloth. Nagi never gropes: the open palm is held as others hold a blade.
+
+## Rendering and packing
+
+```
+KAGE_OUT=<renders> KAGE_SAMPLES=8  blender -b --factory-startup -P Tools/kage_combat/render.py -- --character Nagi
+KAGE_OUT=<renders> KAGE_DEST=<stage> KAGE_SHEET=12288  py Tools/kage_combat/pack.py --character Nagi --export
+py Tools/kage_combat/nagi_sheets.py <stage> <sheets>
+```
+
+All three folders lie outside Assets. Copy the last one to `Assets/Kage/Art/Sprites/Roster/Nagi`. A full render is 2,760 pictures. The set has 61 clips and 2,553 pictures at half scale: **189.6 MiB in BC7, 84.5 MiB in ASTC 6×6.** Every clip with a strike keeps all its drawings, the others are thinned as usual.
+
+- Every blow is drawn within 0.4 m of its hit point, most within 0.2 m.
+- `nagi.eveningBell` has one strike in the clip table, the turn. The game spreads the strikes of a clip over the hit windows of its move, and the three rings have no window: named as strikes, their palm strokes would all play inside the turn.
+- The packer still lists the bell and the hem a little below the soles in The Hush, and the eyes hidden in the falls. Both are meant.

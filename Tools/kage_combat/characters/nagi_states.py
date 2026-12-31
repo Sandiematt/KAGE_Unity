@@ -39,6 +39,12 @@ HOLD, SLING = (-75,-24,-14,22), (-158,-172,-12,14)          # the arms of the tw
 BELL = dict(holds='left', left='fist', right='open')
 BOUND = dict(stance='hush', holds='right', left='open', right='fist')
 
+def _kneeling(clip):
+    """The hand with the bell comes to rest ahead of the knee, or nobody would see where the bell went."""
+    clip['point'].update(LeftArm=([-66,-58,-52,-50,-50],[.7,.9,.95,.95,.95]),LeftForeArm=([-30,-22,-24,-26,-26],[.7,.9,.95,.95,.95]))
+    return clip
+
+
 CLIPS = {
     # Nagi walks as if on water: the head at one height, the bell without a sound, and only the hem moves.
     'Walk': dict(source=MAGIC+'Walk Forward', frames=STEPS, loop=True, fps=12, cancel=0, period=CYCLE, stance_yaw=30, chest_yaw=[32+b for b in sway(STEPS,1.5,2,1)], wind=.2, **BELL,
@@ -72,7 +78,7 @@ CLIPS = {
     # Straight over backwards. The bell comes down beside the fist that never lets go of it.
     **falls(cord=(SHORT,3.), nod=9, **BELL),
     **{key+'@hush':dict(clip,stance='hush') for key,clip in falls(cord=(LONG,12.), nod=9, holds='right', left='open', right='fist').items()},
-    'Impaled': impaled(cord=(SHORT,3.), **BELL),
+    'Impaled': _kneeling(impaled(cord=(SHORT,1.), **BELL)),
     'Impaled@hush': dict(impaled(cord=(LONG,8.), holds='right', left='open', right='fist'),stance='hush'),
     # Down on one knee. The cloth is off the bell again: it stands on the deck, and a palm lies on it so that it will not sound.
     'Kneel': dict(source=MAGIC+'Idle To Crouch', stance='hush', frames=[1,6,10,14,17], settle=False, stance_yaw=[42,42,42,42,42], chest_yaw=[30,30,30,30,30], ground=['foot']*2+['body']*3, wind='calm', holds='left', left='loose', right='loose',

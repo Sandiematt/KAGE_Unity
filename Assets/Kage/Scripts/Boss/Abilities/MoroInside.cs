@@ -50,6 +50,7 @@ namespace Kage
                 .Key(46, Hands(Drive(), 0.20f, 0.70f, -30f, 0.68f, 1.00f))
                 .Key(74, Slack(), Ease.InOutQuad)
                 .Travel(9, 17, .20f).Travel(33, 42, .18f).Travel(54, 66, -.24f)
+                .Armour(6, 22)      // it is what gets him out from under a Kage who goes on swinging: light cuts don't stop it
                 .Light(18, 22, Clog, 3, HitLevel.Low, StrikeVector.Low, .14f)
                 .Heavy(42, 46, SmallFist, 5, HitLevel.Mid, StrikeVector.Thrust)
                 .Fx(3, 3, FxKind.Glint).Fx(17, 23, FxKind.TrailFootN).Fx(18, 18, FxKind.Dust).Fx(28, 28, FxKind.Glint).Fx(41, 47, FxKind.TrailFist).Sword(), 15, 3.0, 1.2f);
@@ -106,6 +107,7 @@ namespace Kage
                 .Key(40, Hands(Coil(), 0.20f, 0.84f, 0f, 0.20f, 1.20f), Ease.InOutQuad)
                 .Key(72, Reared(), Ease.InOutQuad)
                 .Travel(9, 18, .22f).Travel(46, 60, -.20f)
+                .Armour(6, 24)
                 .Heavy(19, 24, Shin, 5, HitLevel.Low, StrikeVector.Low, 1.8f, .15f)
                 .Fx(3, 3, FxKind.Glint).Fx(18, 25, FxKind.TrailFootN).Fx(19, 19, FxKind.Dust).Sword(), 16, 2.8, 1.2f);
 
