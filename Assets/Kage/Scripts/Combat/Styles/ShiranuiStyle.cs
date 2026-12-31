@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "shiranui", name = "Ghost Lantern", summary = "A blade at each end: a front cut that lands opens a faster one from behind.",
+            weaponId = "shiranui", name = "Reverse Spin", summary = "Both ends live: a landed front cut opens a quicker reverse strike, or stop short to keep your distance.",
             buildMoves = spear => new ShiranuiMoves((SpearMoves)spear),
         };
     }

@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "tenkai", name = "Second Strike", summary = "A split greatblade: the overhead leaves a rift to cut again or step into.",
+            weaponId = "tenkai", name = "Rift Edge", summary = "Heavy split steel: the overhead tears a rift behind, letting you cut that spot again or lunge straight through.",
             buildMoves = tachi => new TenkaiMoves((TachiMoves)tachi),
         };
     }

@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "nisshoku", name = "Totality", summary = "Moon and sun: the one stores a charge, the other spends it.",
+            weaponId = "nisshoku", name = "Wax and Wane", summary = "Alternate the pair: a moon hit stores a charge for a bouncing sun launch, or disengage to keep it.",
             buildMoves = twin => new NisshokuMoves((TwinMoves)twin),
         };
     }

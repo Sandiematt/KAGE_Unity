@@ -52,6 +52,7 @@ namespace Kage
         {
             { "Round I", "壱" }, { "Round II", "弐" }, { "Round III", "参" }, { "Final Duel", "決" }, { "Sparring Match", "道" },
             { "Phase II", "弐" }, { "Phase III", "参" }, { "Raikon", "雷" }, { "Akari", "霧" }, { "Takashi", "父" }, { "Rem", "弟" },
+            { "Gonryu", "門" }, { "Shizune", "師" }, { "Moro", "導" }, { "Nagi", "凪" }, { "Soma", "黙" },
             { "The Witness", "鏡" }, { "Hollow Raikon", "雷" }, { "Hollow Akari", "霧" }, { "Hollow Takashi", "父" }, { "Hollow Rem", "弟" },
             { "Shadow Palm", "影" }, { "Thousand Cuts", "千" }, { "Crescent Moon", "月" }, { "Mountain Split", "山" }, { "Dragon Lance", "龍" },
             { "Reaper's Harvest", "刈" }, { "Earthshatter", "震" }, { "Hollow Illusions", "幻" }, { "Stilled Time", "時" }, { "Ashen Wrath", "怒" },

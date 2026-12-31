@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "ryujin", name = "Thunderhead", summary = "A long fork: catch a falling foe between the horns, then thrust.",
+            weaponId = "ryujin", name = "Dragon Fork", summary = "Longest reach: catch a falling foe between the horns to link a grounded thrust; keep foes off the shaft.",
             buildMoves = spear => new RyujinMoves((SpearMoves)spear),
         };
     }

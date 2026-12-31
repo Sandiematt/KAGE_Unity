@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "tetsugan", name = "Last Watch", summary = "A stone club: stop a swing to brace, and shove back whoever runs into it.",
+            weaponId = "tetsugan", name = "Stone Brace", summary = "Check the rush: pause early in the club's string to brace and shove chargers back, or risk the recovery.",
             buildMoves = cleaver => new TetsuganMoves((CleaverMoves)cleaver),
         };
     }

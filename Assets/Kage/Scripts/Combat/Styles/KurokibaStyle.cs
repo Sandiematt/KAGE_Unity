@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "kurokiba", name = "Boar's Tusk", summary = "A bearded axe: hook the foe that backs away and pull it a step closer.",
+            weaponId = "kurokiba", name = "Bearded Hook", summary = "Break a retreat: the outer edge chops, while the inside beard pulls a backing foe into punch range.",
             buildMoves = cleaver => new KurokibaMoves((CleaverMoves)cleaver),
         };
     }

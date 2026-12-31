@@ -5,7 +5,7 @@ namespace Kage
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "yamaneko", name = "Nine Lives", summary = "Claws on both forearms: rake the foe up and go after it.",
+            weaponId = "yamaneko", name = "Wildcat Leap", summary = "Air chase: the shortest reach and fastest hands; a clean rising rake buys an extra air strike before landing.",
             buildMoves = twin => new YamanekoMoves((TwinMoves)twin),
         };
     }
