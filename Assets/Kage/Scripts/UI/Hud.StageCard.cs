@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,8 @@ namespace Kage
     {
         public string verb, hint;
         public string[] keys;
+        /// <summary>Separator between two key caps; null or empty defaults to "/".</summary>
+        public string keySep;
         /// <summary>0..1: fades in over the first frames; fades out after being done.</summary>
         public float alpha;
         /// <summary>The prompt is done: gold, crossed out and floating up by <see cref="rise"/> pixels.</summary>
@@ -112,10 +115,28 @@ namespace Kage
         }
 
         Slip _slipNow, _slipDone;
-        Vector2 _slipWorld;
+        Vector2 _slipWorld, _doneWorld;
         float _slipX = float.NaN;
         PromptView _viewNow, _viewDone;
-        bool _hasNow, _hasDone;
+        bool _hasNow, _hasDone, _placeMode;
+        string _placeVerb;
+        readonly List<Rect> _avoidRects = new();
+
+        // ---------------- small world key hint (SAN-354, for SAN-339 objects) ----------------
+        RectTransform _worldHint, _worldHintCap;
+        CanvasGroup _worldHintGroup;
+        ShapeGraphic _worldHintPlate;
+        PolyRing _worldHintRim;
+        Image _worldHintCapBg;
+        Text _worldHintKey, _worldHintLabel;
+        WorldHint _worldHintData;
+        float _worldHintAlpha, _worldHintW, _worldHintT;
+        bool _hasWorldHint;
+
+        /// <summary>The small world key hint currently on screen (its key or label), or null.</summary>
+        public string WorldHintShowing => _worldHint != null && _worldHint.gameObject.activeSelf
+            ? (!string.IsNullOrEmpty(_worldHintData.label) ? _worldHintData.label : _worldHintData.key)
+            : null;
 
         /// <summary>The current prompt's slip is on screen, with this verb (null when none).</summary>
         public string PromptVerb => _hasNow && _slipNow != null && _slipNow.root.gameObject.activeSelf ? _slipNow.verb.text : null;
@@ -201,7 +222,7 @@ namespace Kage
                 if (i < n - 1)
                 {
                     s.slash.gameObject.SetActive(true);
-                    s.slash.text = "/";
+                    s.slash.text = string.IsNullOrEmpty(v.keySep) ? "/" : v.keySep;
                     s.slash.rectTransform.anchoredPosition = new Vector2(x + 17f, -48f);
                     x += 34f;
                 }
@@ -232,7 +253,32 @@ namespace Kage
         /// </summary>
         public void SetPrompt(PromptView? now, PromptView? done, Vector2 world)
         {
-            _slipWorld = world;
+            _placeMode = false;
+            _placeVerb = null;
+            _slipWorld = _doneWorld = world;
+            ApplySlipViews(now, done);
+            PlaceSlips();
+        }
+
+        /// <summary>
+        /// Shows an in-world place prompt (<see cref="PlacePrompts"/>, SAN-354) on the same paper slip as the Prologue,
+        /// anchored at <paramref name="nowWorld"/> (and <paramref name="doneWorld"/> for a cleared slip) and placed clear of
+        /// Kage, active telegraphs, top HUD panels and the boss bar (<see cref="PromptPlacement"/>).
+        /// </summary>
+        public void SetPlacePrompt(PromptView? now, Vector2 nowWorld, PromptView? done, Vector2 doneWorld)
+        {
+            string nextVerb = now.HasValue ? now.Value.verb : null;
+            if (!_placeMode || nextVerb != _placeVerb) _slipX = float.NaN;
+            _placeMode = true;
+            _placeVerb = nextVerb;
+            _slipWorld = nowWorld;
+            _doneWorld = doneWorld;
+            ApplySlipViews(now, done);
+            PlaceSlips();
+        }
+
+        void ApplySlipViews(PromptView? now, PromptView? done)
+        {
             _hasNow = now.HasValue;
             _hasDone = done.HasValue;
             if (now.HasValue)
@@ -253,14 +299,123 @@ namespace Kage
                 _slipDone.group.alpha = _viewDone.alpha;
             }
             else if (_slipDone != null && _slipDone.root.gameObject.activeSelf) _slipDone.root.gameObject.SetActive(false);
-            PlaceSlips();
         }
 
-        public void ClearPrompts() => SetPrompt(null, null, _slipWorld);
+        public void ClearPrompts()
+        {
+            SetPrompt(null, null, _slipWorld);
+            SetWorldHint(null);
+        }
+
+        /// <summary>
+        /// Shows a compact key hint above a world object (SAN-354, for SAN-339's throwables), kept clear of Kage, telegraphs
+        /// and the boss bar. Call every frame while active; pass null to fade out.
+        /// </summary>
+        public void SetWorldHint(WorldHint? hint)
+        {
+            float dt = UiDeltaTime;
+            bool on = hint.HasValue && (!string.IsNullOrEmpty(hint.Value.key) || !string.IsNullOrEmpty(hint.Value.label));
+            _hasWorldHint = on;
+            if (on) _worldHintData = hint.Value;
+            _worldHintAlpha = Mathf.MoveTowards(_worldHintAlpha, on ? 1f : 0f, dt / 0.16f);
+            if (_worldHintAlpha <= 0f)
+            {
+                if (_worldHint != null && _worldHint.gameObject.activeSelf) _worldHint.gameObject.SetActive(false);
+                return;
+            }
+            if (_worldHint == null) BuildWorldHint();
+            _worldHintT += dt;
+            LayoutWorldHint();
+            PlaceWorldHint();
+        }
+
+        void BuildWorldHint()
+        {
+            var go = new GameObject("WorldHint", typeof(RectTransform), typeof(CanvasGroup));
+            go.transform.SetParent(_root, false);
+            _worldHint = (RectTransform)go.transform;
+            _worldHintGroup = go.GetComponent<CanvasGroup>();
+            _worldHintGroup.blocksRaycasts = false;
+            _worldHint.anchorMin = _worldHint.anchorMax = new Vector2(0.5f, 0.5f);
+            _worldHint.pivot = new Vector2(0.5f, 0.5f);
+            _worldHint.sizeDelta = new Vector2(120f, 44f);
+            _worldHintPlate = Ui.Shape(_worldHint, 0, 0, 120, 44, Ui.Chamfer(0, 0, 120, 44, 6), Ink, Ink, Ink, false, "Plate");
+            _worldHintRim = Ui.Stroke(_worldHint, 0, 0, 120, 44, Ui.Chamfer(0, 0, 120, 44, 6), 1.5f, Ui.A(Ui.Gold, 0.85f), 0f, "GoldHairline");
+            _worldHintCapBg = MakeImage("KeyCap", _worldHint, Ui.A(Ui.Gold, 0.18f));
+            _worldHintCap = _worldHintCapBg.rectTransform;
+            _worldHintCap.anchorMin = _worldHintCap.anchorMax = new Vector2(0f, 0.5f);
+            _worldHintCap.pivot = new Vector2(0f, 0.5f);
+            _worldHintKey = Ui.Label(_worldHintCap, "", UiFont.Cond, 20, Ui.Gold, 0, 0, 36, 30, TextAnchor.MiddleCenter);
+            _worldHintKey.rectTransform.anchorMin = _worldHintKey.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            _worldHintKey.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            _worldHintKey.rectTransform.anchoredPosition = Vector2.zero;
+            _worldHintLabel = Ui.Label(_worldHint, "", UiFont.Title, 16, Ui.Bone, 0, 0, 120, 44, TextAnchor.MiddleLeft, 2f);
+            _worldHintLabel.rectTransform.anchorMin = _worldHintLabel.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            _worldHintLabel.rectTransform.pivot = new Vector2(0f, 0.5f);
+            go.SetActive(false);
+        }
+
+        void LayoutWorldHint()
+        {
+            const float h = 44f, pad = 12f, capH = 28f;
+            bool hasKey = !string.IsNullOrEmpty(_worldHintData.key);
+            bool hasLbl = !string.IsNullOrEmpty(_worldHintData.label);
+            float x = pad;
+            _worldHintCap.gameObject.SetActive(hasKey);
+            if (hasKey)
+            {
+                _worldHintKey.text = _worldHintData.key;
+                float kw = Mathf.Max(30f, _worldHintKey.preferredWidth + 16f);
+                _worldHintCap.anchoredPosition = new Vector2(x, 0f);
+                _worldHintCap.sizeDelta = new Vector2(kw, capH);
+                _worldHintKey.rectTransform.sizeDelta = new Vector2(kw, capH);
+                x += kw;
+            }
+            _worldHintLabel.gameObject.SetActive(hasLbl);
+            if (hasLbl)
+            {
+                if (hasKey) x += 10f;
+                string upper = _worldHintData.label.ToUpperInvariant();
+                _worldHintLabel.text = upper;
+                float lw = Mathf.Max(20f, _worldHintLabel.preferredWidth + upper.Length * 2f + 4f);
+                _worldHintLabel.rectTransform.anchoredPosition = new Vector2(x, 0f);
+                _worldHintLabel.rectTransform.sizeDelta = new Vector2(lw, h);
+                x += lw;
+            }
+            float w = Mathf.Round(Mathf.Max(54f, x + pad));
+            if (!Mathf.Approximately(w, _worldHintW))
+            {
+                _worldHintW = w;
+                _worldHint.sizeDelta = new Vector2(w, h);
+                _worldHintPlate.rectTransform.sizeDelta = new Vector2(w, h);
+                _worldHintPlate.Set(Ui.Chamfer(0, 0, w, h, 6), Ink, Ink, Ink, false);
+                _worldHintRim.Set(Ui.Chamfer(0, 0, w, h, 6), 0f, 1.5f);
+                _worldHintRim.rectTransform.sizeDelta = new Vector2(w, h);
+            }
+        }
+
+        void PlaceWorldHint()
+        {
+            if (_worldHint == null || _cam == null) return;
+            var lp = PromptPlacement.WorldToRoot(_cam, _canvas, _root, _worldHintData.world);
+            var safe = PromptPlacement.SafeRect(_root, _model.Boss.Visible);
+            PromptPlacement.CollectAvoidRects(_lFighter?.ctx, _lFighter, _cam, _canvas, _root, _avoidRects);
+            var desired = new Vector2(lp.x, lp.y + 28f + 3f * Mathf.Sin(_worldHintT * 3f));
+            bool ok = PromptPlacement.TryPlace(desired, _worldHint.sizeDelta, safe, _avoidRects, out var pos);
+            if (_worldHint.gameObject.activeSelf != ok) _worldHint.gameObject.SetActive(ok);
+            if (!ok) return;
+            _worldHint.anchoredPosition = pos;
+            _worldHintGroup.alpha = _worldHintAlpha;
+        }
 
         void PlaceSlips()
         {
             if (_cam == null) return;
+            if (_placeMode)
+            {
+                PlaceSafeSlips();
+                return;
+            }
             Vector3 sp = _cam.WorldToScreenPoint(_slipWorld);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, sp, _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera, out var lp);
             // the slip drifts after Kage (JS damp 5), and stays on screen
@@ -278,10 +433,44 @@ namespace Kage
             Put(_slipDone, _hasDone, _viewDone.rise);
         }
 
+        void PlaceSafeSlips()
+        {
+            var safe = PromptPlacement.SafeRect(_root, _model.Boss.Visible);
+            PromptPlacement.CollectAvoidRects(_lFighter?.ctx, _lFighter, _cam, _canvas, _root, _avoidRects);
+            if (_hasNow && _slipNow != null)
+            {
+                var lp = PromptPlacement.WorldToRoot(_cam, _canvas, _root, _slipWorld);
+                _slipX = float.IsNaN(_slipX) ? lp.x : Mathf.Lerp(_slipX, lp.x, 1f - Mathf.Exp(-5f * Mathf.Max(UiDeltaTime, 0.0001f)));
+                var desired = new Vector2(_slipX, lp.y + 40f);
+                bool ok = PromptPlacement.TryPlace(desired, _slipNow.root.sizeDelta, safe, _avoidRects, out var pos);
+                if (_slipNow.root.gameObject.activeSelf != ok) _slipNow.root.gameObject.SetActive(ok);
+                if (ok)
+                {
+                    _slipNow.root.anchorMin = _slipNow.root.anchorMax = new Vector2(0.5f, 0.5f);
+                    _slipNow.root.anchoredPosition = pos;
+                    var sz = _slipNow.root.sizeDelta;
+                    _avoidRects.Add(new Rect(pos.x - sz.x * 0.5f - 8f, pos.y - sz.y * 0.5f - 8f, sz.x + 16f, sz.y + 16f));
+                }
+            }
+            if (_hasDone && _slipDone != null)
+            {
+                var lp = PromptPlacement.WorldToRoot(_cam, _canvas, _root, _doneWorld);
+                var desired = new Vector2(lp.x, lp.y + 40f + _viewDone.rise);
+                bool ok = PromptPlacement.TryPlace(desired, _slipDone.root.sizeDelta, safe, _avoidRects, out var pos);
+                if (_slipDone.root.gameObject.activeSelf != ok) _slipDone.root.gameObject.SetActive(ok);
+                if (ok)
+                {
+                    _slipDone.root.anchorMin = _slipDone.root.anchorMax = new Vector2(0.5f, 0.5f);
+                    _slipDone.root.anchoredPosition = pos;
+                }
+            }
+        }
+
         void TickStageCard(float dt)
         {
             TickTitleCard(dt);
             if (_hasNow || _hasDone) PlaceSlips();
+            if (_hasWorldHint || _worldHintAlpha > 0f) PlaceWorldHint();
         }
     }
 }

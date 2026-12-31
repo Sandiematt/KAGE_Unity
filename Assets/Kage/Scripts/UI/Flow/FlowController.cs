@@ -233,6 +233,19 @@ namespace Kage
             Persist();
         }
 
+        /// <summary>
+        /// A one-time arena tutorial prompt was done (SAN-354): remembered in <see cref="SaveData.storyFlags"/> and written at once,
+        /// so it never returns on any road or retry. Already-done flags change nothing.
+        /// </summary>
+        public void MarkPromptDone(string flag)
+        {
+            if (string.IsNullOrEmpty(flag)) return;
+            Save.storyFlags ??= new System.Collections.Generic.Dictionary<string, bool>();
+            if (Save.storyFlags.TryGetValue(flag, out bool done) && done) return;
+            Save.storyFlags[flag] = true;
+            Persist();
+        }
+
         // ---------------- results ----------------
 
         /// <summary>Results to the map. After a first clear the map lands on the stage that just opened.</summary>

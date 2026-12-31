@@ -134,9 +134,10 @@ namespace Kage
             return base.Handle(cmd);
         }
 
-        // a home panel 1360 wide: three columns (keyboard and gamepad in a fight; the menus and story scenes), the way out along the foot
-        const float W = 1360f, Pad = 48f, ColGap = 40f, LabelW = 112f, Pitch = 28f, HeadH = 36f, SectionGap = 22f;
-        const float TopY = 136f;
+        // a home panel 1360 wide: three columns (keyboard and gamepad in a fight; the menus and story scenes), the way out along the foot.
+        // Sized with headroom for two more arena rows (SAN-339: pick up and throw) inside OverlayKit.Centered's 760 px height limit.
+        const float W = 1360f, Pad = 48f, ColGap = 40f, LabelW = 116f, Pitch = 24f, HeadH = 28f, SectionGap = 14f;
+        const float TopY = 120f;
 
         static string Join(List<string> parts) { return string.Join("  ·  ", parts.ToArray()); }
 
@@ -188,6 +189,8 @@ namespace Kage
                 new[] { "Move", "A  D  ·  ←  →" },
                 new[] { "Jump", Keys(GameAction.Jump) },
                 new[] { "Crouch", Keys(GameAction.Down) },
+                new[] { ArenaControls.ClimbName, ArenaControls.ClimbGuideValue(InputDeviceKind.Keyboard) },
+                new[] { ArenaControls.DropThroughName, ArenaControls.DropThroughGuideValue(InputDeviceKind.Keyboard) },
                 new[] { "Punch", Keys(GameAction.Punch) },
                 new[] { "Kick", Keys(GameAction.Kick) },
                 new[] { "Katana", Keys(GameAction.Weapon) },
@@ -195,6 +198,7 @@ namespace Kage
                 new[] { "Rage art", Keys(GameAction.RageArt) + "     at a full Rage bar" },
                 new[] { "Guard", Keys(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Keys(GameAction.Dash) },
+                // SAN-339 adds Pick up and Throw rows here (vertical layout already leaves room for both).
                 new[] { "Pause", "Esc  ·  P" },
             };
         }
@@ -208,6 +212,8 @@ namespace Kage
                 new[] { "Move", "Stick  ·  D-pad" },
                 new[] { "Jump", "Stick ↑  ·  D-pad ↑" },
                 new[] { "Crouch", "Stick ↓  ·  D-pad ↓" },
+                new[] { ArenaControls.ClimbName, ArenaControls.ClimbGuideValue(InputDeviceKind.Gamepad) },
+                new[] { ArenaControls.DropThroughName, ArenaControls.DropThroughGuideValue(InputDeviceKind.Gamepad) },
                 new[] { "Punch", Buttons(GameAction.Punch) },
                 new[] { "Kick", Buttons(GameAction.Kick) },
                 new[] { "Katana", Buttons(GameAction.Weapon) },
@@ -215,6 +221,7 @@ namespace Kage
                 new[] { "Rage art", Buttons(GameAction.RageArt) + "     at a full Rage bar" },
                 new[] { "Guard", Buttons(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Buttons(GameAction.Dash) },
+                // SAN-339 adds Pick up and Throw rows here (matching KeyboardRows order).
                 new[] { "Pause", "Start" },
             };
         }
@@ -280,8 +287,8 @@ namespace Kage
             var techniques = TechniqueRows();
             int most = 0;
             foreach (var rows in techniques) most = Mathf.Max(most, rows.Length);
-            float btnY = moreY + HeadH + most * Pitch + 26f;
-            float h = btnY + 52f + 34f;
+            float btnY = moreY + HeadH + most * Pitch + 16f;
+            float h = btnY + 52f + 24f;
 
             var card = OverlayKit.Centered(Root, W, h, Fresh);
             HomeKit.Header(card, Pad, 30, "Codex", "Controls", "Every move in one place", 36, 800f);
@@ -311,7 +318,7 @@ namespace Kage
             for (int i = 0; i < rows.Length; i++)
             {
                 var r = rows[i];
-                Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, labelW, Pitch - 6, TextAnchor.MiddleLeft);
+                Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, labelW, Pitch - 4, TextAnchor.MiddleLeft);
                 // the keys as caps, then any note after them ("kunai: ↓ + I") in muted text
                 string value = r[1], note = null;
                 if (value.StartsWith(NoteMark)) { note = value.Substring(NoteMark.Length); value = ""; }
@@ -323,8 +330,8 @@ namespace Kage
                 float cx = x + labelW;
                 foreach (var key in value.Split(new[] { "  ·  " }, System.StringSplitOptions.RemoveEmptyEntries))
                     cx += Cap(card, cx, ry + 1, key.Trim()) + 6f;
-                if (note != null) Ui.Label(card, note, UiFont.Body, 14, Ui.A(Ui.Bone, note.Length > 24 ? 0.82f : 0.6f), cx + (value.Length > 0 ? 6f : 0f), ry, x + width - cx, Pitch - 6, TextAnchor.MiddleLeft);
-                if (i + 1 < rows.Length) Ui.Grad(card, x, ry + Pitch - 4, width, 1, Ui.A(Ui.GoldDim, 0.35f), Ui.A(Ui.GoldDim, 0.04f), true);
+                if (note != null) Ui.Label(card, note, UiFont.Body, 14, Ui.A(Ui.Bone, note.Length > 24 ? 0.82f : 0.6f), cx + (value.Length > 0 ? 6f : 0f), ry, x + width - cx, Pitch - 4, TextAnchor.MiddleLeft);
+                if (i + 1 < rows.Length) Ui.Grad(card, x, ry + Pitch - 2, width, 1, Ui.A(Ui.GoldDim, 0.35f), Ui.A(Ui.GoldDim, 0.04f), true);
                 ry += Pitch;
             }
         }
@@ -343,6 +350,6 @@ namespace Kage
             return w;
         }
 
-        const float CapH = 24f;
+        const float CapH = 20f;
     }
 }

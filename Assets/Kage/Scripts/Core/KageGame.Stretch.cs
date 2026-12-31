@@ -31,6 +31,9 @@ namespace Kage
 
         /// <summary>The tutorial prompts of the road in play (SAN-96: the Prologue), null when the road has none.</summary>
         public StretchTutorial Tutorial { get; private set; }
+        /// <summary>In-world place prompts on a road with climbing arenas (SAN-354), null on flat roads.</summary>
+        public PlacePrompts Prompts { get; private set; }
+        readonly HashSet<string> _devPromptsDone = new();
         readonly InputDeviceTracker _device = new();
         bool _tutorialHold;
         /// <summary>The title card's length in seconds (SAN-96): a road with tutorial prompts keeps Kage still for it.</summary>
@@ -103,6 +106,11 @@ namespace Kage
                 player.controlEnabled = false;
                 _tutorialHold = true;
             }
+            else if (Fight.Floors != null)
+            {
+                Prompts = PlacePrompts.ForClimbingArena(Fight, player, _devPromptsDone.Contains, flag => _devPromptsDone.Add(flag));
+                Prompts.PromptCleared += _ => Audio.Play("hud_prompt_clear", SfxKind.Counter);
+            }
             Audio.Play(SfxKind.Gong);
         }
 
@@ -115,10 +123,19 @@ namespace Kage
                 if (!_stretchEnded) player.controlEnabled = true;
             }
             var t = Tutorial;
-            if (t == null) return;
-            t.Device = _device.Poll();
-            Vector2 head = player.Pos + Vector2.up * 2.3f;
-            Hud.SetPrompt(_tutorialHold ? null : t.NowView(), t.DoneView(), head);
+            if (t != null)
+            {
+                t.Device = _device.Poll();
+                Vector2 head = player.Pos + Vector2.up * 2.3f;
+                Hud.SetPrompt(_tutorialHold ? null : t.NowView(), t.DoneView(), head);
+                return;
+            }
+            var p = Prompts;
+            if (p == null) return;
+            p.Device = _device.Poll();
+            bool hide = Hud.TitleCardShowing || _stretchEnded;
+            Hud.SetPlacePrompt(hide ? null : p.NowView(), p.CurrentAnchor, hide ? null : p.DoneView(), p.DoneAnchor);
+            Hud.SetWorldHint(hide ? null : p.CurrentHint());
         }
 
         /// <summary>Update in stretch mode (the duel's round logic doesn't run).</summary>

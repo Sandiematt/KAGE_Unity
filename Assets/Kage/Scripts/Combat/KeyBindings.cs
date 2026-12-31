@@ -109,6 +109,26 @@ namespace Kage
             return sb.ToString();
         }
 
+        /// <summary>The keyboard key bound only to a leap (never grabs a climb; lets go of one, Fighter.Floors.cs).</summary>
+        public const Key LeapKey = Key.Space;
+
+        /// <summary>
+        /// The bound keys or button for climbing up: <see cref="GameAction.Up"/> without <see cref="LeapKey"/> on the keyboard
+        /// (Space jumps and never takes hold of a climb), and <see cref="GameAction.Up"/> on a gamepad.
+        /// </summary>
+        public static string ClimbUpLabel(InputDeviceKind device)
+        {
+            if (device == InputDeviceKind.Gamepad) return Label(GameAction.Up, device);
+            var sb = new StringBuilder();
+            foreach (var k in Keys[GameAction.Up])
+            {
+                if (k == LeapKey) continue;
+                if (sb.Length > 0) sb.Append(" / ");
+                sb.Append(KeyName(k));
+            }
+            return sb.ToString();
+        }
+
         /// <summary>The first bound key (keyboard) or button (gamepad) alone, for a short hint ("Enter", "Tab", "A / ✕").</summary>
         public static string ShortLabel(GameAction action, InputDeviceKind device)
         {

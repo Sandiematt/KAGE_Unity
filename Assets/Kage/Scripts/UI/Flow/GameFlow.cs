@@ -683,6 +683,8 @@ namespace Kage
             World.Finished += OnWorldFinished;
             World.SceneSeen -= OnSceneSeen;
             World.SceneSeen += OnSceneSeen;      // a story scene ended or was skipped: seen in the save, written at once (SAN-135)
+            World.PromptDone -= OnPromptDone;
+            World.PromptDone += OnPromptDone;    // a one-time arena prompt was completed: saved at once (SAN-354)
             World.Hud.PauseRequested -= OnHudPause;
             World.Hud.PauseRequested += OnHudPause;       // the HUD's pause button (SAN-108)
             World.Begin();
@@ -691,6 +693,8 @@ namespace Kage
         void OnHudPause() { Send(MenuCommand.Pause); }
 
         void OnSceneSeen(string sceneId) { Controller.MarkSceneSeen(sceneId); }
+
+        void OnPromptDone(string flag) { Controller.MarkPromptDone(flag); }
 
         void OnWorldFinished(FightResult r)
         {
@@ -703,6 +707,7 @@ namespace Kage
             if (World == null) return;
             World.Finished -= OnWorldFinished;
             World.SceneSeen -= OnSceneSeen;
+            World.PromptDone -= OnPromptDone;
             // immediately: a world built right after this one must not be touched by this one's teardown
             DestroyImmediate(World.gameObject);
             World = null;

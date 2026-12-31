@@ -51,6 +51,8 @@ namespace Kage
         public StretchRoad Road { get; private set; }
         /// <summary>The road's tutorial prompts (the Prologue); null when the road has none.</summary>
         public StretchTutorial Tutorial { get; private set; }
+        /// <summary>In-world place prompts on a road with climbing arenas (SAN-354); null on flat roads and boss fights.</summary>
+        public PlacePrompts Prompts { get; private set; }
         /// <summary>The boss fight's rounds and events (one round, no clock); null on a road.</summary>
         public FightSession Match { get; private set; }
         /// <summary>What Kage was built from (<see cref="KageCharacter.LoadoutKey"/>); a screen builds a new world when the save's loadout no longer matches.</summary>
@@ -122,6 +124,11 @@ namespace Kage
         /// world marks its own save.
         /// </summary>
         public event Action<string> SceneSeen;
+        /// <summary>
+        /// A one-time arena tutorial prompt was completed (SAN-354): its <see cref="SaveData.storyFlags"/> key, to write at once.
+        /// With no listener the world marks its own save.
+        /// </summary>
+        public event Action<string> PromptDone;
 
         Camera _camera;
         Volume _volume;
@@ -267,6 +274,11 @@ namespace Kage
                 Hud.BindStretch(Stretch);       // the road strip reads the session (SAN-108)
                 Player.ResetForRound((float)roadData.Start, 1f);
                 if (roadData.Prompts.Length > 0) { Tutorial = new StretchTutorial(Fight, Stretch, Player); _tutorialHold = true; }
+                else if (Fight.Floors != null)
+                {
+                    Prompts = PlacePrompts.ForClimbingArena(Fight, Player, IsPromptDone, OnPromptDone);
+                    Prompts.PromptCleared += _ => _audio?.Play("hud_prompt_clear", SfxKind.Counter);
+                }
                 Cam.targets.Clear();
             }
             else
@@ -446,6 +458,21 @@ namespace Kage
             var h = SceneSeen;
             if (h != null) h(id);
             else GameRules.MarkSceneSeen(_save, id);
+        }
+
+        bool IsPromptDone(string flag) =>
+            _save?.storyFlags != null && _save.storyFlags.TryGetValue(flag, out bool done) && done;
+
+        void OnPromptDone(string flag)
+        {
+            if (string.IsNullOrEmpty(flag)) return;
+            var h = PromptDone;
+            if (h != null) h(flag);
+            else if (_save != null)
+            {
+                _save.storyFlags ??= new Dictionary<string, bool>();
+                _save.storyFlags[flag] = true;
+            }
         }
 
         /// <summary>The boss fight's marks: Kage on the left, the boss on the right, both held until the intro is over.</summary>
@@ -731,11 +758,20 @@ namespace Kage
         void UpdateTutorialHud()
         {
             var t = Tutorial;
-            if (t == null) return;
-            t.Device = _device.Poll();
-            Vector2 head = Player.Pos + Vector2.up * 2.3f;
-            bool hold = _tutorialHold || (Story != null && Story.SceneRunning);
-            Hud.SetPrompt(hold ? null : t.NowView(), hold ? null : t.DoneView(), head);
+            if (t != null)
+            {
+                t.Device = _device.Poll();
+                Vector2 head = Player.Pos + Vector2.up * 2.3f;
+                bool hold = _tutorialHold || (Story != null && Story.SceneRunning);
+                Hud.SetPrompt(hold ? null : t.NowView(), hold ? null : t.DoneView(), head);
+                return;
+            }
+            var p = Prompts;
+            if (p == null) return;
+            p.Device = _device.Poll();
+            bool hide = _tutorialHold || phase != Phase.Fight || (Story != null && Story.SceneRunning);
+            Hud.SetPlacePrompt(hide ? null : p.NowView(), p.CurrentAnchor, hide ? null : p.DoneView(), p.DoneAnchor);
+            Hud.SetWorldHint(hide ? null : p.CurrentHint());
         }
 
         // ---------------- the end ----------------
@@ -965,6 +1001,7 @@ namespace Kage
             Lines?.Dispose();
             _portraits?.Dispose();
             Tutorial?.Dispose();
+            Prompts?.Dispose();
             Stretch?.Dispose();
             Road?.Dispose();
             if (_stats != null) _stats.Dispose();

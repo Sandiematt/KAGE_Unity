@@ -128,6 +128,7 @@ namespace KageEditor
 
                 FlowPanel panel;
                 if (part[0] == "title") panel = new TitleScreen(flow, stage);
+                else if (part[0] == "controls") panel = new ControlsOverlay(flow, stage);
                 else if (part[0] == "loadout")
                 {
                     control.OpenCampaign(); control.SelectStage(part[1]);
