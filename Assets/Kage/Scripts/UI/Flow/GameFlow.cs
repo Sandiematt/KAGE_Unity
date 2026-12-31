@@ -407,6 +407,7 @@ namespace Kage
         /// <summary>Where the loading bar says the player is going.</summary>
         (string small, string large) Destination()
         {
+            if (Controller.AtMerchant) return ("Kage", Controller.Armory.CatalogueTitle);
             var stage = Controller.Screen == FlowScreen.Armory ? null : GameRules.Stage(Controller.StageId);
             return stage == null ? ("Kage", "Armory") : (GameRules.ChapterOf(stage.Id)?.Name, stage.Name);
         }
@@ -557,7 +558,7 @@ namespace Kage
             if (changing) BeginWipe(outgoing, p);
 
             Overlay(pause, scr == FlowScreen.Stage && c.Paused);
-            Overlay(confirm, c.DevOffPending);
+            Overlay(confirm, c.DevOffPending || c.LeaveMerchantPending);
             Overlay(controls, info == InfoView.Controls);
             Overlay(records, info == InfoView.Records);
             Overlay(trophies, info == InfoView.Trophies);
@@ -827,7 +828,7 @@ namespace Kage
             if (loading && !download.Visible) { lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : lastMouse; return; }
             commands.Clear();
             input.Poll(commands, InFight, Controller.Screen == FlowScreen.Stage && Controller.Paused);
-            // Act II is being unlocked on the map: any press belongs to that
+            // an act is being unlocked on the map: any press belongs to that
             if (Controller.Screen == FlowScreen.Campaign && ((CampaignScreen)panels[FlowScreen.Campaign]).Unlocking)
             {
                 if (ActTwoCeremony.AnyPress()) panels[FlowScreen.Campaign].Handle(MenuCommand.Submit);

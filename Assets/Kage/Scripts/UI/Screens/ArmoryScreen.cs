@@ -20,7 +20,7 @@ namespace Kage
         string builtSelection;
         bool enterTiles, enterDetail;
         RectTransform tileContent, cardsFront, cardsBack;
-        float tileMax;
+        float tileMax, tileWidth;
         int tileIndex;
         string pendingBurstId;
         static readonly Color Violet = Ui.Hex("#A855F7"), Blue = Ui.Hex("#38BDF8"), Lit = Ui.Hex("#EAB308");
@@ -54,6 +54,9 @@ namespace Kage
                                   (key == null || key.StartsWith("tile:"));
             return (focusTile || armorSelection) && A != null ? DefaultFocus : key;
         }
+
+        // Asking about an empty-handed departure and dismissing that question leave the rack and its focus alone.
+        protected override bool TryUpdate() => C.AtMerchant && (C.LeaveMerchantPending || flow.Confirm.Visible);
 
         // ---------------- build ----------------
 
@@ -162,6 +165,16 @@ namespace Kage
             Ui.Box(Root, 0, 0, 1600, 96, Ui.PanelA(0.92f), "HeaderBand");
             Ui.Box(Root, 0, 95, 1600, 1, Ui.A(Ui.GoldDim, 0.45f), "HeaderRule");
             UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
+            if (C.AtMerchant)
+            {
+                var portrait = Ui.Node(Root, "Merchant", 118, 0, 80, 95).gameObject.AddComponent<RawImage>();
+                portrait.texture = flow.ArmoryWorld.MerchantPortrait();
+                portrait.raycastTarget = false;
+                Ui.Label(Root, A.CatalogueTitle, UiFont.Title, 32, Ui.Bone, 220, 8, 1080, 44, TextAnchor.MiddleLeft);
+                Ui.Label(Root, A.MerchantLine, UiFont.Mincho, 21, Ui.Gold, 220, 51, 1080, 34, TextAnchor.MiddleLeft);
+                Coins(Root, C.Save.coins, 1560, 0, 96, 24, Ui.Bone);
+                return;
+            }
             UiParts.Pills(Root, C.Save, 1560f, 26f);
             if (A.CatalogueTitle != null)
             {
@@ -535,16 +548,28 @@ namespace Kage
         {
             tileIndex = 0;
             int n = v.Tiles.Length;
+            // At the stall the whole rack fits, including the three most expensive weapons.
+            tileWidth = TileW;
+            if (C.AtMerchant && n > 0)
+            {
+                tileWidth = (GridW + TileGap) / n - TileGap;
+                int best = System.Array.FindIndex(v.Tiles, t => t.TierId == JsTables.Legendary.Id);
+                if (best >= 0)
+                {
+                    float x = best * (tileWidth + TileGap);
+                    HomeKit.Section(Root, GridX + x, GridY - 30, GridW - x, "My finest");
+                }
+            }
             var viewport = Ui.Node(Root, "Tiles", GridX, GridY - 6f, GridW, GridH + 6f);
             viewport.gameObject.AddComponent<RectMask2D>();
-            float contentW = n * (TileW + TileGap) - TileGap;
+            float contentW = n * (tileWidth + TileGap) - TileGap;
             tileContent = Ui.Node(viewport, "Content", 0, 0, contentW, GridH + 6f);
             tileMax = Mathf.Max(0f, contentW - GridW);
             scroll = Mathf.Clamp(scroll, 0f, tileMax);
             for (int i = 0; i < n; i++)
-                if (v.Tiles[i].Selected) KeepVisible(i * (TileW + TileGap));
+                if (v.Tiles[i].Selected) KeepVisible(i * (tileWidth + TileGap));
             tileContent.anchoredPosition = new Vector2(-scroll, 0);
-            for (int i = 0; i < n; i++) Tile(v, v.Tiles[i], i * (TileW + TileGap));
+            for (int i = 0; i < n; i++) Tile(v, v.Tiles[i], i * (tileWidth + TileGap));
             if (tileMax > 2f)
             {
                 if (scroll > 2f) ScrollIndicator(Root, GridX - 24f, GridY + 40f, false);
@@ -563,20 +588,20 @@ namespace Kage
         void Tile(ArmoryView v, ArmoryTile t, float x)
         {
             const float Y = 6f, H = 110f;
-            var rt = Ui.Node(tileContent, "Tile_" + t.Id, x, Y, TileW, H);
+            var rt = Ui.Node(tileContent, "Tile_" + t.Id, x, Y, tileWidth, H);
             rt.gameObject.AddComponent<RectMask2D>();
             if (enterTiles) UiFx.In(rt, UiAnims.WRise(.45f, tileIndex * 0.025f));
             tileIndex++;
-            Ui.Box(rt, 0, 0, TileW, H, Ui.PanelA(0.92f));
+            Ui.Box(rt, 0, 0, tileWidth, H, Ui.PanelA(0.92f));
             if (t.Selected)
             {
-                Ui.Grad(rt, 0, 0, TileW, H, Ui.A(Ui.Acc, 0.24f), Ui.PanelA(0.94f), false);
-                Ui.Box(rt, 0, 0, TileW, 2.5f, Ui.Gold);
-                Ui.Frame(rt, 0, 0, TileW, H, 1.5f, Ui.Gold);
+                Ui.Grad(rt, 0, 0, tileWidth, H, Ui.A(Ui.Acc, 0.24f), Ui.PanelA(0.94f), false);
+                Ui.Box(rt, 0, 0, tileWidth, 2.5f, Ui.Gold);
+                Ui.Frame(rt, 0, 0, tileWidth, H, 1.5f, Ui.Gold);
             }
-            else Ui.Frame(rt, 0, 0, TileW, H, 1f, Ui.A(Ui.GoldDim, 0.8f));
+            else Ui.Frame(rt, 0, 0, tileWidth, H, 1f, Ui.A(Ui.GoldDim, 0.8f));
             // hover and focus only highlight: a faint gold wash and the lift; the selection changes when the tile is pressed
-            var wash = Ui.Box(rt, 0, 0, TileW, H, Color.clear, "Focus");
+            var wash = Ui.Box(rt, 0, 0, tileWidth, H, Color.clear, "Focus");
 
             bool drawn = t.Art.Source != ArtSource.WeaponRender;
             var tint = t.Owned ? Color.white : drawn ? new Color(0.8f, 0.8f, 0.8f, 0.7f) : new Color(0.5f, 0.5f, 0.5f, 0.45f);
@@ -584,27 +609,27 @@ namespace Kage
             if (picture != null)
             {
                 bool render = t.Art.Source == ArtSource.WeaponRender;
-                float aw = render ? 96f : 100f, ah = 58f;
-                var pic = Ui.Pic(rt, picture, (TileW - aw) / 2f, 10f, aw, ah, tint);
+                float aw = Mathf.Min(render ? 96f : 100f, tileWidth - 8f), ah = 58f;
+                var pic = Ui.Pic(rt, picture, (tileWidth - aw) / 2f, 10f, aw, ah, tint);
                 FitPic(pic, aw, ah);
             }
             else
             {
-                GearArt.Silhouette(rt, t.Id, 20.5f, t.Owned ? 14 : 6, 86, 50);
+                GearArt.Silhouette(rt, t.Id, (tileWidth - 86f) / 2f, t.Owned ? 14 : 6, 86, 50);
                 if (!t.Owned) Ui.Label(rt, t.Name.ToUpperInvariant(), UiFont.Title, 13, t.Selected ? Ui.Gold : Ui.Bone,
-                    0, 57, TileW, 20, TextAnchor.MiddleCenter, .6f);
+                    0, 57, tileWidth, 20, TextAnchor.MiddleCenter, .6f);
             }
             if (t.Equipped) Ui.Diamond(rt, 14f, 14f, 8f, Ui.Gold, Ui.Gold, 0f);
-            if (!t.Owned) PadLock(rt, TileW - 8f - 14f, 8f, Ui.Muted);
+            if (!t.Owned) PadLock(rt, tileWidth - 8f - 14f, 8f, Ui.Muted);
 
             // the name, the price or the lock label
             if (t.Owned)
             {
-                Ui.Label(rt, Ellipsis(t.Name.ToUpperInvariant(), 14, 0.84f, 120f), UiFont.Title, 14, t.Selected ? Ui.Gold : Ui.Bone, 0, H - 10f - 20f, TileW, 20f, TextAnchor.MiddleCenter, 0.84f);
+                Ui.Label(rt, Ellipsis(t.Name.ToUpperInvariant(), 14, 0.84f, tileWidth - 7f), UiFont.Title, 14, t.Selected ? Ui.Gold : Ui.Bone, 0, H - 10f - 20f, tileWidth, 20f, TextAnchor.MiddleCenter, 0.84f);
             }
             else if (t.LockLabel != null)
             {
-                var lockText = Ui.Label(rt, t.LockLabel.ToUpperInvariant(), UiFont.Title, 11, Ui.Hot, 0, H - 10f - 18f, TileW, 18f, TextAnchor.MiddleCenter, 1.6f);
+                var lockText = Ui.Label(rt, t.LockLabel.ToUpperInvariant(), UiFont.Title, 11, Ui.Hot, 0, H - 10f - 18f, tileWidth, 18f, TextAnchor.MiddleCenter, 1.6f);
                 if (t.LockLabel == JsTables.Legendary.Label) lockText.gameObject.AddComponent<Rainbow>();
             }
             else
@@ -613,7 +638,7 @@ namespace Kage
                 string num = gem ? t.Gems.ToString() : UiParts.Num(t.Coins);
                 var nl = Ui.Label(rt, num, UiFont.Title, 13, Ui.Muted, 0, H - 10f - 18f, 120f, 18f, TextAnchor.MiddleLeft);
                 float w = 14f + 6f + UiParts.Width(nl);
-                float sx = (TileW - w) / 2f;
+                float sx = (tileWidth - w) / 2f;
                 if (gem) Ui.Diamond(rt, sx + 7f, H - 10f - 9f, 9f, Ui.Ruby, Ui.Ruby, 0f);
                 else
                 {
@@ -642,7 +667,7 @@ namespace Kage
         void KeepVisible(float tileX)
         {
             if (tileContent == null) return;
-            float lo = tileX - 24f, hi = tileX + TileW + 24f;
+            float lo = tileX - 24f, hi = tileX + tileWidth + 24f;
             if (lo < scroll) scroll = Mathf.Clamp(lo, 0f, tileMax);
             else if (hi > scroll + GridW) scroll = Mathf.Clamp(hi - GridW, 0f, tileMax);
             tileContent.anchoredPosition = new Vector2(-scroll, 0);

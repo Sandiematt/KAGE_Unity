@@ -33,7 +33,7 @@ The switch above the weapon details opens **First Phase** or **Second Phase**. Q
 
 Each phase marks its own equipped weapon. From an Act III loadout the Armory opens on Second Phase. First Phase still allows purchases and upgrades there, but the player can only equip a second-phase weapon. Without one, Kage fights bare-handed. From an earlier loadout, **Use** switches to the other phase's remembered weapon. Equipping a second-phase weapon from the title, results or merchant keeps the earlier acts' phase choice ([save rules](adr/0009-save-schema-and-dev-mode.md#notes-from-the-implementation-2026-12-31-san-313-two-phases-of-weapons)).
 
-From the prelude results, `flow.OpenCatalogue(WeaponPhase.Second, title, flow.ContinueFromResults)` shows the merchant's weapons alone. Back restores the calling screen before invoking the supplied action once. Opening a catalogue uses the same unlock rules as the Armory.
+At the [stall](act3-design.md#the-prelude), `OpenCatalogue` shows Second Phase alone. Buying here or in the Armory equips the purchase in the second slot immediately. Back asks once per visit before leaving empty-handed if the player could afford a weapon. The catalogue closes to the map without a results screen.
 
 ### First Phase
 

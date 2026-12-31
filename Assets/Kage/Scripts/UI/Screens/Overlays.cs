@@ -90,29 +90,29 @@ namespace Kage
         }
     }
 
-    /// <summary>The question before dev mode is turned off (ADR-0009): it replaces the save with a fresh one.</summary>
+    /// <summary>The questions before turning off dev mode or leaving the merchant empty-handed.</summary>
     public sealed class ConfirmOverlay : FlowPanel
     {
         public ConfirmOverlay(GameFlow flow, RectTransform stage) : base(flow, stage, "Confirm") { }
 
         protected override string DefaultFocus { get { return "cancel"; } }
 
-        public override bool Handle(MenuCommand cmd)
-        {
-            if (cmd == MenuCommand.Back) { C.CancelDevOff(); return true; }
-            return base.Handle(cmd);
-        }
-
         protected override void Build()
         {
             const float w = 700, h = 336, pad = 44;
             var card = OverlayKit.Centered(Root, w, h, Fresh);
-            float y = HomeKit.Header(card, pad, 34, "Confirm", "Dev mode", "Turn dev mode off?", 36, w - pad * 2);
+            bool merchant = C.LeaveMerchantPending;
+            string yes = merchant ? "Leave" : "Yes, start fresh";
+            string cancel = merchant ? "Keep looking" : "Cancel";
+            string question = merchant ? "Leave without a weapon?" : "Turn dev mode off?";
+            string body = merchant ? "You can afford a weapon. If you leave now, you'll start Act III bare-handed."
+                : "The real economy starts from a fresh save: the dev save's progress, coins and unlocked items are lost. Your settings stay.";
+            float y = HomeKit.Header(card, pad, 34, "Confirm", merchant ? "Merchant" : "Dev mode", question, 36, w - pad * 2);
             Ui.Box(card, pad, y + 22, 3, 54, Ui.Acc);
-            Ui.Label(card, "The real economy starts from a fresh save: the dev save's progress, coins and unlocked items are lost. Your settings stay.", UiFont.Body, 17, Ui.Bone, pad + 18, y + 20, w - pad * 2 - 30, 70, TextAnchor.UpperLeft, 0, true, 1.35f);
+            Ui.Label(card, body, UiFont.Body, 17, Ui.Bone, pad + 18, y + 20, w - pad * 2 - 30, 70, TextAnchor.UpperLeft, 0, true, 1.35f);
             float by = h - 40 - 52;
-            HomeKit.Row(card, Nav, "yes", pad - 6, by, HomeKit.CompactWidth(card, "Yes, start fresh") + 40f, "設", "Yes, start fresh", () => C.ConfirmDevOff(), compact: true);
-            HomeKit.Row(card, Nav, "cancel", w / 2f + 20, by, HomeKit.CompactWidth(card, "Cancel") + 60f, "後", "Cancel", () => C.CancelDevOff(), compact: true);
+            HomeKit.Row(card, Nav, "yes", pad - 6, by, HomeKit.CompactWidth(card, yes) + 40f, merchant ? "後" : "設", yes, merchant ? C.ConfirmLeaveMerchant : C.ConfirmDevOff, compact: true);
+            HomeKit.Row(card, Nav, "cancel", w / 2f + 20, by, HomeKit.CompactWidth(card, cancel) + 60f, merchant ? "武" : "後", cancel, C.Back, compact: true);
         }
     }
 

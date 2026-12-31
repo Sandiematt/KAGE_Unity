@@ -34,6 +34,15 @@ namespace Kage
         public WeaponPhase Phase { get; private set; }
         public string CatalogueTitle { get; private set; }
 
+        bool HasMerchantWeapon => GameRules.EquippedWeapon(save, WeaponPhase.Second) != null;
+
+        public bool CanBuyFirstWeapon => !HasMerchantWeapon && GameRules.SecondPhaseWeapons.Any(
+            id => GameRules.CanBuyItem(save, GameRules.Item(GearKind.Weapons, id)));
+
+        public string MerchantLine => HasMerchantWeapon ? "How does it sit in your hand? I can temper it for you."
+            : CanBuyFirstWeapon ? "Try the weight of a few. You've enough coin for a good weapon."
+            : "A little short on coin? Take a look. I'll be here when you come back.";
+
         internal void LimitToPhase(WeaponPhase phase, string title)
         {
             Phase = phase;

@@ -334,7 +334,7 @@ namespace Kage
                     Action = ArmoryAction.Buy,
                     Coins = item.Price,
                     Gems = item.Gems,
-                    Enabled = save.coins >= item.Price && save.gems >= item.Gems,
+                    Enabled = GameRules.CanBuyItem(save, item),
                 };
             }
             if (owned >= max) return new ArmoryButton { Label = "Mastered", Enabled = false };

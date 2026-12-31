@@ -36,18 +36,23 @@ namespace Kage.Rules
             return JsRound(Math.Max(160, basis * (0.35 + 0.3 * level)) / 10) * 10;
         }
 
-        /// <summary>Buys an item at level 1. An item may cost coins, gems or both. Locked, enemy-only and owned items can't be bought.</summary>
+        /// <summary>The same offer decides the Buy button, the merchant's advice and the sale.</summary>
+        public static bool CanBuyItem(SaveData save, GearItem it)
+        {
+            if (it == null || Owns(save, it.Kind, it.Id) || it.Exclusive || it.Enemy) return false;
+            if (it.Kind == GearKind.Weapons && !IsPhaseOpen(save, PhaseOf(it.Id))) return false;
+            return save.coins >= it.Price && save.gems >= it.Gems;
+        }
+
+        /// <summary>Buys an item at level 1. The merchant's weapons go straight into the second slot.</summary>
         public static bool BuyItem(SaveData save, GearKind kind, string id)
         {
             var it = Item(kind, id);
-            if (it == null || Owns(save, kind, id) || it.Exclusive || it.Enemy) return false;
-            if (kind == GearKind.Weapons && !IsPhaseOpen(save, PhaseOf(id))) return false;
-            if (save.coins < it.Price || save.gems < it.Gems) return false;
+            if (!CanBuyItem(save, it)) return false;
             save.coins -= it.Price;
             save.gems -= it.Gems;
             OwnedOf(save, kind)[id] = 1;
-            // his first weapon from the merchant goes into empty hands at once
-            if (kind == GearKind.Weapons && PhaseOf(id) == WeaponPhase.Second && save.equipped.weapon2 == null) save.equipped.weapon2 = id;
+            if (kind == GearKind.Weapons && PhaseOf(id) == WeaponPhase.Second) EquipWeaponInPhase(save, id, null);
             return true;
         }
 

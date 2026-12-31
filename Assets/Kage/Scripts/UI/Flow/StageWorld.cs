@@ -676,6 +676,11 @@ namespace Kage
                     }
                     // a scene at the road's end (the Prologue's closing line) plays before the stage is cleared
                     if (!_paused && Story.TryStretchScene(Stretch)) SetPhase(Phase.Scene);
+                    else if (!_paused && Stretch.Cleared && StageId == GameRules.PreludeStageId)
+                    {
+                        ReachMerchant();
+                        return true;
+                    }
                     else if (!_paused && (Stretch.Cleared || Stretch.Failed)) EndRoad(Stretch.Cleared);
                     break;
                 case Phase.Scene:
@@ -730,11 +735,18 @@ namespace Kage
 
         // ---------------- the end ----------------
 
+        /// <summary>Call at the stall, then return from the road update. The flow takes over through to the map.</summary>
+        public void ReachMerchant()
+        {
+            if (StageId != GameRules.PreludeStageId || phase == Phase.Tableau || Finished == null) return;
+            Player.controlEnabled = false;
+            SetPhase(Phase.Tableau);
+            Finish(new FightResult { win = true });
+        }
+
         void Complete()
         {
-            var handler = Finished;
-            Finished = null;
-            if (handler == null) return;
+            if (Finished == null) return;
             var r = _stats.Result();
             if (Kind == StageWorldKind.Road)
             {
@@ -743,7 +755,14 @@ namespace Kage
                 r.enemyDamage = r.win ? 1.0 : Mathf.Clamp01(beaten / (float)Mathf.Max(1, Stretch.TotalWaves));
             }
             else r.enemyDamage = Mathf.Clamp01(1f - Foe.health / Mathf.Max(1f, Foe.maxHealth));
-            handler(r);
+            Finish(r);
+        }
+
+        void Finish(FightResult result)
+        {
+            var handler = Finished;
+            Finished = null;
+            handler(result);
         }
 
         /// <summary>

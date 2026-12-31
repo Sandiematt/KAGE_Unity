@@ -123,6 +123,10 @@ The merchant sells all nine, and all nine can be used in Act III (the owner, 202
 
 One short road, `interlude2.road`. A soldier of the Order stops Kage at the fortress toll and takes his weapons. He walks on with empty hands. At the end of the road the merchant opens his catalogue, and from then on the Armory shows its second phase. A line or two each on the existing dialogue box is enough: no new scene work. It pays no reward, and clearing it opens Act III.
 
+**The stall (SAN-335).** Call `StageWorld.ReachMerchant()` when Kage reaches the merchant, then return from the road update. Until the scene is staged, the end of the walk makes this call. Meeting him clears the road. The flow saves that ordinary, reward-free clear before opening the Armory on Second Phase alone. This one clear unlocks both Act III and the weapons, so quitting before the stall leaves the road to walk again and quitting in the catalogue leaves both open. Each purchase saves the payment, ownership and second weapon slot together. The earlier acts keep their phase choice.
+
+Leaving goes straight to the Act III map, even on a replay. The first close records `storyFlags["merchant.catalogue"]` for the Armory reminder alone. Quitting before closing still lets the player see it on a replay. Replaying opens the same shop and grants nothing.
+
 ## The look
 
 Light yellow where Act II is pink: the map's sky, moon, ground and drifting petals, the chapter's accents, the fallback background. Same layout language, same triangles and diamonds, same change between acts, opening from the middle. No tree and no detailed village: both were tried in earlier acts and taken out.

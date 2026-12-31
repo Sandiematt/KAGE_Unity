@@ -101,7 +101,7 @@ namespace Kage
             Raise();
         }
 
-        /// <summary>The title's Continue: straight to the loadout of the next stage, or into the brothers' spar when that is next. When Act II is next and
+        /// <summary>The title's Continue: straight to the loadout of the next stage, or into the brothers' spar when that is next. When an act is next and
         /// was never shown opening it leads to the map, where it opens.</summary>
         public bool Continue()
         {
@@ -212,6 +212,12 @@ namespace Kage
             Paused = false;
             Persist();
             Screen = FlowScreen.Results;
+            // Save the road clear before a sale is possible. Use Results as the return point without displaying a victory screen.
+            if (StageId == GameRules.PreludeStageId && LastOutcome.Win && !LastOutcome.Rejected)
+            {
+                OpenCatalogue(WeaponPhase.Second, "The Merchant's Catalogue", LeaveMerchant);
+                return;
+            }
             Raise();
         }
 
@@ -232,7 +238,12 @@ namespace Kage
         {
             if (Screen != FlowScreen.Results) return;
             bool opened = LastOutcome != null && LastOutcome.Win && LastOutcome.FirstClear && LastOutcome.Next != null;
-            SelectedStage = opened ? LastOutcome.Next : StageId;
+            ReturnToMap(opened ? LastOutcome.Next : StageId);
+        }
+
+        void ReturnToMap(string id)
+        {
+            SelectedStage = id;
             StageId = null;
             Screen = FlowScreen.Campaign;
             Raise();
@@ -291,6 +302,33 @@ namespace Kage
         public bool OpenCatalogue(WeaponPhase phase, string title, Action onClose) => OpenArmory(phase, title, onClose);
 
         Action armoryClosed;
+        bool askedToLeave;
+        public bool AtMerchant => StageId == GameRules.PreludeStageId && ArmoryFrom == FlowScreen.Results
+            && Armory?.CatalogueTitle != null && Armory.Phase == WeaponPhase.Second;
+        public bool LeaveMerchantPending { get; private set; }
+
+        public void ConfirmLeaveMerchant()
+        {
+            if (!LeaveMerchantPending) return;
+            LeaveMerchantPending = false;
+            CloseArmory();
+        }
+
+        void LeaveMerchant()
+        {
+            // A player can quit at the stall and close it for the first time on a replay.
+            const string flag = "merchant.catalogue";
+            bool first = !Save.storyFlags.TryGetValue(flag, out bool shown) || !shown;
+            if (first)
+            {
+                Save.storyFlags[flag] = true;
+                Persist();
+            }
+            // On a replay, follow progress through Act III. In dev mode the frontier can still be in the Prologue.
+            string next = LastOutcome.Next;
+            ReturnToMap(GameRules.ChapterOf(next)?.Id == "act3" ? next : GameRules.Chapter("act3").Stages[0].Id);
+            if (first) Toast("Merchant", "The catalogue stays open in the Armory.");
+        }
 
         bool OpenArmory(WeaponPhase? phase, string title, Action onClose)
         {
@@ -300,6 +338,7 @@ namespace Kage
             Armory = new ArmoryController(Save, s => persist(s), Raise, (e, t) => Toast(e, t), Screen == FlowScreen.Loadout ? StageId : null);
             if (phase.HasValue) Armory.LimitToPhase(phase.Value, title);
             armoryClosed = onClose;
+            askedToLeave = false;
             Screen = FlowScreen.Armory;
             Raise();
             return true;
@@ -322,6 +361,7 @@ namespace Kage
         public void Back()
         {
             if (DevOffPending) { CancelDevOff(); return; }
+            if (LeaveMerchantPending) { LeaveMerchantPending = false; Raise(); return; }
             switch (Screen)
             {
                 case FlowScreen.Campaign:
@@ -342,6 +382,12 @@ namespace Kage
                     ContinueFromResults();
                     break;
                 case FlowScreen.Armory:
+                    if (AtMerchant && !askedToLeave && Armory.CanBuyFirstWeapon)
+                    {
+                        askedToLeave = LeaveMerchantPending = true;
+                        Raise();
+                        break;
+                    }
                     CloseArmory();
                     break;
             }
