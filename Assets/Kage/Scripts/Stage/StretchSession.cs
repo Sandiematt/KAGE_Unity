@@ -76,6 +76,7 @@ namespace Kage
             _foeInput = foeInput ?? (_ => new AIInputSource { level = foeLevel, chapter = data.Chapter });
             kage.turnToWalk = true;
             ctx.Floors = ArenaFloors.Build(kage.transform.parent, data);        // null for a road without ledges
+            ctx.Things = ArenaThings.Build(ctx, kage.transform.parent, data);   // null for a road without things to throw
             ctx.LateTicks.Add(this);
             ApplyBounds();
         }
@@ -93,6 +94,8 @@ namespace Kage
         public void Dispose()
         {
             _ctx.LateTicks.Remove(this);
+            _ctx.Things?.Dispose();
+            _ctx.Things = null;
             _ctx.Floors?.Dispose();
             _ctx.Floors = null;
             if (_kage != null) _kage.turnToWalk = false;
@@ -102,6 +105,8 @@ namespace Kage
         // ---------------- what the HUD and the camera read ----------------
 
         public Fighter Kage => _kage;
+        /// <summary>The road's ledges, or null on a flat road.</summary>
+        public ArenaFloors Floors => _ctx.Floors;
         public bool Cleared => State == StretchState.Cleared;
         public bool Failed => State == StretchState.Failed;
         public bool GateClosed => State == StretchState.Encounter;
@@ -167,6 +172,12 @@ namespace Kage
 
         public void LateTick()
         {
+            _ctx.Floors?.Tick(_ctx);
+            if (_ctx.Things is { } things)
+            {
+                if (State is StretchState.Cleared or StretchState.Failed) things.EmptyHands();
+                things.Tick(_enc);
+            }
             if (!_begun || State is StretchState.Cleared or StretchState.Failed) return;
             if (_kage.state == FState.KO)
             {
@@ -212,6 +223,7 @@ namespace Kage
             _next = FirstWaveDelay;
             State = StretchState.Encounter;
             ApplyBounds();
+            _ctx.Things?.EmptyHands();
             GateChanged?.Invoke(i, true);
         }
 
@@ -223,6 +235,7 @@ namespace Kage
             _wave = -1;
             State = StretchState.Walking;
             ApplyBounds();
+            _ctx.Things?.EmptyHands();
             GateChanged?.Invoke(i, false);
         }
 

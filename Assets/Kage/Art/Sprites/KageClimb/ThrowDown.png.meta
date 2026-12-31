@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: a30740ee704af734aac8cfa8b398a9a9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThrowDown_00
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1180
+        width: 416
+        height: 408
+      alignment: 9
+      pivot: {x: 0.66947114, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a17b94ffde8af5947a38ef3006979865
+      internalID: -1936023324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_01
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 1180
+        width: 420
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6702381, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 742ddfbad98661e45b72ac524879539a
+      internalID: -823418565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_02
+      rect:
+        serializedVersion: 2
+        x: 2644
+        y: 1184
+        width: 424
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6757075, y: 0.008539604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 600d247456855d94da8eed81c7256bbd
+      internalID: -135009178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_03
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1184
+        width: 432
+        height: 404
+      alignment: 9
+      pivot: {x: 0.681713, y: 0.015965346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1d3baca95d616346bc03d1792e6d869
+      internalID: -1274451273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_04
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 772
+        width: 440
+        height: 400
+      alignment: 9
+      pivot: {x: 0.6943182, y: 0.013625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea812c017371ff4885205fc74b3419f
+      internalID: -1093010864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_05
+      rect:
+        serializedVersion: 2
+        x: 2716
+        y: 776
+        width: 452
+        height: 396
+      alignment: 9
+      pivot: {x: 0.70022124, y: 0.011237374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ed62d9d7beca24a8823dcd5df58d90
+      internalID: 265998460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_06
+      rect:
+        serializedVersion: 2
+        x: 3172
+        y: 776
+        width: 460
+        height: 396
+      alignment: 9
+      pivot: {x: 0.7097826, y: 0.016287878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a71f9a73d494b314d916579f1f5f61e0
+      internalID: -1091180185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_07
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 368
+        width: 464
+        height: 396
+      alignment: 9
+      pivot: {x: 0.7209052, y: 0.016287878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b81ef57ee40b7ef4e8ae2738091f48c5
+      internalID: -1484079369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_08
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 368
+        width: 468
+        height: 396
+      alignment: 9
+      pivot: {x: 0.7275641, y: 0.016287878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c42ff762d5e6ff7439af147f4dbdabca
+      internalID: 1804587986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_09
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 368
+        width: 468
+        height: 396
+      alignment: 9
+      pivot: {x: 0.73183763, y: 0.011237374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16523fac02732294387e1447cd026672
+      internalID: 1582488126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_10
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 772
+        width: 468
+        height: 400
+      alignment: 9
+      pivot: {x: 0.7382479, y: 0.013625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8a6c879598c3194c8ba7737ecb4426f
+      internalID: 511206222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_11
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 768
+        width: 464
+        height: 404
+      alignment: 9
+      pivot: {x: 0.7424569, y: 0.013490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee331fb861c7df4991d0f9a88a50fc5
+      internalID: 731850865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_12
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 768
+        width: 464
+        height: 404
+      alignment: 9
+      pivot: {x: 0.7403017, y: 0.008539604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cec62e13cea41ce42bf5d8a8514aea88
+      internalID: -1588349969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_13
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 1180
+        width: 456
+        height: 408
+      alignment: 9
+      pivot: {x: 0.7379386, y: 0.015808824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 950f73c4d8e44d74481842fa299d3e5b
+      internalID: -252597266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_14
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 772
+        width: 444
+        height: 400
+      alignment: 9
+      pivot: {x: 0.7240991, y: 0.011125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfacc29c6ca1ac04193e8ce901ecad60
+      internalID: -1987419801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_15
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 376
+        width: 428
+        height: 388
+      alignment: 9
+      pivot: {x: 0.7021028, y: 0.011469072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3525ee21c932044458742a3767fdbd13
+      internalID: -1441485228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_16
+      rect:
+        serializedVersion: 2
+        x: 2236
+        y: 388
+        width: 400
+        height: 376
+      alignment: 9
+      pivot: {x: 0.67625, y: 0.017154256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b24c0a44a6f310c4c858a8f3010f397f
+      internalID: -1149686983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_17
+      rect:
+        serializedVersion: 2
+        x: 3004
+        y: 404
+        width: 376
+        height: 360
+      alignment: 9
+      pivot: {x: 0.64228725, y: 0.017916666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed1664d555675cd4cbc126a9ebbcd606
+      internalID: -1579349647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_18
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 20
+        width: 352
+        height: 344
+      alignment: 9
+      pivot: {x: 0.609375, y: 0.012936046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50bf95724748ec64a819b970585c6a53
+      internalID: -1775425542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_19
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 28
+        width: 332
+        height: 336
+      alignment: 9
+      pivot: {x: 0.58885545, y: 0.022172619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29dd8b741f996b6488384f7382f180af
+      internalID: 1332141379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_20
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 36
+        width: 320
+        height: 328
+      alignment: 9
+      pivot: {x: 0.5734375, y: 0.022713415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ad912bc2dd5b5e47a61b09ebb0bfff3
+      internalID: -1592223212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_21
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 40
+        width: 312
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5657051, y: 0.022993827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fba0c28ce3e520741b28bc9e754a0966
+      internalID: -2062337553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_22
+      rect:
+        serializedVersion: 2
+        x: 2696
+        y: 44
+        width: 312
+        height: 320
+      alignment: 9
+      pivot: {x: 0.57211536, y: 0.01390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3323d1e5c55062c419b6686c845084e7
+      internalID: 664478222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_23
+      rect:
+        serializedVersion: 2
+        x: 3012
+        y: 44
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5859375, y: 0.01390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2fa02edb4d3d24f80773995d13e9ce
+      internalID: -1231420851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_24
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 40
+        width: 328
+        height: 324
+      alignment: 9
+      pivot: {x: 0.6082317, y: 0.013734568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4d14dde84342de44b7fbd5376d06bf8
+      internalID: -552740284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_25
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 32
+        width: 332
+        height: 332
+      alignment: 9
+      pivot: {x: 0.625, y: 0.013403614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feb6789d78c31ee41b7f709fd8353c0f
+      internalID: -52255700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_26
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 20
+        width: 340
+        height: 344
+      alignment: 9
+      pivot: {x: 0.6220588, y: 0.012936046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aa645d95a2216346bf9bee3636a1f02
+      internalID: -1734571130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_27
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 344
+        height: 360
+      alignment: 9
+      pivot: {x: 0.62354654, y: 0.020694444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01840717d35cc0440a191fd1757318a4
+      internalID: 1672993730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_28
+      rect:
+        serializedVersion: 2
+        x: 2640
+        y: 392
+        width: 360
+        height: 372
+      alignment: 9
+      pivot: {x: 0.6180556, y: 0.01733871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57bedb7ba4b865345b7c7620ea9a468f
+      internalID: -63932436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_29
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 376
+        width: 384
+        height: 388
+      alignment: 9
+      pivot: {x: 0.60807294, y: 0.019201031}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eca6641b5d507c4b8cc20f979e42e76
+      internalID: 609729144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_30
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 772
+        width: 408
+        height: 400
+      alignment: 9
+      pivot: {x: 0.5992647, y: 0.016125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d56adeef5c1fc7e4da801f629d2d6be9
+      internalID: 156250548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_31
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 1180
+        width: 432
+        height: 408
+      alignment: 9
+      pivot: {x: 0.5960648, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98643c36270708d41aa23949dacfabb9
+      internalID: -401604705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_32
+      rect:
+        serializedVersion: 2
+        x: 2196
+        y: 1180
+        width: 444
+        height: 408
+      alignment: 9
+      pivot: {x: 0.606982, y: 0.008455883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 727bef35ff35ea24b84162f38cc73b91
+      internalID: -747050629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowDown_33
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1176
+        width: 448
+        height: 412
+      alignment: 9
+      pivot: {x: 0.61495537, y: 0.01565534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e7dfa3c83b67734b90e7c0e14fe8467
+      internalID: 880088141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 96294591cd265e241b0df5ec9574ca87
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ThrowDown_00: -1936023324
+      ThrowDown_01: -823418565
+      ThrowDown_02: -135009178
+      ThrowDown_03: -1274451273
+      ThrowDown_04: -1093010864
+      ThrowDown_05: 265998460
+      ThrowDown_06: -1091180185
+      ThrowDown_07: -1484079369
+      ThrowDown_08: 1804587986
+      ThrowDown_09: 1582488126
+      ThrowDown_10: 511206222
+      ThrowDown_11: 731850865
+      ThrowDown_12: -1588349969
+      ThrowDown_13: -252597266
+      ThrowDown_14: -1987419801
+      ThrowDown_15: -1441485228
+      ThrowDown_16: -1149686983
+      ThrowDown_17: -1579349647
+      ThrowDown_18: -1775425542
+      ThrowDown_19: 1332141379
+      ThrowDown_20: -1592223212
+      ThrowDown_21: -2062337553
+      ThrowDown_22: 664478222
+      ThrowDown_23: -1231420851
+      ThrowDown_24: -552740284
+      ThrowDown_25: -52255700
+      ThrowDown_26: -1734571130
+      ThrowDown_27: 1672993730
+      ThrowDown_28: -63932436
+      ThrowDown_29: 609729144
+      ThrowDown_30: 156250548
+      ThrowDown_31: -401604705
+      ThrowDown_32: -747050629
+      ThrowDown_33: 880088141
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

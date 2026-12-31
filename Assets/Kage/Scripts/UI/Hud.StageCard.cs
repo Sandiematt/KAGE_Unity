@@ -103,15 +103,17 @@ namespace Kage
         }
 
         // ---------------- tutorial prompt slip ----------------
+        const int MaxSlipCaps = 3;
+
         sealed class Slip
         {
             public RectTransform root;
             public CanvasGroup group;
             public Image paper, strike;
             public Text verb, hint;
-            public readonly Image[] capBg = new Image[2];
-            public readonly Text[] capText = new Text[2];
-            public Text slash;
+            public readonly Image[] capBg = new Image[MaxSlipCaps];
+            public readonly Text[] capText = new Text[MaxSlipCaps];
+            public readonly Text[] slash = new Text[MaxSlipCaps - 1];
         }
 
         Slip _slipNow, _slipDone;
@@ -147,7 +149,7 @@ namespace Kage
             get
             {
                 if (!_hasNow || _slipNow == null) return new string[0];
-                int n = _viewNow.keys != null ? Mathf.Min(2, _viewNow.keys.Length) : 0;
+                int n = _viewNow.keys != null ? Mathf.Min(MaxSlipCaps, _viewNow.keys.Length) : 0;
                 var k = new string[n];
                 for (int i = 0; i < n; i++) k[i] = _slipNow.capText[i].text;
                 return k;
@@ -174,7 +176,7 @@ namespace Kage
             var vo = s.verb.GetComponent<Outline>();
             if (vo != null) Destroy(vo);
             s.verb.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < MaxSlipCaps; i++)
             {
                 s.capBg[i] = MakeImage("Cap" + i, s.root, KMath.Hex("#1A1512"));
                 s.capText[i] = MakeText("CapText" + i, s.capBg[i].transform, 32, TextAnchor.MiddleCenter, KMath.Hex("#ECE5D3"), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(300f, 56f), false);
@@ -183,10 +185,13 @@ namespace Kage
                 if (o != null) Destroy(o);
                 s.capText[i].horizontalOverflow = HorizontalWrapMode.Overflow;
             }
-            s.slash = MakeText("Slash", s.root, 32, TextAnchor.MiddleCenter, KMath.Hex("#1A1512"), new Vector2(0f, 1f), Vector2.zero, new Vector2(30f, 50f), false);
-            s.slash.font = Ui.FontOf(UiFont.Cond);
-            var so = s.slash.GetComponent<Outline>();
-            if (so != null) Destroy(so);
+            for (int i = 0; i < MaxSlipCaps - 1; i++)
+            {
+                s.slash[i] = MakeText("Slash" + i, s.root, 32, TextAnchor.MiddleCenter, KMath.Hex("#1A1512"), new Vector2(0f, 1f), Vector2.zero, new Vector2(30f, 50f), false);
+                s.slash[i].font = Ui.FontOf(UiFont.Cond);
+                var so = s.slash[i].GetComponent<Outline>();
+                if (so != null) Destroy(so);
+            }
             s.hint = MakeText("Hint", s.root, 24, TextAnchor.MiddleLeft, new Color(0.08f, 0.06f, 0.05f, 0.78f), new Vector2(0f, 0f), new Vector2(40f + 270f, 30f), new Vector2(540f, 36f), false);
             s.hint.font = Ui.FontOf(UiFont.Body);
             var ho = s.hint.GetComponent<Outline>();
@@ -205,8 +210,9 @@ namespace Kage
             s.verb.rectTransform.sizeDelta = new Vector2(verbW, 70f);
             s.verb.rectTransform.anchoredPosition = new Vector2(x + verbW / 2f, -48f);
             x += verbW + 28f;
-            int n = v.keys != null ? Mathf.Min(2, v.keys.Length) : 0;
-            for (int i = 0; i < 2; i++)
+            int n = v.keys != null ? Mathf.Min(MaxSlipCaps, v.keys.Length) : 0;
+            string sep = string.IsNullOrEmpty(v.keySep) ? "/" : v.keySep;
+            for (int i = 0; i < MaxSlipCaps; i++)
             {
                 bool on = i < n;
                 s.capBg[i].gameObject.SetActive(on);
@@ -221,13 +227,14 @@ namespace Kage
                 x += w;
                 if (i < n - 1)
                 {
-                    s.slash.gameObject.SetActive(true);
-                    s.slash.text = string.IsNullOrEmpty(v.keySep) ? "/" : v.keySep;
-                    s.slash.rectTransform.anchoredPosition = new Vector2(x + 17f, -48f);
+                    var sl = s.slash[i];
+                    sl.gameObject.SetActive(true);
+                    sl.text = sep;
+                    sl.rectTransform.anchoredPosition = new Vector2(x + 17f, -48f);
                     x += 34f;
                 }
             }
-            if (n < 2) s.slash.gameObject.SetActive(false);
+            for (int i = Mathf.Max(0, n - 1); i < MaxSlipCaps - 1; i++) s.slash[i].gameObject.SetActive(false);
             float hw = Mathf.Max(s.hint.preferredWidth, 200f);
             s.hint.rectTransform.sizeDelta = new Vector2(hw, 36f);
             s.hint.rectTransform.anchoredPosition = new Vector2(40f + hw / 2f, 30f);

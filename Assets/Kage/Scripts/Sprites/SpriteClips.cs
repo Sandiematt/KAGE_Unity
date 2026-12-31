@@ -28,7 +28,8 @@ namespace Kage.CombatLab
         /// <summary>Akari turns her back on a downed Kage, walks away on her heels and opens her fan.</summary>
         public const string Intro = "Intro";
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", WalkBack, Intro, "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled, DropWeapon };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", WalkBack, Intro, "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled, DropWeapon,
+            "Climb", "ClimbTop", "DropThrough", "PickUp", "CarryIdle", "CarryWalk", "CarryJump", "ThrowObject", "ThrowUp", "ThrowDown" };
         /// <summary>
         /// Kage's knockout finishers (<see cref="Kage.Finishers"/>): attacks, so no set needs them. Mini-bosses get the first three, sub-bosses the
         /// others, by the weapon in his hand: the blade cut with a katana, and the punches with empty hands or where his set has no drawing.
@@ -96,12 +97,13 @@ namespace Kage.CombatLab
         /// What breaks the contract, so the set can't be shown: missing clips the game always needs, attacks with no strike, a
         /// move shown by two clips. <see cref="Missing"/> has the clips a set may still lack.
         /// </summary>
-        public static List<string> Problems(SpriteManifest library)
+        /// <param name="whole">False for the clips that lie beside a fighter's own set (<see cref="SpriteRoster.KageClimb"/>), which need none of the basic ones.</param>
+        public static List<string> Problems(SpriteManifest library, bool whole = true)
         {
             var found = new List<string>();
             var ids = new Dictionary<string, SpriteClip>();
             foreach (var clip in library.clips) ids[clip.id] = clip;
-            foreach (string id in Required) if (!ids.ContainsKey(id)) found.Add(id + " is missing");
+            if (whole) foreach (string id in Required) if (!ids.ContainsKey(id)) found.Add(id + " is missing");
             foreach (var c in library.clips)
             {
                 string plain = Base(c.id);
@@ -142,6 +144,12 @@ namespace Kage.CombatLab
         /// (<see cref="SpriteBridge.HeadPiece"/>). Kage's alone.
         /// </summary>
         public float[] headAnchor;
+
+        /// <summary>
+        /// Two points on the base of the thing he carries, as far to either side of its middle: the back one, nearer him, then the one ahead, each as x, y and 1 when
+        /// hidden. Only in the clips where he carries one, and only while it is in his hands. Read them with <see cref="SpriteBridge.Carried"/>.
+        /// </summary>
+        public float[] load;
 
         /// <summary>A place on the drawing in cell coordinates, and whether his body hides it. False when the manifest has no such point.</summary>
         public bool Point(SpritePoint point, out Vector2 at, out bool hidden)

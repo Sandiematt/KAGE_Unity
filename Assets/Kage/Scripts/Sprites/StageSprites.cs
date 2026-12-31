@@ -193,6 +193,7 @@ namespace Kage
             string weapon = save == null ? null : GameRules.HeldWeapon(save, stageId);
             if ((weapon == null ? KageCharacter.Id : SpriteRoster.KageSet(weapon)) is string his) ids.Add(his);
             if (AnyHands || stageId == GameRules.PreludeStageId || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon)) ids.Add(SpriteRoster.KageBare);
+            if (HasLedges(stageId) && SpriteRoster.Built(SpriteRoster.KageClimb)) ids.Add(SpriteRoster.KageClimb);
             if (StretchData.Dev(stageId) is { } dev)
             {
                 foreach (var encounter in dev.Encounters)
@@ -218,6 +219,11 @@ namespace Kage
                 if (SpriteRoster.SetId(foe) is string id && seen.Add(id)) list.Add(id);
             return list;
         }
+
+        static readonly Dictionary<string, bool> Ledges = new();        // a road is built anew each time it is asked for, and the loading bar asks every frame
+
+        /// <summary>He climbs, carries and throws on this road.</summary>
+        public static bool HasLedges(string stageId) => Ledges.TryGetValue(stageId, out bool has) ? has : Ledges[stageId] = StretchData.FromId(stageId)?.HasLedges == true;
 
         /// <summary>His finisher on a sub-boss leaves the weapon in it (<see cref="Finishers.LeavesWeapon"/>): he stands there without it afterwards.</summary>
         static bool CanLeaveWeapon(string stageId, string weapon)

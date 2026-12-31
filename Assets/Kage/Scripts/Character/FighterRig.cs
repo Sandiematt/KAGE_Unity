@@ -1068,7 +1068,7 @@ namespace Kage
             }
             r.SetPropertyBlock(block);
             // The ghost may still show this sheet after the fighter is gone.
-            if (view != null) StageSprites.KeepWhileDrawn(r, view.set.Whole);
+            if (view != null) StageSprites.KeepWhileDrawn(r, view.Drawn.Whole);
             var t = _picture.transform;
             r.transform.SetPositionAndRotation(t.position, t.rotation);
             r.transform.localScale = t.lossyScale;

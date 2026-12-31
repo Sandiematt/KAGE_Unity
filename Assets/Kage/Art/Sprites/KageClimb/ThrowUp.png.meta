@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: f3aa4a6178f3d0947ad4b23602f505f7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThrowUp_00
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 780
+        width: 416
+        height: 408
+      alignment: 9
+      pivot: {x: 0.66947114, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89a73bef1a29ebe4ea15e0f5ae296f33
+      internalID: 1551986437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_01
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 368
+        width: 416
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6670673, y: 0.008539604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf9e003767775045a112f5036edf6bf
+      internalID: 852223226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_02
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 376
+        width: 416
+        height: 396
+      alignment: 9
+      pivot: {x: 0.66225964, y: 0.011237374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b0d8c33a729ae04582938b875d4a7c3
+      internalID: 1894012875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_03
+      rect:
+        serializedVersion: 2
+        x: 2152
+        y: 388
+        width: 416
+        height: 384
+      alignment: 9
+      pivot: {x: 0.6574519, y: 0.014192709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b7ed7b8cec14d54bbfcd97d8101346a
+      internalID: 302835074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_04
+      rect:
+        serializedVersion: 2
+        x: 2992
+        y: 404
+        width: 412
+        height: 368
+      alignment: 9
+      pivot: {x: 0.6541262, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09bfef854ee526d4586cfb0e6f850766
+      internalID: -1699574181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 408
+        height: 356
+      alignment: 9
+      pivot: {x: 0.65318626, y: 0.018117977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3ebcce649b4ee947a8fe2ddb5d95b11
+      internalID: 1871171602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_06
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 20
+        width: 404
+        height: 340
+      alignment: 9
+      pivot: {x: 0.6522277, y: 0.010147058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 332f0fe832309e143abf64307ee849d4
+      internalID: 998441276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_07
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 28
+        width: 400
+        height: 332
+      alignment: 9
+      pivot: {x: 0.65625, y: 0.016415663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e788cb91b9f2aeb4398a6e228da199fb
+      internalID: -1800231014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_08
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 32
+        width: 400
+        height: 328
+      alignment: 9
+      pivot: {x: 0.65125, y: 0.019664634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3cfc0fcb1d4234ab91ecb6ee1a03e9
+      internalID: -201175443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_09
+      rect:
+        serializedVersion: 2
+        x: 2036
+        y: 36
+        width: 396
+        height: 324
+      alignment: 9
+      pivot: {x: 0.655303, y: 0.019907407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d859b4212dad99c45b0c7965344f2182
+      internalID: -813417791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_10
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 40
+        width: 396
+        height: 320
+      alignment: 9
+      pivot: {x: 0.655303, y: 0.01390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0205e5c7b95ac52408b751e57f8f8c29
+      internalID: -335939708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_11
+      rect:
+        serializedVersion: 2
+        x: 2836
+        y: 40
+        width: 400
+        height: 320
+      alignment: 9
+      pivot: {x: 0.65125, y: 0.01390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd6e9ea7e49c60849a75d02034821769
+      internalID: -633174407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_12
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 40
+        width: 400
+        height: 320
+      alignment: 9
+      pivot: {x: 0.65375, y: 0.01078125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cecd04b0ba7a2214eae61ea5d8394803
+      internalID: -330639732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_13
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 24
+        width: 400
+        height: 336
+      alignment: 9
+      pivot: {x: 0.65875, y: 0.016220238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ba822d336e47c4bb68ddd495e9fd29
+      internalID: -897451562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_14
+      rect:
+        serializedVersion: 2
+        x: 3408
+        y: 412
+        width: 408
+        height: 360
+      alignment: 9
+      pivot: {x: 0.66789216, y: 0.017916666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d6a5dadbec251b4abc87dabdd7b8f16
+      internalID: 2133368116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_15
+      rect:
+        serializedVersion: 2
+        x: 2572
+        y: 388
+        width: 416
+        height: 384
+      alignment: 9
+      pivot: {x: 0.6766827, y: 0.019401042}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44d47c01a9d10f640b83eab2fc7c5734
+      internalID: 1712659105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_16
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 368
+        width: 428
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6880841, y: 0.020915842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48c43eac3c360c444a70ca650e23e652
+      internalID: 1043397123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_17
+      rect:
+        serializedVersion: 2
+        x: 3128
+        y: 1224
+        width: 432
+        height: 420
+      alignment: 9
+      pivot: {x: 0.7002315, y: 0.0225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8816c252ab7155c498adf94d697832f7
+      internalID: -559173039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_18
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 1212
+        width: 440
+        height: 432
+      alignment: 9
+      pivot: {x: 0.7125, y: 0.01724537}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1773470aa615ee343ab13c550ceb6e12
+      internalID: 2034236264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_19
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 1204
+        width: 444
+        height: 440
+      alignment: 9
+      pivot: {x: 0.7150901, y: 0.021477273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7924887604f7b5c4b92672a0d6b16c6e
+      internalID: -1555146103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_20
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 1196
+        width: 444
+        height: 448
+      alignment: 9
+      pivot: {x: 0.7218468, y: 0.014397321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19d5e90d77698a84eac39226aa58e728
+      internalID: 833295670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_21
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1192
+        width: 444
+        height: 452
+      alignment: 9
+      pivot: {x: 0.7218468, y: 0.016482301}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64a91d5914f5bea469815919545f4d0e
+      internalID: -1226649516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_22
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 444
+        height: 448
+      alignment: 9
+      pivot: {x: 0.7128378, y: 0.014397321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 978a7f57d61a1af488f1155adec73916
+      internalID: 640296909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_23
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 1204
+        width: 440
+        height: 440
+      alignment: 9
+      pivot: {x: 0.7125, y: 0.016931819}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a94d2b45d2aceb4293b10351f9d71cf
+      internalID: -291779230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_24
+      rect:
+        serializedVersion: 2
+        x: 2684
+        y: 1216
+        width: 440
+        height: 428
+      alignment: 9
+      pivot: {x: 0.7147727, y: 0.015070094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a67e472dc9f918a4a9ba567bee5d6521
+      internalID: 1453354914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_25
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 776
+        width: 448
+        height: 412
+      alignment: 9
+      pivot: {x: 0.7109375, y: 0.008373787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f1e83c2e0f8c0749a0fe63fceb13ec6
+      internalID: -1371337730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_26
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 780
+        width: 448
+        height: 408
+      alignment: 9
+      pivot: {x: 0.70870537, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20d3209b413fd4c47b3b4127f36fc0a3
+      internalID: -964663630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_27
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 780
+        width: 444
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6948198, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 222455acf3de7044c97c4e276e2183c7
+      internalID: -524168609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_28
+      rect:
+        serializedVersion: 2
+        x: 2680
+        y: 780
+        width: 432
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6747685, y: 0.015808824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6e922aeaf7d2094c91c15077b9021da
+      internalID: -83386510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_29
+      rect:
+        serializedVersion: 2
+        x: 3116
+        y: 780
+        width: 416
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6670673, y: 0.015808824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 065e93837e4c68b43988fcc06c2995cd
+      internalID: 2096816238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_30
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 364
+        width: 428
+        height: 408
+      alignment: 9
+      pivot: {x: 0.63434577, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 133a10691d9275940bfff5e2ca1cf815
+      internalID: 1596138672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_31
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 364
+        width: 440
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6193182, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c3ce6a83f6d2ec47a4d15044723d6a8
+      internalID: 1543408343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_32
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 776
+        width: 448
+        height: 412
+      alignment: 9
+      pivot: {x: 0.61272323, y: 0.01565534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be631f7e4a453f5448b989bc778012b3
+      internalID: -86901960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThrowUp_33
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 776
+        width: 448
+        height: 412
+      alignment: 9
+      pivot: {x: 0.6104911, y: 0.01565534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f7969ba2dbbd9546b24dd70318a6187
+      internalID: -1117526789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d4422693485ccbd4ca2456c7703e1278
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ThrowUp_00: 1551986437
+      ThrowUp_01: 852223226
+      ThrowUp_02: 1894012875
+      ThrowUp_03: 302835074
+      ThrowUp_04: -1699574181
+      ThrowUp_05: 1871171602
+      ThrowUp_06: 998441276
+      ThrowUp_07: -1800231014
+      ThrowUp_08: -201175443
+      ThrowUp_09: -813417791
+      ThrowUp_10: -335939708
+      ThrowUp_11: -633174407
+      ThrowUp_12: -330639732
+      ThrowUp_13: -897451562
+      ThrowUp_14: 2133368116
+      ThrowUp_15: 1712659105
+      ThrowUp_16: 1043397123
+      ThrowUp_17: -559173039
+      ThrowUp_18: 2034236264
+      ThrowUp_19: -1555146103
+      ThrowUp_20: 833295670
+      ThrowUp_21: -1226649516
+      ThrowUp_22: 640296909
+      ThrowUp_23: -291779230
+      ThrowUp_24: 1453354914
+      ThrowUp_25: -1371337730
+      ThrowUp_26: -964663630
+      ThrowUp_27: -524168609
+      ThrowUp_28: -83386510
+      ThrowUp_29: 2096816238
+      ThrowUp_30: 1596138672
+      ThrowUp_31: 1543408343
+      ThrowUp_32: -86901960
+      ThrowUp_33: -1117526789
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

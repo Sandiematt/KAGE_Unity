@@ -135,7 +135,7 @@ namespace Kage
         }
 
         // a home panel 1360 wide: three columns (keyboard and gamepad in a fight; the menus and story scenes), the way out along the foot.
-        // Sized with headroom for two more arena rows (SAN-339: pick up and throw) inside OverlayKit.Centered's 760 px height limit.
+        // Sized to fit all 15 fight rows (including climb, drop through, pick up and throw) inside OverlayKit.Centered's 760 px height limit.
         const float W = 1360f, Pad = 48f, ColGap = 40f, LabelW = 116f, Pitch = 24f, HeadH = 28f, SectionGap = 14f;
         const float TopY = 120f;
 
@@ -198,7 +198,8 @@ namespace Kage
                 new[] { "Rage art", Keys(GameAction.RageArt) + "     at a full Rage bar" },
                 new[] { "Guard", Keys(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Keys(GameAction.Dash) },
-                // SAN-339 adds Pick up and Throw rows here (vertical layout already leaves room for both).
+                new[] { ArenaControls.PickUpName, ArenaControls.PickUpGuideValue(InputDeviceKind.Keyboard) },
+                new[] { ArenaControls.ThrowName, ArenaControls.ThrowGuideValue(InputDeviceKind.Keyboard) },
                 new[] { "Pause", "Esc  ·  P" },
             };
         }
@@ -221,7 +222,8 @@ namespace Kage
                 new[] { "Rage art", Buttons(GameAction.RageArt) + "     at a full Rage bar" },
                 new[] { "Guard", Buttons(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Buttons(GameAction.Dash) },
-                // SAN-339 adds Pick up and Throw rows here (matching KeyboardRows order).
+                new[] { ArenaControls.PickUpName, ArenaControls.PickUpGuideValue(InputDeviceKind.Gamepad) },
+                new[] { ArenaControls.ThrowName, ArenaControls.ThrowGuideValue(InputDeviceKind.Gamepad) },
                 new[] { "Pause", "Start" },
             };
         }

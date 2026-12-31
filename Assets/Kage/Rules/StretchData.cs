@@ -195,6 +195,11 @@ namespace Kage.Rules
                         new RoadLedge { Id = "wall", Look = "stone", From = 920, To = 1540, Top = 360 },
                     },
                     Climbs = new[] { new RoadClimb { X = 880, Onto = "wall", Look = "studs" } },
+                    Things = new[]
+                    {
+                        new RoadThing { X = 460, Kind = "crate|keg", On = "step" }, new RoadThing { X = 1040, Kind = "jar" }, new RoadThing { X = 1300, Kind = "lantern|keg", On = "wall", Again = 15 },
+                        new RoadThing { X = 1560, Kind = "crate" },
+                    },
                 }),
                 Hoist => ("The Hoist", new RoadArena
                 {
@@ -204,6 +209,11 @@ namespace Kage.Rules
                         new RoadLedge { Id = "lift", Look = "hanging", From = 810, To = 1520, Top = 505 },
                     },
                     Climbs = new[] { new RoadClimb { X = 920, Foot = 205, Onto = "lift" } },
+                    Things = new[]
+                    {
+                        new RoadThing { X = 540, Kind = "crate", On = "work" }, new RoadThing { X = 1080, Kind = "jar|crate" }, new RoadThing { X = 1380, Kind = "keg|lantern", On = "lift", Again = 15 },
+                        new RoadThing { X = 1560, Kind = "keg" },
+                    },
                 }),
                 Crossing => ("High Crossing", new RoadArena
                 {
@@ -220,6 +230,11 @@ namespace Kage.Rules
                         new RoadClimb { X = 640, Foot = 265, Onto = "span" },
                         new RoadClimb { X = 1420, Onto = "right" },
                     },
+                    Things = new[]
+                    {
+                        new RoadThing { X = 380, Kind = "lantern|jar", On = "left" }, new RoadThing { X = 950, Kind = "keg", On = "span", Again = 15 }, new RoadThing { X = 1500, Kind = "crate|jar", On = "right" },
+                        new RoadThing { X = 760, Kind = "crate" }, new RoadThing { X = 1150, Kind = "jar" },
+                    },
                 }),
                 _ => ("Sample Arena", new RoadArena
                 {
@@ -229,6 +244,12 @@ namespace Kage.Rules
                         new RoadLedge { Id = "high", From = 1130, To = 1480, Top = 450 },
                     },
                     Climbs = new[] { new RoadClimb { X = 1300, Onto = "high" } },
+                    // one of each, so that this arena shows them all
+                    Things = new[]
+                    {
+                        new RoadThing { X = 460, Kind = "crate" }, new RoadThing { X = 900, Kind = "jar", On = "low" }, new RoadThing { X = 1100, Kind = "keg" },
+                        new RoadThing { X = 1400, Kind = "lantern", On = "high" },
+                    },
                 }),
             };
             return new StretchData
@@ -242,8 +263,8 @@ namespace Kage.Rules
                     new StretchEncounter
                     {
                         X = JsUnits.PxToMetres(520), Gate = JsUnits.PxToMetres(1700), Arena = StretchArena.From(arena, id),
-                        Waves = id == DevArenaId ? new[] { new[] { "order_footman" }, new[] { "order_footman", "order_footman" } }
-                            : new[] { new[] { "order_footman", "order_footman", "order_footman", "order_footman" } },
+                        Waves = id == DevArenaId ? new[] { new[] { "order_guard" }, new[] { "order_guard", "order_guard" } }
+                            : new[] { new[] { "order_guard", "order_guard", "order_guard", "order_guard" } },
                     },
                 },
             };
@@ -263,6 +284,9 @@ namespace Kage.Rules
 
         /// <summary>Some encounter of the road has a ledge. Without one the fight has a single floor, at height 0 (ADR-0018).</summary>
         public bool HasLedges => Array.Exists(Encounters, e => e.Arena != null && !e.Arena.Empty);
+
+        /// <summary>Things to pick up and throw lie in some arena of the road (SAN-339).</summary>
+        public bool HasThings => Array.Exists(Encounters, e => e.Arena != null && e.Arena.Things.Length > 0);
 
         /// <summary>Waves in the whole road.</summary>
         public int TotalWaves

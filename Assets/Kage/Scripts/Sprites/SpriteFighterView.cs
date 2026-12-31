@@ -12,6 +12,12 @@ namespace Kage.CombatLab
     public sealed class SpriteFighterView : MonoBehaviour
     {
         public SpriteFighterSet set;
+        /// <summary>Clips that whichever set draws him borrows while the game runs (<see cref="SpriteRoster.Beside"/>); null for most.</summary>
+        internal SpriteFighterSet beside;
+        /// <summary>The set the drawing on show is from: his own, or the one beside it.</summary>
+        internal SpriteFighterSet Drawn => _drawing ? _drawing : set;
+        /// <summary>The set a clip is from.</summary>
+        internal SpriteFighterSet Of(SpriteClip clip) => beside && beside.Clips.TryGetValue(clip.id, out var loan) && loan == clip ? beside : set;
         /// <summary>This object or a child. It is mirrored to face left.</summary>
         public SpriteRenderer body;
         public Transform shadow;
@@ -59,10 +65,11 @@ namespace Kage.CombatLab
         /// </summary>
         public void Show(SpriteClip clip, float exposure, Vector2 feet, float facing)
         {
-            if (_drawing != set)
+            var from = Of(clip);
+            if (_drawing != from)
             {
-                _drawing = set;
-                StageSprites.KeepWhileDrawn(body, set.Whole);
+                _drawing = from;
+                StageSprites.KeepWhileDrawn(body, from.Whole);
             }
             body.sprite = clip.sprites[clip.At(exposure)];
             transform.position = feet;

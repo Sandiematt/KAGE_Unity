@@ -189,7 +189,7 @@ def reach_report(clip):
 
 
 COLOURS = dict(eyes='#ff2020', hands='#ff9000', feet='#00a040', knees='#30c0ff', elbows='#c040ff', guard='#ffe000', scabbard='#805020',
-               chest='#ff60a0', hips='#ffffff')
+               chest='#ff60a0', hips='#ffffff', load='#20c020')
 
 
 def draw_anchors(sample, spot):

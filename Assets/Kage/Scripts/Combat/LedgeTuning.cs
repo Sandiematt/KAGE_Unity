@@ -26,6 +26,12 @@ namespace Kage
         public float antiAirEasy = 0.35f, antiAirHard = 0.8f;
         /// <summary>Added to his guard rate against a blow from another floor.</summary>
         public float guardMore = 0.15f;
+        /// <summary>Frames a ledge is out for when a foe has broken it (SAN-339).</summary>
+        public int deckOut = 300;
+        /// <summary>Frames between two things a foe throws up at a ledge: the least, and how many more at most.</summary>
+        public int throwRest = 70, throwRestMore = 50;
+        /// <summary>Metres to the side he goes for something to throw.</summary>
+        public float fetches = 6f;
         /// <summary>Metres he keeps from the end of a ledge he fights on.</summary>
         public float edgeRoom = 0.3f;
     }

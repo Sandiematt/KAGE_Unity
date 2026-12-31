@@ -792,7 +792,7 @@ def blade_at(held):
 
 
 # How far in front of a point his own limb, sleeve or trouser leg may be, mm. Whatever is nearer the camera than that hides it.
-OWN = dict(eyes=3, hands=5, feet=6, knees=8, elbows=7, guard=4, scabbard=5, chest=14, hips=14)
+OWN = dict(eyes=3, hands=5, feet=6, knees=8, elbows=7, guard=4, scabbard=5, chest=14, hips=14, load=5)
 
 
 def hidden(at, own):

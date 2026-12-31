@@ -199,7 +199,8 @@ namespace Kage
 
             if (m.HasProjectile && Passed(m.projectileFrame))
             {
-                if (m.projectile != null) SpawnMoveProjectile(m);      // a thrown ability (Smoke Bomb, SAN-105)
+                if (ReleasesThing(m)) { }                              // what was in his hands (Fighter.Things.cs)
+                else if (m.projectile != null) SpawnMoveProjectile(m);      // a thrown ability (Smoke Bomb, SAN-105)
                 else if (IsKunaiThrow(m)) ThrowKunai();
                 else SpawnCrescent();
             }

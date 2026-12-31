@@ -79,7 +79,7 @@ namespace Kage
         void Attire()
         {
             var (armor, head) = _byHand ? (_handArmor, _handHead) : (_f.Character?.armor, Hairstyles.Resolve(_f.Character?.hairstyle));
-            if (SpriteRoster.DrawnWithHair(Set)) (armor, head) = (null, null);
+            if (SpriteRoster.DrawnWithHair(Set)) (armor, head) = (null, _view.Of(_clip) == Set ? null : Hairstyles.Default);       // a clip from beside it is bald: his hair, and no armour
             if (_worn && armor == _armor && head == _head) return;
             if (!_worn || armor != _armor)
             {
@@ -103,7 +103,7 @@ namespace Kage
             if (_dresser == null) return false;
             int image = _clip.At(Exposure);
             // A drawing with his old hair on has no joints of its own, whatever a pose file may know of a clip with its name.
-            _posed = _clip.images[image].headAnchor is { Length: >= 4 } && Set.Joints(_clip, image, _place, _turn);
+            _posed = _clip.images[image].headAnchor is { Length: >= 4 } && _view.Of(_clip).Joints(_clip, image, _place, _turn);
             var jolt = _f.rig.TakeJolt();
             if (alpha <= 0f)
             {
@@ -111,7 +111,7 @@ namespace Kage
                 return false;
             }
             Attire();
-            var depth = _posed ? Set.Depth(_clip, image) : null;
+            var depth = _posed ? _view.Of(_clip).Depth(_clip, image) : null;
             if (depth == null || !KageDresser.Ready)
             {
                 _snap = true;

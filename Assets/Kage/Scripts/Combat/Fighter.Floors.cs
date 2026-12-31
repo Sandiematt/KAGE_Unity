@@ -251,7 +251,7 @@ namespace Kage
         internal float ClimbTopPart => state == FState.Climb ? Mathf.Clamp01(_climbTop / (float)ClimbTopFrames) : 0f;
 
         /// <summary>The climb he would take hold of by pressing Up where he is now, or null.</summary>
-        public ArenaFloors.Climb ClimbInReach => CanClimb && state != FState.Climb ? ctx.Floors.ClimbAt(Pos, Grounded ? ReachesClimb : CatchesClimb) : null;
+        public ArenaFloors.Climb ClimbInReach => CanClimb && state != FState.Climb && Thing == null ? ctx.Floors.ClimbAt(Pos, Grounded ? ReachesClimb : CatchesClimb) : null;
 
         bool TryTakeHold(in FrameInput inp, bool stands)
         {
@@ -274,7 +274,7 @@ namespace Kage
         void ClimbUpdate(in FrameInput inp)
         {
             var c = _climb;
-            if (c == null) { FallsOff(); return; }
+            if (c == null || c.Onto.Out) { FallsOff(); return; }        // or the ledge it hangs from is out
             Grounded = false;
             if (_climbTop > 0) { SwingUp(c); return; }
             bool letsGo = inp.leap || inp.dash || (inp.jump && inp.dy <= 0 && input is not PlayerInputSource);

@@ -13,10 +13,12 @@ namespace Kage
             Iron = KMath.Hex("#514B59"), Steel = KMath.Hex("#A59C92"), Stone = KMath.Hex("#81756F"),
             Brace = KMath.Hex("#A68153"), Suspension = KMath.Hex("#84715B");
 
-        public static void Draw(Transform parent, StretchArena arena)
+        /// <summary>Returns the picture of each deck by itself, so that one that breaks can go (SAN-339).</summary>
+        public static GameObject[] Draw(Transform parent, StretchArena arena)
         {
             var faces = new Faces();
             var marks = new Faces();
+            var decks = new GameObject[arena.Ledges.Length];
             foreach (var l in arena.Ledges)
             {
                 float a = (float)l.From, b = (float)l.To, y = (float)l.Top;
@@ -40,8 +42,11 @@ namespace Kage
                 for (int i = 0; i < count; i++)
                     ClimbMark(marks, x, Mathf.Lerp(foot, y, (i + .5f) / count));
             }
-            foreach (var l in arena.Ledges)
+            Picture("Frames", faces, marks, -941);
+            for (int n = 0; n < decks.Length; n++)
             {
+                var l = arena.Ledges[n];
+                (faces, marks) = (new Faces(), new Faces());
                 float a = (float)l.From, b = (float)l.To, y = (float)l.Top;
                 if (l.Look == "stone") Masonry(faces, a, b, y);
                 else Plank(faces, a, b, y, l.Look == "hanging");
@@ -51,10 +56,17 @@ namespace Kage
                 marks.Add((Rect(a + .02f, y - .052f, b - .02f, y - .012f), Gold));
                 int count = Mathf.Max(1, Mathf.RoundToInt((b - a) / 2.25f));
                 for (int i = 0; i < count; i++) DropMark(marks, Mathf.Lerp(a, b, (i + .5f) / count), y);
+                decks[n] = Picture("Deck " + l.Id, faces, marks, -940);
             }
-            var art = SceneryInk.Draw(faces, .017f);
-            art.AddRange(marks);
-            MeshKit.MakeRenderer("Decks", parent, MeshKit.PolyMultiShared(art, Vector2.zero, "Decks"), MeshKit.Alpha, -940);
+            return decks;
+
+            GameObject Picture(string name, Faces drawn, Faces over, int order)
+            {
+                if (drawn.Count == 0 && over.Count == 0) return null;
+                var art = SceneryInk.Draw(drawn, .017f);
+                art.AddRange(over);
+                return MeshKit.MakeRenderer(name, parent, MeshKit.PolyMultiShared(art, Vector2.zero, name), MeshKit.Alpha, order).gameObject;
+            }
         }
 
         // Stencilled gold on ink, never a light or a pulse. Two rising chevrons for Up;

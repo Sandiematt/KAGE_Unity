@@ -34,8 +34,14 @@ namespace Kage
                 (Left, Right, Top) = ((float)l.From, (float)l.To, (float)l.Top);
             }
 
-            /// <summary>It is under <paramref name="x"/>, or no further than <paramref name="over"/> from its end.</summary>
-            public bool Under(float x, float over = 0f) => x >= Left - over && x <= Right + over;
+            /// <summary>A foe has broken it: for this while it holds nobody and nothing (<see cref="ArenaFloors.Break"/>).</summary>
+            public bool Out => _out > 0;
+            internal int _out;
+
+            /// <summary>It is under <paramref name="x"/>, or no further than <paramref name="over"/> from its end. Never while it is out.</summary>
+            public bool Under(float x, float over = 0f) => _out <= 0 && Spans(x, over);
+            /// <summary>The same by its place alone, out or not.</summary>
+            internal bool Spans(float x, float over = 0f) => x >= Left - over && x <= Right + over;
 
             /// <summary>Whether <paramref name="body"/> stands on it (true) or goes through it. Asked before it is set, so a contact is not made anew each frame.</summary>
             public void Hold(Collider2D body, bool on)
@@ -130,6 +136,36 @@ namespace Kage
             foreach (var l in _ledges) l.Hold(body, false);
         }
 
+        // ---------------- a ledge that breaks (SAN-339) ----------------
+
+        /// <summary>A ledge has gone out (true), or is back. For the drawing.</summary>
+        public event System.Action<Ledge, bool> DeckChanged;
+
+        /// <summary>It is out for some seconds. Whoever stands on it falls on his next frame, and its steps are no way for a foe meanwhile (<see cref="ArenaWays"/>).</summary>
+        public void Break(Ledge ledge, int frames)
+        {
+            bool was = ledge.Out;
+            ledge._out = Mathf.Max(ledge._out, frames);
+            if (!was && ledge.Out) DeckChanged?.Invoke(ledge, true);
+        }
+
+        /// <summary>
+        /// Last thing in a frame (<see cref="StretchSession"/>): the ledges that are out come back in their time, and a blow of a foe who breaks them (<see cref="LedgeWay.Breaks"/>) has
+        /// met the one his target stands on. He never breaks his own.
+        /// </summary>
+        internal void Tick(FightContext ctx)
+        {
+            foreach (var l in _ledges) if (l._out > 0 && --l._out == 0) DeckChanged?.Invoke(l, false);
+            foreach (var s in ctx.Sweeps)
+            {
+                if (s.owner == null || s.owner.team == 0 || s.owner.Character?.ledgeWay != LedgeWay.Breaks || s.owner.opponent == null) continue;
+                if (s.owner.opponent.FloorLedge is not { Out: false } ledge || s.owner.FloorLedge == ledge) continue;
+                float high = Mathf.Max(s.from.y, s.to.y) + s.radius, low = Mathf.Min(s.from.y, s.to.y) - s.radius;
+                if (high < ledge.Top - Thickness || low > ledge.Top || !ledge.Spans(s.to.x, s.radius)) continue;
+                Break(ledge, Tuning.Get<LedgeTuning>().deckOut);
+            }
+        }
+
         // ---------------- queries ----------------
 
         /// <summary>The ledge a collider belongs to, or null.</summary>
@@ -178,7 +214,7 @@ namespace Kage
             Climb best = null;
             foreach (var c in _climbs)
             {
-                if (Mathf.Abs(c.X - feet.x) > reach || feet.y < c.Foot - Fighter.TakesHoldAbove || feet.y > c.Top - Fighter.LeavesTopBelow) continue;
+                if (Mathf.Abs(c.X - feet.x) > reach || feet.y < c.Foot - Fighter.TakesHoldAbove || feet.y > c.Top - Fighter.LeavesTopBelow || c.Onto.Out) continue;
                 if (best == null || Mathf.Abs(c.X - feet.x) < Mathf.Abs(best.X - feet.x)) best = c;
             }
             return best;

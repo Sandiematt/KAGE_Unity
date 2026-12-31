@@ -10,8 +10,28 @@ namespace Kage.Rules
     {
         public RoadLedge[] Ledges = new RoadLedge[0];
         public RoadClimb[] Climbs = new RoadClimb[0];
+        /// <summary>The places things to throw lie at and come to (SAN-339, docs/things-to-throw.md).</summary>
+        public RoadThing[] Things = new RoadThing[0];
+        /// <summary>No new thing comes while this many whole ones are in the arena.</summary>
+        public int MostThings = 4;
 
+        /// <summary>Its floor is flat. There may be things on it all the same.</summary>
         public bool Empty => Ledges.Length == 0 && Climbs.Length == 0;
+    }
+
+    /// <summary>A place where a thing to pick up and throw lies, and where the next one comes some time after it has been taken.</summary>
+    public sealed class RoadThing
+    {
+        public const string Crate = "crate", Lantern = "lantern", Jar = "jar", Keg = "keg";
+
+        /// <summary>Where it is (px along the road).</summary>
+        public double X;
+        /// <summary>What lies there: crate, lantern, jar or keg, or several with a bar between them ("crate|jar"), and each time one of them is drawn.</summary>
+        public string Kind = Crate;
+        /// <summary>The ledge it lies on (<see cref="RoadLedge.Id"/>); null for the road's floor.</summary>
+        public string On;
+        /// <summary>Seconds from the taking of one to the coming of the next.</summary>
+        public double Again = 12;
     }
 
     /// <summary>A level to stand on: a fighter jumps up through it, stands on it, walks off its edge and drops through it.</summary>
@@ -56,6 +76,15 @@ namespace Kage.Rules
         public string Look;
     }
 
+    /// <summary>A <see cref="RoadThing"/> in metres and frames.</summary>
+    public sealed class StretchThing
+    {
+        public double X;
+        public string[] Kinds;
+        public StretchLedge On;
+        public int Again;
+    }
+
     /// <summary>A <see cref="RoadArena"/> in metres (<see cref="StretchEncounter.Arena"/>).</summary>
     public sealed class StretchArena
     {
@@ -64,6 +93,8 @@ namespace Kage.Rules
 
         public StretchLedge[] Ledges = new StretchLedge[0];
         public StretchClimb[] Climbs = new StretchClimb[0];
+        public StretchThing[] Things = new StretchThing[0];
+        public int MostThings;
 
         public bool Empty => Ledges.Length == 0 && Climbs.Length == 0;
 
@@ -74,7 +105,7 @@ namespace Kage.Rules
         public static StretchArena From(RoadArena arena, string where)
         {
             var a = new StretchArena();
-            if (arena == null || arena.Empty) return a;
+            if (arena == null || (arena.Empty && arena.Things.Length == 0)) return a;
             a.Ledges = new StretchLedge[arena.Ledges.Length];
             for (int i = 0; i < a.Ledges.Length; i++)
             {
@@ -92,6 +123,19 @@ namespace Kage.Rules
                 if (foot >= onto.Top || x < onto.From - ClimbReach || x > onto.To + ClimbReach)
                     throw new InvalidOperationException($"{where}: the climb at {c.X} px does not reach ledge '{c.Onto}'");
                 a.Climbs[i] = new StretchClimb { X = x, Foot = foot, Onto = onto, Look = c.Look };
+            }
+            a.MostThings = arena.MostThings;
+            a.Things = new StretchThing[arena.Things.Length];
+            for (int i = 0; i < a.Things.Length; i++)
+            {
+                var t = arena.Things[i];
+                var kinds = (t.Kind ?? "").Split('|');
+                foreach (string kind in kinds)
+                    if (kind is not (RoadThing.Crate or RoadThing.Lantern or RoadThing.Jar or RoadThing.Keg)) throw new InvalidOperationException($"{where}: there is no thing '{kind}'");
+                var on = t.On == null ? null : Array.Find(a.Ledges, l => l.Id == t.On);
+                double x = JsUnits.PxToMetres(t.X);
+                if (t.On != null && (on == null || x < on.From || x > on.To)) throw new InvalidOperationException($"{where}: the thing at {t.X} px does not lie on ledge '{t.On}'");
+                a.Things[i] = new StretchThing { X = x, Kinds = kinds, On = on, Again = Math.Max(1, (int)Math.Round(t.Again * 60.0)) };
             }
             return a;
         }

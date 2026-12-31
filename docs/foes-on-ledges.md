@@ -15,8 +15,8 @@ d.ledgeWay = LedgeWay.Climbs;
 | `Climbs` | goes up by jump, leap or climb, whichever way is shortest | drops down beside him |
 | `Leaps` | the same without climbs; where only a climb leads up, as `Knocks` | the same |
 | `Knocks` (no line) | goes under him and strikes up, if a blow of his reaches so high; else waits to the side of him | the same |
-| `Throws` | waits further off; will throw (SAN-339); until then as `Knocks` | the same |
-| `Breaks` | will break the ledge (SAN-339); until then as `Knocks` | the same |
+| `Throws` | fetches a thing that lies about, or takes his own, and throws it up at him from further off; with neither as `Knocks` | the same |
+| `Breaks` | goes under his ledge and strikes it out, if a blow of his reaches it; else as `Knocks` | the same |
 
 - `order_guard` climbs. The contract gives four more: `order_stalker` `Climbs`, `order_halberdier` `Knocks`, `order_powder` `Throws`, `order_breaker` `Breaks`. Those characters don't exist yet, so their tickets write the line. The contract is silent on the mirror, the lamp, the dancer and the twins.
 - A rising blow needs no line. Every blow of a foe's move set, and every ability that is ready and is no reaction, is measured once: how far, how high, how low. The one that touches Kage where he stands is found by that.
@@ -35,8 +35,9 @@ d.ledgeWay = LedgeWay.Climbs;
 
 `Poll` tests `FightContext.Floors` for null and goes straight to the decision as it was. The rolls here are on a stream of their own, `ledges/<FighterId>`.
 
-## Where SAN-339 plugs in
+## Throwing up and breaking ledges
 
-- `AIInputSource.ThrowsUp` and `BreaksDeck`: called on every free frame of a foe with that line while Kage is above and he stays below. Both return false today. Press what is to be done into the input and return true.
-- `AIInputSource.WatchLevels`: `CutOff` has to be false while such a foe has something to throw or a ledge to break, or he is never given a turn.
-- `ArenaWays` is read off the data once. A ledge that breaks has to take its steps with it.
+Both are in `AIInputSource.Things.cs` ([things to throw](things-to-throw.md)).
+
+- `ThrowsUp` works out the arc that comes down where Kage stands. `HasToThrow` and `CanBreak` keep `CutOff` false, so such a foe is given turns.
+- A broken ledge is out for `deckOut` frames (5 s). `ArenaWays` leaves its steps out until it is back.

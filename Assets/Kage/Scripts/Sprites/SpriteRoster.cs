@@ -20,6 +20,8 @@ namespace Kage
         /// and all.
         /// </summary>
         public const string KageBare = "kage_bare";
+        /// <summary>His clips for climbing, carrying and throwing, with every weapon put away (SAN-317). No set of its own: it lies beside whichever draws him (<see cref="Beside"/>).</summary>
+        public const string KageClimb = "kage_climb";
 
         /// <summary>
         /// Kage's set for each of his katanas. Kagetsu and Shizuka have a blade, a grip and a scabbard of their own design, so each has its sheets of
@@ -107,7 +109,7 @@ namespace Kage
         /// <summary>One of Kage's sets, which a change of weapon can ask for: his katana's, his empty-handed one or another weapon's.</summary>
         public static bool IsKages(string set)
         {
-            if (set == KageCharacter.Id || set == KageBare) return true;
+            if (set == KageCharacter.Id || set == KageBare || set == KageClimb) return true;
             foreach (string id in KageSets) if (id == set) return true;
             return false;
         }
@@ -158,6 +160,12 @@ namespace Kage
             return set;
         }
 
+        /// <summary>
+        /// The set whose clips Kage borrows, whatever he is armed with: <see cref="KageClimb"/>, on a road that has it ready (<see cref="StageSprites.Needed"/>). Null elsewhere
+        /// and for everybody else.
+        /// </summary>
+        internal static SpriteFighterSet Beside(Fighter f) => f.CharacterId == KageCharacter.Id ? f.ctx?.StageSprites?.Peek(KageClimb) : null;
+
         static readonly HashSet<string> Missed = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -173,6 +181,7 @@ namespace Kage
         static readonly Dictionary<string, (int desktop, int mobile)> OwnSizeMiB = new()
         {
             [KageBare] = (21, 13),
+            [KageClimb] = (56, 35),
             [KageCharacter.Id] = (99, 62),
             ["kage_iwakudaki"] = (83, 52),
             ["kage_kagetsu"] = (93, 57),

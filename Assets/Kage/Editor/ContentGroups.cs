@@ -104,6 +104,8 @@ namespace KageEditor
         public static string GroupOf(string id)
         {
             if (id == KageCharacter.Id || id == SpriteRoster.KageBare || id == SpriteLent.Asset) return KageCore;
+            if (id == SpriteRoster.KageClimb)      // with the first road that has a ledge
+                return Stage + (GameRules.Stages.FirstOrDefault(s => StageSprites.HasLedges(s.Id)) ?? GameRules.Stages[^1]).Chapter;
             foreach (var pair in SpriteRoster.KageKatanas.Concat(SpriteRoster.KageWeapons))
                 if (pair.Value == id) return Weapon + pair.Key;
             foreach (var stage in GameRules.Stages)

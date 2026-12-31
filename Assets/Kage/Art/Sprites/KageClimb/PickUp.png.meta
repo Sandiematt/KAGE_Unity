@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: 25e103d933232804b9653d40c5064499
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PickUp_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1732
+        width: 448
+        height: 412
+      alignment: 9
+      pivot: {x: 0.6082589, y: 0.01565534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf5e6bfcf9c50bf419ac4db27c39370f
+      internalID: 264714281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_01
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1324
+        width: 444
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6047297, y: 0.013490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b906c33cd1dd5548b02e452450e1f44
+      internalID: -1410473175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_02
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 928
+        width: 440
+        height: 388
+      alignment: 9
+      pivot: {x: 0.6011364, y: 0.0140463915}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a90356e6ea55f347a3fdfde3742deca
+      internalID: 238318267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 544
+        width: 432
+        height: 364
+      alignment: 9
+      pivot: {x: 0.5960648, y: 0.009478022}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1914535ab9cdb824ca19f1ca64228546
+      internalID: 1316630268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_04
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 568
+        width: 420
+        height: 340
+      alignment: 9
+      pivot: {x: 0.5845238, y: 0.016029412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8114c35cdae887f4e857ee98d6d6736c
+      internalID: 2051009022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_05
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 588
+        width: 396
+        height: 320
+      alignment: 9
+      pivot: {x: 0.584596, y: 0.01703125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ff96f6c1b1b31644803487448a067d3
+      internalID: 556683131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 236
+        width: 360
+        height: 304
+      alignment: 9
+      pivot: {x: 0.6041667, y: 0.024506578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ea25ec33a066546ba4635162455513
+      internalID: -655406809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_07
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 260
+        width: 332
+        height: 280
+      alignment: 9
+      pivot: {x: 0.6129518, y: 0.026607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84bb7f8f812c4074e991bc60f9b2b635
+      internalID: -346894327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_08
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 280
+        width: 308
+        height: 260
+      alignment: 9
+      pivot: {x: 0.625, y: 0.0325}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e62bd098caaca54085eae3288ca01cf
+      internalID: 715507720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_09
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 304
+        width: 296
+        height: 236
+      alignment: 9
+      pivot: {x: 0.6334459, y: 0.027330508}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f57cfd8693a4862418ee920b1d6b5b5d
+      internalID: -603649834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_10
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 20
+        width: 300
+        height: 212
+      alignment: 9
+      pivot: {x: 0.62833333, y: 0.03985849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43ce830b55de85e4cbb6865cdf0a8300
+      internalID: -1040279952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_11
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 20
+        width: 300
+        height: 212
+      alignment: 9
+      pivot: {x: 0.63166666, y: 0.03985849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c348880bb8a5b1b49a89e1812d9fb4c0
+      internalID: -1767623016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_12
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 24
+        width: 300
+        height: 208
+      alignment: 9
+      pivot: {x: 0.63166666, y: 0.026201922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c67a819b6485fd46b0a616758a2edcb
+      internalID: 1051690542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_13
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 20
+        width: 304
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6365132, y: 0.025707547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae96128ad6fa05246bfded1f328eddd8
+      internalID: 827529042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_14
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 12
+        width: 308
+        height: 220
+      alignment: 9
+      pivot: {x: 0.63474023, y: 0.03840909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94d2e1a5e51e9874d9a72020d25fa7f4
+      internalID: 1194402791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 308
+        height: 228
+      alignment: 9
+      pivot: {x: 0.63474023, y: 0.02390351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d75c7d9464986ac4e9278461ce3534f4
+      internalID: -500790075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_16
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 288
+        width: 304
+        height: 252
+      alignment: 9
+      pivot: {x: 0.6365132, y: 0.033531748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 890407eda694c06479f4bc30681e8a6d
+      internalID: -1280774369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_17
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 268
+        width: 304
+        height: 272
+      alignment: 9
+      pivot: {x: 0.6430921, y: 0.020036764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf29682f7372eda47a3e806fc294827c
+      internalID: -840225900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_18
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 244
+        width: 308
+        height: 296
+      alignment: 9
+      pivot: {x: 0.64123374, y: 0.02179054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd2e63f9a9b5ace4294d87e0f3c9c5c8
+      internalID: -967552893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_19
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 592
+        width: 316
+        height: 316
+      alignment: 9
+      pivot: {x: 0.6598101, y: 0.017246835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45385a472fc544a43aa7b6bd3203a6d3
+      internalID: -513015718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_20
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 572
+        width: 332
+        height: 336
+      alignment: 9
+      pivot: {x: 0.6731928, y: 0.019196428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffbeb31dd1925bd44b06c5518f35db78
+      internalID: -1943727550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_21
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 552
+        width: 352
+        height: 356
+      alignment: 9
+      pivot: {x: 0.6917614, y: 0.018117977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28358e35760124a4da2a6c644576fe96
+      internalID: -37958864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_22
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 944
+        width: 376
+        height: 372
+      alignment: 9
+      pivot: {x: 0.7087766, y: 0.009274193}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7542aa8b487aebb49b43a6427f51ccb3
+      internalID: 144440869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_23
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 928
+        width: 404
+        height: 388
+      alignment: 9
+      pivot: {x: 0.71658415, y: 0.008891753}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a24469a56ccb6940ad9f41a7979f839
+      internalID: -361632953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_24
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 916
+        width: 432
+        height: 400
+      alignment: 9
+      pivot: {x: 0.7233796, y: 0.011125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51bc13d132c7a264b94b318e71d02dda
+      internalID: 1841307338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_25
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 1736
+        width: 448
+        height: 408
+      alignment: 9
+      pivot: {x: 0.72433037, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddc5f0702f8a6e24cbb75d1bbe21394e
+      internalID: 1547014972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_26
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1732
+        width: 456
+        height: 412
+      alignment: 9
+      pivot: {x: 0.7225877, y: 0.01565534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c0438c90f6001d499a46a876113be9b
+      internalID: 387312534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_27
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1736
+        width: 456
+        height: 408
+      alignment: 9
+      pivot: {x: 0.71820176, y: 0.008455883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17fb59803025511418bda6259c8b21b8
+      internalID: -431937230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_28
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1324
+        width: 452
+        height: 404
+      alignment: 9
+      pivot: {x: 0.70022124, y: 0.013490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6344d74b17cf8b40b0b65ec03cbe38b
+      internalID: 1126191604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_29
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 1324
+        width: 440
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6943182, y: 0.013490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 420a5d4f735696b4faa23abc9f7019ed
+      internalID: -268254351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_30
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 912
+        width: 432
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6793981, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80807aac200d26d43a95f51f8f4e457c
+      internalID: 1240349877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_31
+      rect:
+        serializedVersion: 2
+        x: 1828
+        y: 1736
+        width: 420
+        height: 408
+      alignment: 9
+      pivot: {x: 0.675, y: 0.015808824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ab37079b486c443b457a1cd69a6530
+      internalID: 2060765628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_32
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1320
+        width: 416
+        height: 408
+      alignment: 9
+      pivot: {x: 0.66225964, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad1cf8274e091f45bccd391ed4bf5cb
+      internalID: -337941792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PickUp_33
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1320
+        width: 412
+        height: 408
+      alignment: 9
+      pivot: {x: 0.66140777, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15b180c1715b8634b9bceac11011679a
+      internalID: -468689852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c7ec663e8fd9bab468bae3eeb563d7ff
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PickUp_00: 264714281
+      PickUp_01: -1410473175
+      PickUp_02: 238318267
+      PickUp_03: 1316630268
+      PickUp_04: 2051009022
+      PickUp_05: 556683131
+      PickUp_06: -655406809
+      PickUp_07: -346894327
+      PickUp_08: 715507720
+      PickUp_09: -603649834
+      PickUp_10: -1040279952
+      PickUp_11: -1767623016
+      PickUp_12: 1051690542
+      PickUp_13: 827529042
+      PickUp_14: 1194402791
+      PickUp_15: -500790075
+      PickUp_16: -1280774369
+      PickUp_17: -840225900
+      PickUp_18: -967552893
+      PickUp_19: -513015718
+      PickUp_20: -1943727550
+      PickUp_21: -37958864
+      PickUp_22: 144440869
+      PickUp_23: -361632953
+      PickUp_24: 1841307338
+      PickUp_25: 1547014972
+      PickUp_26: 387312534
+      PickUp_27: -431937230
+      PickUp_28: 1126191604
+      PickUp_29: -268254351
+      PickUp_30: 1240349877
+      PickUp_31: 2060765628
+      PickUp_32: -337941792
+      PickUp_33: -468689852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

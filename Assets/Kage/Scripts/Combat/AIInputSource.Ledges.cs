@@ -55,7 +55,7 @@ namespace Kage
         {
             _now++;
             _ledgeRng ??= StyleStream(self, "ledges/");
-            self.walksHisWay = false;
+            self.walksHisWay = self.wantsThing = false;
             if (self.state != FState.Climb) self.climbs = false;        // only while he reaches for one, or a stray jump would hang him on it
             var opp = self.opponent;
             if (opp == null || !EngagementManager.Limits(self)) { CutOff = _otherFloor = false; return; }
@@ -76,7 +76,7 @@ namespace Kage
                 return;
             }
             _sameFloor = 0;
-            CutOff = !ComesDown(self, opp) && !(Mathf.Abs(opp.Pos.x - self.Pos.x) <= 3f && self.state != FState.Climb && KnockFrom(self, opp, out _, out _));
+            CutOff = !ComesDown(self, opp) && !(Mathf.Abs(opp.Pos.x - self.Pos.x) <= 3f && self.state != FState.Climb && KnockFrom(self, opp, out _, out _)) && !HasToThrow(self) && !CanBreak(self, opp);
             bool somebody = !CutOff;
             if (!somebody)
                 foreach (var f in self.ctx.Fighters)
@@ -136,6 +136,7 @@ namespace Kage
             if (self.state == FState.Climb) { OnTheClimb(self, ref o); return true; }
             if (air) { InTheAir(self, opp, waiting, ref o); return true; }
             _airTo = null;
+            _deckHop = false;
             if (Covers(self, opp, ref o) || self.Busy || !self.Grounded) return true;
             if (!waiting && MeetsHim(self, opp, ref o)) return true;
             if (TopOf(_his) < self.Floor - .1f) { TakesTheWay(self, opp, climbs: ledgeWay == LedgeWay.Climbs, ref o); return true; }
@@ -168,7 +169,7 @@ namespace Kage
         {
             float x = self.Pos.x, kage = opp.Pos.x;
             var mine = self.FloorLedge;
-            if (_way == null || _wayFrom != mine || _wayTo != _his || (_way.Climb != null && !climbs))
+            if (_way == null || _wayFrom != mine || _wayTo != _his || _way.To is { Out: true } || (_way.Climb != null && !climbs))
             {
                 var ways = self.ctx.Floors.Ways;
                 _way = ways.Next(mine, _his, x, kage, climbs);
@@ -254,6 +255,17 @@ namespace Kage
                 if (y < to.Top) return;
             }
             if (waiting || up > 3f || opp.IsDown) return;
+            if (_deckHop && up < 2f)
+            {
+                // under a ledge he means to break: the blow that goes highest, at the top of his jump
+                _deckHop = false;
+                Btn best = Btn.None;
+                float high = 0f;
+                foreach (var b in Buttons)
+                    if (self.moves.Select(b, 0, 0, true, self) is { hits: { Count: > 0 } } m && self.HighestOf(m, out _) is var h && h > high) (best, high) = (b, h);
+                Press(ref o, best);
+                return;
+            }
             foreach (var b in Buttons)
                 if (self.moves.Select(b, 0, 0, true, self) is { hits: { Count: > 0 } } m && self.WouldTouch(m, opp)) { Press(ref o, b); return; }
         }
@@ -403,19 +415,6 @@ namespace Kage
             if (_walked % 22 != 21 || dist > far + 2f) o.dx = _paceDir;
         }
 
-        /// <summary>
-        /// SAN-339 plugs in here: a foe whose line says <see cref="LedgeWay.Throws"/> stands below, out of reach, with Kage above. Pick up or draw what he throws, aim it at
-        /// <c>opp</c>, press it into <paramref name="o"/> and return true for as long as he is at it. <paramref name="waiting"/>: it isn't his turn, so nothing may be thrown.
-        /// While he has something to throw he can get at Kage, so <see cref="WatchLevels"/> must leave <see cref="CutOff"/> false then, or he is never given a turn.
-        /// </summary>
-        bool ThrowsUp(Fighter self, Fighter opp, bool waiting, ref FrameInput o) => false;
-
-        /// <summary>
-        /// SAN-339 plugs in here too: a foe whose line says <see cref="LedgeWay.Breaks"/>, with Kage on the ledge <c>opp.FloorLedge</c> above him. Go under it, strike it, and return
-        /// true for as long as he is at it. <see cref="CutOff"/> as for <see cref="ThrowsUp"/>.
-        /// </summary>
-        bool BreaksDeck(Fighter self, Fighter opp, bool waiting, ref FrameInput o) => false;
-
         // ---------------------------------------------------------------- behind the shared AI
 
         /// <summary>What the shared AI has decided, on a road with ledges: no blow at a Kage who is too high or too low for it, and no step, slide or dash off the end of the ledge he fights on.</summary>
@@ -423,7 +422,8 @@ namespace Kage
         {
             var opp = self.opponent;
             if (opp == null || passive || !EngagementManager.Limits(self) || self.state == FState.Climb) return;
-            bool strikes = o.p || o.k || o.s || o.ability > 0;
+            if (_atTheDeck) { _atTheDeck = false; return; }         // that blow is for the ledge
+            bool strikes = (o.p || o.k || o.s || o.ability > 0) && self.Thing == null && !self.wantsThing;       // with a thing in his hands, or beside one, a press is no blow
             var blow = !strikes || self.IsAttacking || !self.Grounded ? null
                 : o.ability > 0 ? self.AbilityMove(o.ability <= self.AbilityIds.Count ? self.AbilityIds[o.ability - 1] : null)
                 : self.moves.Select(o.p ? Btn.P : o.k ? Btn.K : Btn.S, o.dx * (int)self.facing, o.dy, false, self);

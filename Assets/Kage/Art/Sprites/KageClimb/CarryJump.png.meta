@@ -1,0 +1,582 @@
+fileFormatVersion: 2
+guid: 3301f0b7c25108d458160c540af5f15c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CarryJump_00
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1300
+        width: 408
+        height: 448
+      alignment: 9
+      pivot: {x: 0.6139706, y: 0.009933036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8a9a876cafa5c40b4cf03520477756
+      internalID: 1059020605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_01
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1292
+        width: 436
+        height: 456
+      alignment: 9
+      pivot: {x: 0.6135321, y: 0.0075657894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e279f527e19bb47a078d12caebe555
+      internalID: 1172823695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_02
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 1756
+        width: 452
+        height: 460
+      alignment: 9
+      pivot: {x: 0.61836284, y: 0.009673913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9739bb9f6e7b184bad3c432b1a364d0
+      internalID: -1506596089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_03
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1296
+        width: 460
+        height: 452
+      alignment: 9
+      pivot: {x: 0.6228261, y: 0.0076327436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47de02967a38be24c9213502aaa61fc1
+      internalID: -2054763499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_04
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 844
+        width: 456
+        height: 440
+      alignment: 9
+      pivot: {x: 0.61513156, y: 0.010113636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cd7e07b2bc478146b542b0194eaefc2
+      internalID: -676882031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 412
+        width: 440
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6102273, y: 0.008214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c695888b05480834dac7e4cf6cedc6a2
+      internalID: 808816155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_06
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 428
+        width: 428
+        height: 404
+      alignment: 9
+      pivot: {x: 0.60864484, y: 0.008539604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40e187e86f4082945847a3c6baf14ad3
+      internalID: 1963027704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_07
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 16
+        width: 428
+        height: 392
+      alignment: 9
+      pivot: {x: 0.6063084, y: 0.016454082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26173930368520e4881fce0adb2e80f1
+      internalID: -783075500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_08
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 16
+        width: 432
+        height: 392
+      alignment: 9
+      pivot: {x: 0.6099537, y: 0.016454082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6649c7350e8d4e14ea6de297ab638d37
+      internalID: 918683458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_09
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 436
+        height: 404
+      alignment: 9
+      pivot: {x: 0.61123854, y: 0.008539604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 858bb82fdaeb1b841aa1d68c1e5151e0
+      internalID: 2045305809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_10
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 856
+        width: 420
+        height: 428
+      alignment: 9
+      pivot: {x: 0.60119045, y: 0.010397196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b57833b99b21974d9fd8c52fb89bdf0
+      internalID: -274897804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_11
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 836
+        width: 416
+        height: 448
+      alignment: 9
+      pivot: {x: 0.5949519, y: 0.0077008926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 751f59679caa39e49b60be2e262816c1
+      internalID: -1899346491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1752
+        width: 416
+        height: 464
+      alignment: 9
+      pivot: {x: 0.60216343, y: 0.0074353446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44a549173a552d54cb277b0eb71d3e1e
+      internalID: -2020459760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_13
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1752
+        width: 416
+        height: 464
+      alignment: 9
+      pivot: {x: 0.6141827, y: 0.011745689}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07600daeeb86d2448ba535c62caa5247
+      internalID: 1703008628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_14
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 1752
+        width: 412
+        height: 464
+      alignment: 9
+      pivot: {x: 0.63470876, y: 0.009590517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a63e68638a3da44e98448fd2a632a43
+      internalID: -842318922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1288
+        width: 400
+        height: 460
+      alignment: 9
+      pivot: {x: 0.65375, y: 0.009673913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3b4b41b9915e5642be501af9d5533a7
+      internalID: 342245856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_16
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 852
+        width: 348
+        height: 432
+      alignment: 9
+      pivot: {x: 0.625, y: 0.007986112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a36e5d3029bd98a43b70e1305c61c38d
+      internalID: -1553003150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_17
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 424
+        width: 380
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6381579, y: 0.008455883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3925b5673a9f879418e09f4b87969266
+      internalID: 242061561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarryJump_18
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 424
+        width: 404
+        height: 408
+      alignment: 9
+      pivot: {x: 0.6522277, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1d7df7bd8f0c84eb03279321392863
+      internalID: -111681018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0cba3a5e9be0a2546b7b7d6aa8cf33aa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CarryJump_00: 1059020605
+      CarryJump_01: 1172823695
+      CarryJump_02: -1506596089
+      CarryJump_03: -2054763499
+      CarryJump_04: -676882031
+      CarryJump_05: 808816155
+      CarryJump_06: 1963027704
+      CarryJump_07: -783075500
+      CarryJump_08: 918683458
+      CarryJump_09: 2045305809
+      CarryJump_10: -274897804
+      CarryJump_11: -1899346491
+      CarryJump_12: -2020459760
+      CarryJump_13: 1703008628
+      CarryJump_14: -842318922
+      CarryJump_15: 342245856
+      CarryJump_16: -1553003150
+      CarryJump_17: 242061561
+      CarryJump_18: -111681018
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

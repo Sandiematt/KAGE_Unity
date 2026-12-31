@@ -40,6 +40,7 @@ namespace Kage.Tests
             foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
             if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, folder));
+            if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, folder));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
         }
@@ -196,6 +197,85 @@ namespace Kage.Tests
                 }
                 Debug.Log($"{Tag}hunt {id}: struck him first at {string.Join(", ", stage.Foes.Select(f => hits.TryGetValue(f, out int at) ? at.ToString() : "never"))}; idle below for {still} of {frames * 2} frames");
                 Save(sheet, Path.Combine(folder, "hunt-" + id + ".png"));
+            }
+        }
+
+        /// <summary>
+        /// Kage walks up to the first crate on the floor, picks it up, carries it and throws it at a guard, by his buttons alone and with the prompts of a new save on the
+        /// screen; then up the first climb. <c>kage_climb</c> is laid beside his set by hand, as a road's loading does it in play.
+        /// </summary>
+        static void Throw(string id, string folder)
+        {
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var kage = stage.Hero;
+                // things are drawn in a fight that shows itself, which the stage only turns on when somebody comes in
+                typeof(Fighter).GetField("ShownByHand", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic).SetValue(null, true);
+                var things = stage.Fight.Things = ArenaThings.Build(stage.Fight, kage.transform.parent, stage.Road);
+                var clips = SpriteRoster.Get(SpriteRoster.KageClimb);
+                var bridge = kage.Sprites.GetType().GetField("_view", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(kage.Sprites);
+                var beside = bridge.GetType().GetField("beside", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Debug.Log($"{Tag}throw: things {string.Join(", ", things.All.Select(t => $"{t.Kind} {t.Feet.x:0.0},{t.Feet.y:0.0}"))}; clips {(clips ? string.Join(" ", clips.Clips.Keys) : "NOT BUILT")}");
+                var crate = things.All.Where(t => t.Feet.y < .1f).OrderBy(t => t.Kind == "crate" ? 0 : 1).First();
+                float side = crate.Feet.x > stage.X ? -1f : 1f;                 // toward the middle of the arena, where the guard stands
+                stage.Enter(OrderGuard.Id);
+                On(stage, stage.Foe, crate.Feet.x + side * 4.6f, 0f, -side, stage.Still(stage.Foe));
+                int frame = 0, held = -1, thrown = -1, climbs = -1;
+                var climb = floors.Climbs.OrderBy(c => c.Foot).First();
+                int go = (int)side;
+                On(stage, kage, crate.Feet.x - side * 2.4f, 0f, side, new Keys
+                {
+                    at = _ =>
+                    {
+                        if (frame < 24) return default;
+                        if (held < 0) return kage.ThingInReach != null && Mathf.Abs(crate.Feet.x - kage.Pos.x) < .85f ? new FrameInput { p = frame % 8 == 0 } : new FrameInput { dx = kage.IsAttacking ? 0 : go };
+                        if (thrown < 0) return frame - held < 40 ? new FrameInput { dx = go } : new FrameInput { p = frame - held > 58 && (frame - held) % 10 == 0 };
+                        if (frame - thrown < 70) return default;
+                        float to = climb.X - kage.Pos.x;
+                        if (kage.state != FState.Climb && climbs < 0 && Mathf.Abs(to) > .12f) return new FrameInput { dx = (int)Mathf.Sign(to) };
+                        if (climbs < 0) climbs = frame;
+                        return new FrameInput { dy = 1 };
+                    },
+                });
+                var done = new System.Collections.Generic.HashSet<string>();
+                UiClock.Reset();
+                UiClock.Freeze(100f);
+                using var prompts = PlacePrompts.ForClimbingArena(stage.Fight, kage, done.Contains, flag => { done.Add(flag); Debug.Log($"{Tag}throw: {flag} done at frame {frame}"); });
+                prompts.Device = InputDeviceKind.Keyboard;
+                using var hud = new KageGalleryHud(stage.Fight, () => kage, () => stage.Foe, null, stage.Rig.cam, W, H);
+                const int w = 720, h = 540, columns = 4, rows = 4;           // a window of the screen round him, at its own size
+                var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
+                int shots = 0;
+                string was = null;
+                for (; frame < 900 && shots < columns * rows; frame++)
+                {
+                    beside.SetValue(bridge, clips);
+                    stage.Step();
+                    things.Tick(0);
+                    UiClock.Advance(1f / 60f);
+                    hud.Tick();
+                    hud.Hud.SetPlacePrompt(prompts.NowView(), prompts.CurrentAnchor, prompts.DoneView(), prompts.DoneAnchor);
+                    hud.Hud.SetWorldHint(prompts.CurrentHint());
+                    if (held < 0 && kage.Thing != null) { held = frame; Debug.Log($"{Tag}throw: he holds the {kage.Thing.Kind} at frame {frame}"); }
+                    if (held >= 0 && thrown < 0 && kage.Thing == null) { thrown = frame; Debug.Log($"{Tag}throw: it left his hands at frame {frame}"); }
+                    string now = $"{kage.state} {kage.move?.id}";
+                    if (now != was) Debug.Log($"{Tag}throw, frame {frame}: {now} at {kage.Pos.x:0.00}, {kage.Pos.y:0.00}, guard {stage.Foe.state} {stage.Foe.health:0}");
+                    was = now;
+                    int since = thrown >= 0 ? frame - thrown : -1;
+                    bool shoot = frame is 20 or 40 || (held < 0 && kage.IsAttacking && kage.moveFrame is 6 or 16) || (held >= 0 && thrown < 0 && (frame - held) is 2 or 20 or 50) ||
+                        (thrown < 0 && kage.IsAttacking && held >= 0 && kage.moveFrame == 12) || since is 0 or 8 or 16 or 24 or 40 || (climbs >= 0 && (frame - climbs) is 20 or 60 or 100 or 118);
+                    if (!shoot) continue;
+                    var shot = hud.Over(stage.Shoot(W, H));
+                    int column = shots % columns, row = rows - 1 - shots / columns;
+                    var on = stage.Rig.cam.WorldToViewportPoint(kage.Pos + new Vector2(side * 1.6f, 1.3f));
+                    int left = Mathf.Clamp((int)(on.x * W) - w / 2, 0, W - w), low = Mathf.Clamp((int)(on.y * H) - h / 2, 0, H - h);
+                    sheet.SetPixels(column * w, row * h, w, h, shot.GetPixels(left, low, w, h));
+                    Object.DestroyImmediate(shot);
+                    shots++;
+                }
+                Save(sheet, Path.Combine(folder, "throw-" + id + ".png"));
+                UiClock.Reset();
             }
         }
 

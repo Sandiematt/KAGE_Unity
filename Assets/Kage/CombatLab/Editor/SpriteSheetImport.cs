@@ -20,6 +20,8 @@ namespace Kage.CombatLab.Editor
         public const string KageSheets = "Assets/Kage/Art/Sprites/KageCombat/", Roster = "Assets/Kage/Art/Sprites/Roster/";
         /// <summary>Kage with empty hands: the clips his own sheets lack (<see cref="SpriteRoster.KageBare"/>).</summary>
         public const string KageBareSheets = "Assets/Kage/Art/Sprites/KageBare/";
+        /// <summary>His climbing, carrying and throwing, which lie beside every set of his (<see cref="SpriteRoster.KageClimb"/>).</summary>
+        public const string KageClimbSheets = "Assets/Kage/Art/Sprites/KageClimb/";
         const string Art = "Assets/Kage/Art/Sprites/";
         /// <summary>Beside Kage's sheets: how deep each of his drawings lies (Tools/kage_combat/layers.py), for the gear he wears (KageDresser).</summary>
         const string DepthFolder = "Depth";
@@ -34,7 +36,7 @@ namespace Kage.CombatLab.Editor
 
         static string WeaponFolder(string id) => Art + string.Concat(id.Split('_').Select(w => char.ToUpperInvariant(w[0]) + w[1..])) + "/";
 
-        static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(KageBareSheets) || path.StartsWith(LentSheets) || path.StartsWith(Roster) ||
+        static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(KageBareSheets) || path.StartsWith(KageClimbSheets) || path.StartsWith(LentSheets) || path.StartsWith(Roster) ||
             SpriteRoster.KageSets.Any(id => path.StartsWith(WeaponFolder(id)));
 
         void OnPreprocessTexture()
@@ -204,7 +206,7 @@ namespace Kage.CombatLab.Editor
             // His second set is no character of its own: after his, whose sheets it borrows.
             var bare = Build(KageBareSheets, Game + SpriteRoster.KageBare + ".asset");
             Debug.Log($"Sprite set {SpriteRoster.KageBare}: {bare.Clips.Count} clips, {bare.sprites.Length} sprites");
-            foreach (var (folder, id) in KageWeaponSheets)
+            foreach (var (folder, id) in KageWeaponSheets.Append((KageClimbSheets, SpriteRoster.KageClimb)))
             {
                 var set = Build(folder, Game + id + ".asset");
                 Debug.Log($"Sprite set {id}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
@@ -239,7 +241,7 @@ namespace Kage.CombatLab.Editor
         });
 
         /// <summary>Kage's folders and the set each belongs to: his katana's, his empty hands and his other weapons'.</summary>
-        static IEnumerable<(string folder, string id)> KageFolders => new[] { (KageSheets, KageCharacter.Id), (KageBareSheets, SpriteRoster.KageBare) }.Concat(KageWeaponSheets);
+        static IEnumerable<(string folder, string id)> KageFolders => new[] { (KageSheets, KageCharacter.Id), (KageBareSheets, SpriteRoster.KageBare), (KageClimbSheets, SpriteRoster.KageClimb) }.Concat(KageWeaponSheets);
 
         /// <summary>The set of one folder of the roster or of Kage, by the folder's name. Says what is in it.</summary>
         static string BuildOne(string name)
@@ -305,9 +307,10 @@ namespace Kage.CombatLab.Editor
             var lent = from == null ? new SpriteClip[0] : SpriteClips.Borrowed(library, Library(from));
             library.clips = own.Concat(lent).ToArray();
             // Every fighter keeps the clip contract, Kage too.
-            if (SpriteClips.Problems(library) is { Count: > 0 } broken)
+            bool whole = folder != KageClimbSheets;     // it lies beside his other sets and has no Idle
+            if (SpriteClips.Problems(library, whole) is { Count: > 0 } broken)
                 throw new InvalidDataException($"{folder} breaks the clip contract: {string.Join(", ", broken)}");
-            if (SpriteClips.Missing(library) is { Count: > 0 } missing)
+            if (whole && SpriteClips.Missing(library) is { Count: > 0 } missing)
                 Debug.Log($"INCOMPLETE sprite set {library.id}: no {string.Join(", ", missing)} yet. Death stands in.");
             var sprites = own.SelectMany(c => Slices(folder, c)).Concat(lent.SelectMany(c => Slices(from, c))).ToArray();
             var timing = AssetDatabase.LoadAssetAtPath<TextAsset>(manifest);
@@ -340,7 +343,7 @@ namespace Kage.CombatLab.Editor
             }
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssetIfDirty(set);
-            if (path.StartsWith(Game, StringComparison.Ordinal))
+            if (whole && path.StartsWith(Game, StringComparison.Ordinal))
                 BuildPreview(Path.GetFileNameWithoutExtension(path), set);
             return set;
         }
@@ -398,6 +401,7 @@ namespace Kage.CombatLab.Editor
                     foreach (string issue in Undressed(part.ToArray(), part.Key ? set.lentPose : set.pose, set.depths, set.sprites))
                         throw new InvalidDataException($"{path}: {issue}");
 
+                if (set.name == SpriteRoster.KageClimb) continue;
                 string previewPath = SpriteFighterSet.PreviewFolder + set.name + ".asset";
                 var preview = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(previewPath);
                 var idle = set.Clips[SpriteClips.Idle];

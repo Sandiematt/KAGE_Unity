@@ -12,9 +12,9 @@ namespace Kage.Tests
     {
         static readonly string Folder = AddressableSprites.Folder.TrimEnd('/');
 
-        /// <summary>Every set of the game, read from the project.</summary>
+        /// <summary>Every set of the game that draws a fighter, read from the project: not the clips that lie beside Kage's sets, which have no Idle.</summary>
         public static IEnumerable<SpriteFighterSet> Sets() => AssetDatabase.FindAssets("t:SpriteFighterSet", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
-            .OrderBy(path => path, System.StringComparer.Ordinal).Select(AssetDatabase.LoadAssetAtPath<SpriteFighterSet>);
+            .OrderBy(path => path, System.StringComparer.Ordinal).Select(AssetDatabase.LoadAssetAtPath<SpriteFighterSet>).Where(set => set.name != SpriteRoster.KageClimb);
 
         public static HashSet<string> Sheets(string id) =>
             AssetDatabase.GetDependencies($"{Folder}/{id}.asset", false)

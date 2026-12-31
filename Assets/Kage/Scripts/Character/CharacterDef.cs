@@ -140,6 +140,11 @@ namespace Kage
         public float oneButtonGuard;
         /// <summary>What he does about a Kage on a ledge above him (<see cref="LedgeWay"/>, docs/foes-on-ledges.md). Only read in an arena with ledges.</summary>
         public LedgeWay ledgeWay;
+        /// <summary>
+        /// What a foe who throws (<see cref="LedgeWay.Throws"/>) has with him when nothing lies about: "keg" for a powder bearer, by the names in <see cref="RoadThing"/>. Null: he throws only
+        /// what he finds. Only on a road with things.
+        /// </summary>
+        public string ownThing;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>
         public List<string> abilities = new();
         /// <summary>BossDef id when the character has phases (ADR-0008); else null.</summary>

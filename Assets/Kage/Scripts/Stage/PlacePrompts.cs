@@ -8,14 +8,13 @@ namespace Kage
     /// The single source of truth for arena action names, prompt hints and control-guide labels (SAN-354): both the in-world
     /// tutorial slips (<see cref="PlacePrompts"/>) and the controls guide (<see cref="ControlsOverlay"/>) read from here, and
     /// every key or button label comes from <see cref="KeyBindings"/>. Nothing is hard-coded twice.
-    /// <para>SAN-339 adds Pick up and Throw here once throwables exist.</para>
     /// </summary>
     public static class ArenaControls
     {
         public const string ClimbName = "Climb";
         public const string DropThroughName = "Drop through";
-
-        // SAN-339 adds Pick up and Throw action names and key helpers here.
+        public const string PickUpName = "Pick up";
+        public const string ThrowName = "Throw";
 
         /// <summary>The keys shown on the CLIMB paper slip for <paramref name="device"/>.</summary>
         public static string[] ClimbKeys(InputDeviceKind device) =>
@@ -31,6 +30,19 @@ namespace Kage
         public static string DropThroughKeySeparator(InputDeviceKind device) =>
             device == InputDeviceKind.Gamepad ? "," : "+";
 
+        /// <summary>The key shown on the PICK UP paper slip for <paramref name="device"/> (Punch).</summary>
+        public static string[] PickUpKeys(InputDeviceKind device) =>
+            new[] { KeyBindings.Label(GameAction.Punch, device) };
+
+        /// <summary>The keys shown on the THROW paper slip for <paramref name="device"/> (any of the three attack buttons).</summary>
+        public static string[] ThrowKeys(InputDeviceKind device) =>
+            new[]
+            {
+                KeyBindings.Label(GameAction.Punch, device),
+                KeyBindings.Label(GameAction.Kick, device),
+                KeyBindings.Label(GameAction.Weapon, device),
+            };
+
         /// <summary>The hint line under the CLIMB paper slip.</summary>
         public static string ClimbHint(InputDeviceKind _) => "Climb up and down a chain or ladder";
 
@@ -39,6 +51,13 @@ namespace Kage
             device == InputDeviceKind.Gamepad
                 ? "Tap down twice to drop through the ledge"
                 : "Hold down and jump to drop through the ledge";
+
+        /// <summary>The hint line under the PICK UP paper slip.</summary>
+        public static string PickUpHint(InputDeviceKind _) => "Grab a thing beside you to carry and throw";
+
+        /// <summary>The hint line under the THROW paper slip (aiming up or down, and Guard to put down).</summary>
+        public static string ThrowHint(InputDeviceKind device) =>
+            $"Hold up or down to aim; {KeyBindings.ShortLabel(GameAction.Guard, device)} puts it down";
 
         /// <summary>The CLIMB row value in <see cref="ControlsOverlay"/> (caps separated by <c>"  ·  "</c>, then five spaces and note).</summary>
         public static string ClimbGuideValue(InputDeviceKind device)
@@ -64,6 +83,47 @@ namespace Kage
             }
             var keys = DropThroughKeys(device);
             return $"{keys[0]} + {keys[1]}{note}";
+        }
+
+        /// <summary>The PICK UP row value in <see cref="ControlsOverlay"/>.</summary>
+        public static string PickUpGuideValue(InputDeviceKind device)
+        {
+            const string note = "     beside a thing";
+            string keys = device == InputDeviceKind.Gamepad
+                ? ControlsOverlay.Buttons(GameAction.Punch)
+                : JoinCaps(KeyBindings.Label(GameAction.Punch, device));
+            return keys + note;
+        }
+
+        /// <summary>The THROW row value in <see cref="ControlsOverlay"/>.</summary>
+        public static string ThrowGuideValue(InputDeviceKind device)
+        {
+            string up = KeyBindings.Label(GameAction.Up, InputDeviceKind.Gamepad);
+            string down = KeyBindings.Label(GameAction.Down, InputDeviceKind.Gamepad);
+            string putDown = device == InputDeviceKind.Gamepad
+                ? FirstCap(ControlsOverlay.Buttons(GameAction.Guard))
+                : KeyBindings.ShortLabel(GameAction.Guard, device);
+            string keys = device == InputDeviceKind.Gamepad
+                ? string.Join("  ·  ", new[]
+                {
+                    FirstCap(ControlsOverlay.Buttons(GameAction.Punch)),
+                    FirstCap(ControlsOverlay.Buttons(GameAction.Kick)),
+                    FirstCap(ControlsOverlay.Buttons(GameAction.Weapon)),
+                })
+                : string.Join("  ·  ", new[]
+                {
+                    KeyBindings.ShortLabel(GameAction.Punch, device),
+                    KeyBindings.ShortLabel(GameAction.Kick, device),
+                    KeyBindings.ShortLabel(GameAction.Weapon, device),
+                });
+            return $"{keys}     {up}/{down} aim · {putDown} put down";
+        }
+
+        static string FirstCap(string joined)
+        {
+            if (string.IsNullOrEmpty(joined)) return "";
+            int cut = joined.IndexOf("  ·  ", StringComparison.Ordinal);
+            return cut >= 0 ? joined.Substring(0, cut) : joined;
         }
 
         static string JoinCaps(params string[] labels)
@@ -143,39 +203,31 @@ namespace Kage
     /// <summary>
     /// Contextual tutorial prompts shown at places in an arena (SAN-354), plus small key hints above objects.
     /// Runs in the fight loop's late tick (<see cref="ILateTick"/>) so every check is deterministic.
-    /// <para><b>Built-in climbing prompts</b> (<see cref="ForClimbingArena"/>):
-    /// <list type="bullet">
+    /// <para><b>Built-in arena prompts</b> (<see cref="ForClimbingArena"/>), evaluated in strict priority order so at most one shows
+    /// at a time and the first that applies wins:
+    /// <list type="number">
     /// <item><b>CLIMB</b> (<c>tutorial.climb</c>): at a chain or ladder when Kage is near its foot and no foe is attacking, until <see cref="FState.Climb"/>.</item>
     /// <item><b>DROP THROUGH</b> (<c>tutorial.drop_through</c>): when Kage first stands on a drop-through ledge, until <see cref="Fighter.DroppingThrough"/>.</item>
+    /// <item><b>PICK UP</b> (<c>tutorial.pick_up</c>): when a throwable thing is in reach (<see cref="Fighter.ThingInReach"/>) and no foe is attacking, until <see cref="Fighter.Thing"/> is non-null.</item>
+    /// <item><b>THROW</b> (<c>tutorial.throw</c>): while Kage holds a thing, until he releases a throw move (<see cref="Things.Throw"/> / <see cref="Things.ThrowUp"/> / <see cref="Things.ThrowDown"/>).</item>
     /// </list>
+    /// Plus a recurring small key hint (<see cref="WorldHint"/>) above the nearest lying thing within 1.5 m while no foe is attacking
+    /// and Kage's hands are empty (hidden automatically while a paper slip is on screen).
     /// Completion is persisted immediately in <see cref="Kage.Rules.SaveData.storyFlags"/> via the host's <c>markDone</c> callback, so once done
     /// on a save a prompt never returns on any road or retry.</para>
-    /// <para><b>How to add a prompt (e.g. SAN-339 pick up / throw) and a small object key hint:</b></para>
+    /// <para><b>How to add a prompt or a small object key hint:</b></para>
     /// <code>
     /// // 1. Add a one-time paper-slip tutorial prompt (saved automatically under "tutorial.&lt;id&gt;"):
     /// prompts.Add(new PlacePrompt(
-    ///     id: "pick_up",
-    ///     verb: ArenaControls.PickUpName,
-    ///     hint: d =&gt; "Grab an object lying in the arena",
-    ///     keys: d =&gt; new[] { KeyBindings.Label(GameAction.Interact, d) },
-    ///     when: () =&gt; NearestPickup(kage) is { } p &amp;&amp; !PlacePrompts.AnyFoeAttacking(ctx, kage) ? p.Pos + Vector2.up * 1.1f : (Vector2?)null,
-    ///     done: () =&gt; kage.Carrying != null));
+    ///     id: "my_step",
+    ///     verb: "Action",
+    ///     hint: d =&gt; "Short plain-English hint",
+    ///     keys: d =&gt; new[] { KeyBindings.Label(GameAction.Punch, d) },
+    ///     when: () =&gt; /* return world Vector2? anchor when it should show, or null */,
+    ///     done: () =&gt; /* return true once Kage has done it (from state or onEvent) */));
     ///
-    /// // 2. A prompt that completes on a CombatEvent can pass onEvent to latch a bool read by done:
-    /// bool threw = false;
-    /// prompts.Add(new PlacePrompt(
-    ///     id: "throw",
-    ///     verb: ArenaControls.ThrowName,
-    ///     hint: d =&gt; "Hurl what you carry at a foe",
-    ///     keys: d =&gt; new[] { KeyBindings.Label(GameAction.Interact, d) },
-    ///     when: () =&gt; kage.Carrying != null ? kage.Pos + Vector2.up * 2.35f : (Vector2?)null,
-    ///     done: () =&gt; threw,
-    ///     onEvent: e =&gt; { if (e.Source == kage &amp;&amp; /* thrown */) threw = true; }));
-    ///
-    /// // 3. Add a recurring small key hint above a world object (hidden automatically while a paper slip is up):
-    /// prompts.AddHint(d =&gt; NearestPickup(kage) is { } p
-    ///     ? new WorldHint { key = KeyBindings.ShortLabel(GameAction.Interact, d), label = ArenaControls.PickUpName, world = p.Pos + Vector2.up * 0.9f }
-    ///     : (WorldHint?)null);
+    /// // 2. Add a recurring small key hint above a world object (suppressed automatically while a paper slip is up):
+    /// prompts.AddHint(d =&gt; /* return WorldHint? with KeyBindings.ShortLabel(...) and world position, or null */);
     /// </code>
     /// </summary>
     public sealed class PlacePrompts : ILateTick, IDisposable
@@ -184,11 +236,17 @@ namespace Kage
         public const string FlagPrefix = "tutorial.";
         public const string ClimbId = "climb";
         public const string DropThroughId = "drop_through";
+        public const string PickUpId = "pick_up";
+        public const string ThrowId = "throw";
 
         /// <summary>Horizontal reach (metres) from a climb's X within which the CLIMB prompt shows.</summary>
         public const float ClimbPromptReach = 1.6f;
         /// <summary>Vertical tolerance (metres) above a climb's foot for Kage to count as standing near its foot.</summary>
         public const float ClimbFootTolerance = 0.45f;
+        /// <summary>Horizontal distance (metres) within which the small key hint floats above a lying thing.</summary>
+        public const float ThingHintReach = 1.5f;
+        /// <summary>Vertical tolerance (metres) between Kage's feet and a lying thing for its small key hint.</summary>
+        public const float ThingHintHeightTolerance = 0.6f;
         /// <summary>Height (metres) above feet/foot where a paper-slip prompt anchors.</summary>
         public const float SlipAnchorHeight = 2.35f;
 
@@ -258,8 +316,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// Builds the climbing-arena prompt set (SAN-354): CLIMB near a climb's foot when no foe is attacking, and DROP THROUGH
-        /// when Kage first stands on a drop-through ledge. Callers may <see cref="Add"/> or <see cref="AddHint"/> more entries on the returned instance.
+        /// Builds the arena prompt set (SAN-354) in strict priority order: CLIMB, DROP THROUGH, PICK UP, THROW, plus the
+        /// recurring small key hint above a lying thing within 1.5 m. Callers may <see cref="Add"/> or <see cref="AddHint"/> more entries.
         /// </summary>
         public static PlacePrompts ForClimbingArena(FightContext ctx, Fighter kage, Func<string, bool> isDone, Action<string> markDone)
         {
@@ -279,6 +337,21 @@ namespace Kage
                 when: () => DropThroughAnchor(kage),
                 done: () => kage.DroppingThrough,
                 keySeparator: ArenaControls.DropThroughKeySeparator));
+            prompts.Add(new PlacePrompt(
+                id: PickUpId,
+                verb: ArenaControls.PickUpName,
+                hint: ArenaControls.PickUpHint,
+                keys: ArenaControls.PickUpKeys,
+                when: () => PickUpAnchor(ctx, kage),
+                done: () => kage.Thing != null));
+            prompts.Add(new PlacePrompt(
+                id: ThrowId,
+                verb: ArenaControls.ThrowName,
+                hint: ArenaControls.ThrowHint,
+                keys: ArenaControls.ThrowKeys,
+                when: () => ThrowAnchor(ctx, kage),
+                done: () => ThrewThing(kage)));
+            prompts.AddHint(device => ThingWorldHint(ctx, kage, device));
             return prompts;
         }
 
@@ -307,7 +380,7 @@ namespace Kage
         {
             var floors = ctx?.Floors;
             if (floors == null || floors.Climbs.Count == 0) return null;
-            if (!kage.CanClimb || !kage.Grounded || kage.state is FState.Climb or FState.KO) return null;
+            if (!kage.CanClimb || kage.Thing != null || !kage.Grounded || kage.state is FState.Climb or FState.KO) return null;
             if (AnyFoeAttacking(ctx, kage)) return null;
             Vector2 pos = kage.Pos;
             ArenaFloors.Climb best = null;
@@ -331,6 +404,54 @@ namespace Kage
             var ledge = kage.FloorLedge;
             if (ledge == null) return null;
             return new Vector2(kage.Pos.x, ledge.Top + SlipAnchorHeight);
+        }
+
+        static Vector2? PickUpAnchor(FightContext ctx, Fighter kage)
+        {
+            if (ctx?.Things == null || kage.state == FState.KO || AnyFoeAttacking(ctx, kage)) return null;
+            var thing = kage.ThingInReach;
+            if (thing == null) return null;
+            return new Vector2(thing.Feet.x, Mathf.Max(thing.Feet.y, kage.Pos.y) + SlipAnchorHeight);
+        }
+
+        static Vector2? ThrowAnchor(FightContext ctx, Fighter kage)
+        {
+            if (ctx?.Things == null || kage.state == FState.KO || kage.Thing == null) return null;
+            return new Vector2(kage.Pos.x, kage.Pos.y + SlipAnchorHeight);
+        }
+
+        /// <summary>True on and after the release frame of one of Kage's throw moves (Fighter.ReleasesThing has cleared Thing).</summary>
+        static bool ThrewThing(Fighter kage) =>
+            kage.state == FState.Attack && kage.Thing == null && kage.move != null &&
+            Things.Is(kage.move) && kage.move.id != Things.PickUp && kage.moveFrame >= kage.move.projectileFrame;
+
+        static WorldHint? ThingWorldHint(FightContext ctx, Fighter kage, InputDeviceKind device)
+        {
+            var things = ctx?.Things;
+            if (things == null || kage.Thing != null || kage.state == FState.KO || AnyFoeAttacking(ctx, kage)) return null;
+            ArenaThing target = kage.ThingInReach;
+            if (target == null)
+            {
+                Vector2 pos = kage.Pos;
+                float bestDist = float.MaxValue;
+                var all = things.All;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var g = all[i];
+                    if (g == null || !g.Lies) continue;
+                    if (g.Feet.x < ctx.Bounds.Left || g.Feet.x > ctx.Bounds.Right) continue;
+                    float dx = Mathf.Abs(g.Feet.x - pos.x);
+                    if (dx > ThingHintReach || Mathf.Abs(g.Feet.y - pos.y) > ThingHintHeightTolerance) continue;
+                    if (dx < bestDist) { bestDist = dx; target = g; }
+                }
+            }
+            if (target == null) return null;
+            return new WorldHint
+            {
+                key = KeyBindings.ShortLabel(GameAction.Punch, device),
+                label = ArenaControls.PickUpName,
+                world = new Vector2(target.Feet.x, target.Feet.y + target.Height + 0.15f),
+            };
         }
 
         // ---------------- views for the HUD ----------------
@@ -404,29 +525,34 @@ namespace Kage
                 if (p.Done()) Complete(p, showClearedSlip: p == _current);
             }
 
-            if (_current != null && !IsDone(_current))
-            {
-                var stay = _current.When();
-                if (stay.HasValue)
-                {
-                    _currentAnchor = stay.Value;
-                    _showFrames++;
-                    return;
-                }
-                _current = null;
-                _showFrames = 0;
-            }
-
+            // Evaluate in strict registration order: CLIMB, DROP THROUGH, PICK UP, THROW — the first that applies wins.
+            PlacePrompt next = null;
+            Vector2 nextAnchor = default;
             for (int i = 0; i < _prompts.Count; i++)
             {
                 var p = _prompts[i];
                 if (IsDone(p)) continue;
                 var at = p.When();
                 if (!at.HasValue) continue;
-                _current = p;
-                _currentAnchor = at.Value;
+                next = p;
+                nextAnchor = at.Value;
+                break;
+            }
+            if (next == null)
+            {
+                _current = null;
+                _showFrames = 0;
+            }
+            else if (next == _current)
+            {
+                _currentAnchor = nextAnchor;
+                _showFrames++;
+            }
+            else
+            {
+                _current = next;
+                _currentAnchor = nextAnchor;
                 _showFrames = 1;
-                return;
             }
         }
 

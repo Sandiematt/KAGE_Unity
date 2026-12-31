@@ -23,6 +23,7 @@ namespace Kage
         readonly List<GameObject> _barriers = new();
         readonly List<GameObject> _beams = new();
         readonly List<ClueProp> _clues = new();
+        readonly List<GameObject> _decks = new();       // each ledge's own picture, in the order of ArenaFloors.Ledges
 
         /// <summary>The road's clue props (SAN-143), in road order: none on the headless floor (<see cref="BuildPhysics"/>).</summary>
         public IReadOnlyList<ClueProp> Clues => _clues;
@@ -116,6 +117,13 @@ namespace Kage
         public void Bind(StretchSession session)
         {
             session.GateChanged += SetGate;
+            if (session.Floors != null) session.Floors.DeckChanged += (ledge, gone) =>
+            {
+                if (ledge.Index >= _decks.Count || _decks[ledge.Index] == null) return;
+                _decks[ledge.Index].SetActive(!gone);
+                for (float x = ledge.Left + .2f; x < ledge.Right; x += .55f) Vfx.I?.Dust(new Vector2(x, ledge.Top - .1f), gone ? .9f : .5f, 0f);
+                if (gone) GameFeel.Shake(.3f);
+            };
             for (int i = 0; i < _barriers.Count; i++) SetGate(i, session.State == StretchState.Encounter && session.EncounterNumber == i + 1);
         }
 
@@ -157,7 +165,7 @@ namespace Kage
 
             // The decks and climbs stay in place when the gate opens. ArenaFloors owns the colliders.
             for (int i = 0; i < Data.Encounters.Length; i++)
-                if (Data.Encounters[i].Arena is { Empty: false } arena) ArenaInk.Draw(Group(scenery, "Arena" + (i + 1)), arena);
+                if (Data.Encounters[i].Arena is { Empty: false } arena) _decks.AddRange(ArenaInk.Draw(Group(scenery, "Arena" + (i + 1)), arena));
 
             // the road's clues lie where the stage table puts them, each with a small glow (SAN-143)
             var props = Group(scenery, "Clues");

@@ -59,6 +59,7 @@ namespace Kage
             evadeLimit = def.evadeLimit;
             oneButtonGuard = def.oneButtonGuard;
             ledgeWay = def.ledgeWay;
+            ownThing = def.ownThing;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
@@ -98,10 +99,12 @@ namespace Kage
 
         public FrameInput Poll(Fighter self)
         {
-            if (self.ctx?.Floors == null) return Decides(self);
-            WatchLevels(self);                                      // an arena with ledges (AIInputSource.Ledges.cs)
+            bool floors = self.ctx?.Floors != null, things = self.ctx?.Things != null;
+            if (!floors && !things) return Decides(self);
+            if (floors) WatchLevels(self);                          // an arena with ledges (AIInputSource.Ledges.cs)
             var input = Decides(self);
-            MindsTheLevels(self, ref input);
+            if (floors) MindsTheLevels(self, ref input);
+            if (things) MeetsThings(self, ref input);               // and one with things to throw (AIInputSource.Things.cs)
             return input;
         }
 

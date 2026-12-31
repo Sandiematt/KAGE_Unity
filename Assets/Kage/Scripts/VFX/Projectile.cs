@@ -99,6 +99,8 @@ namespace Kage
         public bool Harmless { get; set; }
         /// <summary>Anything the projectile's maker keeps on it (an orbit slot, a recall flag).</summary>
         [System.NonSerialized] public object Tag;
+        /// <summary>A ledge that lets it by from above as well: the one a thing is thrown down from (SAN-339). Null for every other.</summary>
+        internal ArenaFloors.Ledge Through;
 
         Vector2 _pos, _vel;
         bool _done;
@@ -239,7 +241,7 @@ namespace Kage
             for (int i = 0; i < n; i++)         // nearest first
             {
                 var hit = FloorTmp[i];
-                if (Ctx.Floors.LedgeOf(hit.collider) is { } ledge && (way.y >= 0f || from.y < ledge.Top)) continue;
+                if (Ctx.Floors.LedgeOf(hit.collider) is { } ledge && (way.y >= 0f || from.y < ledge.Top || ledge.Out || ledge == Through)) continue;
                 at = hit.centroid;
                 return true;
             }

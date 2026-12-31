@@ -120,6 +120,22 @@ namespace Kage
             return null;
         }
 
+        /// <summary>The highest any blow of <paramref name="attack"/> reaches over his feet, and how far ahead of where he begins it that is.</summary>
+        internal float HighestOf(MoveDef attack, out float ahead)
+        {
+            float high = 0f;
+            ahead = 0f;
+            attack = Armed(attack);
+            if (attack == null) return 0f;
+            foreach (var w in attack.hits)
+            {
+                var box = StrikeBox(attack, w);
+                if (box.yMax <= high) continue;
+                (high, ahead) = (box.yMax, Mathf.Max(0f, box.center.x) + Travelled(attack, w.from));
+            }
+            return high;
+        }
+
         /// <summary>The height of his feet <paramref name="ticks"/> frames from now, if nothing happens to him in the air.</summary>
         internal float HeightIn(int ticks)
         {

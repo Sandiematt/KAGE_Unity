@@ -19,7 +19,8 @@ namespace Kage.Tests
         const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
         public readonly Hud Hud;
-        readonly KageGalleryStage _stage;
+        readonly Func<Fighter> _kage, _foe;
+        readonly Func<int, int, Texture2D> _bare;
         readonly Camera _fight, _eye;
         readonly GameObject _root;
         readonly RawImage _picture;
@@ -28,8 +29,12 @@ namespace Kage.Tests
         RenderTexture _part;
 
         public KageGalleryHud(KageGalleryStage stage, Camera fight, int width, int height)
+            : this(stage.Fight, () => stage.Kage, () => stage.Foe, stage.Bare, fight, width, height) { }
+
+        /// <param name="bare">The stage without fighters, for <see cref="Medal"/>; null where nobody asks for one.</param>
+        public KageGalleryHud(FightContext ctx, Func<Fighter> kage, Func<Fighter> foe, Func<int, int, Texture2D> bare, Camera fight, int width, int height)
         {
-            (_stage, _fight, _width, _height) = (stage, fight, width, height);
+            (_kage, _foe, _bare, _fight, _width, _height) = (kage, foe, bare, fight, width, height);
             _root = new GameObject("Gallery HUD");
             _whole = new RenderTexture(width, height, 24) { antiAliasing = 4 };
             var eye = new GameObject("Eye");
@@ -59,10 +64,10 @@ namespace Kage.Tests
             foreach (string name in new[] { "Hint", "Round", "Mode", "Training", "Flash" })
                 if (go.transform.Find(name) is { } part) part.gameObject.SetActive(false);
             Hud.DevText = false;
-            Hud.Bind(stage.Kage);
-            Hud.SetNames("KAGE  影", stage.Foe != null ? stage.Foe.Character.displayName.ToUpperInvariant() : "");
+            Hud.Bind(kage());
+            Hud.SetNames("KAGE  影", foe() != null ? foe().Character.displayName.ToUpperInvariant() : "");
             Hud.SetFormat(FightFormat.Boss);
-            Hud.BindEvents(stage.Fight.Events);
+            Hud.BindEvents(ctx.Events);
             Hud.SetPlayerLevel(1);
             Whole();
             for (int i = 0; i < 8; i++) Tick();         // it settles to its size and takes the portraits
@@ -87,7 +92,7 @@ namespace Kage.Tests
         public void Tick()
         {
             Canvas.ForceUpdateCanvases();
-            Hud.Tick(_stage.Kage, _stage.Foe, 0f, 1, false);
+            Hud.Tick(_kage(), _foe(), 0f, 1, false);
             foreach (var part in Hud.GetComponentsInChildren<MonoBehaviour>())
                 if (part != null && part != Hud && Ticker(part.GetType()) is { } tick) tick.Invoke(part, new object[] { KageGalleryStage.Dt });
         }
@@ -129,7 +134,7 @@ namespace Kage.Tests
             var corners = new Vector3[4];
             medal.GetWorldCorners(corners);
             See((corners[0] + corners[2]) / 2f, (corners[2].y - corners[0].y) * .56f, _part);
-            try { return Draw(_stage.Bare(_width, _height)); }
+            try { return Draw(_bare(_width, _height)); }
             finally { Whole(); }
         }
 

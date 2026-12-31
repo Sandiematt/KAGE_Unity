@@ -76,7 +76,7 @@ namespace Kage
             var picture = new GameObject("Body", typeof(SpriteRenderer)) { layer = root.layer };
             picture.transform.SetParent(root.transform, false);
             _view = root.GetComponent<SpriteFighterView>();
-            _view.set = set;
+            (_view.set, _view.beside) = (set, SpriteRoster.Beside(f));
             _view.body = picture.GetComponent<SpriteRenderer>();
             Breath = f.CharacterId switch
             {
@@ -104,6 +104,7 @@ namespace Kage
         /// </summary>
         internal void Use(SpriteFighterSet set)
         {
+            _view.beside = SpriteRoster.Beside(_f);
             if (_view.set == set) return;
             _view.set = set;
             _clip = null;
@@ -265,6 +266,25 @@ namespace Kage
             (_uv[0], _uv[1]) = (uv.x, uv.y);
             at = has ? World(_uv) : default;
             return has;
+        }
+
+        /// <summary>
+        /// Where the thing he carries stands in the drawing on show: <paramref name="at"/> is the middle of its base, and <paramref name="turn"/> its turn about that point as
+        /// a z rotation in the world (degrees, positive counter-clockwise), whichever way he faces. Draw it behind him: his arms and fists go over it. False while his hands are
+        /// empty, so before he has lifted it and from the moment he lets go.
+        /// </summary>
+        public bool Carried(out Vector2 at, out float turn)
+        {
+            (at, turn) = (default, 0f);
+            if (_clip.images[_clip.At(Exposure)].load is not { Length: >= 6 } load) return false;
+            (_uv[0], _uv[1]) = (load[0], load[1]);
+            var back = World(_uv);
+            (_uv[0], _uv[1]) = (load[3], load[4]);
+            var front = World(_uv);
+            at = (back + front) / 2f;
+            var along = (front - back) * Facing;
+            turn = Mathf.Atan2(along.y, along.x) * Mathf.Rad2Deg;
+            return true;
         }
 
         /// <summary>Where the drawing stands: the feet of the picture on show, shaken and slid as it is.</summary>
@@ -434,6 +454,7 @@ namespace Kage
         {
             if (_f.Kneeling) return Has(Kneel, out var kneel) ? Once(kneel, _f.StorySeconds) : Part(Death, KneelAt);
             if ((_f.Pinned || _f.Impaled) && Held() is { Item1: not null } held) return held;
+            if (_f.Thing != null && Carries(moved) is { Item1: not null } carries) return carries;
             switch (_f.state)
             {
                 case FState.Ultimate when _f.ArtPicture(Set) is { } art: return art;        // his weapon's rage art shows its own
@@ -506,8 +527,35 @@ namespace Kage
             }
         }
 
+        /// <summary>
+        /// He stands, walks or jumps with a thing in his hands (SAN-339): the clips CarryIdle, CarryWalk and CarryJump. Without them, or in a move, null: he is drawn as ever.
+        /// </summary>
+        (SpriteClip, float) Carries(float moved)
+        {
+            switch (_f.state)
+            {
+                // the last two exposures of the jump land, and the first takes off
+                case FState.Land when Has(Things.CarryJump, out var lands): return (lands, lands.frameCount - 2 + Mathf.Clamp01(_clock * 60f / _f.LandingFrames) * 1.99f);
+                case FState.Idle or FState.Crouch or FState.Land or FState.Skid when Has(Things.CarryIdle, out var stands): return Once(stands, _clock);
+                case FState.Walk or FState.Run when Has(Things.CarryWalk, out var walks): return Steps(walks, moved);
+                case FState.Air when Has(Things.CarryJump, out var jumps): return (jumps, Mathf.Lerp(1f, jumps.frameCount - 2.01f, .5f - _f.rb.linearVelocity.y / (2f * Tuning.Get<LocomotionTuning>().jumpV)));
+                default: return (null, 0f);
+            }
+        }
+
+        /// <summary>He picks a thing up or throws it. A set without the clip shows him down in a crouch, or his throw of a foe.</summary>
+        (SpriteClip, float) Handles(MoveDef move)
+        {
+            float frame = Mathf.Max(_f.MoveTime, _f.moveFrame);
+            if (Has(move.id, out var clip)) return (clip, Things.Exposure(clip, move, frame));
+            if (move.id == Things.PickUp) return Has("Crouch", out var crouch) ? Part(crouch, 1f - Mathf.Abs(2f * frame / move.total - 1f)) : Guard(_clock);
+            clip = Set.ForMove(_f.moves.throwGrab?.id);
+            return clip != null ? Part(clip, frame / move.total) : Guard(_clock);
+        }
+
         (SpriteClip, float) Move(MoveDef move, float moved)
         {
+            if (Things.Is(move)) return Handles(move);
             var moves = _f.moves;
             float part = Mathf.Clamp01(_f.MoveTime / Mathf.Max(1, move.total));
             if (move == moves.getUp || move == moves.getUpFront)
@@ -593,7 +641,7 @@ namespace Kage
             return (jump, 1f + falling * (jump.frameCount - 4));
         }
 
-        bool Has(string id, out SpriteClip clip) => Set.Clips.TryGetValue(id, out clip);
+        bool Has(string id, out SpriteClip clip) => Set.Clips.TryGetValue(id, out clip) || (_view.beside && _view.beside.Clips.TryGetValue(id, out clip));
 
         static (SpriteClip, float) Part(SpriteClip clip, float part) => (clip, Mathf.Clamp01(part) * (clip.frameCount - .01f));
 

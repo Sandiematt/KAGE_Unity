@@ -274,7 +274,7 @@ namespace Kage
                 Hud.BindStretch(Stretch);       // the road strip reads the session (SAN-108)
                 Player.ResetForRound((float)roadData.Start, 1f);
                 if (roadData.Prompts.Length > 0) { Tutorial = new StretchTutorial(Fight, Stretch, Player); _tutorialHold = true; }
-                else if (Fight.Floors != null)
+                else if (Fight.Floors != null || Fight.Things != null)
                 {
                     Prompts = PlacePrompts.ForClimbingArena(Fight, Player, IsPromptDone, OnPromptDone);
                     Prompts.PromptCleared += _ => _audio?.Play("hud_prompt_clear", SfxKind.Counter);

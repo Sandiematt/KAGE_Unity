@@ -58,7 +58,7 @@ A road's encounter has a `RoadArena` (`Rules/RoadArena.cs`), empty by default: `
 | Pushing | no change: who is 1.1 m above another already passes over him |
 | Blows | no change. They hit what they touch, through a ledge too: an uppercut from below reaches who stands low above |
 | Camera | from 0.8 m under the lowest floor in play to over the highest head, no wider than a group fight |
-| AI distance | still sideways only. What a foe does about levels is SAN-340 |
+| AI distance | sideways only in the shared AI. What a foe does about levels lies before it, in `AIInputSource.Ledges.cs` ([foes on ledges](../foes-on-ledges.md), SAN-340) |
 
 **Left flat, on purpose:** the bosses' arenas have no ledges. Akari's rings, Raikon's anchors and storm, Sayo's lines, the spar's dropped swords and the loadout's room still draw and strike at 0 or at the caster's feet.
 
@@ -76,11 +76,13 @@ New code that needs the floor keeps to this: read `Floor`, and put anything more
 ## For those who build on it
 
 - **SAN-317, the clips:** a set's `Climb` (one turn of both hands per `stride`, or per 1.1 m without one; it runs backwards on the way down), `ClimbTop` (played over the 18 frames, while his feet go up first and then over) and `DropThrough` are used as soon as the set has them. Until then the jump's gathered pictures stand in.
-- **SAN-339, boxes:** a new body is stopped by every ledge from every side. Call `ArenaFloors.LetThrough` when it is made, then `Hold` for the ledge it rests on.
+- **A new body** is stopped by every ledge from every side. Call `ArenaFloors.LetThrough` when it is made, then `Hold` for the ledge it rests on. The things to throw (SAN-339) have no body: they ask `FloorUnder`, and in flight they are projectiles.
+- **A ledge can be out** (`ArenaFloors.Break`, `Ledge.Out`, SAN-339). Then `Under` is false for it, so it holds nobody, no query finds it and no step leads to it. Its collider stays, for `IgnoreCollision` is lost with a disabled one. Ask `Under` and not `Left` and `Right`.
 - **SAN-340, the foes' minds:** `ArenaFloors.LedgeUnder`, `FloorUnder`, `LedgesOf`, `ClimbsOf`, `ClimbTo`, `ClimbAt`; `Fighter.Floor`, `FloorLedge`, `SameFloor`, `CanClimb`, `ClimbInReach`, `Climbing`, and `climbs` to let a foe climb. A foe lets go with a jump press while not holding Up.
 - **SAN-341, the look:** `StretchRoad.DrawArena` draws plain beams and chains, to be replaced. `RoadClimb.Look` names what to draw.
 
 ## Open
 
-- A foe stands under or over Kage and swings at the air until SAN-340.
+- Nobody has seen foes on ledges or things thrown in play yet: how long a ledge is worth something, how two foes share a small one, and the numbers of `ledges.json` and `things.json` are still to be tried. (That foes swung at the air under Kage was closed by SAN-340.)
+- A carried thing falls out of his hands at a climb's foot only if he is struck: with one in his hands he can't take hold.
 - He cannot climb down from the ledge itself: he drops through and takes hold in the air.

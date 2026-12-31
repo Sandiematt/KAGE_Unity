@@ -13,6 +13,8 @@
   BackStep Parry PowerUp
   IronGuard
   DropWeapon            the brothers' spar: the bokken is knocked out of his hands, and he goes from Idle to Idle@bare. No blow
+  Climb ClimbTop DropThrough PickUp CarryIdle CarryWalk CarryJump ThrowObject ThrowUp ThrowDown
+                        Kage's on ledges and with a thing in his hands. They lie in a set of their own, KageClimb
   KnockOutLoser         a fighter knocked out by one of Kage's finishers, falling onto his back. It holds its last exposure.
                         A set without it falls with Death
   Impaled               a sub-boss driven down onto both knees by the spear or yari Kage leaves in its head. It holds its last exposure.
@@ -40,12 +42,13 @@ REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
 FALLS = LATER+(KNEEL,'KnockOutLoser','Impaled')  # never loop
-OPTIONAL = ('Crouch','Jump','Roll','WalkBack','Intro','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser','Impaled','DropWeapon')
+OPTIONAL = ('Crouch','Jump','Roll','WalkBack','Intro','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser','Impaled','DropWeapon','Climb','ClimbTop','DropThrough','PickUp','CarryIdle','CarryWalk','CarryJump','ThrowObject','ThrowUp','ThrowDown')
 
 # Where effects take hold of a fighter whose character file has anchors=True, for every drawing. Each field of the manifest holds x and y in cell
 # coordinates and 1 when his body hides the point, else 0; the pairs hold his right one, then his left. SpritePoint in SpriteClips.cs names the same.
+# load is no part of him: two points on the base of the thing he carries, behind and ahead of its middle, in the drawings with it in his hands (kage_climb.py).
 ANCHORS = dict(eyes=('eyes',), hands=('handR','handL'), feet=('footR','footL'), knees=('kneeR','kneeL'), elbows=('elbowR','elbowL'),
-               guard=('guard',), scabbard=('scabbard',), chest=('chest',), hips=('hips',))
+               guard=('guard',), scabbard=('scabbard',), chest=('chest',), hips=('hips',), load=('loadBack','loadFront'))
 
 # Where the drawn head's frame is in the picture (x, y), its lean in degrees (counter-clockwise), 1 if something of his is drawn over it and 1 if he faces the
 # other way. An image has it when it is drawn without hair: its hair or helmet is gear, laid over it by the game (layers.py).

@@ -30,6 +30,8 @@ namespace Kage
         /// there, and none of the code for ledges runs.
         /// </summary>
         public ArenaFloors Floors;
+        /// <summary>The things to pick up and throw on the road (SAN-339), set by <see cref="StretchSession"/>. Null on every stage without any, and then no code for them runs.</summary>
+        public ArenaThings Things;
         /// <summary>Things that react to the frame in the late tick (ADR-0002): a stretch's waves, gates and events (SAN-89).</summary>
         public readonly List<ILateTick> LateTicks = new();
         /// <summary>

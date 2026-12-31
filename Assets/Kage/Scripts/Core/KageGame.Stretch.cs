@@ -106,7 +106,7 @@ namespace Kage
                 player.controlEnabled = false;
                 _tutorialHold = true;
             }
-            else if (Fight.Floors != null)
+            else if (Fight.Floors != null || Fight.Things != null)
             {
                 Prompts = PlacePrompts.ForClimbingArena(Fight, player, _devPromptsDone.Contains, flag => _devPromptsDone.Add(flag));
                 Prompts.PromptCleared += _ => Audio.Play("hud_prompt_clear", SfxKind.Counter);

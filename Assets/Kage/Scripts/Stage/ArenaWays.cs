@@ -58,7 +58,7 @@ namespace Kage
             foreach (var c in climbs)
             {
                 Hold(null, c);
-                foreach (var from in ledges) if (from != c.Onto && from.Under(c.X, .1f)) Hold(from, c);
+                foreach (var from in ledges) if (from != c.Onto && from.Spans(c.X, .1f)) Hold(from, c);
             }
             foreach (var from in ledges) Fall(from, ledges);
         }
@@ -104,7 +104,7 @@ namespace Kage
                 if (cuts[i + 1] - cuts[i] < Inset) continue;
                 float middle = (cuts[i] + cuts[i + 1]) / 2f;
                 ArenaFloors.Ledge under = null;
-                foreach (var l in ledges) if (l != from && l.Top < from.Top && l.Under(middle) && (under == null || l.Top > under.Top)) under = l;
+                foreach (var l in ledges) if (l != from && l.Top < from.Top && l.Spans(middle) && (under == null || l.Top > under.Top)) under = l;
                 _steps.Add(new Step { Kind = Kind.Drop, From = from, To = under, Left = cuts[i] + .1f, Right = cuts[i + 1] - .1f });
             }
         }
@@ -128,12 +128,18 @@ namespace Kage
             Step first = null;
             foreach (var s in _steps)
             {
-                if (s.From != from || (been & Bit(s.To)) != 0 || (s.Kind == Kind.Climb && !climbs)) continue;
+                var on = s.To;
+                if (on is { Out: true })
+                {
+                    if (s.Kind != Kind.Drop) continue;      // a broken ledge is no way up, and who drops onto it goes on to the floor
+                    on = null;
+                }
+                if (s.From != from || (been & Bit(on)) != 0 || (s.Kind == Kind.Climb && !climbs)) continue;
                 float at = s.Begin(x), end = s.End(at), sum = cost + Mathf.Abs(at - x) + Effort(s);
-                if (s.To == to && s.Kind is Kind.Climb or Kind.Leap && Mathf.Abs(end - kage) < 1f) sum += IntoHim;
+                if (on == to && s.Kind is Kind.Climb or Kind.Leap && Mathf.Abs(end - kage) < 1f) sum += IntoHim;
                 if (sum >= best) continue;
-                if (s.To == to) (best, first) = (sum, s);
-                else if (Search(s.To, to, end, kage, climbs, been, left - 1, sum, ref best) != null) first = s;
+                if (on == to) (best, first) = (sum, s);
+                else if (Search(on, to, end, kage, climbs, been, left - 1, sum, ref best) != null) first = s;
             }
             return first;
         }

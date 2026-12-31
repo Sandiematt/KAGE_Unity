@@ -403,6 +403,7 @@ namespace Kage
             AgeBuffer();
             TurnTick();
             FlowTick();
+            if (ctx?.Things != null) ThingStep(ref inp);        // a thing beside him or in his hands takes his presses, on a road that has things (Fighter.Things.cs)
             if (inp.p) Buffer(Btn.P, inp);
             if (inp.k) Buffer(Btn.K, inp);
             if (inp.s) Buffer(Btn.S, inp);
