@@ -1,0 +1,766 @@
+fileFormatVersion: 2
+guid: e3cff2f403f61024ca8eb507c1c4fa31
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ryujin.step_00
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 2
+        width: 292
+        height: 192
+      alignment: 9
+      pivot: {x: 0.47260273, y: 0.01640625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e1733304a2893a4091396d4da2a3b94
+      internalID: -141809223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_01
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 2
+        width: 288
+        height: 190
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.0086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ec5a920a5676eb47b258f49b0ccd883
+      internalID: 1716140871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_02
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 2
+        width: 286
+        height: 190
+      alignment: 9
+      pivot: {x: 0.42482516, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34387b3637a365b4cbb64a4b8a512766
+      internalID: 680936816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_03
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 2
+        width: 282
+        height: 190
+      alignment: 9
+      pivot: {x: 0.40780142, y: 0.011315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a178f1ac137da57478b52e13161373cf
+      internalID: -215548063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_04
+      rect:
+        serializedVersion: 2
+        x: 2078
+        y: 2
+        width: 278
+        height: 190
+      alignment: 9
+      pivot: {x: 0.397482, y: 0.0086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ce5f0d81598774b94f8c8536d82fef
+      internalID: -644735354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_05
+      rect:
+        serializedVersion: 2
+        x: 2360
+        y: 2
+        width: 278
+        height: 190
+      alignment: 9
+      pivot: {x: 0.39568347, y: 0.0086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9443120f10f78d5408011463cf198dd2
+      internalID: -1570054104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_06
+      rect:
+        serializedVersion: 2
+        x: 2642
+        y: 2
+        width: 278
+        height: 190
+      alignment: 9
+      pivot: {x: 0.40107915, y: 0.0086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffd6064d7dc92cb43837f046d6f07b02
+      internalID: -1725640442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_07
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 198
+        width: 290
+        height: 188
+      alignment: 9
+      pivot: {x: 0.4, y: 0.016755318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344b374cdc71ae742933b768d230519d
+      internalID: 1560122845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_08
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 198
+        width: 310
+        height: 174
+      alignment: 9
+      pivot: {x: 0.38225806, y: 0.009482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e91c65dd4475834d8623c59b226129f
+      internalID: 965248150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_09
+      rect:
+        serializedVersion: 2
+        x: 2126
+        y: 198
+        width: 330
+        height: 160
+      alignment: 9
+      pivot: {x: 0.36060607, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 044c5261ea44fa24ea814c13080636b6
+      internalID: -2053755432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 390
+        width: 342
+        height: 146
+      alignment: 9
+      pivot: {x: 0.3362573, y: 0.021575343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4d4f42616fda254d86624e38e51f864
+      internalID: -782299421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_11
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 390
+        width: 340
+        height: 144
+      alignment: 9
+      pivot: {x: 0.33235294, y: 0.014930556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a27cec490f524b4fb63e30fea1b80b2
+      internalID: 300424742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_12
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 390
+        width: 340
+        height: 144
+      alignment: 9
+      pivot: {x: 0.32794118, y: 0.018402778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aace30ed9bb0d2441ba54c598271b68e
+      internalID: 836071102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_13
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 390
+        width: 338
+        height: 144
+      alignment: 9
+      pivot: {x: 0.3224852, y: 0.018402778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcd2b794f3c1229468650b8fcf58f522
+      internalID: -695526658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_14
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 390
+        width: 332
+        height: 144
+      alignment: 9
+      pivot: {x: 0.31475905, y: 0.014930556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64fb83e4669f9c84c8a169af1fbdc147
+      internalID: 228915077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_15
+      rect:
+        serializedVersion: 2
+        x: 2038
+        y: 390
+        width: 330
+        height: 144
+      alignment: 9
+      pivot: {x: 0.3060606, y: 0.018402778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c767da77543d3bd47a39799043fafb9d
+      internalID: 1032220446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_16
+      rect:
+        serializedVersion: 2
+        x: 2372
+        y: 390
+        width: 330
+        height: 144
+      alignment: 9
+      pivot: {x: 0.30757576, y: 0.021875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933c7b6d1185b4546a21425b2c0bda27
+      internalID: -1369013608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_17
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 390
+        width: 320
+        height: 146
+      alignment: 9
+      pivot: {x: 0.325, y: 0.011301369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5316577351b0b84593bd0251cc19f84
+      internalID: -1579163696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_18
+      rect:
+        serializedVersion: 2
+        x: 2460
+        y: 198
+        width: 310
+        height: 158
+      alignment: 9
+      pivot: {x: 0.35967743, y: 0.019936709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603cc947880b4774cb46f6c2539a3fb5
+      internalID: 549295679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_19
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 198
+        width: 310
+        height: 172
+      alignment: 9
+      pivot: {x: 0.38225806, y: 0.015406976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b3f04e0c350e44f916bce2b0b49e31
+      internalID: -629908506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_20
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 198
+        width: 308
+        height: 182
+      alignment: 9
+      pivot: {x: 0.4090909, y: 0.009065934}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2909c62de2e767499cd7817f0a8d652
+      internalID: 704747368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_21
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 2
+        width: 308
+        height: 190
+      alignment: 9
+      pivot: {x: 0.42045453, y: 0.011315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe622460e21e05848986fcf0fbf4193a
+      internalID: -198033086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 300
+        height: 192
+      alignment: 9
+      pivot: {x: 0.42666668, y: 0.013802083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a23830949da2ec44bd40cd40f7fa03d
+      internalID: -475349779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_23
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 198
+        width: 292
+        height: 188
+      alignment: 9
+      pivot: {x: 0.43321916, y: 0.014095745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e30d2cacfe6584c4489637a57108ad29
+      internalID: 917972970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_24
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 198
+        width: 292
+        height: 188
+      alignment: 9
+      pivot: {x: 0.44520548, y: 0.014095745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa2c8d5067acab4ab3a7e660a5884f3
+      internalID: 1641831669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_25
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.46575344, y: 0.011315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d040ba3254a6944bab9d17c3221d8f0
+      internalID: -777496277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.step_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 198
+        width: 294
+        height: 188
+      alignment: 9
+      pivot: {x: 0.48469388, y: 0.008776596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 314fe5312886b8243b5e34be51394d83
+      internalID: 944768079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e71ffc1ff4ab0b74197f589b30b64e18
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ryujin.step_00: -141809223
+      ryujin.step_01: 1716140871
+      ryujin.step_02: 680936816
+      ryujin.step_03: -215548063
+      ryujin.step_04: -644735354
+      ryujin.step_05: -1570054104
+      ryujin.step_06: -1725640442
+      ryujin.step_07: 1560122845
+      ryujin.step_08: 965248150
+      ryujin.step_09: -2053755432
+      ryujin.step_10: -782299421
+      ryujin.step_11: 300424742
+      ryujin.step_12: 836071102
+      ryujin.step_13: -695526658
+      ryujin.step_14: 228915077
+      ryujin.step_15: 1032220446
+      ryujin.step_16: -1369013608
+      ryujin.step_17: -1579163696
+      ryujin.step_18: 549295679
+      ryujin.step_19: -629908506
+      ryujin.step_20: 704747368
+      ryujin.step_21: -198033086
+      ryujin.step_22: -475349779
+      ryujin.step_23: 917972970
+      ryujin.step_24: 1641831669
+      ryujin.step_25: -777496277
+      ryujin.step_26: 944768079
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,881 @@
+fileFormatVersion: 2
+guid: 7477b9fa789177641b0b82055cd458af
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ryujin.thrust_00
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.46746576, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f437b2a75c704de4badb57694f01f25e
+      internalID: 1867011221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_01
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 200
+        width: 286
+        height: 186
+      alignment: 9
+      pivot: {x: 0.4353147, y: 0.008870968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db336bcf8eb0744c8140fedb8a57c1c
+      internalID: -1298669354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_02
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 200
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.4496528, y: 0.0175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7f3b12bc8faaab45a8363dc9ec21c5b
+      internalID: -1452010057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_03
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 394
+        width: 292
+        height: 170
+      alignment: 9
+      pivot: {x: 0.46575344, y: 0.0097058825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49a5b38ec2e51dd4c8544f257e526977
+      internalID: 72685523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_04
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 394
+        width: 290
+        height: 164
+      alignment: 9
+      pivot: {x: 0.46896553, y: 0.010060975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaa044d7b2a7adf43a3ffdf9d01cf524
+      internalID: 2073838783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_05
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 394
+        width: 290
+        height: 162
+      alignment: 9
+      pivot: {x: 0.46896553, y: 0.013271605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e618da7d179aaae4699638b16571872a
+      internalID: -295675361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 568
+        width: 288
+        height: 160
+      alignment: 9
+      pivot: {x: 0.47395834, y: 0.0134375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50bf72c5ec205ad479b91c3c496bddf3
+      internalID: -1871401392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_07
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 568
+        width: 288
+        height: 160
+      alignment: 9
+      pivot: {x: 0.47569445, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61c9bc041e3620744b61a037dd3e3426
+      internalID: -1326830266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_08
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 568
+        width: 288
+        height: 158
+      alignment: 9
+      pivot: {x: 0.47743055, y: 0.010443038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56087c29c1b8eb5408138ba38a112570
+      internalID: 1051216877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_09
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 2
+        width: 320
+        height: 190
+      alignment: 9
+      pivot: {x: 0.4578125, y: 0.016578948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b1ea0dcfb848264c871148f32703a34
+      internalID: -1389698435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_10
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 394
+        width: 350
+        height: 164
+      alignment: 9
+      pivot: {x: 0.39285713, y: 0.019207317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92d6e4c7ab231b744b6539d1c6718fa8
+      internalID: -1287858809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_11
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 568
+        width: 356
+        height: 156
+      alignment: 9
+      pivot: {x: 0.39185393, y: 0.01698718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6716d58002a297449bceabee52827e9
+      internalID: -803487383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 732
+        width: 358
+        height: 150
+      alignment: 9
+      pivot: {x: 0.39106146, y: 0.014333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00cafcd116aba89429f918d4b65413f0
+      internalID: 1322258200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_13
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 732
+        width: 360
+        height: 146
+      alignment: 9
+      pivot: {x: 0.39027777, y: 0.021575343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c6979472c33b943a756d32d2c81e30
+      internalID: -141590321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_14
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 732
+        width: 358
+        height: 146
+      alignment: 9
+      pivot: {x: 0.38826814, y: 0.018150685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4de1664cf3d57347872e29f46fbef1a
+      internalID: 1841427194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_15
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 732
+        width: 356
+        height: 146
+      alignment: 9
+      pivot: {x: 0.38764045, y: 0.014726028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1b288c400b51fb419936083f7ee17ec
+      internalID: -390563749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_16
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 732
+        width: 354
+        height: 146
+      alignment: 9
+      pivot: {x: 0.38418078, y: 0.011301369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a629efeb33daa54692f12a4a6c23852
+      internalID: 1010720258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_17
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 732
+        width: 350
+        height: 148
+      alignment: 9
+      pivot: {x: 0.37714285, y: 0.011148648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b583f7ab52a02f743be0e5ddebe0987a
+      internalID: -1530257293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_18
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 568
+        width: 348
+        height: 152
+      alignment: 9
+      pivot: {x: 0.375, y: 0.014144737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f04a5b65c16f104d95ff4a9bf7ad74f
+      internalID: -79003217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_19
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 568
+        width: 348
+        height: 158
+      alignment: 9
+      pivot: {x: 0.37931034, y: 0.016772151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0be716a129e3e4894185e739b08744
+      internalID: -1310033011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_20
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 394
+        width: 342
+        height: 164
+      alignment: 9
+      pivot: {x: 0.37865496, y: 0.016158536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61485fae73307a746bdced934e06f405
+      internalID: -2119888989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 394
+        width: 332
+        height: 170
+      alignment: 9
+      pivot: {x: 0.37650603, y: 0.015588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7469e8cf218b2b74ca3e9a6f295993f9
+      internalID: 381854103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_22
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 200
+        width: 322
+        height: 178
+      alignment: 9
+      pivot: {x: 0.378882, y: 0.012078651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe26985b523c6354197c37e89c458ea5
+      internalID: 993251482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_23
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 200
+        width: 316
+        height: 184
+      alignment: 9
+      pivot: {x: 0.38449368, y: 0.011684783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc922a57dc0b7954d8c02a4fa25d3933
+      internalID: -1156188625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_24
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 200
+        width: 310
+        height: 186
+      alignment: 9
+      pivot: {x: 0.3951613, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e7a81499ffc8a42a24ed1c5b690847
+      internalID: 550830735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_25
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 2
+        width: 302
+        height: 190
+      alignment: 9
+      pivot: {x: 0.40066224, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c820df164349d4f91c54b60c6935d2
+      internalID: -1381758371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 294
+        height: 194
+      alignment: 9
+      pivot: {x: 0.40816328, y: 0.013659794}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 936a726b9fb6f284a941beae68455eb2
+      internalID: 953047160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_27
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 2
+        width: 288
+        height: 190
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3129045df681ac241a2422eb0ee36285
+      internalID: -2074697307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 200
+        width: 286
+        height: 190
+      alignment: 9
+      pivot: {x: 0.4283217, y: 0.011315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b6452dc762edd2478c24b2b1b59b85c
+      internalID: 684963400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_29
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 2
+        width: 288
+        height: 190
+      alignment: 9
+      pivot: {x: 0.44791666, y: 0.0086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34625273a6a96814d8f74ba2199cd901
+      internalID: -1377060795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_30
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.46746576, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8474e57978e34c49b1e10b962b0a25d
+      internalID: -111970839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.thrust_31
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 200
+        width: 294
+        height: 188
+      alignment: 9
+      pivot: {x: 0.48469388, y: 0.016755318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e372689c7f9d94fa3125c54f88faf1
+      internalID: 1781981667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9393a6e1b9eb43640851b35961c41d1b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ryujin.thrust_00: 1867011221
+      ryujin.thrust_01: -1298669354
+      ryujin.thrust_02: -1452010057
+      ryujin.thrust_03: 72685523
+      ryujin.thrust_04: 2073838783
+      ryujin.thrust_05: -295675361
+      ryujin.thrust_06: -1871401392
+      ryujin.thrust_07: -1326830266
+      ryujin.thrust_08: 1051216877
+      ryujin.thrust_09: -1389698435
+      ryujin.thrust_10: -1287858809
+      ryujin.thrust_11: -803487383
+      ryujin.thrust_12: 1322258200
+      ryujin.thrust_13: -141590321
+      ryujin.thrust_14: 1841427194
+      ryujin.thrust_15: -390563749
+      ryujin.thrust_16: 1010720258
+      ryujin.thrust_17: -1530257293
+      ryujin.thrust_18: -79003217
+      ryujin.thrust_19: -1310033011
+      ryujin.thrust_20: -2119888989
+      ryujin.thrust_21: 381854103
+      ryujin.thrust_22: 993251482
+      ryujin.thrust_23: -1156188625
+      ryujin.thrust_24: 550830735
+      ryujin.thrust_25: -1381758371
+      ryujin.thrust_26: 953047160
+      ryujin.thrust_27: -2074697307
+      ryujin.thrust_28: 684963400
+      ryujin.thrust_29: -1377060795
+      ryujin.thrust_30: -111970839
+      ryujin.thrust_31: 1781981667
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 1f81d42c55c092643a12784ae692cc75
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ryujin.sweep_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.46404108, y: 0.016578948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e662440a2395a6e49b28ad71e39c8a2f
+      internalID: 963440055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_01
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 196
+        width: 284
+        height: 188
+      alignment: 9
+      pivot: {x: 0.43838027, y: 0.016755318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a7c23b4fbe0511409e66b59cb225634
+      internalID: -1104889835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 388
+        width: 240
+        height: 184
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.014402173}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf02496d05446164aa9a6d85c6ea36ae
+      internalID: -2126616350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_03
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 388
+        width: 230
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5673913, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 826be042ed19c294aa90bb60bd961e73
+      internalID: 810747199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_04
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 576
+        width: 226
+        height: 172
+      alignment: 9
+      pivot: {x: 0.55309737, y: 0.018313954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a3bd9d4da14e24d917b46ecb85f7c6
+      internalID: -1828682523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_05
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 752
+        width: 218
+        height: 168
+      alignment: 9
+      pivot: {x: 0.53669727, y: 0.01577381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a26eb28109ecff74aa7f88b1d2e2606e
+      internalID: 2054494221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_06
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 924
+        width: 230
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5521739, y: 0.013109756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f76f5e069270224caea23b09f0e7b98
+      internalID: 828149847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_07
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1092
+        width: 240
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5708333, y: 0.016358025}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d3b673e20cd1f84588dfe9028a34643
+      internalID: -557112036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_08
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1092
+        width: 250
+        height: 160
+      alignment: 9
+      pivot: {x: 0.586, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28641a6cf6ff3db409bd5b27cb8e5569
+      internalID: -1236244783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_09
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 576
+        width: 212
+        height: 170
+      alignment: 9
+      pivot: {x: 0.5424528, y: 0.0097058825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f47fd098846e3d04993bdaf5f878e182
+      internalID: 1762379985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_10
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 388
+        width: 206
+        height: 176
+      alignment: 9
+      pivot: {x: 0.565534, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74a5e487da39f494888701c0f4656b50
+      internalID: 1331673457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 576
+        width: 270
+        height: 172
+      alignment: 9
+      pivot: {x: 0.42962962, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c3975e05687a06469d86c9d95b73c07
+      internalID: -713001174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_12
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 576
+        width: 310
+        height: 168
+      alignment: 9
+      pivot: {x: 0.36774194, y: 0.01577381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bcc24c044903d440985b9b83eb0e09a
+      internalID: 464308441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_13
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 752
+        width: 324
+        height: 164
+      alignment: 9
+      pivot: {x: 0.34567901, y: 0.013109756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ea81687e324a3d45b6448f10a81927d
+      internalID: 1042281739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_14
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 752
+        width: 324
+        height: 164
+      alignment: 9
+      pivot: {x: 0.33950618, y: 0.016158536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78f19a28ee65dc8499a47c4af2f6c970
+      internalID: 168814887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_15
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 752
+        width: 322
+        height: 164
+      alignment: 9
+      pivot: {x: 0.33695653, y: 0.016158536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38b866a494283f4c863bcb02a571f46
+      internalID: 1957442968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 924
+        width: 322
+        height: 164
+      alignment: 9
+      pivot: {x: 0.33074534, y: 0.016158536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30dc5718985b01f49b5bea886add8548
+      internalID: 298330373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_17
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 924
+        width: 320
+        height: 164
+      alignment: 9
+      pivot: {x: 0.328125, y: 0.016158536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf9e294a4ccd2d47b849a34428c79ee
+      internalID: 1713126723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_18
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 924
+        width: 320
+        height: 162
+      alignment: 9
+      pivot: {x: 0.3234375, y: 0.010185185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27bdd288809df6c49aa2a1aa80836bb3
+      internalID: 1254566495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1092
+        width: 320
+        height: 162
+      alignment: 9
+      pivot: {x: 0.3234375, y: 0.019444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b4ce3e7cde309645823c7eeb4e936ef
+      internalID: -1091183805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_20
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1092
+        width: 314
+        height: 160
+      alignment: 9
+      pivot: {x: 0.3280255, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3a0ea914534c8140a4e2a774979a2a9
+      internalID: -1317518121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_21
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1092
+        width: 302
+        height: 160
+      alignment: 9
+      pivot: {x: 0.33278146, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24051d8819ab1284ca65bae50ded8c53
+      internalID: -392657065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_22
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 924
+        width: 300
+        height: 164
+      alignment: 9
+      pivot: {x: 0.325, y: 0.019207317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83783acd9fd3e5a4f97d89b81b5646ca
+      internalID: 1857792443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 752
+        width: 302
+        height: 168
+      alignment: 9
+      pivot: {x: 0.3245033, y: 0.01577381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 538256a20a147314f8a593be1ad98a7d
+      internalID: -291881589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_24
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 576
+        width: 306
+        height: 170
+      alignment: 9
+      pivot: {x: 0.32843137, y: 0.012647059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e80b7ab6497cf72498693194467cc158
+      internalID: 1765394163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_25
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 388
+        width: 306
+        height: 174
+      alignment: 9
+      pivot: {x: 0.33333334, y: 0.0152298855}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0e60fcc7b76a44bb3956d577cc8e13
+      internalID: -1382921073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_26
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 388
+        width: 306
+        height: 178
+      alignment: 9
+      pivot: {x: 0.3382353, y: 0.012078651}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19799673f24b5d349a26498174d87e0d
+      internalID: -1033239232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_27
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 196
+        width: 304
+        height: 184
+      alignment: 9
+      pivot: {x: 0.35855263, y: 0.014402173}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19b9c81bd725e2e4f8fdc8f9c7f22889
+      internalID: 1336965663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_28
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 196
+        width: 300
+        height: 186
+      alignment: 9
+      pivot: {x: 0.385, y: 0.008870968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3f0264c777a39b44b92600469beedde
+      internalID: -1556928838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_29
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 2
+        width: 294
+        height: 188
+      alignment: 9
+      pivot: {x: 0.4030612, y: 0.01143617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 104ee9d453c5af44ca734f0a4d9f2016
+      internalID: -1570282832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_30
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.41438356, y: 0.016578948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 063bb009f9f2ce247a2b9a3f7f8448b4
+      internalID: -1143403341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_31
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.43150684, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2931015aefb2c434791d6120773bf3fd
+      internalID: 1931685888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_32
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 2
+        width: 292
+        height: 190
+      alignment: 9
+      pivot: {x: 0.4520548, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af38f66f731822f4ea9a669195bd5a74
+      internalID: -978719238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 196
+        width: 294
+        height: 188
+      alignment: 9
+      pivot: {x: 0.47108844, y: 0.01143617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4d935aae522758459b7ab7ae09b30aa
+      internalID: -1123693141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.sweep_34
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 196
+        width: 294
+        height: 186
+      alignment: 9
+      pivot: {x: 0.48639455, y: 0.008870968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa123e0f34588184b969ab17acb62c4f
+      internalID: -282021707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4c934d2df33d68843b83e33668e3c0a6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ryujin.sweep_00: 963440055
+      ryujin.sweep_01: -1104889835
+      ryujin.sweep_02: -2126616350
+      ryujin.sweep_03: 810747199
+      ryujin.sweep_04: -1828682523
+      ryujin.sweep_05: 2054494221
+      ryujin.sweep_06: 828149847
+      ryujin.sweep_07: -557112036
+      ryujin.sweep_08: -1236244783
+      ryujin.sweep_09: 1762379985
+      ryujin.sweep_10: 1331673457
+      ryujin.sweep_11: -713001174
+      ryujin.sweep_12: 464308441
+      ryujin.sweep_13: 1042281739
+      ryujin.sweep_14: 168814887
+      ryujin.sweep_15: 1957442968
+      ryujin.sweep_16: 298330373
+      ryujin.sweep_17: 1713126723
+      ryujin.sweep_18: 1254566495
+      ryujin.sweep_19: -1091183805
+      ryujin.sweep_20: -1317518121
+      ryujin.sweep_21: -392657065
+      ryujin.sweep_22: 1857792443
+      ryujin.sweep_23: -291881589
+      ryujin.sweep_24: 1765394163
+      ryujin.sweep_25: -1382921073
+      ryujin.sweep_26: -1033239232
+      ryujin.sweep_27: 1336965663
+      ryujin.sweep_28: -1556928838
+      ryujin.sweep_29: -1570282832
+      ryujin.sweep_30: -1143403341
+      ryujin.sweep_31: 1931685888
+      ryujin.sweep_32: -978719238
+      ryujin.sweep_33: -1123693141
+      ryujin.sweep_34: -282021707
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

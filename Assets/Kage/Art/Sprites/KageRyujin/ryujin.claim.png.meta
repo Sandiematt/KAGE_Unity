@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: 72f4bf2f3acd04943834d56f53c198ac
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ryujin.claim_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 286
+        height: 270
+      alignment: 9
+      pivot: {x: 0.52272725, y: 0.006111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2854e12bf0d690440a24ab3c46cc9057
+      internalID: -1624244711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_01
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 2
+        width: 280
+        height: 250
+      alignment: 9
+      pivot: {x: 0.52678573, y: 0.0126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82d71911ed2882947bc987927b1bd708
+      internalID: -242953374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2
+        width: 282
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5407801, y: 0.014189189}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd123b8c19060414a9266cd7744cd317
+      internalID: 578806663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_03
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 470
+        width: 280
+        height: 182
+      alignment: 9
+      pivot: {x: 0.525, y: 0.011813187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0439e97f14b51d449965eda1128ef39
+      internalID: 566118245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_04
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 1014
+        width: 278
+        height: 154
+      alignment: 9
+      pivot: {x: 0.5, y: 0.013961039}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 945b8d1c87136794ea957c497b9fa14e
+      internalID: -667613652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 660
+        width: 310
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47419354, y: 0.009166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee955e0818a65a4d8013b207973a61e
+      internalID: -2129394543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_06
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 276
+        width: 320
+        height: 186
+      alignment: 9
+      pivot: {x: 0.409375, y: 0.008870968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad958e02f1f46f84181fa7089da3bb87
+      internalID: -104257711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_07
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 660
+        width: 322
+        height: 176
+      alignment: 9
+      pivot: {x: 0.29658386, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf44233d37c6934d9a0998188a9f06a
+      internalID: 242630216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 844
+        width: 348
+        height: 166
+      alignment: 9
+      pivot: {x: 0.29166666, y: 0.009939759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a346846931044ef4ea04e5e8abe41b90
+      internalID: -71809443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_09
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 844
+        width: 348
+        height: 162
+      alignment: 9
+      pivot: {x: 0.2902299, y: 0.019444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5973505869e61f847bb9aab83bd43120
+      internalID: -1836951985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_10
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 844
+        width: 350
+        height: 158
+      alignment: 9
+      pivot: {x: 0.28857142, y: 0.016772151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8511e487332741647ae0833bdbf08251
+      internalID: -1644672139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_11
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 1014
+        width: 350
+        height: 152
+      alignment: 9
+      pivot: {x: 0.28857142, y: 0.014144737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c59db0bef7ad4ab44a3d86bf98b015ee
+      internalID: -1074999938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_12
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 1014
+        width: 348
+        height: 148
+      alignment: 9
+      pivot: {x: 0.28735632, y: 0.021283783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78dee36f0fbe493488e092c52c7f36ad
+      internalID: 425991481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_13
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 1014
+        width: 344
+        height: 150
+      alignment: 9
+      pivot: {x: 0.2877907, y: 0.014333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a04ccc305f27ae245a408804724f064c
+      internalID: -1524109199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1014
+        width: 338
+        height: 154
+      alignment: 9
+      pivot: {x: 0.28550297, y: 0.013961039}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73e48373c7cac944a9be97b528f715d2
+      internalID: -1087406945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_15
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 844
+        width: 332
+        height: 158
+      alignment: 9
+      pivot: {x: 0.28765061, y: 0.010443038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c48730cfa5dd683428c1d77ba903936f
+      internalID: 55176262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_16
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 844
+        width: 334
+        height: 162
+      alignment: 9
+      pivot: {x: 0.30538923, y: 0.010185185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 217279ac86616f94188c7bbe1e02a91d
+      internalID: 581244478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_17
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 660
+        width: 334
+        height: 168
+      alignment: 9
+      pivot: {x: 0.3218563, y: 0.01577381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb9fca26c296704399afa6d19ae780a
+      internalID: -1109457456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_18
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 660
+        width: 330
+        height: 172
+      alignment: 9
+      pivot: {x: 0.3378788, y: 0.009593023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b5357255f865ad4db4e131f1bec02e7
+      internalID: -628187269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 660
+        width: 326
+        height: 178
+      alignment: 9
+      pivot: {x: 0.35276073, y: 0.01488764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3cf74649b846e4e9a0ad252c20e4cb
+      internalID: 1075164522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_20
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 470
+        width: 322
+        height: 182
+      alignment: 9
+      pivot: {x: 0.36801243, y: 0.011813187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa4a5df40a310342b0e7f5f4dab2a25
+      internalID: -1213239996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_21
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 276
+        width: 316
+        height: 186
+      alignment: 9
+      pivot: {x: 0.38765824, y: 0.014247312}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11c03fd6a65a0524fb2b9966cd6a406f
+      internalID: -1490598216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_22
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 2
+        width: 312
+        height: 190
+      alignment: 9
+      pivot: {x: 0.41185898, y: 0.016578948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8686dd77c5d3b214684a384b7f81dae4
+      internalID: 1041366125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_23
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 2
+        width: 308
+        height: 192
+      alignment: 9
+      pivot: {x: 0.4383117, y: 0.00859375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a25c218704539449ade6e69ae5e44ff
+      internalID: 1941818687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_24
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 2
+        width: 304
+        height: 192
+      alignment: 9
+      pivot: {x: 0.46052632, y: 0.011197916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 543dd2ace96ca2648963bde71048152e
+      internalID: 696228110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 276
+        width: 300
+        height: 190
+      alignment: 9
+      pivot: {x: 0.47833332, y: 0.013947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcd414e85411d7b40ba9eebf55076fc2
+      internalID: -1601409677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_26
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 276
+        width: 296
+        height: 188
+      alignment: 9
+      pivot: {x: 0.49155405, y: 0.016755318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e6cff168b48a74aa5b2f3bc4700eb8
+      internalID: -1650637453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_27
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 276
+        width: 294
+        height: 186
+      alignment: 9
+      pivot: {x: 0.49659863, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff113576c04d3324cb77edfccc631046
+      internalID: -1417264305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 470
+        width: 294
+        height: 186
+      alignment: 9
+      pivot: {x: 0.49659863, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611139e8bdc79f74393625c7c23133db
+      internalID: -1635382842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_29
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 276
+        width: 296
+        height: 186
+      alignment: 9
+      pivot: {x: 0.49324325, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54d14b7c40b56cb40897528333e74626
+      internalID: 807908862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_30
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 470
+        width: 294
+        height: 186
+      alignment: 9
+      pivot: {x: 0.49489796, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6966c77eb5cb054a9e8c2cb3e717809
+      internalID: -702994632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_31
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 470
+        width: 294
+        height: 186
+      alignment: 9
+      pivot: {x: 0.49489796, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f94763019226334087b7eeccc7e36b2
+      internalID: -165891617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.claim_32
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 470
+        width: 294
+        height: 186
+      alignment: 9
+      pivot: {x: 0.4931973, y: 0.01155914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa260d375b638b74aa42d4f79c471df7
+      internalID: -1716209852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5eda34a237bf80148a7e3181d13a23bd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ryujin.claim_00: -1624244711
+      ryujin.claim_01: -242953374
+      ryujin.claim_02: 578806663
+      ryujin.claim_03: 566118245
+      ryujin.claim_04: -667613652
+      ryujin.claim_05: -2129394543
+      ryujin.claim_06: -104257711
+      ryujin.claim_07: 242630216
+      ryujin.claim_08: -71809443
+      ryujin.claim_09: -1836951985
+      ryujin.claim_10: -1644672139
+      ryujin.claim_11: -1074999938
+      ryujin.claim_12: 425991481
+      ryujin.claim_13: -1524109199
+      ryujin.claim_14: -1087406945
+      ryujin.claim_15: 55176262
+      ryujin.claim_16: 581244478
+      ryujin.claim_17: -1109457456
+      ryujin.claim_18: -628187269
+      ryujin.claim_19: 1075164522
+      ryujin.claim_20: -1213239996
+      ryujin.claim_21: -1490598216
+      ryujin.claim_22: 1041366125
+      ryujin.claim_23: 1941818687
+      ryujin.claim_24: 696228110
+      ryujin.claim_25: -1601409677
+      ryujin.claim_26: -1650637453
+      ryujin.claim_27: -1417264305
+      ryujin.claim_28: -1635382842
+      ryujin.claim_29: 807908862
+      ryujin.claim_30: -702994632
+      ryujin.claim_31: -165891617
+      ryujin.claim_32: -1716209852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
