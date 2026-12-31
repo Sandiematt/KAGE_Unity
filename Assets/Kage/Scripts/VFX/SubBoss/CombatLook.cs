@@ -87,6 +87,8 @@ namespace Kage
                 [OrderPowder.Id] = new OrderPowderLook(),
                 [OrderDancer.Id] = new OrderDancerLook(),
                 [OrderLamp.Id] = new OrderLampLook(),
+                [Shizune.Id] = new ShizuneLook(),       // Act III, sub-boss II: a teacher's brush, one stroke of ink for a cut
+                [Nagi.Id] = new NagiLook(),             // sub-boss IV: rings of bronze, and the hush
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }

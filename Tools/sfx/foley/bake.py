@@ -145,6 +145,17 @@ def slice_(speed=1, db=-4, peak=30, delay=0):
 BANK = {}
 
 
+def bell(hz, length, db=0, swell=2, delay=0):
+    """Nagi's bell: a wide old casting. Its partials are uneven, each a pair a little apart, so it beats as it dies."""
+    def modes(t, rng):
+        y = np.zeros_like(t)
+        for ratio, amp, decay in ((.5, .26, 2.6), (1, .74, 3.4), (1.009, .38, 3.7), (1.19, .30, 5), (1.51, .24, 6.5), (2.01, .33, 7.5), (2.63, .17, 11), (3.99, .09, 19)):
+            y += amp * np.sin(2 * np.pi * hz * ratio * t + rng.uniform(-.3, .3)) * np.exp(-decay * t * 1000 / length)
+        fade = np.clip((t[-1] - t) * 1000 / 60, 0, 1)
+        return y * (1 - np.exp(-t * 3000 / swell)) * fade
+    return layer(modes, db, delay=delay, length=length)
+
+
 def cue(folder, key, count, db, *layers):
     assert key not in BANK, key
     BANK[key] = (folder, count, db, layers)
@@ -481,6 +492,80 @@ def bosses():
         ("reel", 2, -10, layer("scrape",-2,1.28,length=268), layer("grind",-4,1.24,32,length=314), swoosh(1.13,-7,106)),
         ("vent", 2, -8, layer("air",-1,.79,length=362), layer("short",-4,.86), layer("grind",-5,1.42,13,530,7400,155)),
         ("copper", 2, -9, layer("lock",-2,1.16), steel(1.45,-3,224), layer("spark",-5,.91,5,length=188)),
+    ])
+
+    # Shizune, a teacher's brush: hairs on paper for a cut, the foot of the haft on the boards when she
+    # has something to say, and thin steel only where the blade itself is heard.
+    boss("shizune", [
+        ("load", 2, -14, layer("grit",0,1.31,0,1400,9000,120), layer("saya",-9,1.22,18,900,6200,96)),
+        ("stroke", 3, -11, swoosh(1.03,-2,34), layer("grit",-6,1.42,14,2100,12500,172,40), layer("scrape",-13,-1.52,0,1700,9000,150,44)),
+        ("long", 2, -9, swoosh(.76,-1,46), layer("grit",-5,1.12,20,1500,11000,215,52), steel(1.31,-13,235,38)),
+        ("haft", 2, -11, swoosh(.84,-3,32), layer("wood",-6,1.18,24,length=104)),
+        ("dab", 3, -14, layer("grit",-2,.94,0,700,8800,118), layer("thump",-5,1.21,0,170,720,92)),
+        ("lift", 2, -14, layer("grit",0,1.58,0,2400,13000,104), layer("grit",-7,1.84,73,2600,13000,62)),
+        ("knock", 2, -7, layer("wood",0,.79,length=188), layer("boot",-7,1.09,2,70,520,150), steel(1.68,-16,262,6)),
+        ("shut", 1, -8, layer("wood",0,.91,length=126), layer("lock",-5,.93,39), swoosh(1.24,-9,24)),
+        ("free", 2, -13, layer("scrape",-2,1.09,0,420,6200,216), layer("wood",-7,1.12,92,length=112)),
+        ("steel", 2, -14, steel(1.54,-1,430), layer("saya",-7,1.13)),
+        ("ring", 2, -7, swoosh(.58,-1,62), layer("grit",-5,.84,16,900,10500,330,70), steel(.94,-9,520,50), body(-9,.9)),
+        ("paper", 3, -8, layer("grit",0,1.72,0,2600,15000,92), layer("grit",-4,-1.38,58,1700,12000,138)),
+        ("stuck", 2, -8, layer("wood",-1,.68), layer("snap",-7,.79,3,300,4200,150), sub(-9,1.02,240), layer("grit",-9,.77,41)),
+        ("held", 1, -17, layer("wood",0,1.63,0,620,5200,64), layer("wood",-8,1.63,104,620,5200,58)),
+        ("leap", 2, -13, layer("boot",-2,1.08,length=172), swoosh(.92,-3,58), layer("grit",-9,1.05,30)),
+        ("land", 2, -10, layer("boot",0,.82,length=214), body(-7,.86), layer("grit",-7,.84,28)),
+        ("deck", 2, -8, layer("stone",-1,.93,length=390), layer("wood",-4,.71), layer("grit",-5,.66,33,300,7600,240)),
+        ("cloth", 2, -12, layer("grit",0,.62,0,240,3600,238), layer("grit",-5,-.71,60,300,4200,210)),
+        ("cord", 1, -13, layer("scrape",-2,-1.71,0,1300,9800,214,120), layer("grit",-4,1.24,122,1200,9000,130)),
+        ("right", 1, -12, layer("grit",-5,1.49,0,1800,12000,132), steel(1.93,-3,640,96)),
+        ("wrong", 1, -11, layer("grit",-5,1.22,0,1400,9000,112), layer("wood",-1,.62,92,length=130), layer("wood",-3,.55,196,length=142)),
+    ])
+
+    # Nagi. A bell without a tongue: a palm first, then bronze that beats against itself. In the hush the
+    # mix takes the rest away, so what is wound in cloth is only cloth and weight.
+    boss("nagi", [
+        ("sleeve", 2, -14, layer("grit",0,.71,0,260,4200,216), layer("grit",-6,-.83,46,320,5200,184)),
+        ("toll", 3, -8, layer("thump",-6,1.33,0,170,820,84), bell(311,1240,0,4), bell(158,980,-8,8), layer("grit",-17,1.41,6)),
+        ("rim", 2, -11, layer("lock",-9,.82), bell(466,620,0,2), bell(233,520,-9,5)),
+        ("palm", 2, -15, layer("thump",0,.93,0,110,540,142), layer("grit",-6,.92,8,300,3600,120)),
+        ("swing", 2, -12, swoosh(.61,-1,44), layer("links",-15,.71,20,300,3400,150), layer("grit",-9,.68,18,240,3200,196)),
+        ("thud", 3, -10, layer("thump",0,.62,length=218), sub(-6,.97,240), layer("grit",-9,.62,10,240,2900,170)),
+        ("meets", 2, -9, bell(392,700,-1,1), bell(784,330,-8,3), body(-7,1.02)),
+        ("stone", 2, -7, layer("stone",-2,.86,length=430), bell(174,900,-2,4), layer("wood",-7,.62), sub(-7,.84,320)),
+        ("cord", 2, -17, layer("scrape",-3,.83,0,260,3900,252), layer("links",-10,.62,38,360,4200,190)),
+        ("ear", 1, -8, layer("thump",-7,1.38,0,200,900,84), bell(622,1180,0,2), bell(637,1140,-3,9)),
+        ("iron", 2, -9, layer("lock",-1,.67), steel(.71,-5,340,2), layer("snap",-9,1.12,0,900,5200,92)),
+        ("hush", 1, -9, layer("thump",-3,.71,length=226), bell(147,1100,-1,3), layer("air",-6,-.52,0,110,1900,720,560)),
+        ("lifts", 1, -15, layer("air",0,.58,0,220,5200,540,300), bell(523,620,-9,240)),
+        ("found", 1, -11, layer("thump",-5,1.18,0,170,760,82), bell(415,420,0,3), bell(554,360,-4,74)),
+        ("lost", 1, -14, layer("grit",0,.74,0,260,3800,196), layer("air",-5,-.66,20,160,2100,380,60)),
+        ("deaf", 1, -8, bell(349,1850,0,2), bell(356,1800,-1,7), bell(698,900,-9,4)),
+        ("cloth", 2, -15, layer("grit",0,.57,0,200,3300,300), swoosh(.52,-5,96), layer("grit",-7,-.64,130,240,3000,210)),
+        ("still", 1, -20, layer("air",0,-.49,0,120,1300,460,80), layer("wood",-13,.48,0,120,900,90)),
+        ("note", 1, -2, layer("thump",-6,.77,length=238), bell(131,2150,0,2), bell(133.4,2100,-3,6), bell(262,1700,-5,3), bell(393,1150,-9,3), sub(-7,.7,560), layer("grit",-15,.8,20)),
+        ("home", 1, -5, bell(131,1700,0,3,140), bell(196,1300,-5,40,90), layer("stone",-6,.74,150,length=520), body(-7,.7)),
+    ])
+
+    # Soma. Straw on stone, a breath, and steel that is hardly there. He never gives a cry.
+    boss("soma", [
+        ("foot", 3, -10, layer("air",0,1.36,0,900,5200,262,96), layer("grit",-4,1.13,0,700,7600,118), layer("boot",-9,1.32,0,120,900,96)),
+        ("breath", 2, -13, layer("air",0,1.29,0,900,4800,250,92)),
+        ("second", 2, -14, layer("air",0,1.52,0,1100,5600,186,64)),
+        ("inward", 1, -14, layer("air",0,-1.04,0,700,4600,390,318)),
+        ("still", 1, -22, layer("grit",0,1.74,0,1700,9000,70)),
+        ("draw", 3, -12, layer("saya",-1,1.24,length=128), layer("sing",-5,1.48,8,2200,14500,205)),
+        ("pass", 3, -13, slice_(1.44,-1,36), swoosh(1.38,-9,34)),
+        ("short", 2, -14, slice_(1.76,0,16), layer("sing",-10,1.81,8,3000,15500,140)),
+        ("hair", 2, -16, layer("sing",0,1.93,0,3800,16000,330), steel(2.2,-9,300)),
+        ("home", 2, -14, layer("lock",0,1.31,length=92), layer("saya",-5,-1.41,0,900,7200,102,58)),
+        ("eyes", 1, -21, layer("air",0,1.18,0,700,3300,210,70)),
+        ("edge", 2, -14, layer("sing",-1,1.62,0,2400,15000,264), layer("lock",-11,1.62)),
+        ("loose", 2, -13, layer("scrape",-4,1.41,0,900,7800,126), layer("wood",0,1.09,34,length=118)),
+        ("throw", 1, -10, swoosh(.87,-1,42), layer("wood",-5,.88,52,length=150), layer("air",-6,1.26,0,900,4800,220,60)),
+        ("slide", 1, -10, layer("scrape",-1,.91,0,360,5600,430), layer("wood",-6,.97), layer("wood",-9,1.06,186), layer("grit",-6,.79,40,300,6200,300)),
+        ("cord", 1, -14, layer("scrape",-2,-1.62,0,1100,8800,142,112), layer("snap",-7,1.52,112,900,6400,80)),
+        ("sleeve", 2, -16, layer("grit",0,.94,0,500,6200,142), swoosh(1.18,-5,34)),
+        ("knock", 2, -13, layer("thump",0,1.06,length=148), layer("wood",-6,1.12,length=96)),
+        ("kneel", 1, -13, layer("boot",-1,.88,length=216), layer("scrape",-9,.82,22,300,4200,190), layer("air",-3,1.02,170,700,4000,420,300)),
     ])
 
     # Gonryu. The wood speaks first, the weight of the straps answers it.
