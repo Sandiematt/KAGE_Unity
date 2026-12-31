@@ -43,7 +43,9 @@ namespace Kage
                 SetFacing(Mathf.Sign(attacker.Pos.x - Pos.x), true);
                 attacker.GetParried(this, info);
             }
-            Vfx.I?.Glint(info.contact, fxCore);
+            if (answer.id is not ("hibari.bind" or "kannuki.answer") ||
+                !OwnsTrait("bind", info.contact, Vector2.right * facing, 1f))
+                Vfx.I?.Glint(info.contact, fxCore);
             GameFeel.Hitstop(8);
             GameFeel.Shake(0.2f);
             rig.Flash(fxMain, 0.4f, 10f);
@@ -52,6 +54,8 @@ namespace Kage
             {
                 if (PresentsCombat) BokkenImpact.Play(this, info.contact, Vector2.right * facing, .95f);
             }
+            else if (answer.id == "hibari.bind") CombatAudio?.PlayAt(info.contact, "wpn_hibari_bind", SfxKind.Counter);
+            else if (answer.id == "kannuki.answer") CombatAudio?.PlayAt(info.contact, "def_block_kannuki", SfxKind.Counter);
             else CombatAudio?.Play("def_counter_catch", SfxKind.Counter);
         }
 

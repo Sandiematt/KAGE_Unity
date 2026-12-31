@@ -600,7 +600,11 @@ namespace Kage
         /// <summary>His weapon draws this frame of the dash itself (<see cref="WeaponFx.Dash"/>).</summary>
         bool OwnsDash(int frame) => Fx is { } fx && fx.TryDash(frame, facing * _dashDir, Grounded);
 
-        bool OwnsTrait(string trait, Vector2 at, Vector2 dir, float amount) => Fx is { } fx && fx.TryTrait(trait, at, dir, amount);
+        bool OwnsTrait(string trait, Vector2 at, Vector2 dir, float amount)
+        {
+            if (trait is "opening" or "brace") PlayRareTrait(trait, at);
+            return Fx is { } fx && fx.TryTrait(trait, at, dir, amount);
+        }
 
         bool OwnsMoveFx(FxKind kind, MoveDef m, int frame, Vector2 at) => Fx is { } fx && fx.TryMoveFx(kind, m, frame, at);
 

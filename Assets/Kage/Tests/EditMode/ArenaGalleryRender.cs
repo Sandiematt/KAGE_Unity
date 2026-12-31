@@ -39,6 +39,7 @@ namespace Kage.Tests
             }
             foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
+            if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, folder));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
         }
@@ -149,6 +150,52 @@ namespace Kage.Tests
                 }
                 Debug.Log($"{Tag}climb: top at frame {top}, down again at {landed}, on floor {kage.Floor:0.00} at {kage.Pos.y:0.00}");
                 Save(sheet, Path.Combine(folder, "climb-" + id + ".png"));
+            }
+        }
+
+        /// <summary>
+        /// Kage stands on the highest ledge and does nothing, and two Fortress Guards on the floor are after him with their own minds, for twenty seconds. The log says when
+        /// each first stands on his floor, when each first strikes him, and how long either stood idle below; twelve pictures show it.
+        /// </summary>
+        static void Hunt(string id, string folder)
+        {
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var high = floors.Ledges.OrderByDescending(l => l.Top).First();
+                On(stage, stage.Hero, high.Middle, high.Top, 1f, new ScriptedInput());
+                var up = new System.Collections.Generic.Dictionary<Fighter, int>();
+                var hits = new System.Collections.Generic.Dictionary<Fighter, int>();
+                int now = 0;
+                foreach (float x in new[] { -4f, 4.5f })
+                {
+                    var f = stage.Enter(OrderGuard.Id);
+                    var mind = new AIInputSource { level = .64f, chapter = "act3" };
+                    mind.Configure(f.Character);
+                    On(stage, f, stage.X + x, 0f, Mathf.Sign(high.Middle - stage.X - x), mind);
+                }
+                stage.Met += (by, whom, result) => { if (whom == stage.Hero && !hits.ContainsKey(by)) hits[by] = now; };
+                const int w = 640, h = 360, columns = 4, rows = 3, frames = 1200;
+                var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
+                int still = 0, shots = 0;
+                for (int frame = 0; frame < frames; now = ++frame)
+                {
+                    stage.Step();
+                    foreach (var f in stage.Foes)
+                    {
+                        if (!up.ContainsKey(f) && f.Grounded && Mathf.Abs(f.Pos.y - stage.Hero.Pos.y) < .3f) { up[f] = frame; Debug.Log($"{Tag}hunt {id}: guard {stage.Foes.IndexOf(f)} is on his floor at frame {frame}"); }
+                        if (f.state == FState.Idle && Mathf.Abs(f.Pos.y - stage.Hero.Pos.y) > .5f) still++;
+                    }
+                    if (frame % 60 == 0) Debug.Log($"{Tag}hunt {id}, frame {frame}: Kage {stage.Hero.Pos.x:0.0},{stage.Hero.Pos.y:0.0} " + string.Join("  ", stage.Foes.Select(f => $"{f.Pos.x:0.0},{f.Pos.y:0.0} {f.state} {f.move?.id}")));
+                    if (frame % (frames / (columns * rows)) != 20) continue;
+                    var shot = stage.Shoot(W, H);
+                    int column = shots % columns, row = rows - 1 - shots / columns;
+                    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) sheet.SetPixel(column * w + x, row * h + y, shot.GetPixelBilinear((x + .5f) / w, (y + .5f) / h));
+                    Object.DestroyImmediate(shot);
+                    shots++;
+                }
+                Debug.Log($"{Tag}hunt {id}: struck him first at {string.Join(", ", stage.Foes.Select(f => hits.TryGetValue(f, out int at) ? at.ToString() : "never"))}; idle below for {still} of {frames * 2} frames");
+                Save(sheet, Path.Combine(folder, "hunt-" + id + ".png"));
             }
         }
 

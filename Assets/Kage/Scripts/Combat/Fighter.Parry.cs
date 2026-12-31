@@ -493,11 +493,13 @@ namespace Kage
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));
             var audio = a.owner?.CombatAudio;
-            if (audio != null && !audio.PlayAt(pos, perfect ? "def_parry_perfect" : "def_parry_kage"))
+            if (audio != null && !audio.PlayAt(pos, a.owner.ParryKey(perfect)))
             {
                 audio.Play(SfxKind.Clang);
                 audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
             }
+            else if (perfect && audio != null && a.owner.SoundWeapon is "kannuki" or "hibari" or "tetsugan")
+                audio.Play(SfxKind.PerfectChime, .74f);
         }
 
         static void ParryBurst(Vector2 pos, Vector2 toward, bool perfect)

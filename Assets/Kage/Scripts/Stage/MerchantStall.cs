@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Kage.Rules;
 using UnityEngine;
 
 namespace Kage
@@ -27,6 +28,8 @@ namespace Kage
         public const float MerchantStandOffset = 1.75f;
 
         const float UpperRowY = 1.54f, LowerRowY = 0.96f;
+        const float WeaponMaxWidth = 0.45f, WeaponMaxHeight = 0.29f;
+        const int WeaponSortOffset = 5;
         static readonly float[] UpperRowXs = { -0.92f, -0.46f, 0f, 0.46f, 0.92f };
         static readonly float[] LowerRowXs = { -0.69f, -0.23f, 0.23f, 0.69f };
 
@@ -37,8 +40,9 @@ namespace Kage
         static readonly Color Wood = KMath.Hex("#3B2A1E");
         static readonly Color WoodLit = KMath.Hex("#5E432C");
         static readonly Color WoodDeep = KMath.Hex("#211710");
-        static readonly Color BackCloth = KMath.Hex("#251F17");
-        static readonly Color BackClothShade = KMath.Hex("#18130E");
+        static readonly Color BackCloth = KMath.Hex("#BFA270");
+        static readonly Color BackClothShade = KMath.Hex("#846940");
+        static readonly Color RackPlaque = KMath.Hex("#D2B887");
         static readonly Color Iron = KMath.Hex("#3A3D45");
         static readonly Color Brass = KMath.Hex("#E8C766");
         static readonly Color GroundShadow = new Color(0.06f, 0.04f, 0.02f, 0.52f);
@@ -101,7 +105,7 @@ namespace Kage
 
         void DrawBackFrameAndRack()
         {
-            // Dark canvas backing behind the weapon rack so displayed blades read crisply against any sky or wall.
+            // Warm pale backing board behind the weapon rack so dark weapon silhouettes read crisply.
             Poly("BackCloth", new[]
             {
                 new Vector2(-1.30f, 0.62f), new Vector2(1.30f, 0.62f),
@@ -152,6 +156,25 @@ namespace Kage
             int index = 0;
             DrawRackRow("Upper", UpperRowY, UpperRowXs, ref index, topTrim: true);
             DrawRackRow("Lower", LowerRowY, LowerRowXs, ref index, topTrim: false);
+            HangWeapons();
+        }
+
+        void HangWeapons()
+        {
+            if (!CoreContent.Ready()) return;
+            var ids = GameRules.SecondPhaseWeapons;
+            int count = Mathf.Min(ids.Length, _rackPlaces.Count);
+            for (int i = 0; i < count; i++)
+            {
+                string id = ids[i];
+                var tex = CoreContent.Load<Texture2D>("UI/Img/icon_w_" + id);
+                if (tex == null || tex.width <= 0 || tex.height <= 0) continue;
+                float scale = Mathf.Min(WeaponMaxWidth / tex.width, WeaponMaxHeight / tex.height);
+                var mr = MeshKit.MakeRenderer("Weapon_" + id, _rackPlaces[i],
+                    MeshKit.Quad(tex.width * scale, tex.height * scale, Color.white, uv: true),
+                    MeshKit.Textured(tex), SortOrder + WeaponSortOffset);
+                mr.transform.localScale = new Vector3(Facing, 1f, 1f);
+            }
         }
 
         void DrawRackRow(string rowName, float centerY, float[] slotXs, ref int index, bool topTrim)
@@ -196,7 +219,7 @@ namespace Kage
                 {
                     new Vector2(sx - 0.13f, lowerRailTop), new Vector2(sx + 0.13f, lowerRailTop),
                     new Vector2(sx + 0.13f, upperRailBot), new Vector2(sx - 0.13f, upperRailBot),
-                }, BackClothShade, 0);
+                }, RackPlaque, 0);
 
                 // Upper iron fork / cradle.
                 Poly("UpperCradle" + index, new[]

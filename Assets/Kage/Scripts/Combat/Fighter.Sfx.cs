@@ -39,6 +39,7 @@ namespace Kage
             get
             {
                 if (SwordBroken) return "fists";
+                if (WeaponId is "kannuki" or "hibari" or "tetsugan") return WeaponId;
                 string like = Style?.soundsLike ?? WeaponId;
                 switch (like)
                 {
@@ -80,7 +81,9 @@ namespace Kage
         public string SwingKey(HitWindow w)
         {
             bool heavy = w.heavy || w.launch || w.knockdown;
-            string weapon = !w.sword ? "fists" : moves is BokkenMoves ? "bokken" : SoundWeapon;
+            string weapon = !w.sword && !RareIron(w) ? "fists" : moves is BokkenMoves ? "bokken" : SoundWeapon;
+            if (move?.id == "kannuki.kick" && SoundWeapon == "kannuki") return "swing_kannuki_release";
+            if (move?.id == "hibari.turn" && weapon == "hibari") return "swing_hibari_turn";
             if (CharacterId == Raikon.Id && weapon == "tachi")
             {
                 if (RaikonAscendant.OwnsSwing(move, w)) return null;
@@ -89,6 +92,9 @@ namespace Kage
             return weapon switch
             {
                 "fists" => heavy ? "swing_fist_heavy" : "swing_fist_light",
+                "kannuki" => heavy ? "swing_kannuki_heavy" : "swing_kannuki_light",
+                "hibari" => heavy ? "swing_hibari_heavy" : "swing_hibari_light",
+                "tetsugan" => heavy ? "swing_tetsugan_heavy" : "swing_tetsugan_light",
                 "bokken" => heavy ? "swing_wood_heavy" : "swing_wood_light",
                 "yamigama" => heavy ? "swing_chain_heavy" : "swing_chain_light",
                 "iwakudaki" => heavy ? "swing_maul_heavy" : "swing_maul_light",
@@ -112,6 +118,7 @@ namespace Kage
             string key;
             var kind = w.sword ? StrikeKind.Blade : KindOf(info.strikePoint);
             if (!w.sword && kind == StrikeKind.Blade) kind = StrikeKind.Fist;     // a bladeless window that names no body point
+            if (RareIron(w)) kind = StrikeKind.Blade;
             switch (kind)
             {
                 case StrikeKind.Fist: key = strong ? "unarmed_punch_heavy" : "unarmed_punch_hit"; break;
@@ -147,6 +154,9 @@ namespace Kage
             switch (SoundWeapon)
             {
                 case "kagetsu": return strong ? "wpn_kagetsu_hit_heavy" : "wpn_kagetsu_hit_light";
+                case "kannuki": return strong ? "wpn_kannuki_hit_heavy" : "wpn_kannuki_hit_light";
+                case "hibari": return strong ? "wpn_hibari_hit_heavy" : "wpn_hibari_hit_light";
+                case "tetsugan": return strong ? "wpn_tetsugan_hit_heavy" : "wpn_tetsugan_hit_light";
                 case "shizuka": return strong ? "wpn_shizuka_hit_heavy" : "wpn_shizuka_hit_light";
                 case "tsubame": return strong ? "wpn_tsubame_hit_heavy" : "wpn_tsubame_hit_light";
                 case "nichirin": return strong ? "wpn_nichirin_hit_heavy" : "wpn_nichirin_hit_light";
@@ -187,7 +197,8 @@ namespace Kage
             if (audio == null) return;
             bool blunt = !info.w.sword || SoundWeapon == "iwakudaki";
             if (guard != null && guard.GuardBroken) return; // shatter replaces the bind
-            audio.PlayAt(contact, blunt ? "def_block_blunt" : "def_block_blade", SfxKind.Block);
+            string guardKey = info.w.sword || RareIron(info.w) ? RareGuardKey : null;
+            audio.PlayAt(contact, guardKey ?? (blunt ? "def_block_blunt" : "def_block_blade"), SfxKind.Block);
             if (guard != null && guard.LastDamageTaken > 0f)
                 audio.PlayAt(contact, "def_chip");
         }
