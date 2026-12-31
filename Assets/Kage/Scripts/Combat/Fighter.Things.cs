@@ -105,6 +105,7 @@ namespace Kage
         bool ReleasesThing(MoveDef m)
         {
             if (OrderPowderMoves.Throws(m)) { ctx.Things?.LetsGo(this, m.id); return true; }        // his own keg (ArenaThings.Powder.cs)
+            if (OrderLampMoves.Casts(m)) { LampFires.Cast(this, m); return true; }                  // fire (LampFires.cs)
             if (!Things.Is(m)) return false;
             if (Thing != null) ctx.Things?.Throw(this, m.id, throwAim);
             throwAim = null;

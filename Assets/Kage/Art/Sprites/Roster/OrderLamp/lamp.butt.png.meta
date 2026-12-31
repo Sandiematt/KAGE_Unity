@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: 2becb2f7fc662344db877b2f0abae464
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lamp.butt_00
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 682
+        width: 204
+        height: 330
+      alignment: 9
+      pivot: {x: 0.30269608, y: 0.0050757574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8072b98493b50cd4990e4051c568ba99
+      internalID: 1770700136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 682
+        width: 186
+        height: 334
+      alignment: 9
+      pivot: {x: 0.3293011, y: 0.006511976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beefdaf5c23185748af49d18c6c809f2
+      internalID: -173558289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 682
+        width: 174
+        height: 334
+      alignment: 9
+      pivot: {x: 0.38074714, y: 0.0035179642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a13ca632b91de14690749535ddbc80f
+      internalID: -508593229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_03
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 682
+        width: 196
+        height: 320
+      alignment: 9
+      pivot: {x: 0.32780612, y: 0.005234375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d4b59080fb1ae42a27f68cb035fe54
+      internalID: -1800042068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_04
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1020
+        width: 258
+        height: 272
+      alignment: 9
+      pivot: {x: 0.44282946, y: 0.0024816177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1f1d8e007bfad742bfaa0d816e8cbb3
+      internalID: -1115491779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1342
+        width: 310
+        height: 240
+      alignment: 9
+      pivot: {x: 0.51209676, y: 0.0069791665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d34683fa4424714ab0f742be9d6453d
+      internalID: -915828989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_06
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 1342
+        width: 344
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5530523, y: 0.004936975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad164cb77ed55ae48988576b026a43cf
+      internalID: -306782731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_07
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1342
+        width: 362
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5517956, y: 0.004936975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 802bb27de08283446856bb6deee64199
+      internalID: 752541542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1586
+        width: 364
+        height: 236
+      alignment: 9
+      pivot: {x: 0.51854396, y: 0.0070974575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09ed8bb81d8ee6a4788bd4773b895007
+      internalID: 197088177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_09
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 1586
+        width: 362
+        height: 234
+      alignment: 9
+      pivot: {x: 0.48549724, y: -0.003525641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41905b968bc58d24eaeee06126f8e7ea
+      internalID: 1692670680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1826
+        width: 354
+        height: 232
+      alignment: 9
+      pivot: {x: 0.4611582, y: -0.0057112067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40cac42a3e430a84893125b93ec6f068
+      internalID: -1978065868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_11
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1826
+        width: 346
+        height: 232
+      alignment: 9
+      pivot: {x: 0.441474, y: 0.00075431034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8df3d0d9b381ee42a2370cd983eeb71
+      internalID: 216164569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_12
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 1826
+        width: 336
+        height: 232
+      alignment: 9
+      pivot: {x: 0.4203869, y: 0.0072198277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aef00a58b7ecbb4eb12d1e3d82e116b
+      internalID: -623963027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2062
+        width: 328
+        height: 232
+      alignment: 9
+      pivot: {x: 0.40167683, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 276944755f6c66a4b9db49f5392d715b
+      internalID: 295661723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_14
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 2062
+        width: 328
+        height: 232
+      alignment: 9
+      pivot: {x: 0.40167683, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 622903b1b5350cd4fbe55d5cee16ddb6
+      internalID: -357986472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_15
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 2062
+        width: 328
+        height: 230
+      alignment: 9
+      pivot: {x: 0.40167683, y: 0.0029347825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a09f04c2eddeb49986fe5b7c1ace0d
+      internalID: 821065091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2298
+        width: 326
+        height: 230
+      alignment: 9
+      pivot: {x: 0.4041411, y: 0.0029347825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77421f584f01b954980a61885d3e972f
+      internalID: -2056884505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_17
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 2298
+        width: 326
+        height: 230
+      alignment: 9
+      pivot: {x: 0.4072086, y: 0.0029347825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feb55f9b00eb30e469d05e47e9d156e1
+      internalID: 127089155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_18
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 2298
+        width: 318
+        height: 230
+      alignment: 9
+      pivot: {x: 0.41745284, y: 0.0029347825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0df684ff417d5b74ab0e879cf7786d68
+      internalID: 825840841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_19
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1586
+        width: 300
+        height: 236
+      alignment: 9
+      pivot: {x: 0.4175, y: 0.0028601694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3187da02566a60d44b9be7fce5da0e7a
+      internalID: -397906536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_20
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 1020
+        width: 282
+        height: 266
+      alignment: 9
+      pivot: {x: 0.4246454, y: 0.008176692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9f8a5f87cc068245a1d7b4a2b24b84a
+      internalID: 1106410261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_21
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 1020
+        width: 258
+        height: 296
+      alignment: 9
+      pivot: {x: 0.4253876, y: 0.0039695944}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef6d1fdfe2b81d941bdb0a951b98dd24
+      internalID: 929642996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1020
+        width: 216
+        height: 318
+      alignment: 9
+      pivot: {x: 0.3738426, y: 0.0052672955}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f20c285be2ece446bcfcf3df446d00b
+      internalID: 706328893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_23
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 682
+        width: 176
+        height: 330
+      alignment: 9
+      pivot: {x: 0.2997159, y: 0.006590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f64afdd685b639347bab4e46399d550a
+      internalID: -149197061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_24
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 2
+        width: 164
+        height: 336
+      alignment: 9
+      pivot: {x: 0.3277439, y: 0.004985119}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acbff339d2b9da144a86885b5b8f3f02
+      internalID: 2015594734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 154
+        height: 338
+      alignment: 9
+      pivot: {x: 0.35876623, y: 0.0064349114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 641271a2c0f653a4dbf2eb4205212a42
+      internalID: 570070571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_26
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 2
+        width: 196
+        height: 336
+      alignment: 9
+      pivot: {x: 0.29719388, y: 0.004985119}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65770865cee353f41bab5daf34764671
+      internalID: -1809525060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 344
+        width: 224
+        height: 334
+      alignment: 9
+      pivot: {x: 0.2689732, y: 0.0035179642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b8483a71dc785f46a54b413883eaec8
+      internalID: -1257426425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_28
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 2
+        width: 232
+        height: 334
+      alignment: 9
+      pivot: {x: 0.2640086, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9664968dbc40fb44b6b2c9943b6446e
+      internalID: -490753375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_29
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 2
+        width: 230
+        height: 334
+      alignment: 9
+      pivot: {x: 0.26630434, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e63e5f76fbc1ffd479ecf104063b382b
+      internalID: -1991892358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_30
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 344
+        width: 222
+        height: 334
+      alignment: 9
+      pivot: {x: 0.2759009, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea935e2d383e1704787a883cdebc7186
+      internalID: -933565517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_31
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 344
+        width: 212
+        height: 334
+      alignment: 9
+      pivot: {x: 0.2889151, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53f041a620957594fbc3018df1496475
+      internalID: 2132130711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_32
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 344
+        width: 198
+        height: 334
+      alignment: 9
+      pivot: {x: 0.30934343, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b7542a4b789cab4a97f999306fc754c
+      internalID: 1718984076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.butt_33
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 344
+        width: 194
+        height: 334
+      alignment: 9
+      pivot: {x: 0.31572166, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3d041256e65f7244aaff9ec3ef3bef4
+      internalID: 402162371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 09e8ccbe49f821a4b83b493411f5bdc5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lamp.butt_00: 1770700136
+      lamp.butt_01: -173558289
+      lamp.butt_02: -508593229
+      lamp.butt_03: -1800042068
+      lamp.butt_04: -1115491779
+      lamp.butt_05: -915828989
+      lamp.butt_06: -306782731
+      lamp.butt_07: 752541542
+      lamp.butt_08: 197088177
+      lamp.butt_09: 1692670680
+      lamp.butt_10: -1978065868
+      lamp.butt_11: 216164569
+      lamp.butt_12: -623963027
+      lamp.butt_13: 295661723
+      lamp.butt_14: -357986472
+      lamp.butt_15: 821065091
+      lamp.butt_16: -2056884505
+      lamp.butt_17: 127089155
+      lamp.butt_18: 825840841
+      lamp.butt_19: -397906536
+      lamp.butt_20: 1106410261
+      lamp.butt_21: 929642996
+      lamp.butt_22: 706328893
+      lamp.butt_23: -149197061
+      lamp.butt_24: 2015594734
+      lamp.butt_25: 570070571
+      lamp.butt_26: -1809525060
+      lamp.butt_27: -1257426425
+      lamp.butt_28: -490753375
+      lamp.butt_29: -1991892358
+      lamp.butt_30: -933565517
+      lamp.butt_31: 2132130711
+      lamp.butt_32: 1718984076
+      lamp.butt_33: 402162371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

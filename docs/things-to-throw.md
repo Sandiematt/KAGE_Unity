@@ -59,6 +59,10 @@ A foe with `d.ledgeWay = LedgeWay.Throws` fetches a thing from his own floor whe
 - **The rack.** A blow from behind, a burst, any blow while he is bent double in `powder.ram` or lies on his back is one on the rack (`Fighter.MeetsRack`). At a quarter of his full health it catches, `RackFuse` 96 frames later it goes up: 2.4 m, 18 damage to everybody in it, and he is dead. With two alight already it waits for one to be out. A finisher holds the fuse, his death puts it out.
 - With nothing else to do he walks away from a keg that lies there burning. Other foes don't.
 
+### The Lamp Casters (SAN-361)
+
+`ArenaThings.Fire.cs`. Their fire (`LampFires`) lights what lies in it: a keg's match, 45 frames to the burst, and a lantern, which breaks and burns on. Where Powder Bearers are, no more kegs catch than may burn at once. A crate and a jar don't mind. The keeper himself throws nothing of the arena's.
+
 ## The clips (SAN-317)
 
 `PickUp`, `CarryIdle`, `CarryWalk`, `CarryJump`, `ThrowObject`, `ThrowUp` and `ThrowDown` are shown as soon as a set, or the one beside it, has them.

@@ -42,6 +42,7 @@ namespace Kage
             Add(OrderStalker.Def());
             Add(OrderPowder.Def());
             Add(OrderDancer.Def());
+            Add(OrderLamp.Def());
             Add(OrderBreaker.Def());
             Add(OrderRunner.Def());
             Add(OrderShieldbearer.Def());
@@ -84,6 +85,7 @@ namespace Kage
             Add(new OrderStalkerPartSet());
             Add(new OrderPowderPartSet());
             Add(new OrderDancerPartSet());
+            Add(new OrderLampPartSet());
             Add(new OrderBreakerPartSet());
             Add(new OrderRunnerPartSet());
             Add(new OrderShieldbearerPartSet());

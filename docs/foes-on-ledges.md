@@ -19,7 +19,7 @@ d.ledgeWay = LedgeWay.Climbs;
 | `Breaks` | goes under his ledge and strikes it out, if a blow of his reaches it; else as `Knocks` | the same |
 | `Hunts` | as `Climbs` | goes down on his head: sits over him, throws or falls, and is back in his reach within three seconds. It goes up over a Kage on its own floor too (`AIInputSource.Hunts.cs`, SAN-350) |
 
-- `order_guard` climbs and `order_stalker` hunts. The contract gives more: `order_halberdier` `Knocks`, `order_powder` `Throws`, `order_breaker` `Breaks`. The Powder Bearer throws with a move of his own (`CharacterDef.ownThrow`, SAN-351): he fetches nothing, lobs a keg up to where Kage stands, and waits while two of his kind's kegs burn already. The contract is silent on the mirror, the lamp, the dancer and the twins.
+- `order_guard` climbs and `order_stalker` hunts. The contract gives more: `order_halberdier` `Knocks`, `order_powder` `Throws`, `order_breaker` `Breaks`. The Powder Bearer throws with a move of his own (`CharacterDef.ownThrow`, SAN-351): he fetches nothing, lobs a keg up to where Kage stands, and waits while two of his kind's kegs burn already. The Lamp Caster (`order_lamp`, SAN-361) has the same line and no thing at all: he casts fire up to where Kage stands (`CastsUp`), on roads without things too. The contract is silent on the mirror, the dancer and the twins.
 - A rising blow needs no line. Every blow of a foe's move set, and every ability that is ready and is no reaction, is measured once: how far, how high, how low. The one that touches Kage where he stands is found by that.
 
 ## The rules

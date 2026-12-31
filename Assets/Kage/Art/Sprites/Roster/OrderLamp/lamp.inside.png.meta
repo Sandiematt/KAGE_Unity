@@ -1,0 +1,1801 @@
+fileFormatVersion: 2
+guid: 4e71144db524c9d4b9745814d110e0f7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lamp.inside_00
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 380
+        width: 204
+        height: 330
+      alignment: 9
+      pivot: {x: 0.30269608, y: 0.0050757574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e261fa25c9ee3041a68586650190ec5
+      internalID: 361857040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_01
+      rect:
+        serializedVersion: 2
+        x: 2296
+        y: 2
+        width: 186
+        height: 334
+      alignment: 9
+      pivot: {x: 0.3293011, y: 0.006511976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa44c5bbe1c1d740979305ae83cb17e
+      internalID: -966636342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_02
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 2
+        width: 174
+        height: 334
+      alignment: 9
+      pivot: {x: 0.38074714, y: 0.0035179642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5423376ac2cbc4443abc323175cc7cf3
+      internalID: 1940057397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_03
+      rect:
+        serializedVersion: 2
+        x: 2612
+        y: 714
+        width: 196
+        height: 320
+      alignment: 9
+      pivot: {x: 0.32780612, y: 0.005234375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83488ef74de0fc24fa26fdea5b3eb6cd
+      internalID: -2009546590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_04
+      rect:
+        serializedVersion: 2
+        x: 3106
+        y: 714
+        width: 258
+        height: 272
+      alignment: 9
+      pivot: {x: 0.44282946, y: 0.0024816177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02d6e184eb800774982efed106459227
+      internalID: 321387811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_05
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 1044
+        width: 310
+        height: 240
+      alignment: 9
+      pivot: {x: 0.51209676, y: 0.0069791665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9540575d57c06614fac25d852d39a7d9
+      internalID: 138288321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_06
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1300
+        width: 344
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5545058, y: 0.004936975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d224bd9dfbab6e945b9252c42e8ebb11
+      internalID: 1993306797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1300
+        width: 362
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5517956, y: 0.004936975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c6ecb21b1232d6458e3e53803d466d4
+      internalID: 1694869346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_08
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 1300
+        width: 364
+        height: 236
+      alignment: 9
+      pivot: {x: 0.51854396, y: 0.0028601694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 164b9ce9f5af663479161f87ff57a038
+      internalID: 1138253062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_09
+      rect:
+        serializedVersion: 2
+        x: 2468
+        y: 1300
+        width: 362
+        height: 234
+      alignment: 9
+      pivot: {x: 0.48549724, y: -0.0077991453}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63d2982a32f33e64b8cae52a04b2a97a
+      internalID: 1195195914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_10
+      rect:
+        serializedVersion: 2
+        x: 2834
+        y: 1300
+        width: 354
+        height: 234
+      alignment: 9
+      pivot: {x: 0.4611582, y: 0.00074786326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b0406cf6fa1d9d469fc8327f5540f2c
+      internalID: -622358701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1542
+        width: 346
+        height: 234
+      alignment: 9
+      pivot: {x: 0.441474, y: 0.0071581197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb79e3e500c11834ea50a23fc790e1ba
+      internalID: -197573188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_12
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1542
+        width: 336
+        height: 232
+      alignment: 9
+      pivot: {x: 0.4203869, y: 0.0072198277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a68f93104ea91244d90652eac1604d81
+      internalID: 1916583851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_13
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 1542
+        width: 328
+        height: 230
+      alignment: 9
+      pivot: {x: 0.40167683, y: 0.0029347825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9cc7f9a7d136bb458b547e8b0fbbc30
+      internalID: -790208077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_14
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 1542
+        width: 328
+        height: 230
+      alignment: 9
+      pivot: {x: 0.40167683, y: 0.009456522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3a5efad936bf084fb4669e913a5e779
+      internalID: -201086713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_15
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 1542
+        width: 326
+        height: 228
+      alignment: 9
+      pivot: {x: 0.4041411, y: 0.009539474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b593d5b004d8d2540b05c6b60e0290bb
+      internalID: 602873575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_16
+      rect:
+        serializedVersion: 2
+        x: 2354
+        y: 1542
+        width: 326
+        height: 224
+      alignment: 9
+      pivot: {x: 0.4072086, y: 0.003013393}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 644c05df31bfccb4aac7cdf84868fca6
+      internalID: 447355827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_17
+      rect:
+        serializedVersion: 2
+        x: 2684
+        y: 1542
+        width: 324
+        height: 222
+      alignment: 9
+      pivot: {x: 0.42515433, y: 0.007545045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a576429f6415834482187c5b217b10b
+      internalID: 2047018008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_18
+      rect:
+        serializedVersion: 2
+        x: 3012
+        y: 1542
+        width: 310
+        height: 220
+      alignment: 9
+      pivot: {x: 0.45403227, y: 0.005340909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a01081b8dbeee04ba10a5ebe47b50b8
+      internalID: -2112438095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_19
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 1542
+        width: 302
+        height: 230
+      alignment: 9
+      pivot: {x: 0.46274835, y: 0.0072826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 696fa3309c1d6e8439be45dde3a3d319
+      internalID: -519432666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_20
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 1300
+        width: 300
+        height: 238
+      alignment: 9
+      pivot: {x: 0.48083332, y: 0.007037815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12e03d17a9381d4b857076c2495b65a
+      internalID: -30126805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_21
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 1044
+        width: 298
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5041946, y: 0.008841463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3261e4dceee16374e8dbe328d92954f5
+      internalID: -24841278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_22
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1044
+        width: 302
+        height: 250
+      alignment: 9
+      pivot: {x: 0.53062916, y: 0.0027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd9f0250891af4244848170fc8c52cff
+      internalID: -1197666407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1044
+        width: 312
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5520833, y: 0.0026785715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bcccb3b93ccb654d9b65ad4c68739c1
+      internalID: 1595205945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_24
+      rect:
+        serializedVersion: 2
+        x: 2522
+        y: 1044
+        width: 334
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5441617, y: 0.0028125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f652930f7cf66df4b8fca45c406b26ef
+      internalID: 2096824855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_25
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 1542
+        width: 358
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5118715, y: 0.0007608696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1891fb2431797342a7c5f91b37d7b45
+      internalID: -1436396503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_26
+      rect:
+        serializedVersion: 2
+        x: 2098
+        y: 1300
+        width: 366
+        height: 234
+      alignment: 9
+      pivot: {x: 0.4760929, y: -0.01207265}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b821e7d8786804a920f25b17346151
+      internalID: 1415830181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_27
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 1300
+        width: 360
+        height: 236
+      alignment: 9
+      pivot: {x: 0.45625, y: -0.018326271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee8d82621dab9fb4da8fa740cdb2398a
+      internalID: -1305190046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_28
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 1300
+        width: 342
+        height: 238
+      alignment: 9
+      pivot: {x: 0.43055555, y: -0.01607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bd973073c7e30b4e9d2ea58b4b7320e
+      internalID: -529987531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_29
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 1044
+        width: 332
+        height: 244
+      alignment: 9
+      pivot: {x: 0.41490963, y: 0.004815574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 844c3f85ff481d74eb501dfa100f00f4
+      internalID: -901675056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_30
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 1044
+        width: 310
+        height: 244
+      alignment: 9
+      pivot: {x: 0.3798387, y: 0.0007172131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 671bfb4c383a4e14a8e2e4f5f3b4c218
+      internalID: 210401416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_31
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1044
+        width: 302
+        height: 246
+      alignment: 9
+      pivot: {x: 0.37334436, y: 0.006808943}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32f4cd40ffd24644eae63a4ab5968e13
+      internalID: -1792939739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_32
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 1044
+        width: 306
+        height: 246
+      alignment: 9
+      pivot: {x: 0.376634, y: 0.004776423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a990718cb34f8ff409ce063b0fa69310
+      internalID: -1814912143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_33
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1044
+        width: 326
+        height: 248
+      alignment: 9
+      pivot: {x: 0.4072086, y: 0.008770161}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee4c2aaf6d7e05449ff9da4d4113e7b
+      internalID: -548657462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_34
+      rect:
+        serializedVersion: 2
+        x: 2812
+        y: 714
+        width: 290
+        height: 276
+      alignment: 9
+      pivot: {x: 0.42155173, y: 0.007880434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00d6227d0d78af04facdfc2f23f7437a
+      internalID: 1538509441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 380
+        width: 248
+        height: 330
+      alignment: 9
+      pivot: {x: 0.45262095, y: 0.006590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a624f0ef8d011249b8658ad04c492a5
+      internalID: -466076590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_36
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 2
+        width: 174
+        height: 360
+      alignment: 9
+      pivot: {x: 0.37787357, y: 0.0046527777}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07c822e8808a0cc4083b486a328cbfd6
+      internalID: -1503626277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_37
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 2
+        width: 160
+        height: 370
+      alignment: 9
+      pivot: {x: 0.4078125, y: 0.0031756756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee8d4c8f81d500e468c726f2919ff809
+      internalID: -519032215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_38
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 2
+        width: 172
+        height: 372
+      alignment: 9
+      pivot: {x: 0.35610464, y: -0.0008736559}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b54635151a3a8894b8ab4626ef92c715
+      internalID: 1412554295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_39
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 210
+        height: 374
+      alignment: 9
+      pivot: {x: 0.27738094, y: 0.0044786097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9410b426332da4f4ba8f0903352a3580
+      internalID: -1557668238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_40
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 2
+        width: 242
+        height: 366
+      alignment: 9
+      pivot: {x: 0.2448347, y: 0.004576503}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052b7168794c86c4c9d8e91f6cfb0aff
+      internalID: 1870536029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_41
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 2
+        width: 268
+        height: 354
+      alignment: 9
+      pivot: {x: 0.23041044, y: 0.0047316384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 165b3880b6cee2f489490de9e8df2e1f
+      internalID: 778959440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_42
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 2
+        width: 288
+        height: 344
+      alignment: 9
+      pivot: {x: 0.22309028, y: 0.0063226745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f7f9fb065610864ba19ba05b99135df
+      internalID: -1254908490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_43
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 2
+        width: 294
+        height: 336
+      alignment: 9
+      pivot: {x: 0.22193877, y: 0.0064732144}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a35adda960830e40a041506f1ad5fb0
+      internalID: 1518354356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_44
+      rect:
+        serializedVersion: 2
+        x: 3118
+        y: 2
+        width: 298
+        height: 330
+      alignment: 9
+      pivot: {x: 0.22063759, y: 0.0035606062}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f6b9b7f75b1bf44fbabc65f159ab0ea
+      internalID: 1312910815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_45
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 714
+        width: 300
+        height: 326
+      alignment: 9
+      pivot: {x: 0.2225, y: 0.0036042945}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49f745855bb675041a57180b28db2a6e
+      internalID: 1608385582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_46
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 714
+        width: 298
+        height: 326
+      alignment: 9
+      pivot: {x: 0.227349, y: 0.012806748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efb7d3ef483fd4c4daea2e457f5f7503
+      internalID: -853759204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_47
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 714
+        width: 290
+        height: 326
+      alignment: 9
+      pivot: {x: 0.225, y: 0.015874233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45f79bfb80c375f49ba6aa1e0e2eb41a
+      internalID: -683557311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_48
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 714
+        width: 278
+        height: 326
+      alignment: 9
+      pivot: {x: 0.22571942, y: 0.018941717}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 137ef0f9b37ba4144896768aca7bc4aa
+      internalID: -1678938962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_49
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 714
+        width: 262
+        height: 326
+      alignment: 9
+      pivot: {x: 0.22423664, y: 0.023542944}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c3196c548c790c4cb3d719c718f70db
+      internalID: -902153153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_50
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 714
+        width: 246
+        height: 326
+      alignment: 9
+      pivot: {x: 0.22052845, y: 0.02661043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b472b590b668cd345b39af2f9ec2c01b
+      internalID: -1306065532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_51
+      rect:
+        serializedVersion: 2
+        x: 1700
+        y: 714
+        width: 230
+        height: 326
+      alignment: 9
+      pivot: {x: 0.21630435, y: 0.028144171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b9fd5e907b91764098115134090bb4f
+      internalID: -1992529110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_52
+      rect:
+        serializedVersion: 2
+        x: 1934
+        y: 714
+        width: 222
+        height: 326
+      alignment: 9
+      pivot: {x: 0.22184685, y: 0.02047546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a1154d343508a7499e3b853fb239df9
+      internalID: -1363555748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_53
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 714
+        width: 222
+        height: 326
+      alignment: 9
+      pivot: {x: 0.22184685, y: 0.012806748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c4bb12c4d8f1684e877b94feb1058e8
+      internalID: -556021166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_54
+      rect:
+        serializedVersion: 2
+        x: 2386
+        y: 714
+        width: 222
+        height: 326
+      alignment: 9
+      pivot: {x: 0.22184685, y: 0.005138037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e78d95e9e3b502b42bbc3e6cb3cd453a
+      internalID: 1094147193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_55
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 380
+        width: 220
+        height: 328
+      alignment: 9
+      pivot: {x: 0.22386363, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a736dbc6bef2a8143bd957a2c3b73794
+      internalID: -86772094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_56
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 380
+        width: 220
+        height: 330
+      alignment: 9
+      pivot: {x: 0.22386363, y: 0.0020454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb9ebca1e14d20c40b2ae40500da3256
+      internalID: 997323538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_57
+      rect:
+        serializedVersion: 2
+        x: 2894
+        y: 2
+        width: 220
+        height: 332
+      alignment: 9
+      pivot: {x: 0.22386363, y: 0.0020331326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b189cbfff13eb794da1f49df6cc96a16
+      internalID: 1394487247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_58
+      rect:
+        serializedVersion: 2
+        x: 2070
+        y: 2
+        width: 222
+        height: 334
+      alignment: 9
+      pivot: {x: 0.2286036, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2e3235be47c59543870f62f9f103dcf
+      internalID: 1503536827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_59
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 2
+        width: 224
+        height: 334
+      alignment: 9
+      pivot: {x: 0.2421875, y: 0.00501497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c5e5ca7e653698419d4cca4bf2242de
+      internalID: 1092707100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_60
+      rect:
+        serializedVersion: 2
+        x: 2664
+        y: 2
+        width: 226
+        height: 332
+      alignment: 9
+      pivot: {x: 0.25553098, y: 0.0020331326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7dfce02e0385848bd411edf411c3ff
+      internalID: 348710969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_61
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 380
+        width: 228
+        height: 330
+      alignment: 9
+      pivot: {x: 0.26864034, y: 0.0020454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f14e92725b0a70841bba72ffd60ed81e
+      internalID: 788537278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_62
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 380
+        width: 228
+        height: 328
+      alignment: 9
+      pivot: {x: 0.27960527, y: 0.0020579267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d2a80f7749d3bb4eb6facfaa9400206
+      internalID: -383651674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_63
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 380
+        width: 226
+        height: 328
+      alignment: 9
+      pivot: {x: 0.28871682, y: 0.005106707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2577477b9e5e1348829a84abfa9c214
+      internalID: -526133567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_64
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 380
+        width: 224
+        height: 328
+      alignment: 9
+      pivot: {x: 0.29575893, y: 0.0066310978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419afeac25ef9b8459390b721e59f29e
+      internalID: -1974998226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_65
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 380
+        width: 222
+        height: 328
+      alignment: 9
+      pivot: {x: 0.2984234, y: 0.005106707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bcec301fa72cf94e8f9b722a30f2849
+      internalID: -1337039433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_66
+      rect:
+        serializedVersion: 2
+        x: 2058
+        y: 380
+        width: 220
+        height: 328
+      alignment: 9
+      pivot: {x: 0.29886365, y: 0.005106707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5ebbcac88c001b40964b585f7e14865
+      internalID: 272210341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_67
+      rect:
+        serializedVersion: 2
+        x: 2282
+        y: 380
+        width: 218
+        height: 328
+      alignment: 9
+      pivot: {x: 0.29701835, y: 0.005106707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91793f3f44fae0c429b183b97b10473f
+      internalID: -1178687964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_68
+      rect:
+        serializedVersion: 2
+        x: 2504
+        y: 380
+        width: 214
+        height: 328
+      alignment: 9
+      pivot: {x: 0.2978972, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0194b96264a4fdd42ad0524e4c10290e
+      internalID: 1773982408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_69
+      rect:
+        serializedVersion: 2
+        x: 2722
+        y: 380
+        width: 210
+        height: 328
+      alignment: 9
+      pivot: {x: 0.29642856, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e506152a11ac3a409e86bdc7c14a064
+      internalID: 1470736862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_70
+      rect:
+        serializedVersion: 2
+        x: 2936
+        y: 380
+        width: 208
+        height: 328
+      alignment: 9
+      pivot: {x: 0.296875, y: 0.0020579267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2eded9444a8b2f4cbeb9d793f0f32c8
+      internalID: 1835247336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.inside_71
+      rect:
+        serializedVersion: 2
+        x: 3148
+        y: 380
+        width: 206
+        height: 328
+      alignment: 9
+      pivot: {x: 0.2973301, y: 0.0020579267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63d55850dc90c5f4cb810e3309df618c
+      internalID: -1148311809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8aa88e1fdf2ed1e4f80d682af3d7c7e7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lamp.inside_00: 361857040
+      lamp.inside_01: -966636342
+      lamp.inside_02: 1940057397
+      lamp.inside_03: -2009546590
+      lamp.inside_04: 321387811
+      lamp.inside_05: 138288321
+      lamp.inside_06: 1993306797
+      lamp.inside_07: 1694869346
+      lamp.inside_08: 1138253062
+      lamp.inside_09: 1195195914
+      lamp.inside_10: -622358701
+      lamp.inside_11: -197573188
+      lamp.inside_12: 1916583851
+      lamp.inside_13: -790208077
+      lamp.inside_14: -201086713
+      lamp.inside_15: 602873575
+      lamp.inside_16: 447355827
+      lamp.inside_17: 2047018008
+      lamp.inside_18: -2112438095
+      lamp.inside_19: -519432666
+      lamp.inside_20: -30126805
+      lamp.inside_21: -24841278
+      lamp.inside_22: -1197666407
+      lamp.inside_23: 1595205945
+      lamp.inside_24: 2096824855
+      lamp.inside_25: -1436396503
+      lamp.inside_26: 1415830181
+      lamp.inside_27: -1305190046
+      lamp.inside_28: -529987531
+      lamp.inside_29: -901675056
+      lamp.inside_30: 210401416
+      lamp.inside_31: -1792939739
+      lamp.inside_32: -1814912143
+      lamp.inside_33: -548657462
+      lamp.inside_34: 1538509441
+      lamp.inside_35: -466076590
+      lamp.inside_36: -1503626277
+      lamp.inside_37: -519032215
+      lamp.inside_38: 1412554295
+      lamp.inside_39: -1557668238
+      lamp.inside_40: 1870536029
+      lamp.inside_41: 778959440
+      lamp.inside_42: -1254908490
+      lamp.inside_43: 1518354356
+      lamp.inside_44: 1312910815
+      lamp.inside_45: 1608385582
+      lamp.inside_46: -853759204
+      lamp.inside_47: -683557311
+      lamp.inside_48: -1678938962
+      lamp.inside_49: -902153153
+      lamp.inside_50: -1306065532
+      lamp.inside_51: -1992529110
+      lamp.inside_52: -1363555748
+      lamp.inside_53: -556021166
+      lamp.inside_54: 1094147193
+      lamp.inside_55: -86772094
+      lamp.inside_56: 997323538
+      lamp.inside_57: 1394487247
+      lamp.inside_58: 1503536827
+      lamp.inside_59: 1092707100
+      lamp.inside_60: 348710969
+      lamp.inside_61: 788537278
+      lamp.inside_62: -383651674
+      lamp.inside_63: -526133567
+      lamp.inside_64: -1974998226
+      lamp.inside_65: -1337039433
+      lamp.inside_66: 272210341
+      lamp.inside_67: -1178687964
+      lamp.inside_68: 1773982408
+      lamp.inside_69: 1470736862
+      lamp.inside_70: 1835247336
+      lamp.inside_71: -1148311809
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

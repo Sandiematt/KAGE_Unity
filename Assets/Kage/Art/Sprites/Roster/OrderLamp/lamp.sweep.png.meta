@@ -1,0 +1,1318 @@
+fileFormatVersion: 2
+guid: d2f64eb81f99bed418826a562e60a422
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lamp.sweep_00
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 2
+        width: 204
+        height: 330
+      alignment: 9
+      pivot: {x: 0.30269608, y: 0.0050757574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7832205a9b37e1c4b9cd41ed044dbdf3
+      internalID: 634645933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 208
+        height: 330
+      alignment: 9
+      pivot: {x: 0.29927886, y: 0.0050757574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9750b2349d4cf2941b2ef621c0bd9a58
+      internalID: -473702059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_02
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 2
+        width: 218
+        height: 328
+      alignment: 9
+      pivot: {x: 0.31766054, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12a29006b37b88242a37ed5b55846701
+      internalID: -520909095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_03
+      rect:
+        serializedVersion: 2
+        x: 3052
+        y: 2
+        width: 208
+        height: 322
+      alignment: 9
+      pivot: {x: 0.31610578, y: 0.006754658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07c878d73037a5a4bbb14bf0dcd4e26e
+      internalID: -692617743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_04
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 336
+        width: 204
+        height: 308
+      alignment: 9
+      pivot: {x: 0.35661766, y: 0.003814935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1386f3999f249dc4d913d3149f8ad58b
+      internalID: -370059028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_05
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 336
+        width: 166
+        height: 286
+      alignment: 9
+      pivot: {x: 0.4743976, y: 0.007604895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 017fc7f681273c74c821d119a4340e01
+      internalID: -259323874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_06
+      rect:
+        serializedVersion: 2
+        x: 2146
+        y: 336
+        width: 156
+        height: 254
+      alignment: 9
+      pivot: {x: 0.54967946, y: 0.0026574803}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74a37d99c1d273246bd74c4cd4510e2a
+      internalID: -868791740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_07
+      rect:
+        serializedVersion: 2
+        x: 2674
+        y: 336
+        width: 212
+        height: 234
+      alignment: 9
+      pivot: {x: 0.5436321, y: 0.0071581197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b5bf21f5b690c41a4e7968e15ac59a
+      internalID: 1845407094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 660
+        width: 272
+        height: 228
+      alignment: 9
+      pivot: {x: 0.58547795, y: 0.005153509}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4c14d3876dd98842bb7eaa1bea00256
+      internalID: -1138537249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_09
+      rect:
+        serializedVersion: 2
+        x: 2890
+        y: 336
+        width: 330
+        height: 228
+      alignment: 9
+      pivot: {x: 0.6219697, y: 0.009539474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fde11828554fe5e46a028d9cf60a10f1
+      internalID: 1135789863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_10
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 660
+        width: 358
+        height: 226
+      alignment: 9
+      pivot: {x: 0.6389665, y: 0.0029867257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b89de22c4094741ac446381e3221d9
+      internalID: -542719572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_11
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 660
+        width: 362
+        height: 226
+      alignment: 9
+      pivot: {x: 0.64019334, y: 0.0051991153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0459b715bf4087d4ba21f702292211bc
+      internalID: 581749718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_12
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 660
+        width: 350
+        height: 226
+      alignment: 9
+      pivot: {x: 0.6292857, y: 0.0051991153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbdb70cf083515e4d81184d51bf6f763
+      internalID: -1537532263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_13
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 660
+        width: 332
+        height: 226
+      alignment: 9
+      pivot: {x: 0.60918677, y: 0.0074115046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4510dd20374bc249a6217f853113d9b
+      internalID: -1749243767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_14
+      rect:
+        serializedVersion: 2
+        x: 2056
+        y: 660
+        width: 310
+        height: 226
+      alignment: 9
+      pivot: {x: 0.6201613, y: 0.0051991153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ed9f5b26a4f42741a343fc301c8f35d
+      internalID: -1753263525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_15
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 660
+        width: 190
+        height: 228
+      alignment: 9
+      pivot: {x: 0.56973684, y: 0.009539474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26249b96d379d6543b2bf7631862d7ff
+      internalID: 1374808201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_16
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 660
+        width: 162
+        height: 228
+      alignment: 9
+      pivot: {x: 0.47376543, y: 0.009539474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e964c1dcde839e44a1ad2fd0bab2d92
+      internalID: 2106163954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_17
+      rect:
+        serializedVersion: 2
+        x: 2370
+        y: 660
+        width: 222
+        height: 226
+      alignment: 9
+      pivot: {x: 0.3277027, y: 0.0051991153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6583618bf6a3562448fba1c8aca694e8
+      internalID: -255276433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_18
+      rect:
+        serializedVersion: 2
+        x: 2782
+        y: 660
+        width: 268
+        height: 224
+      alignment: 9
+      pivot: {x: 0.26399255, y: 0.0052455356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969051f1dc537854db160d95318c38f9
+      internalID: -1494991790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 892
+        width: 304
+        height: 222
+      alignment: 9
+      pivot: {x: 0.25904605, y: 0.009797297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80c0a421a436cac43b325d2bb27e3052
+      internalID: 301746910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_20
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 892
+        width: 352
+        height: 220
+      alignment: 9
+      pivot: {x: 0.24076705, y: 0.0098863635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5803158796aae074a8b5fdce5d830287
+      internalID: 99235407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_21
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 892
+        width: 372
+        height: 216
+      alignment: 9
+      pivot: {x: 0.22244623, y: 0.003125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5fc78dd34a7e7b4c8fc4896a1410149
+      internalID: 1047984371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_22
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 892
+        width: 356
+        height: 214
+      alignment: 9
+      pivot: {x: 0.22401686, y: 0.0031542056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d374c6b6f0499c04ebe3601a2612affb
+      internalID: -1995598398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_23
+      rect:
+        serializedVersion: 2
+        x: 1786
+        y: 892
+        width: 302
+        height: 214
+      alignment: 9
+      pivot: {x: 0.21440397, y: 0.007827103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d661eab407decc4cac0bef5908d1726
+      internalID: 1405230651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_24
+      rect:
+        serializedVersion: 2
+        x: 2092
+        y: 892
+        width: 258
+        height: 214
+      alignment: 9
+      pivot: {x: 0.19864342, y: 0.010163551}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96d018bff16ecb14f8cabcb3e1a238a6
+      internalID: -291685897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_25
+      rect:
+        serializedVersion: 2
+        x: 2762
+        y: 892
+        width: 214
+        height: 212
+      alignment: 9
+      pivot: {x: 0.2301402, y: 0.0031839623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9892764b8ce072746937c67b399775d5
+      internalID: -1034703536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_26
+      rect:
+        serializedVersion: 2
+        x: 2354
+        y: 892
+        width: 204
+        height: 214
+      alignment: 9
+      pivot: {x: 0.24142157, y: 0.007827103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8520dc3f326799d4e8b6bc4f27a59584
+      internalID: 2060355759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_27
+      rect:
+        serializedVersion: 2
+        x: 2562
+        y: 892
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.2512755, y: 0.005490654}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0257d332f3efb3240a72d2e211dde52b
+      internalID: -389460730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_28
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 892
+        width: 190
+        height: 216
+      alignment: 9
+      pivot: {x: 0.25921053, y: 0.010069445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 168c1e015cc7077499a464d38e0093f8
+      internalID: 1680252597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_29
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 892
+        width: 186
+        height: 216
+      alignment: 9
+      pivot: {x: 0.26478493, y: 0.0054398146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 508d79c987d1e7e4b95c37e5fac5aada
+      internalID: 426746057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_30
+      rect:
+        serializedVersion: 2
+        x: 2596
+        y: 660
+        width: 182
+        height: 226
+      alignment: 9
+      pivot: {x: 0.2706044, y: 0.0029867257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eac24a8f73e42554f8602b2ae9210857
+      internalID: -1348368796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_31
+      rect:
+        serializedVersion: 2
+        x: 2490
+        y: 336
+        width: 180
+        height: 238
+      alignment: 9
+      pivot: {x: 0.2736111, y: 0.009138656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2a5aa5ed17ca954f9f1c0b29aed5f03
+      internalID: 940632588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_32
+      rect:
+        serializedVersion: 2
+        x: 2306
+        y: 336
+        width: 180
+        height: 246
+      alignment: 9
+      pivot: {x: 0.2736111, y: 0.004776423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6efc8f16c214b6245a229515985687ff
+      internalID: 262936378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_33
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 336
+        width: 182
+        height: 256
+      alignment: 9
+      pivot: {x: 0.2706044, y: 0.0045898436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b78046cf4939c44ab0086a764258f60
+      internalID: 42524444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_34
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 336
+        width: 186
+        height: 268
+      alignment: 9
+      pivot: {x: 0.26478493, y: 0.008115672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc438d1d9c1fb147acd132b13a3e092
+      internalID: -952976469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_35
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 336
+        width: 192
+        height: 278
+      alignment: 9
+      pivot: {x: 0.2643229, y: 0.004226619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0ae8fc8000cb1948b273cf643891a16
+      internalID: -857960195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_36
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 336
+        width: 206
+        height: 288
+      alignment: 9
+      pivot: {x: 0.26092234, y: 0.005815972}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c2944ed073ed4f45a50b118fffaaa61
+      internalID: 431019709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_37
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 336
+        width: 220
+        height: 298
+      alignment: 9
+      pivot: {x: 0.2556818, y: 0.0072986577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f2f40d501ceff4fbecdbb22b1b3c9b
+      internalID: 2098045471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_38
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 336
+        width: 232
+        height: 304
+      alignment: 9
+      pivot: {x: 0.25323275, y: 0.0022203948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bde4f88fd216f449a197a5f1c82ac29
+      internalID: -941545469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_39
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 336
+        width: 250
+        height: 312
+      alignment: 9
+      pivot: {x: 0.247, y: 0.0021634616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc9a9b38bd1273b4e819e9df5f33cc53
+      internalID: -191298367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 336
+        width: 266
+        height: 320
+      alignment: 9
+      pivot: {x: 0.24154136, y: 0.006796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb4643add26a8524a820fd23283e477d
+      internalID: 988794654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_41
+      rect:
+        serializedVersion: 2
+        x: 2780
+        y: 2
+        width: 268
+        height: 324
+      alignment: 9
+      pivot: {x: 0.24160448, y: 0.006712963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21768d725204694459fd64fa16fb77e0
+      internalID: 2064078847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_42
+      rect:
+        serializedVersion: 2
+        x: 2516
+        y: 2
+        width: 260
+        height: 326
+      alignment: 9
+      pivot: {x: 0.24711539, y: 0.005138037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afb5cfdc577fee241a4d2c1af59dd350
+      internalID: -1576095827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_43
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 2
+        width: 250
+        height: 328
+      alignment: 9
+      pivot: {x: 0.255, y: 0.0066310978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d0ac1f30460d904db8e890a76157442
+      internalID: 1699638745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_44
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 2
+        width: 246
+        height: 328
+      alignment: 9
+      pivot: {x: 0.2571138, y: 0.005106707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9794d8e971e8ae84db9a4b2fb7e0a1d0
+      internalID: 781343920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_45
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 2
+        width: 242
+        height: 328
+      alignment: 9
+      pivot: {x: 0.25929752, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b96701fe471ebc14da0e1c7c1dfe3bf7
+      internalID: 1016417227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_46
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 2
+        width: 236
+        height: 328
+      alignment: 9
+      pivot: {x: 0.26588982, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e11498beb2da9a49942faf128cc03c6
+      internalID: 928996730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_47
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 2
+        width: 228
+        height: 328
+      alignment: 9
+      pivot: {x: 0.27302632, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c288804d0ebf2ee469eef82a43d35406
+      internalID: 2091993926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_48
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 2
+        width: 218
+        height: 328
+      alignment: 9
+      pivot: {x: 0.2832569, y: 0.0035823171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19825c818715f8e4d9bb4b226ec4cd61
+      internalID: -422617174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_49
+      rect:
+        serializedVersion: 2
+        x: 2088
+        y: 2
+        width: 212
+        height: 328
+      alignment: 9
+      pivot: {x: 0.2889151, y: 0.0020579267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee2e6b5d046e9674f8a89a66f369fb23
+      internalID: -169243102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lamp.sweep_50
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2
+        width: 208
+        height: 328
+      alignment: 9
+      pivot: {x: 0.29447114, y: 0.0020579267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ab27ff9a86303344abfea937307c8f6
+      internalID: -1700966684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4bff7db0966bbc7478c1d4188d118416
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lamp.sweep_00: 634645933
+      lamp.sweep_01: -473702059
+      lamp.sweep_02: -520909095
+      lamp.sweep_03: -692617743
+      lamp.sweep_04: -370059028
+      lamp.sweep_05: -259323874
+      lamp.sweep_06: -868791740
+      lamp.sweep_07: 1845407094
+      lamp.sweep_08: -1138537249
+      lamp.sweep_09: 1135789863
+      lamp.sweep_10: -542719572
+      lamp.sweep_11: 581749718
+      lamp.sweep_12: -1537532263
+      lamp.sweep_13: -1749243767
+      lamp.sweep_14: -1753263525
+      lamp.sweep_15: 1374808201
+      lamp.sweep_16: 2106163954
+      lamp.sweep_17: -255276433
+      lamp.sweep_18: -1494991790
+      lamp.sweep_19: 301746910
+      lamp.sweep_20: 99235407
+      lamp.sweep_21: 1047984371
+      lamp.sweep_22: -1995598398
+      lamp.sweep_23: 1405230651
+      lamp.sweep_24: -291685897
+      lamp.sweep_25: -1034703536
+      lamp.sweep_26: 2060355759
+      lamp.sweep_27: -389460730
+      lamp.sweep_28: 1680252597
+      lamp.sweep_29: 426746057
+      lamp.sweep_30: -1348368796
+      lamp.sweep_31: 940632588
+      lamp.sweep_32: 262936378
+      lamp.sweep_33: 42524444
+      lamp.sweep_34: -952976469
+      lamp.sweep_35: -857960195
+      lamp.sweep_36: 431019709
+      lamp.sweep_37: 2098045471
+      lamp.sweep_38: -941545469
+      lamp.sweep_39: -191298367
+      lamp.sweep_40: 988794654
+      lamp.sweep_41: 2064078847
+      lamp.sweep_42: -1576095827
+      lamp.sweep_43: 1699638745
+      lamp.sweep_44: 781343920
+      lamp.sweep_45: 1016417227
+      lamp.sweep_46: 928996730
+      lamp.sweep_47: 2091993926
+      lamp.sweep_48: -422617174
+      lamp.sweep_49: -169243102
+      lamp.sweep_50: -1700966684
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

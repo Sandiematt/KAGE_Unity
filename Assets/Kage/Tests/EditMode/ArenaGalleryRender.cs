@@ -359,7 +359,7 @@ namespace Kage.Tests
                 var things = stage.Fight.Things = ArenaThings.Build(stage.Fight, kage.transform.parent, stage.Road);
                 typeof(ArenaThings).GetField("_powder", any).SetValue(things, true);
                 On(stage, kage, stage.X, 0f, 1f, new ScriptedInput());
-                string[] who = { OrderPowder.Id, OrderPowder.Id, OrderGuard.Id, OrderGuard.Id };
+                var who = One("-with")?.Split(',') ?? new[] { OrderPowder.Id, OrderPowder.Id, OrderGuard.Id, OrderGuard.Id };
                 for (int i = 0; i < who.Length; i++)
                 {
                     var f = stage.Enter(who[i]);
@@ -370,7 +370,7 @@ namespace Kage.Tests
                 }
                 const int w = 640, h = 360, columns = 4, rows = 5, frames = 2400;
                 var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
-                int most = 0, thrown = 0, shots = 0, last = -99, kageHit = 0, foeHit = 0;
+                int most = 0, thrown = 0, shots = 0, last = -99, fires = 0, kageHit = 0, foeHit = 0;
                 var log = new System.Text.StringBuilder();
                 var was = new string[who.Length];
                 stage.Met += (by, whom, result) => { if (whom == kage) kageHit++; };
@@ -379,9 +379,11 @@ namespace Kage.Tests
                 {
                     stage.Step();
                     things.Tick(_at);
-                    if (frame == 1800) for (int n = 0; n < 40; n++) typeof(ArenaThings).GetMethod("RackTakes", any).Invoke(things, new object[] { stage.Foes[0], 4f, kage });
+                    int burning = Object.FindObjectsByType<Hazard>().Length;
+                    fires = Mathf.Max(fires, burning);
+                    if (frame == 1800 && stage.Foes[0].CharacterId == OrderPowder.Id) for (int n = 0; n < 40; n++) typeof(ArenaThings).GetMethod("RackTakes", any).Invoke(things, new object[] { stage.Foes[0], 4f, kage });
                     int alight = things.All.Count(g => g.Burns && !g.Gone);
-                    if (frame % 40 == 0 && frame < 1000)
+                    if (Environment.GetCommandLineArgs().Contains("-trace") && frame % 40 == 0 && frame < 1000)
                         for (int i = 0; i < 2; i++)
                         {
                             var f = stage.Foes[i];
@@ -394,9 +396,9 @@ namespace Kage.Tests
                     {
                         var f = stage.Foes[i];
                         string now = f.IsAttacking ? f.move.id : null;
-                        if (now != null && now != was[i] && now.StartsWith("powder")) { thrown++; log.Append($"{frame}:{i}{now.Substring(6)} "); }
+                        if (now != null && now != was[i] && (now.StartsWith("powder") || now.StartsWith("lamp"))) { thrown++; log.Append($"{frame}:{i}{now.Substring(now.IndexOf('.'))} "); }
                         was[i] = now;
-                        if (f.CharacterId == OrderPowder.Id && f.IsAttacking && f.moveFrame is 24 or 38 or 50) event_ = true;
+                        if (f.CharacterId is OrderPowder.Id or OrderLamp.Id && f.IsAttacking && f.moveFrame is 24 or 38 or 50 or 70) event_ = true;
                     }
                     if (frame > 1800 && (frame - 1800) % 24 == 0 && frame < 1960) event_ = true;
                     if (!event_ || frame - last < 12 || shots >= columns * rows || (shots >= 13 && frame < 1800)) continue;
@@ -407,7 +409,7 @@ namespace Kage.Tests
                     Object.DestroyImmediate(shot);
                     shots++;
                 }
-                Debug.Log($"{Tag}kegs {id}: at most {most} alight at once; bearers' moves {thrown}; Kage struck {kageHit} times, foes by a burst {foeHit}");
+                Debug.Log($"{Tag}kegs {id}: at most {most} kegs alight at once, {fires} fires; bearers' moves {thrown}; Kage struck {kageHit} times, foes by a burst {foeHit}");
                 Debug.Log($"{Tag}kegs {id}, in order: {log}");
                 Save(sheet, Path.Combine(folder, "kegs-" + id.Replace('@', '-') + ".png"));
             }

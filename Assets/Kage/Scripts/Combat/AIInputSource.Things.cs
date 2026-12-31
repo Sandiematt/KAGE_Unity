@@ -19,8 +19,11 @@ namespace Kage
         Projectile _seenThing;
 
         /// <summary>He throws, and has something to throw or can get it: so he can get at Kage from below, and is given a turn (<see cref="CutOff"/>).</summary>
-        bool HasToThrow(Fighter self) => ledgeWay == LedgeWay.Throws && self.ctx.Things is { } things && self.state != FState.Climb && TopOf(_his) > self.Floor + .5f &&
-            (self.Thing != null || ownThing != null || things.OnHisFloor(self, L.fetches) != null);
+        bool HasToThrow(Fighter self) => ledgeWay == LedgeWay.Throws && self.state != FState.Climb && TopOf(_his) > self.Floor + .5f &&
+            (CastsUp || (self.ctx.Things is { } things && (self.Thing != null || ownThing != null || things.OnHisFloor(self, L.fetches) != null)));
+
+        /// <summary>What he throws is no thing of the arena's (the Lamp Caster's fire): he needs none about.</summary>
+        bool CastsUp => ownThrow != null && ownThing == null;
 
         /// <summary>
         /// One frame of a foe who throws, on his feet below Kage. True while he is at it: on his way to the thing, taking it up, and throwing it so that it comes down on the ledge where
@@ -28,6 +31,7 @@ namespace Kage
         /// </summary>
         bool ThrowsUp(Fighter self, Fighter opp, bool waiting, ref FrameInput o)
         {
+            if (CastsUp) return LobsUp(self, opp, waiting, ref o);
             if (self.ctx.Things is not { } things) return false;
             if (ownThrow != null) return LobsUp(self, opp, waiting, ref o);
             if (self.Thing == null)

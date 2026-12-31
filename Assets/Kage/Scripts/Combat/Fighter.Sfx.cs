@@ -42,6 +42,7 @@ namespace Kage
                 if (CharacterId is OrderMute.Id or OrderMirror.Id) return "tsubame"; // short steel
                 if (CharacterId == OrderStalker.Id) return "yamaneko";      // claws
                 if (CharacterId == OrderPowder.Id) return "fists";
+                if (CharacterId == OrderLamp.Id) return move?.id == OrderLampMoves.Sweep ? "shiranui" : "mizuchi";      // fire on the long round, else a shaft
                 if (CharacterId == OrderBreaker.Id) return "kurokiba";       // the same bearded iron, foe or not
                 if (CharacterId == OrderHalberdier.Id && move?.id is "halberd.sweep" or "halberd.chop" or "halberd.rise")
                     return "onikiri"; // the bearded edge sounds heavier than the point

@@ -108,7 +108,7 @@ namespace Kage
             var input = Decides(self);
             if (floors) MindsTheLevels(self, ref input);
             if (things) MeetsThings(self, ref input);               // and one with things to throw (AIInputSource.Things.cs)
-            if (things && ownThrow != null) LeavesTheFire(self, ref input);
+            if (things && ownThing != null && ownThrow != null) LeavesTheFire(self, ref input);
             return input;
         }
 
