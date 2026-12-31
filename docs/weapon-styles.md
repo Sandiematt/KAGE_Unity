@@ -12,14 +12,14 @@ Code: `Combat/Styles/` (`WeaponStyle`, `WeaponStyles`, `ShizukaMoves`, `HammerMo
 
 ## The tiers
 
-| Tier | Weapons | Notes |
-| --- | --- | --- |
-| Common | **Mumei** (無銘, "unsigned") | the plain starting katana, the only common: free, owned by every save, Kagetsu's steel numbers (x1), no style trait |
-| Rare | Kagetsu (now sold, 300), Tsubame | |
-| Epic | Shizuka (1100), Onikiri (1400), Mizuchi (1700), Yamigama (2100) | |
-| Legendary | Yari (2600), Iwakudaki (3200) | the rainbow tier line in the Armory (the legendary helmets' treatment); prismatic sparks on their landed blows, longer hit-stop on the heavy ones |
+| Tier | First Phase | Second Phase (Act III merchant) | Notes |
+| --- | --- | --- | --- |
+| Common | **Mumei** (無銘, "unsigned") | — | the plain starting katana, the only common: free, owned by every save, Kagetsu's steel numbers (×1), no style trait |
+| Rare | Kagetsu (300), Tsubame (450) | **Kannuki** (1200), **Hibari** (1500), **Tetsugan** (1800) | |
+| Epic | Shizuka (1100), Onikiri (1400), Mizuchi (1700), Yamigama (2100) | **Yamaneko** (2600), **Shiranui** (3000), **Kurokiba** (3400) | |
+| Legendary | Yari (2600), Iwakudaki (3200) | **Nisshoku** (6000), **Ryūjin** (7000), **Tenkai** (8500) | rainbow tier line in the Armory; Yari and Iwakudaki also have prismatic sparks and longer heavy hit-stop (`legendary = true` stays off on the second-phase three) |
 
-The JS tables are never edited: Mumei is a Unity row (`JsTables.UnityWeapons`, found by `JsTables.Weapon` like any row, walked through `JsTables.AllWeapons`), and the tiers and Kagetsu's price are a Unity layer (`GameRules.WeaponTiers`, `WeaponPrices`), as the legendary helmets are. Yari and Yamigama changed tiers and prices on 2026-12-29. A new save starts with Mumei (`GameRules.StarterWeaponId`); an older save keeps its Kagetsu and is given Mumei on load. The catalog's reference Kage (`CharacterCatalog`) still holds Kagetsu, the katana family's x1 weapon, so every fight test, the baseline replay and the dev arena are unchanged. In fights Mumei is Kage's own plain base katana; the Armory images (`ui_w_mumei`, `big_w_mumei`, `icon_w_mumei`) were drawn for Unity in the shop renders' flat style.
+The JS tables are never edited: Mumei is a Unity row (`JsTables.UnityWeapons`) and the nine second-phase weapons are Unity rows (`JsTables.SecondPhaseRows`), all found by `JsTables.Weapon` and walked through `JsTables.AllWeapons`. Tiers and Unity prices live in `GameRules.WeaponTiers` and `GameRules.WeaponPrices`. Yari and Yamigama changed tiers and prices on 2026-12-29. A new save starts with Mumei (`GameRules.StarterWeaponId`); an older save keeps its Kagetsu and is given Mumei on load. The catalog's reference Kage (`CharacterCatalog`) still holds Kagetsu, the katana family's x1 weapon, so every fight test, the baseline replay and the dev arena are unchanged. In fights Mumei is Kage's own plain base katana; the Armory images (`ui_w_mumei`, `big_w_mumei`, `icon_w_mumei`) were drawn for Unity in the shop renders' flat style.
 
 ## The attack pattern system
 
@@ -57,6 +57,22 @@ Each weapon gets one or two traits, chosen so no two weapons win the same way (`
 | **Raikō no Tachi** (heavy tachi) | Thunder Poise | Few cuts, all heavy. Turn a blow aside, then break the guard with one stroke. | A parry takes × 1.25 posture and holds the foe 8 frames longer; walk and run × 0.94, dash × 0.95. The cuts are the family's, with the most posture of any (× 2.2 to 3.0). |
 | **Mumei** (katana, common) | Plain Steel | The starter: the katana set exactly, nothing added. | none |
 
+### Second phase (Act III)
+
+All nine have their own style and move files (`Combat/Styles/<Name>Style.cs` and `<Name>Moves.cs`), built over the family each starts from (`WeaponFamilies.RootFamily`). None has a rage art or custom finisher yet.
+
+| Weapon | Style | How it wins | Traits (numbers) |
+| --- | --- | --- | --- |
+| **Kannuki** (tonfa, `twin`, rare) | Gate Guard | Punishing after a block. Close iron work; a missed spin leaves you open. | Parry or near parry opens 50 frames (`lastMomentFrames`) in which a landed **Bolt Jab** cancels on Kick (from frame 9) into **Opened Gate** (14 dmg, knockdown). Parry push × 0.55; blade length 0.36 m. Back + Weapon is **Cross Guard** → **Crossbar Elbow**. [Move sheet](weapon-moves/kannuki.md). |
+| **Hibari** (jitte, `katana`, rare) | Lark's Prong | Catching and redirecting. One-handed, quick feet, light blows; earns its openings with the fork. | One-hand grip (`OneHand`, 0.56 m); walk and run × 1.04, dash × 1.06; parry posture × 1.2, +4 stagger. **Fork Catch** (Back + Weapon, frames 4–22) catches frontal High, Overhead or upper-Mid (≥ 0.95 m) weapon blows (lows, kicks, fists and grabs beat it), holds the foe 34 frames in **Fork Bind**, and opens **Side Switch** for 75 frames within 2.2 m (springs behind and thrusts for 12). [Move sheet](weapon-moves/hibari.md). |
+| **Tetsugan** (kanabo, `cleaver`, rare) | Stone Brace | Bracing against a rush. Planted heavy stone; chargers are shoved back, patient foes punish the recovery. | Heavy two-hand grip (0.90 m), sounds like Iwakudaki; walk, run and dash × 0.86, heavy steps, earth footwork, posture × 1.3; parry posture × 1.15, +6 stagger, push × 1.35. **Butt Check** (frames 21–32), **Rib Sweep** (25–36) and **Stone Brace** (Back + Weapon or held Weapon, frames 6–43) trigger **Stone Shove** (5-frame startup, invulnerable 0–8, 10 dmg) against any foe rushing within 1.7 m. Letting go or waiting runs an unarmoured 18-frame recovery (44–62). [Move sheet](weapon-moves/tetsugan.md). |
+| **Yamaneko** (claws, `twin`, epic) | Wildcat Leap | Chasing a launch. Shortest reach (0.20 m) and fastest hands. | Walk and run × 1.08, dash × 1.10. A clean **Rising Rake** (Up + Weapon) grants one extra air strike before landing (up to 3 air strikes in that jump via `AirStrike` cancels from frames 9–14) and unlocks **Chasing Rake** on the first air Weapon press within 50 frames. [Move sheet](weapon-moves/yamaneko.md). |
+| **Shiranui** (twinblade staff, `spear`, epic) | Reverse Spin | Reversing the spin. Both ends of the staff are live (`Blade` front 0.557 m, `BladeN` rear 0.63–1.043 m). | A landed front **Lantern Cut** cancels from frame 13 on Weapon into the faster rear-blade **Answering Flame** (6-frame startup, 8 dmg) instead of the linked 11-frame **Reverse Flame**; guarded or missed, only the slower reverse is open. [Move sheet](weapon-moves/shiranui.md). |
+| **Kurokiba** (bearded masakari, `cleaver`, epic) | Bearded Hook | Breaking a retreat. Heavy axe whose inner beard drags a backing foe into punch range. | Heavy two-hand grip (0.85 m); walk, run and dash × 0.92, heavy steps, earth footwork, posture × 1.15. **Overreaching Hook** (Forward + Weapon) chops on frames 17–19 (7 dmg), then hauls home with the beard on 20–28 (8 dmg), pulling a retreating foe up to 0.6 m over 8 frames (stopping at 0.92 m) and opening Punch/Weapon/Kick cancels from frame 32; against a heavy or armoured foe (`MovedAtLeast` < 0.6) it turns into **Step In**, hauling Kage forward instead. [Move sheet](weapon-moves/kurokiba.md). |
+| **Nisshoku** (eclipse crescents, `twin`, legendary) | Wax and Wane | Alternating sun and moon. Moon stores, sun spends. | Blade length 0.21 m. A landed moon blow stores 1 charge (`chargeMax` 1, shown as an eclipse overhead by `NisshokuCharge`); the next landed sun blow spends it for × 1.25 damage and a launch with a guaranteed bounce (once per combo). Guarded sun blows spend nothing; **Moon Retreat** (Back + Weapon) keeps the charge; a clean hit taken, throw or new round clears it. [Move sheet](weapon-moves/nisshoku.md). |
+| **Ryūjin** (dragon trident, `spear`, legendary) | Dragon Fork | Catching a landing. Longest reach of the nine (1.40 m from rear fist; 0.81 m from lead hand). | Walk and run × 0.94, parry push × 1.5; inner 45 % shaft deals × 0.7 damage. **Fork Intercept** (Up + Weapon, or cancelled from landed **Prong Sweep** frame 19 / **Shaft Sweep** frame 17) catching a falling foe (`Fighter.IsFalling`) holds them between the horns and cancels from frame 15 on Weapon into **Dragon's Claim** (16 dmg). [Move sheet](weapon-moves/ryujin.md). |
+| **Tenkai** (rift greatblade, `tachi`, legendary) | Rift Edge | Choosing the second strike. Heavy split steel that tears an open rift to cut or step through. | Heavy two-hand grip (1.30 m); walk and run × 0.92, dash × 0.94, heavy steps, posture × 1.1. A landed or guarded **Overhead Breach** tears a rift (`TenkaiRift`, 60 frames); from frame 34 or neutral within 2.4 m, spend it once on Back + Weapon (**Closing Cut**, 14 dmg at the rift, 0.55 m radius, guardable/dodgeable, not parried) or Forward + Weapon (**Rift Step**, leaping up to 1.85 m into it for 17 dmg). [Move sheet](weapon-moves/tenkai.md). |
+
 ## What Kage does with any of them (2026-12-24)
 
 Three kicks are the same with every weapon, drawn with that weapon in his hand: the **Compass Heel** (Up + Kick), the **Returning Heel** (Kick again) and the **Turning Side Kick** (out of a
@@ -82,6 +98,15 @@ Since 2026-12-25 every weapon draws its own swings, contacts, parry, dash and fi
 | Yari | **The wheel of the sun.** The point draws a braided golden cord, and a spoke lights at every 30 degrees: 3 for a light blow, 7 for a heavy one, 12 for the whole wheel. It frays and its flames fly off. | [nichirin.md](weapon-vfx/nichirin.md) |
 | Yamigama | **Everything closes inwards.** Black crescents, lit on the cutting edge, draw in as they go. The hook mark is the left half of a black sun on the foe, and the reap brings the right half home. | [yamigama.md](weapon-vfx/yamigama.md) |
 | Iwakudaki | **Stone first, light second.** Six-sided columns lean with the blow, plates of the deck stand on edge, and dust lies low. The gold is only inside the cracks. | [iwakudaki.md](weapon-vfx/iwakudaki.md) |
+| Kannuki | **Iron closing.** Iron bolts with copper caps and iron jaws that slam shut on impact. A last-moment block slides bolts into keepers at both caps until Opened Gate springs them free. | [kannuki.md](weapon-vfx/kannuki.md) |
+| Hibari | **A lark turning.** One fine blue-steel line with an ink edge that bends at a single hinge. An open hook marks Fork Catch and a closed eye sits in the fork while Side Switch is ready. | [hibari.md](weapon-vfx/hibari.md) |
+| Tetsugan | **Broken basalt.** Loose five-sided stone pieces with grey ridges and red splits shed off the barrel. Red-lit jaws close around the cap during the brace windows and fracture forward on Stone Shove. | [tetsugan.md](weapon-vfx/tetsugan.md) |
+| Yamaneko | **Wildcat claws.** Three parallel violet-black and silver curved scratches per gauntlet (six on dual blows). A clean Rising Rake lights golden cat's eyes on both bracers until the extra air strike is spent. | [yamaneko.md](weapon-vfx/yamaneko.md) |
+| Shiranui | **Ghost lanterns.** Curled jade-ink flame tongues with dark hearts along whichever tip is live, snuffing out oldest-first. A landed Lantern Cut lights a bright twin-curled crown on the rear tip and Answering Flame zips a dart down the shaft. | [shiranui.md](weapon-vfx/shiranui.md) |
+| Kurokiba | **The boar's tusk.** One broad black-and-hide curved tusk with an ember edge. On the hook's return it reverses to point back at Kage with a barb, shuts as two trap-tusks on a catch, or breaks grey on a miss. | [kurokiba.md](weapon-vfx/kurokiba.md) |
+| Nisshoku | **Coming.** Shared effects in place (`NisshokuFx` overrides nothing yet); `NisshokuCharge` draws the eclipse overhead while a moon charge is held (gold `#f6a22c`, pale `#f3f7ff`, night `#14122a`). | — |
+| Ryūjin | **Coming.** Shared effects in place (`RyujinFx` overrides nothing yet); palette violet `#9a3df0`, ivory `#fff0c4`, dark `#2a1044`. | — |
+| Tenkai | **Coming.** Shared effects in place (`TenkaiFx` overrides nothing yet); `TenkaiRift` draws the plain black-and-gold tear while a rift is open (gold `#ffc63f`, white `#fbfaff`, dark `#150f1c`). | — |
 
 How it works:
 
@@ -341,6 +366,8 @@ Every weapon now has a counter stance on Back + Weapon, as the katana's Mirror G
 
 What Back + Weapon did before stays for the legacy (unprofiled) AI only: the spear's Raised Guard, the chain's Cyclone Chain Arc, the cleaver's sweep, the hammer's Rising Anvil (still on Up + Weapon). For the player the Cyclone Chain Arc has no button now. `WeaponCounterTests` (EditMode) fights each stance against a test blow.
 
+Among the second-phase weapons, only the three Rare ones use Back + Weapon defensively: **Kannuki** (**Cross Guard** frames 3–18 → **Crossbar Elbow**), **Hibari** (**Fork Catch** frames 4–22 → **Fork Bind** → **Side Switch**), and **Tetsugan** (**Stone Brace** frames 6–43 → **Stone Shove** against rushes). The six Epic and Legendary weapons use Back + Weapon for movement, spacing or traits (**Slip and Rake**, **Parting Flame**, **Haft Check**, **Moon Retreat**, **Butt Strike**, and **Hanging Retreat** / **Closing Cut**).
+
 ## Not played yet
 
 **Nobody has played the work of 2026-12-25 and 2026-12-29.** It has been photographed in the game and tested. Try these first:
@@ -367,7 +394,7 @@ python Tools/kage_test.py . "PacingTuningTests|MoveFrameDataTests|CombatFlowTest
 
 ## Hooks of the second phase (2026-12-31, SAN-312)
 
-The nine weapons of Act III ([act3-design.md](act3-design.md#the-weapons)) are in every registry and fight as the family each starts from. What a weapon does of its own goes in its own files: `<Name>Style.cs` and `<Name>Moves.cs` in `Combat/Styles`, `<Name>Fx.cs` in `VFX/Weapons`, and its sprite set `kage_<id>`. Until that set is built, `SpriteRoster` draws him with the set of the family's nearest weapon of today and says so once in the log. The set takes over by existing.
+The nine weapons of Act III ([act3-design.md](act3-design.md#the-weapons)) are in every registry and each has its own `<Name>Style.cs`, `<Name>Moves.cs`, and built sprite set `kage_<id>` (`SpriteRoster.KageWeapons`). The six Rare and Epic weapons also have custom effects and foley (`KannukiFx` through `KurokibaFx`); the three Legendary weapons (`NisshokuFx`, `RyujinFx`, `TenkaiFx`) still use shared effects while their custom VFX are being made. If a set is ever missing, `SpriteRoster` falls back to the family's nearest First Phase set and logs once.
 
 The rules the owner's page asks for and a style could not say before are fields of `WeaponStyle`, off by default, read in `Fighter.Style.Hooks.cs` and nowhere else. No weapon of the first phase sets one. Move ids name the moves, and frames are the move's own.
 

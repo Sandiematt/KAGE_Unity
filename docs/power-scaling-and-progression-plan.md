@@ -10,9 +10,10 @@
 1. **Four Progression Bands Ending at the Legendary Peak:**
    - **Band 1 — Common → Rare (Prologue & Act I: *The Outer Districts*):** Kuroe → Garan → Hisame → Shiden → **Raikon** (`Rec. Power 100 → 360`).
    - **Band 2 — Epic (Act II: *The City of Echoes*):** Tsugumi → Sayo → Utsushi → Kasane → **Akari** (`Rec. Power 400 → 680`).
-   - **Band 3 — Upper Epic → Legendary Awakening (Act III: *The Fortress of Silence*):** Gonryu → Shizune → Moro → Soma → **Takashi** (`Rec. Power 720 → 980`).
+   - **Band 3 — Upper Epic → Legendary Awakening (Act III: *The Fortress of Silence*):** prelude `interlude2.road` → Gonryu → Shizune → Moro → Nagi → Soma → **Takashi** (`Rec. Power 720 → 980`).
    - **Band 4 — LEGENDARY PEAK (The Core: *The Echo System*):** Hollow Raikon → Hollow Akari → Hollow Takashi → Hollow Rem → **The Witness** (`Rec. Power 1,040 → 1,300`).
-2. **Keep 8 Handcrafted Weapon Styles (+ Optional Boss Prestige Blades) — Scale via Act Reforging:**
+2. **Keep Handcrafted Weapon Styles — Second-Phase Weapons in Act III:**
+   - In Act III (`act3.*`), the nine **second-phase weapons** sold by the merchant replace the first-phase weapons (first-phase blades cannot be equipped in Act III; see [act3-design.md](act3-design.md#two-phases-of-weapons)).
    - Only the plain starter blade **`Mumei`** (Common) is hard-capped at **Lv.3** (cannot Reforge), guaranteeing you cannot kill Raikon — let alone Akari, Takashi, or The Witness — with starter steel.
    - Every **named weapon** (`Kagetsu`, `Tsubame`, `Shizuka`, `Onikiri`, `Mizuchi`, `Yamigama`, `Iwakudaki`) can be **Reforged** across Act brackets up to the **Legendary Peak (Lv.12)** so players never have to abandon their favorite fighting style to beat The Witness.
    - `Yamigama` and `Iwakudaki` are **native Legendary Peak** weapons — unlocked in Act III / The Core already starting inside the Legendary power band with prism VFX & earth-shattering Rage Arts.
@@ -73,19 +74,29 @@ Every chapter, sub-boss, Echo, and main boss from `E:\PROJECTS\KAGE\KAGE` mapped
 | `act2.sub4` | **Kasane**, *the Ledger Warden* | Sub-Boss (`HP 470 · Def 12% · Dmg 1.03 · NoGrab · 2 Ph`) | **650** | Epic Weapon Lv.8 + `Kagehira Lv.3` *(drops `Kasane Haori`)* |
 | **`act2.boss`** | **Akari**, *the Memory Blade* | **Act II Boss** (`HP 560 · Def 10% · Dmg 0.97 · Spd 1.12 · 3 Ph`) | **680** | **Epic Weapon Lv.8 (310) + `Kasane Haori`/`Kagehira Lv.4` (310) + Lv.7 (60)** *(drops `Mei-En Garb`)* |
 
-### 3.3 Act III — *The Fortress of Silence* (Tier: Upper Epic → Legendary Awakening)
+### 3.3 Interlude II & Act III — *The Fortress of Silence* (Second-Phase Weapons: Rare → Legendary)
 
-| Stage ID | Encounter / Boss Name | Role & JS Stats | Rec. Power | Expected Loadout at Parity |
+In Act III, **second-phase weapons** (sold by the merchant after the prelude: `Kannuki`, `Hibari`, `Tetsugan`, `Yamaneko`, `Shiranui`, `Kurokiba`, `Nisshoku`, `Ryūjin`, `Tenkai`) replace the first-phase weapons — only second-phase weapons (or bare hands if none is owned) can be held in `act3.*` (`GameRules.StageAllows`). Stages, foes and stats below match `StageTable.ActThree.cs`, `JsTables.ActThree.cs`, `ActThreeSubBossLadder.cs`, and `Resources/Tuning/health.json`.
+
+| Stage ID | Encounter / Boss Name | Role & Stats | Rec. Power | Expected Loadout at Parity |
 | --- | --- | --- | --- | --- |
-| `act3.stretch1` | **The Outer Gate** (Order Shieldbearers) | Stretch (`HP 220`) | **720** | Act II Max + `Mei-En Garb` / Early Act III Reforge |
-| `act3.sub1` | **Gonryu**, *the Gate Warden* | Sub-Boss (`HP 420 · Def 12% · Dmg 1.20 · Heavy · NoGrab · 2 Ph`) | **765** | Weapon Lv.9 (Legendary Awakening) + `Mei-En Garb` *(drops `Tetsumon-dō`)* |
-| `act3.stretch2` | **The Hall of Records** (Order Chainthrowers) | Stretch (`HP 150`) | **800** | `Yamigama` Lv.9 or Reforged Lv.9 + `Tetsumon-dō` |
-| `act3.sub2` | **Shizune**, *the First Disciple* | Sub-Boss (`HP 440 · Def 9% · Dmg 1.32 · 2 Ph`) | **840** | Legendary Weapon Lv.9–10 + `Tetsumon-dō` / `Yūrei Armor Lv.1` |
-| `act3.stretch3` | **The Conduit Galleries** (Order Ironclads) | Stretch (`HP 280`) | **875** | Legendary Weapon Lv.10 + `Yūrei Armor Lv.2` |
-| `act3.sub3` | **Moro**, *the Conduit Warden* | Sub-Boss (`HP 450 · Def 8% · Dmg 1.55 · 2 Ph`) | **910** | Legendary Weapon Lv.10 + `Yūrei Lv.2` *(drops `Kudamaki-dō`)* |
-| `act3.stretch4` | **The Last Stair** (Order Ironclads) | Stretch (`HP 280`) | **940** | Legendary Weapon Lv.10 + `Kudamaki-dō` / `Yūrei Lv.3` |
-| `act3.sub4` | **Soma**, *the Silent Blademaster* | Sub-Boss (`HP 520 · Def 12% · Dmg 1.36 · NoGrab · 2 Ph`) | **960** | Legendary Weapon Lv.10–11 + Act III Trophy / `Yūrei Lv.3` |
-| **`act3.boss`** | **Takashi**, *the Master's Flow* | **Act III Boss** (`HP 680 · Def 14% · Dmg 1.15 · NoGrab · 3 Ph`) | **980** | **Legendary Weapon Lv.11 (470) + `Yūrei`/`Kudamaki-dō` (420) + Lv.10 (90)** |
+| `interlude2.road` | **Empty Hands** (*The Disarming* prelude: Toll Soldier, 2 eased Fortress Guards, Merchant) | Prelude Stretch (`HP 170`, 60% health, bare hands, no reward) | **0** *(Bypass)* | Bare-handed prelude; unlocks Act III & Second Phase |
+| `act3.stretch1` | **The Outer Gate** (Mirror Guard, Order Halberdier, Fortress Guard) | Stretch (`HP 170–210`; provisional waves) | **720** | Rare Second-Phase Weapon (`Kannuki`/`Hibari`/`Tetsugan`) + Act II Armor |
+| `act3.stretch2` | **The Barbican Stairs** (Order Halberdier, Fortress Guard, Eaves Stalker *(coming)*) | Stretch (`HP 140–210`; provisional waves) | **740** | Rare Second-Phase Weapon + Act II Armor |
+| `act3.sub1` | **Gonryu**, *the Gate Warden* | Sub-Boss (`HP 420 · Def 12% · Dmg 1.20 · Heavy · NoGrab · 2 Ph · healthMul 3.00`) | **765** | Upgraded Rare Second-Phase Weapon + `Kagehira` / `Yūrei Lv.1` |
+| `act3.stretch3` | **The Hall of Records** (Mute Twin, Fortress Guard, Lamp Caster *(coming)*) | Stretch (`HP 150–170`; provisional waves) | **800** | Rare / Early Epic Second-Phase Weapon + `Yūrei Lv.1` |
+| `act3.sub2` | **Shizune**, *the First Disciple* | Sub-Boss (`HP 440 · Def 9% · Dmg 1.32 · 2 Ph · healthMul 3.00`) | **825** | Epic Second-Phase Weapon (`Yamaneko`/`Shiranui`/`Kurokiba`) + `Yūrei Lv.1` |
+| `act3.stretch4` | **The Conduit Galleries** (Hall Breaker, Fortress Guard, Powder Bearer *(coming)*) | Stretch (`HP 150–280`; provisional waves) | **850** | Epic Second-Phase Weapon + `Yūrei Lv.2` |
+| `act3.stretch5` | **The Pump House** (Hall Breaker, Powder Bearer *(coming)*, Vow Dancer *(coming)*) | Stretch (`HP 140–280`; provisional waves) | **870** | Epic Second-Phase Weapon + `Yūrei Lv.2` |
+| `act3.sub3` | **Moro**, *the Conduit Warden* *(coming)* | Sub-Boss (`HP 450 · Def 8% · Dmg 1.55 · Heavy · NoGrab · 2 Ph · healthMul 3.00`) | **890** | Upgraded Epic Second-Phase Weapon + `Yūrei Lv.2` |
+| `act3.stretch6` | **The Silent Belfry** (Mute Twin, Lamp Caster *(coming)*, Eaves Stalker *(coming)*) | Stretch (`HP 140–160`; provisional waves) | **905** | Upgraded Epic Second-Phase Weapon + `Yūrei Lv.2–3` |
+| `act3.sub4` | **Nagi**, *the Stilled Bell* | Sub-Boss (`HP 480 · Def 10% · Dmg 1.35 · 2 Ph · healthMul 3.05`) | **920** | High Epic / Early Legendary Second-Phase Weapon + `Yūrei Lv.3` |
+| `act3.stretch7` | **The Lord's Barracks** (Order Halberdier, Mirror Guard, Vow Dancer *(coming)*) | Stretch (`HP 140–210`; provisional waves) | **935** | High Epic / Legendary Second-Phase Weapon + `Yūrei Lv.3` |
+| `act3.stretch8` | **The Last Stair** (Hall Breaker, Order Halberdier, Eaves Stalker *(coming)*) | Stretch (`HP 140–280`; provisional waves) | **950** | Legendary Second-Phase Weapon (`Nisshoku`/`Ryūjin`/`Tenkai`) + `Yūrei Lv.3` |
+| `act3.sub5` | **Soma**, *the Silent Blademaster* *(coming)* | Sub-Boss (`HP 520 · Def 12% · Dmg 1.36 · NoGrab · 2 Ph · healthMul 3.05`) | **965** | Legendary Second-Phase Weapon + `Yūrei Lv.3–4` |
+| **`act3.boss`** | **Takashi**, *the Master's Flow* *(Coming soon)* | **Act III Boss** (`ComingSoon = true`; planned `HP 680 · Def 14% · Dmg 1.15 · NoGrab · 3 Ph`) | **980** | **Legendary Second-Phase Weapon + `Yūrei` / `Mugen Armor`** |
+
+*(Note: `Moro`, `Soma`, `Eaves Stalker`, `Powder Bearer`, `Lamp Caster`, `Vow Dancer`, the final waves/climbing arenas of the eight roads, and `Takashi`'s fight are still being made; Act III stages currently grant no trophy armor drops in `StageTable.ActThree.cs`. Playable Act III first clears — 8 stretches at 195 base coins and 5 sub-bosses at 430 base coins, `Diff = 3` — pay 3,710 coins at C-rank up to ~5,585 at S-rank plus 10 first-clear gems.)*
 
 ### 3.4 The Core — *The Echo System* (Tier: **LEGENDARY PEAK — Defeat The Witness**)
 

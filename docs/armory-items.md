@@ -59,15 +59,21 @@ In the order of the Armory: by tier, and inside a tier by price. Yari and Yamiga
 
 ### Second Phase
 
-All nine [merchant weapons](act3-design.md#the-weapons) are class (a). The three legendary weapons use the same rainbow tier line as Yari and Iwakudaki.
+All nine [merchant weapons](act3-design.md#the-weapons) are class (a) (`JsTables.SecondPhaseRows`, `GameRules.WeaponTiers`, `GameRules.WeaponPrices`). They unlock when the prelude road (`interlude2.road`, *Empty Hands*) is cleared — or immediately in dev mode — and are sold in the merchant's catalogue and the Armory's Second Phase tab. The three legendary weapons use the same rainbow tier line as Yari and Iwakudaki.
 
-| Tier | Weapons and coin prices |
-| --- | --- |
-| Rare | Kannuki 1,200 · Hibari 1,500 · Tetsugan 1,800 |
-| Epic | Yamaneko 2,600 · Shiranui 3,000 · Kurokiba 3,400 |
-| Legendary | Nisshoku 6,000 · Ryūjin 7,000 · Tenkai 8,500 |
+| Item | Where from | Family | Class | Armory |
+| --- | --- | --- | --- | --- |
+| Kannuki (Tonfa) | merchant / Second Phase shop 1200 | twin blades (`twin`), rare | (a) | listed |
+| Hibari (Jitte) | merchant / Second Phase shop 1500 | katana (`katana`, one-handed grip), rare | (a) | listed |
+| Tetsugan (Kanabo) | merchant / Second Phase shop 1800 | cleaver (`cleaver`), rare | (a) | listed |
+| Yamaneko (Claws) | merchant / Second Phase shop 2600 | twin blades (`twin`), epic | (a) | listed |
+| Shiranui (Twinblade staff) | merchant / Second Phase shop 3000 | spear (`spear`), epic | (a) | listed |
+| Kurokiba (Axe) | merchant / Second Phase shop 3400 | cleaver (`cleaver`), epic | (a) | listed |
+| Nisshoku (Crescents) | merchant / Second Phase shop 6000 | twin blades (`twin`), legendary | (a) | listed |
+| Ryūjin (Trident) | merchant / Second Phase shop 7000 | spear (`spear`), legendary | (a) | listed |
+| Tenkai (Greatblade) | merchant / Second Phase shop 8500 | heavy tachi (`tachi`, heavy two-hand grip), legendary | (a) | listed |
 
-The Armory and loadout use `ui_w_<id>` or `icon_w_<id>` from CoreUI. Until either arrives, the tile shows a dark family silhouette and the weapon's name. The illustration behind Kage appears when `big_w_<id>` is available. The live preview uses `SpriteRoster.KageSet`, which picks the family's stand-in until the weapon's own set is built.
+All nine have their CoreUI tile/icon/illustration art (`ui_w_<id>`, `icon_w_<id>`, `big_w_<id>`) and their own built sprite sets (`kage_<id>` in `SpriteRoster.KageWeapons`). If a set is ever missing, `SpriteRoster.KageSet` falls back to that family's nearest First Phase stand-in.
 
 ## Hairstyles
 

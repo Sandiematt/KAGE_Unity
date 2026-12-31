@@ -1,0 +1,205 @@
+# Playing Act III: what is new and what to try
+
+For the owner, for the first playtest of Act III (*The Fortress of Silence*).
+
+Nobody has played this version in Play mode yet. It was checked only with still pictures and automatic checks. How it feels in your hands, how fair the fights are, and whether the new tricks are fun are for you to judge.
+
+## Only you can check these
+
+Automatic checks cannot tell us these things. Tick them off as you play.
+
+- [ ] Walk the prelude (*The Disarming*): does the soldier take your weapons cleanly, do the two guards feel fair with bare hands, and does the merchant's shop open right after?
+- [ ] Buy a new weapon, go to the Act III map, then open an Act I or Act II stage: are your old weapons still there and still equipped?
+- [ ] **Known weak spot — bare hands vs Mirror Guard:** skip buying a weapon at the merchant and enter Road 1 (*The Outer Gate*) with empty hands. Is the first **Mirror Guard** fair to beat without a weapon?
+- [ ] Try the special trick of each of the nine new weapons. Do the timings feel good, or too tight?
+- [ ] In the test arena (**Ctrl + F10**), climb chains and studded walls, drop through ledges, and pick up and throw all four things. Do the one-time help slips show at the right moment and stay out of your way?
+- [ ] **Known weak spot — pressing only one button:** fight **Gonryu**, **Shizune** and **Nagi** using only one attack button (or one repeated combo). Does it stop working, or can one button still beat them?
+- [ ] Fight **Nagi** in Phase 2 (*The Hush*): can you follow the fight by eye alone when the sound fades out? Pause and retry inside the silent zone — does the sound come back cleanly afterwards?
+- [ ] Do all three sub-bosses feel harder one after the other, and do their two phases feel like two different fights?
+
+## Opening it
+
+1. Open the project in Unity (`Assets/Scenes/KageCampaign.unity`) and press Play.
+2. With dev mode on (the default), every playable stage is unlocked and you have plenty of coins, so you can jump straight to **The Disarming** (after Akari) and try any weapon or sub-boss.
+3. To test the real coin budget and locks (buying your first Act III weapon after Act II, or entering Road 1 with bare hands), turn dev mode off in Settings or use a normal save.
+4. To try **climbing arenas and throwables** right now, open `Assets/Scenes/KageArena.unity`, press Play, and press **Ctrl + F10** (more on this in Step 3 below).
+
+## Controls
+
+These match the **Controls** screen inside the Pause menu (**Esc** or **P**, gamepad **Start**).
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Move | **A / D** or **← / →** | Left stick or D-pad |
+| Jump | **Space**, **W** or **↑** | Stick ↑ or D-pad ↑ |
+| Crouch | **S** or **↓** | Stick ↓ or D-pad ↓ |
+| Climb (chain or wall of studs) | **W / ↑** and **S / ↓** (**Space** jumps off instead of grabbing) | Stick ↑ / ↓ or D-pad ↑ / ↓ |
+| Drop through a ledge | Hold **S** or **↓**, then press **Space** | Tap **↓** twice |
+| Punch / Pick up a thing beside you | **J** or **Z** (stays a punch if a foe is right in front of you) | **X** |
+| Kick | **K** or **X** | **A** |
+| Weapon | **L** or **C** | **Y** |
+| Throw (while carrying a thing) | **J**, **K** or **L** (**↑** / **↓** aims; **Guard** puts it down) | **X**, **A** or **Y** (**↑** / **↓** aims; **RB** / **RT** puts it down) |
+| Guard / Parry | **O** or **B** (low guard: **↓ + Guard**) | **RB** or **RT** |
+| Dash / Dodge | **Shift** | **LB** or **LT** |
+| Special / Kunai | **U** or **V** (Kunai: **↓ + U** or **↓ + V**) | **B** (Kunai: **↓ + B**) |
+| Rage Art | **I** (does nothing on the nine new weapons yet) | **R3** |
+| Switch Armory tabs and weapon phases | **Q** and **E** | Shoulder buttons |
+| Skip a talk scene | **Tab** or **Backspace** | **View** |
+
+## What is still coming
+
+These parts are still being made. Do not look for them in this build yet:
+
+- Sub-bosses **Moro** (Stage 8) and **Soma** (Stage 13) — still being made.
+- Road foes **Eaves Stalker**, **Powder Bearer**, **Lamp Caster** and **Vow Dancer** — stand-ins appear in their waves for now.
+- The final waves and climbing arenas of the eight Act III roads — right now the eight roads have short, flat test waves.
+- Effects and sounds for the Act III sub-bosses — plain marks show on the ground for now.
+- Custom visual effects for the three Legendary weapons (**Nisshoku**, **Ryūjin**, **Tenkai**) — they use shared effects for now (the six Rare and Epic weapons already have their own effects and sounds).
+- Rage arts and weapon finishers for the nine new weapons — the Rage Art button does nothing, and knock-outs use Kage's mixed unarmed finishers.
+- **Takashi's** fight (Stage 14) — shown as Coming Soon on the map.
+
+---
+
+## Step 1: The prelude — *The Disarming* ("Empty Hands")
+
+Start the short road right after Akari.
+
+1. **The toll soldier:** walk right. An Order soldier stops Kage and takes all of his old weapons for this walk. (Your save keeps them — they still work in Acts I and II.) Try skipping the talk once with **Tab** too: Kage should still lose his weapon.
+2. **The walk:** fight two **Fortress Guards** with bare hands, one after the other. They are softer here than on Act III's roads (60% health and slower to attack).
+3. **The merchant:** walk on to the stall under the yellow awning. Talking to the merchant (or skipping the talk) clears the road with no coin reward and opens **The Merchant's Catalogue**.
+4. **Check leaving empty-handed:** if you have enough coins to buy a weapon and press Back, he should ask once before letting you leave empty-handed.
+5. **The Act III map:** leaving goes straight to the new light-yellow map with its sun and 14 stages. Open the Armory from the title or a loadout: you should now see a **First Phase** / **Second Phase** switch above the weapon details. In Act III only Second Phase weapons (or bare hands) can be equipped; in Acts I and II you can use either phase.
+
+---
+
+## Step 2: Buying and trying the nine new weapons
+
+Every new weapon has its own sprite set, moves and way to win. You can buy them at the merchant's stall or in the Armory's **Second Phase** tab, or cycle through all of them in `KageArena.unity` with **F8**.
+
+Try each weapon's main trick by hand:
+
+| Weapon | Tier | Price | What to press and look for |
+| --- | --- | --- | --- |
+| **Kannuki** (Tonfa) | Rare | 1,200 | Parry or block at the last moment (both bars glint). Right after, press **Weapon, Kick** (**L, K**) — if the jab hits, Kage cuts straight into the big **Opened Gate** kick. Also try **Back + Weapon** (**← + L**) to counter. |
+| **Hibari** (Jitte) | Rare | 1,500 | Press **Back + Weapon** (**← + L**) against a high weapon swing to catch it in the fork. Then press **Weapon** (**L**) — Kage flips behind the foe and thrusts. Check that low hits, kicks, fists and grabs still beat the catch. |
+| **Tetsugan** (Kanabo) | Rare | 1,800 | Press **Weapon** (**L**) and stop, or hold **Back + Weapon** (**← + L**). When a foe rushes in, Kage shoves them back automatically. Let go with nobody rushing and feel the slow recovery. |
+| **Yamaneko** (Claws) | Epic | 2,600 | Hit cleanly with **Up + Weapon** (**↑ + L** — golden cat's eyes light on the gloves). Jump up and press **Weapon, Weapon** (**L, L**) to land an extra air strike before coming down. |
+| **Shiranui** (Twinblade staff) | Epic | 3,000 | Hit cleanly with **Weapon** (**L**), then press **Weapon** (**L**) right away — the rear green blade whips out much faster than when the first hit is blocked or misses. |
+| **Kurokiba** (Axe) | Epic | 3,400 | Press **Forward + Weapon** (**→ + L**) as a foe backs away. The outer edge chops, then the inner beard drags them back into punch range. Against a heavy foe (like Gonryu), Kage hauls himself forward instead. |
+| **Nisshoku** (Crescents) | Legendary | 6,000 | Land a moon blow (**Weapon**, **L** — a small eclipse appears over Kage's head). Press **Weapon** (**L**) again to spend it on a charged sun uppercut that launches and bounces the foe. Use **Back + Weapon** (**← + L**) to step back and keep the charge. |
+| **Ryūjin** (Trident) | Legendary | 7,000 | Launch a foe with **Down + Weapon** (**↓ + L**) or **Weapon × 3**, wait a beat until they start falling, then press **Weapon** (**L**) (or **Up + Weapon** on any falling foe) to catch them between the horns. Press **Weapon** (**L**) again for the big thrust. |
+| **Tenkai** (Greatblade) | Legendary | 8,500 | Hit or get blocked with **Weapon × 3** (**L, L, L**) to tear a dark-and-gold rift in the air for one second. Press **Back + Weapon** (**← + L**) to cut the rift from where you stand, or **Forward + Weapon** (**→ + L**) to leap through it. |
+
+**Look at:**
+- Do the six Rare and Epic weapons' visual effects and sounds read clearly over the pale yellow sky?
+- Does each weapon feel clearly different from the others?
+- Are any trick timings too strict (especially Kannuki's window after a block, Shiranui's fast vs slow reverse, and Ryūjin's catch on a falling foe)?
+
+---
+
+## Step 3: Climbing ledges and throwing things
+
+Because the final Act III roads are still being made, test ledges, climbs and throwables in the test arena:
+
+1. Open `Assets/Scenes/KageArena.unity` and press Play.
+2. Press **Ctrl + F10**. This opens *Sample Arena* (one of each throwable, two ledges and a chain). Press **Ctrl + F10** again to cycle through all four layouts: *Sample Arena*, *Stone Steps*, *The Hoist* and *High Crossing*. Press **R** to restart the current one.
+
+Try these in order:
+
+- **Ledges:** jump up onto a low ledge, fight a guard on it, and walk off the end.
+- **Drop through:** stand on a ledge, hold **S** (or **↓**) and press **Space** (on gamepad, tap **↓** twice). Kage should drop straight through.
+- **Climb:** stand at a chain or studded wall and press **W** or **↑** (not Space). Climb up onto the high ledge. Try letting go mid-climb with **Space** or **Shift** (hold left or right to leap that way).
+- **Pick up and throw:** stand next to a lying object and press **Punch** (**J** / **X**). Walk and jump while holding it. Press **J**, **K** or **L** to throw it (hold **Up** or **Down** to aim; **Down** throws through the ledge under your feet). Press **Guard** (**O** / **RB**) to set it down.
+- **Try all four things:**
+  - **Crate:** heavy; knocks foes down on hit and stays whole when dropped on a floor.
+  - **Lantern:** breaks and leaves burning fire on the floor for nearly two seconds.
+  - **Jar:** fast; takes a big chunk out of a guarding foe's posture.
+  - **Powder keg:** its fuse lights when thrown and explodes shortly after, hurting everyone nearby (including Kage!). Hit a burning keg with your weapon to knock it away, or parry a thrown thing to send it back.
+- **Help slips:** watch for the one-time paper slips (*Climb*, *Drop through*, *Pick up*, *Throw*) and the small key hint above lying things. They should hide while a foe is attacking.
+
+---
+
+## Step 4: Act III's roads and the five ready foes
+
+Act III has eight roads. Right now they have short, flat test waves so you can meet the new foes right away. Five new road foes are in the game:
+
+- **Fortress Guard** (Roads 1 to 4): Act III's regular soldier, with a short sabre and yellow clasp. Every second guard waits behind his guard instead of rushing in.
+- **Mirror Guard** (Road 1 *The Outer Gate*, Road 7 *The Lord's Barracks*): carries a round bronze mirror shield. While his mirror is up in front, he throws your kunai and thrown objects right back at you. Throw while he swings, or beat him with melee blows, heavy hits, grabs or hits from behind.
+  - **Known weak spot to try:** fight Road 1's first Mirror Guard with **bare hands** (do not buy a weapon at the merchant). Tell us if he feels fair or too hard without a weapon.
+- **Order Halberdier** (Roads 1, 2, 7, 8): very long reach, no armour against light hits. Slip inside his point and stay close. On climbing arenas his rising cut hooks up through ledges from below.
+- **Mute Twin** (Roads 3 *The Hall of Records*, Road 6 *The Silent Belfry*): always a pair, no voice. Watch the yellow tie on each sleeve: it pulls straight before they cut. They vault over Kage to surround him and strike from both sides at once (**Scissors**). When one falls, the other fights faster.
+- **Hall Breaker** (Roads 4, 5, 8): huge axe, bare chest, no constant armour except during his heavy chop, leap and battle cry. Every miss leaves him wide open. In climbing arenas, he chops ledges out from under Kage for five seconds.
+
+Remember: **Eaves Stalker**, **Powder Bearer**, **Lamp Caster** and **Vow Dancer** are still coming, so earlier foes stand in for them right now.
+
+---
+
+## Step 5: The three ready sub-bosses
+
+Every Act III sub-boss wears yellow and has two phases that share no attacks. Their custom visual effects and sounds are still coming, so ground dangers show plain marks for now.
+
+For each of the three, **try pressing only one attack button** for a stretch, then play normally. Tell us if one button still wins.
+
+### Stage 3 — Gonryu, the Gate Warden
+Heavy, cannot be thrown, carries the long bar of the outer gate.
+
+- **Phase 1 (*The Shut Gate*):** holds the road behind his iron boards.
+  - **Toll Bar:** the bar stands straight up like a mast, then slams down across the road and stays at head height. **Duck and go in under it** to hit his ribs.
+  - **Barred:** he plants the bar upright in front of him. Do not tap it with light hits — a light hit tips the bar over onto you (**Timber**). Use a heavy blow, go behind him, or wait.
+- **Phase 2 (*The Broken Gate*, from half health):** he bursts off his iron boards (they stay lying on the floor) and swings the bar freely in one hand. Faster and wider, with long openings after big swings like **No Gate Left** (high turn, then mid turn — duck the first).
+- **Ultimate (*The Gate Falls*, below 36% health):** a high turn, a low turn, then a two-handed overhead slam with a marked shock on the floor. Duck, jump, and get behind him: the bar sticks in the floor for a long opening.
+
+**Look at:** do his blows feel heavy and clear to read? Does he shut down one-button play?
+
+### Stage 5 — Shizune, the First Disciple
+Takashi's first pupil, fighting with a long naginata.
+
+- **Phase 1 (*The Lesson*):** waits at range, one clean blow at a time.
+  - **She learns repeated combos:** if you repeat the same two-hit combo, she taps her staff on the floor (**Noted**). After that, when you start that combo again, she shuts the door with **The Correction** and counters. Vary your attacks — or start the known opener from out of reach to bait her and punish.
+  - **The Whole Circle:** her widest head-height sweep — duck or step inside the haft.
+- **Phase 2 (*The Examination*, from half health):** she bows and sends a low ring along the floor (**jump it**), unties her coat, and starts leading with long strings.
+  - **The broken beat:** in her big strings (**The Unbroken Line**, **Running Hand**, **Cross Out**), she freezes in one pose in the middle. Hit her during that freeze to break the string.
+- **Ultimate (*The Last Examination*, below 25% health):** she asks three held-blade questions. Look at where the blade waits:
+  - flat at her ear → **duck**
+  - on the floor behind her heel → **jump**
+  - straight up over her head → **roll through**
+  - (Parrying ends it right away; a plain guard holds the blow but does not count as a right answer.) Answer all three cleanly and she drops to one knee.
+
+**Look at:** do you notice her floor tap when you repeat a string? Can you read the freeze in Phase 2 and the three poses of her ultimate?
+
+*(Stage 8 — **Moro** is still coming.)*
+
+### Stage 10 — Nagi, the Stilled Bell
+A blind bell monk carrying a bronze bell without a tongue.
+
+- **Phase 1 (*The Toll*):** waits at range and sends rings from the bell. **Watch how high the bell hangs:**
+  - at the shins → **jump** the low ring
+  - at the chest → **parry it to send it back** (or roll through)
+  - at the brow → **duck** the high ring
+  - Nagi can sometimes knock a returned ring back one more time in Phase 1 — parry it again to make it land.
+  - **Evening Bell:** one wide sweep (duck or stay close), then high, mid and low rings in that order.
+- **Phase 2 (*The Hush*, from half health):** Nagi sets the bell on the stone (jump the floor ring!) and wraps it in cloth. A silent zone opens on the floor.
+  - Inside the silent zone, sound fades away and Kage walks softly instead of breaking into a run on his own.
+  - Watch the ripples under Kage's feet: running, dashing, jumping and swinging make noise; standing, walking and parrying are quiet. Stay quiet and Nagi loses track of Kage and attacks the green mark of the last sound instead. Hitting Nagi while lost breaks Nagi's attack and deals extra posture damage.
+  - **Dead Calm:** Nagi stops still, swings the bound bell up behind, then drives it along the whole sling toward the last noise. Make a sound, then step away quietly.
+- **Ultimate (*The One Note*, below 25% health):** silence covers the whole arena, three silent rings fly in random order (watch the bell's height), then one huge ring fills the whole height — it cannot be jumped or ducked. **Parry it** to send Nagi to one knee and clear the silence for 20 seconds.
+
+**Look at:** can you read Phase 2 cleanly with sound low or off? Does the quiet-feet rule feel clear and fun?
+
+*(Stage 13 — **Soma**, and Stage 14 — **Takashi**, are still coming.)*
+
+---
+
+## What nobody has checked yet
+
+- How every one of the nine new weapons feels in real play (speed, reach, and whether the special tricks come out easily).
+- Whether pressing only one attack button still beats Gonryu, Shizune or Nagi.
+- Whether the first Mirror Guard on Road 1 is fair with bare hands.
+- Playing the prelude and buying your first Act III weapon with dev mode off (coins, locks, and going back to earlier acts).
+- Climbing, dropping through ledges, picking up and throwing things, and the one-time help slips in Play mode.
+- Nagi's sound fade when pausing, retrying or leaving a fight.
+- Live sprite alignment, hit feel and frame rate with the new weapons and sub-bosses.
+
+## Telling us what to change
+
+Say who or which weapon, and what happened ("Gonryu, Toll Bar hit me while crouching", "Kannuki, kick window feels too short", "Mirror Guard felt unfair with bare hands"). Numbers, timings and animations can all be tuned from your notes.
