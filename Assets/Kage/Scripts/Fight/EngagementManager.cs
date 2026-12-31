@@ -30,7 +30,8 @@ namespace Kage
     {
         readonly List<Fighter> _engaged = new();
         Fighter _token, _answer, _opener, _target, _last;
-        int _gap, _answerLeft, _turn;
+        int _gap, _answerLeft, _turn, _rest;
+        bool _landed;                        // the blow that has the turn has struck Kage
         bool _pincerFinish;
         internal bool Coordinated { get; private set; }
 
@@ -51,8 +52,21 @@ namespace Kage
             if (!IsEngaged(f) || WaitsForTheKill(f)) return false;
             if (!Coordinated) return true;
             if (_answer != null && f != _answer && IsEngaged(_answer) && _answer.input is AIInputSource { passive: false } && CanAnswer(_answer)) return false;
+            if (_token == null && _rest > 0) return false;
             return _token == null ? !LeavesTheTurn(f) : _token == f;
         }
+
+        /// <summary>The breath this road leaves Kage between the blows of a group (<see cref="EngagementTuning.breaths"/>), set by the road (<see cref="StretchSession"/>); null anywhere else, and then nothing of it runs.</summary>
+        internal EngagementTuning.Breath Breath { private get; set; }
+
+        /// <summary>
+        /// The pause between two of their blows (<see cref="Breath"/>), and <paramref name="f"/> stands in it as everybody does. It is Kage's: who has no turn stops his blows for
+        /// nothing at any other time, and behind five guards the pause was worth nothing to him.
+        /// </summary>
+        internal bool Rests(Fighter f) => Coordinated && _token == null && _rest > 0 && Limits(f);
+
+        /// <summary>What a blow of <paramref name="f"/> costs just now (<see cref="EngagementTuning.Breath.damage"/>): 1 for everybody but one of several foes on a road that has a breath.</summary>
+        internal float GroupDamage(Fighter f) => Breath != null && Coordinated && Limits(f) ? Breath.damage : 1f;
 
         int _sinceBystander = 9999;          // frames since a foe last began a blow at a Kage in a chained execution
 
@@ -138,7 +152,8 @@ namespace Kage
         {
             Coordinated = _pincerFinish = false;
             _token = _last = null;
-            _gap = _turn = _idle = 0;
+            _gap = _turn = _idle = _rest = 0;
+            _landed = false;
             _here.Clear();
             _since.Clear();
             ClearAnswer();
@@ -163,6 +178,7 @@ namespace Kage
                 return;
             }
             if (!IsEngaged(source)) return;
+            _landed |= result == HitResult.Hit;
             if (result is HitResult.Hit or HitResult.Blocked)
             {
                 _token = source;
@@ -227,13 +243,15 @@ namespace Kage
             if (_token == null)
                 foreach (var fighter in _engaged)
                     if (fighter.PendingBlow) { _token = fighter; break; }
-            if (_token == null) { _idle++; if (_turn > 0) _turn--; return; }
+            if (_token == null) { _idle++; if (_turn > 0) _turn--; if (_rest > 0) _rest--; return; }
             _idle = 0;
             if (_gap > 0) _gap--;
             if (_gap <= 0 && (!InFight(_token) || !fighters.Contains(_token) || !Outstanding(_token)))
             {
                 _last = _token;
                 _turn = tuning.turnFrames;
+                _rest = Breath == null ? 0 : _landed ? Breath.hitRest : Breath.rest;
+                _landed = false;
                 _token = null;
                 _pincerFinish = false;
             }

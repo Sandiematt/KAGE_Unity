@@ -26,5 +26,15 @@
     "holdMax": 30,
     "behindPenalty": 1.5,
     "stickiness": 0.25,
-    "warnBackAttacks": true
+    "warnBackAttacks": true,
+    "breaths": [
+        { "id": "act3.stretch1", "rest": 11, "hitRest": 32, "damage": 1.10 },
+        { "id": "act3.stretch2", "rest": 7, "hitRest": 22, "damage": 1.10 },
+        { "id": "act3.stretch3", "rest": 10, "hitRest": 28, "damage": 1.10 },
+        { "id": "act3.stretch4", "rest": 12, "hitRest": 34, "damage": 1.20 },
+        { "id": "act3.stretch5", "rest": 5, "hitRest": 17, "damage": 1.30 },
+        { "id": "act3.stretch6", "rest": 3, "hitRest": 11, "damage": 1.30 },
+        { "id": "act3.stretch7", "rest": 6, "hitRest": 21, "damage": 1.12 },
+        { "id": "act3.stretch8", "rest": 4, "hitRest": 14, "damage": 1.15 }
+    ]
 }

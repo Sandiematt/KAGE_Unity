@@ -25,7 +25,7 @@ namespace Kage
         /// </summary>
         public static int For(Fighter attacker, IHittable target, int windowDmg, bool crit, bool weaponHit, float extraMul = 1f)
         {
-            float mul = attacker != null ? attacker.DamageMul : 1f;
+            float mul = attacker != null ? attacker.DamageMul * (attacker.ctx?.Engagement.GroupDamage(attacker) ?? 1f) : 1f;
             float weapon = weaponHit && attacker != null ? attacker.Weapon.dmg : 1f;
             float defense = target is Fighter f ? f.Defense : 0f;
             return Damage(windowDmg, mul, weapon, crit, defense, extraMul);

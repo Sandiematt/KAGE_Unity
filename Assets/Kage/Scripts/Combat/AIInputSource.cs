@@ -156,7 +156,7 @@ namespace Kage
             // Kage is on another floor of an arena with ledges: the way to him, or what is done from here (AIInputSource.Ledges.cs). Never on a stage without them.
             if (HuntsHim(self, opp, waiting, ref o) || AcrossFloors(self, opp, waiting, ref o)) return o;       // or from over his head (AIInputSource.Hunts.cs)
 
-            if (!passive && waiting && group.Coordinated && opp.IsAttacking &&
+            if (!passive && waiting && group.Coordinated && !group.Rests(self) && opp.IsAttacking &&
                 NextBlow(self, opp, dist, out _, out var level) && level != HitLevel.Unblockable)
             {
                 DropGuard();

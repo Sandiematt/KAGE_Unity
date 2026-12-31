@@ -141,7 +141,7 @@ Each of the eight roads is about one mini-boss. He comes alone in the first wave
 - **Hall Breaker:** huge axe, bare chest, no constant armour except during his heavy chop, leap and battle cry. Every miss leaves him wide open. In arenas he chops ledges out from under Kage for five seconds.
 - **Mute Twins:** always a pair, no voice. Watch the yellow tie on each sleeve: it pulls straight before they cut. They vault over Kage to surround him and strike from both sides at once (**Scissors**). When one falls, the other fights faster.
 
-**Look at:** is a wave too long or too short (it should take about a minute)? A quarter of your full health comes back each time a gate opens, except the last one of a road (the bar fills, a gold number like "+65" stands over its end, and you hear the gate): do you notice it, and is it enough for 22 to 30 foes, or too much? In the arenas, can you always get up and down, and does anybody ever stand where nobody can reach him?
+**Look at:** is a wave too long or too short (it should take about a minute)? Do the roads get harder evenly, from the first (about as hard as Act II's last road) to the eighth (about one and a half times that)? A quarter of your full health comes back each time a gate opens, except the last one of a road (the bar fills, a gold number like "+65" stands over its end, and you hear the gate): do you notice it, and is it enough for 22 to 30 foes, or too much? In the arenas, can you always get up and down, and does anybody ever stand where nobody can reach him?
 
 ---
 

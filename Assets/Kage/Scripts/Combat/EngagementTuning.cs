@@ -70,5 +70,39 @@ namespace Kage
         public float stickiness = 0.25f;
         /// <summary>A "!" over a foe behind Kage as it starts an attack, so he knows to turn (Guard + Back) and parry it.</summary>
         public bool warnBackAttacks = true;
+
+        // ---- several foes at once on a road (SAN-358). Only a road named here has any of it: those of Act III
+        /// <summary>
+        /// The breath a road leaves Kage while two or more foes stand, and what their blows cost then. Act III's waves are mini-bosses who press on and close every hole: without a pause one blow led into
+        /// the next foe's, and he reeled for a third of a wave. The further up the fortress, the shorter it is.
+        /// </summary>
+        public Breath[] breaths =
+        {
+            new() { id = "act3.stretch1", rest = 11, hitRest = 32, damage = 1.10f },
+            new() { id = "act3.stretch2", rest = 7, hitRest = 22, damage = 1.10f },
+            new() { id = "act3.stretch3", rest = 10, hitRest = 28, damage = 1.10f },
+            new() { id = "act3.stretch4", rest = 12, hitRest = 34, damage = 1.20f },
+            new() { id = "act3.stretch5", rest = 5, hitRest = 17, damage = 1.30f },
+            new() { id = "act3.stretch6", rest = 3, hitRest = 11, damage = 1.30f },
+            new() { id = "act3.stretch7", rest = 6, hitRest = 21, damage = 1.12f },
+            new() { id = "act3.stretch8", rest = 4, hitRest = 14, damage = 1.15f },
+        };
+
+        [System.Serializable]
+        public class Breath
+        {
+            /// <summary>The stage, "act3.stretch1".</summary>
+            public string id;
+            /// <summary>Frames nobody begins a blow after one has ended, and after one that landed. Nobody raises his guard for having no turn in them either: they are Kage's.</summary>
+            public int rest, hitRest;
+            /// <summary>What a blow costs, against what it costs from a foe who is alone.</summary>
+            public float damage = 1f;
+        }
+
+        public Breath BreathOf(string stageId)
+        {
+            foreach (var b in breaths) if (b.id == stageId) return b;
+            return null;
+        }
     }
 }
