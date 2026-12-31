@@ -17,7 +17,9 @@
     { "id": "npc_deserter",      "name": "Goro",                "portrait": { "kind": "rig", "character": "npc_deserter" },    "style": "plain" },
     { "id": "npc_clerk",         "name": "Fumi",                "portrait": { "kind": "rig", "character": "npc_clerk" },       "style": "plain" },
     { "id": "npc_scavenger",     "name": "Hideo",               "portrait": { "kind": "rig", "character": "npc_scavenger" },   "style": "plain" },
-    { "id": "npc_archivist",     "name": "Mitsu",               "portrait": { "kind": "rig", "character": "npc_archivist" },   "style": "plain" }
+    { "id": "npc_archivist",     "name": "Mitsu",               "portrait": { "kind": "rig", "character": "npc_archivist" },   "style": "plain" },
+    { "id": "toll_soldier",      "name": "Toll Officer",        "portrait": { "kind": "rig", "character": "toll_soldier" },    "style": "plain" },
+    { "id": "merchant",          "name": "Merchant",            "portrait": { "kind": "rig", "character": "merchant" },        "style": "plain" }
   ],
 
   "scenes": [
@@ -918,6 +920,45 @@
           "text": "I will. Take care of yourself, old man." },
         { "kind": "line", "speaker": "survivor_radio", "direction": "A warm chuckle fades softly into rain and static.",
           "text": "'Old man.' Hah... that part I'll remember. —click—" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "interlude2.road.toll",
+      "stage": "interlude2.road",
+      "hook": "road",
+      "at": 5.0,
+      "steps": [
+        { "kind": "cue", "cue": "turn", "who": "kage", "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "toll_soldier" ] },
+        { "kind": "line", "speaker": "toll_soldier", "direction": "An officer of the Order steps into the road and raises his hand.",
+          "text": "Halt. This is the fortress toll, and no steel goes past it." },
+        { "kind": "line", "speaker": "kage",
+          "text": "And if I'd rather keep mine?" },
+        { "kind": "line", "speaker": "toll_soldier",
+          "text": "Then the gate stays shut. Every weapon you carry. Now." },
+        { "kind": "cue", "cue": "prop", "prop": "kage_weapons", "state": "taken" },
+        { "kind": "line", "speaker": "kage", "direction": "He gives up every weapon he has. His hands are empty.",
+          "text": "Look after them. I'll want them back." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "interlude2.road.merchant",
+      "stage": "interlude2.road",
+      "hook": "road",
+      "at": 20.0,
+      "steps": [
+        { "kind": "cue", "cue": "turn", "who": "kage", "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "merchant" ] },
+        { "kind": "line", "speaker": "merchant", "direction": "A man under a wide hat looks up from his stall, then at Kage's empty hands.",
+          "text": "Bare hands, this close to the fortress? So the toll got you too." },
+        { "kind": "line", "speaker": "kage",
+          "text": "They took everything I had." },
+        { "kind": "line", "speaker": "merchant",
+          "text": "They never found what I carry. Nine weapons, friend. Have a look." },
         { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     }

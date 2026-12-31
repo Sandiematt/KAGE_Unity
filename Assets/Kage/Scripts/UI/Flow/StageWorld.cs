@@ -306,6 +306,7 @@ namespace Kage
             _bystanders = new RoadBystanders();
             SurvivorStaging.SetUp(StageId, transform, Stager, done, _bystanders);
             CheckpointNpcStaging.SetUp(StageId, script, transform, Stager, _bystanders);
+            PreludeStaging.SetUp(StageId, transform, Stager, _bystanders);
             Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             Story.SceneBegan += OnClueSceneBegan;
             if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = OnBossPhaseDeferred;
@@ -412,6 +413,7 @@ namespace Kage
         /// <summary>A story scene changes a prop. The Hollow meeting's "hollow_ash" gathers: purple ash drifts in from a ring round the Hollow into its body.</summary>
         void OnStageProp(string prop, string state, bool instant)
         {
+            if (prop == PreludeStaging.WeaponsProp) { TakePlayersWeapon(); return; }
             if (GateBridgeStaging.OnProp(transform, prop, state, instant, Player, Foe)) return;      // Raikon's strike, his token, his storm (SAN-152)
             foreach (var p in GetComponentsInChildren<StageProp>(true)) if (p.Id == prop) p.SetState(state, instant);      // the gates (SAN-148)
             if (instant || prop != "hollow_ash" || state != "gather" || Vfx.I == null) return;
@@ -559,11 +561,12 @@ namespace Kage
             }
             Story.Update(dt);
             Stager?.Tick(dt);       // a speaker who walked in turns to the face his cue asked for
+            if (StageId == GameRules.PreludeStageId) PreludeStaging.Pose(Stager, Story.Scene?.Step);
         }
 
         /// <summary>
         /// A scene has ended: what was waiting on it goes on. Before play: the road begins, or the boss fight's "FIGHT!". On the road: the walk
-        /// goes on. After the win: the results. Returns true when the stage was completed (the world may be gone).
+        /// goes on, or at the merchant's stall his shop opens. After the win: the results. Returns true when the stage was completed (the world may be gone).
         /// </summary>
         bool AfterScene()
         {
@@ -573,6 +576,7 @@ namespace Kage
             if (Kind == StageWorldKind.Road)
             {
                 if (!_roadBegun) StartRoad();
+                else if (Story.HasPlayed(PreludeStaging.MerchantScene)) { ReachMerchant(); return true; }
                 else SetPhase(Phase.Fight);
             }
             else
@@ -676,6 +680,7 @@ namespace Kage
                     }
                     // a scene at the road's end (the Prologue's closing line) plays before the stage is cleared
                     if (!_paused && Story.TryStretchScene(Stretch)) SetPhase(Phase.Scene);
+                    // his scene opens the shop (AfterScene); without it the end of the walk does
                     else if (!_paused && Stretch.Cleared && StageId == GameRules.PreludeStageId)
                     {
                         ReachMerchant();
@@ -740,6 +745,7 @@ namespace Kage
         {
             if (StageId != GameRules.PreludeStageId || phase == Phase.Tableau || Finished == null) return;
             Player.controlEnabled = false;
+            Hud.SetDialogue(null, _portraits);      // or his last line stays up while the ink closes
             SetPhase(Phase.Tableau);
             Finish(new FightResult { win = true });
         }

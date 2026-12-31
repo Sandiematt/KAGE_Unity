@@ -31,7 +31,7 @@ namespace Kage
         readonly StageSprites _sprites;
         readonly Dictionary<string, Texture> _textures = new();
         /// <summary>What the speakers drawn from the stage world's own characters wore for their picture.</summary>
-        readonly Dictionary<string, (string armor, string head)> _worn = new();
+        readonly Dictionary<string, (string armor, string head, string weapon)> _worn = new();
 
         /// <param name="defOf">The character a rig portrait draws, by catalog id (the stage world gives Kage's loadout); null: the catalog's.</param>
         /// <param name="sprites">The stage's loaded sprite bank so portraits reuse already-loaded sets without reloading; null outside a stage.</param>
@@ -43,7 +43,7 @@ namespace Kage
         }
 
         /// <summary>
-        /// The speaker's portrait picture, drawn on first use and again when the armour, hair or helmet has changed; null when it has none (an
+        /// The speaker's portrait picture, drawn on first use and again when the armour, hair, helmet or weapon has changed; null when it has none (an
         /// unknown speaker, a machine, a missing character).
         /// </summary>
         public Texture Get(string speakerId)
@@ -53,7 +53,7 @@ namespace Kage
             var own = sp?.portrait != null && sp.portrait.kind == PortraitKind.Rig ? _defOf?.Invoke(sp.portrait.character) : null;
             if (_textures.TryGetValue(speakerId, out var t))
             {
-                if (own == null || (_worn.TryGetValue(speakerId, out var was) && was.armor == own.armor && was.head == own.hairstyle)) return t;
+                if (own == null || (_worn.TryGetValue(speakerId, out var was) && was.armor == own.armor && was.head == own.hairstyle && was.weapon == own.weaponId)) return t;
                 Free(t);
             }
             t = null;
@@ -71,7 +71,7 @@ namespace Kage
                 }
             }
             _textures[speakerId] = t;
-            if (own != null) _worn[speakerId] = (own.armor, own.hairstyle);
+            if (own != null) _worn[speakerId] = (own.armor, own.hairstyle, own.weaponId);
             return t;
         }
 

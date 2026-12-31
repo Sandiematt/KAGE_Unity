@@ -11,7 +11,13 @@ namespace Kage.Rules
                 new CampaignStage
                 {
                     Id = GameRules.PreludeStageId, Kind = StageKind.Stretch, Name = "Empty Hands", Location = Location.CheckpointRow,
-                    Enemy = "order_guard", Road = new StageRoad { Length = 1800, Start = 160 },
+                    Enemy = "order_guard",
+                    // The toll, the guards and the stall stand apart, so the fight clears neither of the two people while they are in the picture (PreludeStaging).
+                    Road = new StageRoad
+                    {
+                        Length = 2800, Start = 160,
+                        Encounters = new[] { new RoadEncounter { X = 1400, Gate = 1900, Waves = new[] { W("order_guard"), W("order_guard") } } },
+                    },
                 },
             },
         };

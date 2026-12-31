@@ -10,7 +10,9 @@ namespace Kage
         {
             string id = GameRules.StageCharacterId(chapter, enemy);
             var def = CharacterCatalog.Get(id);
-            if (id == enemy || def == null) return def;
+            if (def == null) return null;
+            if (chapter == GameRules.Stage(GameRules.PreludeStageId).Chapter) Ease(def);
+            if (id == enemy) return def;
 
             var row = JsTables.Enemy(enemy);
             def.displayName = row.Name;
@@ -22,6 +24,14 @@ namespace Kage
             if (row.HeavyArmor) def.flags |= CharacterFlags.Armour;
             if (row.NoGrab) def.flags |= CharacterFlags.NoGrab;
             return def;
+        }
+
+        /// <summary>The guards of the prelude meet a Kage who has just lost his weapons: they fall sooner and press him less than on the roads after it.</summary>
+        static void Ease(CharacterDef def)
+        {
+            def.healthMul *= .6f;
+            def.attackRate *= .75f;
+            def.aiSkill -= .15f;
         }
 
         public static BossDef Bar(CampaignStage stage, CharacterDef foe)

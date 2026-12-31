@@ -33,6 +33,7 @@ namespace Kage.Tests
                     "kage", "survivor", "survivor_radio", "kuroe", "garan", "hisame", "shiden", "raikon",
                     "hollow", "broken_recording", "takashi_recording",
                     "npc_peddler", "npc_watcher", "npc_porter", "npc_deserter", "npc_clerk", "npc_scavenger", "npc_archivist",
+                    "toll_soldier", "merchant",
                 },
                 Main.speakers.Select(s => s.id).ToArray());
             Assert.IsTrue(Main.Speaker("kage").Left, "Kage's portrait is on the left");
