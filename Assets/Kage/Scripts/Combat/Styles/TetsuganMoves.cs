@@ -147,7 +147,7 @@ namespace Kage
                 .Hit(14, 18, Stone, 11, HitLevel.Low, new Vector2(1.6f, 1.4f), stun: 24, hitstop: 8, shake: 0.22f, knockdown: true, otg: true, radius: 0.12f, postureMul: 1.2f)
                 .Vector(StrikeVector.Low).Segment(Collar, 1f)
                 .Gust(14, new Vector2(9.5f, -2f), 0.16f)
-                .Fx(10, 19, FxKind.TrailBlade).Fx(12, 12, FxKind.Dust).Fx(17, 17, FxKind.Dust).Sword();
+                .Fx(10, 19, FxKind.TrailBlade).Fx(12, 12, FxKind.Dust).Fx(17, 17, FxKind.Dust).Sword().Cancel(22);
 
             heave = new MoveDef("tetsugan.heave", "Underhand Heave", 48)
                 .Key(10, Hold(Body(-0.02f, -0.38f, -6f, -30f), 0.02f, 0.5f, -160f), Ease.OutQuad)

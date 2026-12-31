@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 41edea9128937a840bb13dbb40e65039
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kurokiba.chop_00
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 558
+        width: 218
+        height: 248
+      alignment: 9
+      pivot: {x: 0.57568806, y: 0.0056451615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43f25988fd25554380286f886507bbb
+      internalID: 654450005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_01
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 298
+        width: 222
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5855856, y: 0.0055555557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e20f598c7a4428f4b854397f4e42bcaf
+      internalID: -916771750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_02
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 298
+        width: 228
+        height: 254
+      alignment: 9
+      pivot: {x: 0.5964912, y: 0.007480315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 193d2cc5a8461eb40980516cb1e9294b
+      internalID: -512388700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_03
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 298
+        width: 230
+        height: 254
+      alignment: 9
+      pivot: {x: 0.59782606, y: 0.011417323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb7ede7e518503469d7fcbda63eaaef
+      internalID: -1785774302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_04
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 2
+        width: 228
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5964912, y: 0.010984848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d3f94c0499d7e4ea46b2f387924e17
+      internalID: 1942280980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_05
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 2
+        width: 228
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5986842, y: 0.006985294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0de7740db3355ac45b4df97e374b938c
+      internalID: -397119839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_06
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 2
+        width: 228
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5964912, y: 0.010431655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae22fda8d4450c346ad533f013931b56
+      internalID: -1797352784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_07
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 2
+        width: 226
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5973451, y: 0.0068345326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f655e95270d5a3441b6ff71903002f0a
+      internalID: 1393281425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 224
+        height: 292
+      alignment: 9
+      pivot: {x: 0.58928573, y: 0.0065068495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e10537c02b00e2441a1d768494d3883a
+      internalID: 281100168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_09
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 2
+        width: 216
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5740741, y: 0.0048611113}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd1f48e0c2ab8b94fbf204369cc011f1
+      internalID: -1365735275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_10
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 558
+        width: 284
+        height: 230
+      alignment: 9
+      pivot: {x: 0.41549295, y: 0.008260869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e427f94a03dc55489e70b9508a967a5
+      internalID: -472541699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_11
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 814
+        width: 318
+        height: 172
+      alignment: 9
+      pivot: {x: 0.35691825, y: 0.016860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d94edd6a12eeec04eb133e283e04e3ee
+      internalID: 409858029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_12
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 814
+        width: 314
+        height: 170
+      alignment: 9
+      pivot: {x: 0.35509554, y: 0.011176471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b08149965c1558448ac6fa1f680e2579
+      internalID: 1246069604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_13
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 814
+        width: 308
+        height: 168
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b02a26702e76f364ea627b19c5fb647d
+      internalID: 1561090599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_14
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 814
+        width: 300
+        height: 166
+      alignment: 9
+      pivot: {x: 0.36166668, y: 0.008433735}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2547d2a55e54ece45b6cf9d0b1f4242b
+      internalID: -1358684123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1004
+        width: 300
+        height: 166
+      alignment: 9
+      pivot: {x: 0.35833332, y: 0.01746988}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fecacb2fc31cff64495555725f17a5f1
+      internalID: -358541522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_16
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 1004
+        width: 300
+        height: 164
+      alignment: 9
+      pivot: {x: 0.35333332, y: 0.017682927}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51a3dce19f8204f46a9b7e81a7488f81
+      internalID: -1744300180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_17
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1004
+        width: 300
+        height: 160
+      alignment: 9
+      pivot: {x: 0.34666666, y: 0.00875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8bd7863723d1594181f17c80f6e6fe5
+      internalID: 1082603579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_18
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1004
+        width: 298
+        height: 160
+      alignment: 9
+      pivot: {x: 0.34228188, y: 0.018125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cdf652c532f6764181956c1936a87aa
+      internalID: 185514377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_19
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1004
+        width: 296
+        height: 158
+      alignment: 9
+      pivot: {x: 0.33614865, y: 0.01835443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e496acb966ab4d149999a3a6a8eee026
+      internalID: -1487970241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1174
+        width: 290
+        height: 158
+      alignment: 9
+      pivot: {x: 0.33103448, y: 0.01835443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07824bc8fe2e03f4c8b8c568a0cf3484
+      internalID: -1840924967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_21
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1174
+        width: 290
+        height: 156
+      alignment: 9
+      pivot: {x: 0.3224138, y: 0.008974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9284f6690e7fe6146b8d2a4e3d380e83
+      internalID: -1823674808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_22
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 1174
+        width: 290
+        height: 156
+      alignment: 9
+      pivot: {x: 0.31896552, y: 0.015384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 364134a23bac64b489550b3dc9f2ab67
+      internalID: 915397776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_23
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1174
+        width: 288
+        height: 156
+      alignment: 9
+      pivot: {x: 0.31770834, y: 0.015384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aff3d0a1c00b97448282011fd7ffc9b
+      internalID: -1684231903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_24
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1174
+        width: 282
+        height: 156
+      alignment: 9
+      pivot: {x: 0.32269505, y: 0.012179487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec15f1898fe08f646b5f17676dcc235b
+      internalID: -198717098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 814
+        width: 268
+        height: 186
+      alignment: 9
+      pivot: {x: 0.34514925, y: 0.010215053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4cb7a571d49a53479c93d15a934137b
+      internalID: -736635517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_26
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 558
+        width: 242
+        height: 220
+      alignment: 9
+      pivot: {x: 0.4090909, y: 0.008636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3442d1b4d763224da7297e66fd244dd
+      internalID: -350773465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_27
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 558
+        width: 214
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5070093, y: 0.0077868854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b27c7a14e394c2f4bbb1aef9bca0a70f
+      internalID: -721773595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_28
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 298
+        width: 206
+        height: 254
+      alignment: 9
+      pivot: {x: 0.55825245, y: 0.005511811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff530ccda5c4c3046b7c4de0173845d3
+      internalID: -947962570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 298
+        width: 210
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5595238, y: 0.007421875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1886113d589915a479c297c33dbcba1e
+      internalID: -2097448928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_30
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 298
+        width: 210
+        height: 256
+      alignment: 9
+      pivot: {x: 0.56666666, y: 0.00546875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac76f829bdbccde499f33895e1076614
+      internalID: 1198757938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_31
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 2
+        width: 212
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5683962, y: 0.007421875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebe1c88ee14688e40a0ebdd71a02169e
+      internalID: 644038969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_32
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 298
+        width: 214
+        height: 254
+      alignment: 9
+      pivot: {x: 0.57009345, y: 0.005511811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 003cd23c68079c84e8d931c7a3354d63
+      internalID: -759181958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 558
+        width: 216
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5717593, y: 0.0055555557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1b69dd72f9d12a4693b6d93616e8d75
+      internalID: 606742085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.chop_34
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 558
+        width: 216
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5787037, y: 0.0076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a767c0efc0740e74b83ae1af985eebf4
+      internalID: 1415588544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 32b1749d5ef14ab45abc262b1fe6a107
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kurokiba.chop_00: 654450005
+      kurokiba.chop_01: -916771750
+      kurokiba.chop_02: -512388700
+      kurokiba.chop_03: -1785774302
+      kurokiba.chop_04: 1942280980
+      kurokiba.chop_05: -397119839
+      kurokiba.chop_06: -1797352784
+      kurokiba.chop_07: 1393281425
+      kurokiba.chop_08: 281100168
+      kurokiba.chop_09: -1365735275
+      kurokiba.chop_10: -472541699
+      kurokiba.chop_11: 409858029
+      kurokiba.chop_12: 1246069604
+      kurokiba.chop_13: 1561090599
+      kurokiba.chop_14: -1358684123
+      kurokiba.chop_15: -358541522
+      kurokiba.chop_16: -1744300180
+      kurokiba.chop_17: 1082603579
+      kurokiba.chop_18: 185514377
+      kurokiba.chop_19: -1487970241
+      kurokiba.chop_20: -1840924967
+      kurokiba.chop_21: -1823674808
+      kurokiba.chop_22: 915397776
+      kurokiba.chop_23: -1684231903
+      kurokiba.chop_24: -198717098
+      kurokiba.chop_25: -736635517
+      kurokiba.chop_26: -350773465
+      kurokiba.chop_27: -721773595
+      kurokiba.chop_28: -947962570
+      kurokiba.chop_29: -2097448928
+      kurokiba.chop_30: 1198757938
+      kurokiba.chop_31: 644038969
+      kurokiba.chop_32: -759181958
+      kurokiba.chop_33: 606742085
+      kurokiba.chop_34: 1415588544
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
