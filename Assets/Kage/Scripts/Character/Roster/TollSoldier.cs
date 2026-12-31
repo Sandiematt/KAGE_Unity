@@ -6,7 +6,7 @@ namespace Kage
     /// <summary>
     /// The Order officer at the Act III fortress toll (SAN-316): stops Kage on the prelude road and takes his first-phase weapons.
     /// A speaker, not a fighter (<see cref="CharacterFlags.NonFighter"/>): no hurt circles, never targeted, and a fight refuses to
-    /// spawn him. Drawn from the Order Footman's part set with a light-yellow officer's sash and one mark of rank
+    /// spawn him. Drawn from the Fortress Guard's part set with a light-yellow officer's sash and one mark of rank
     /// (<see cref="TollSoldierPartSet"/>), with standing and talking poses in <see cref="PreludePoses"/>.
     /// </summary>
     public static class TollSoldier

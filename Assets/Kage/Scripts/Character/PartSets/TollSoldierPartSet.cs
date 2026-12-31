@@ -6,7 +6,7 @@ using static Kage.SubBossDrawing;
 namespace Kage
 {
     /// <summary>
-    /// The prelude toll soldier (SAN-316): reuses the Order Footman's drawings (<see cref="OrderFootmanPartSet"/>) unchanged,
+    /// The prelude toll soldier (SAN-316) wears the Fortress Guard's uniform (<see cref="OrderGuardPartSet"/>),
     /// adding an officer's sash across the chest and waist plus one mark of rank on the near shoulder guard in Act III light yellow (#E8C766).
     /// </summary>
     public sealed class TollSoldierPartSet : IPartSet
@@ -20,7 +20,7 @@ namespace Kage
 
         public RigDef Build(CharacterDef c)
         {
-            var d = new OrderFootmanPartSet().Build(c);
+            var d = new OrderGuardPartSet().Build(c);
             d.name = "TOLL SOLDIER";
 
             OfficerSash(d);
@@ -31,7 +31,7 @@ namespace Kage
         static void OfficerSash(RigDef d)
         {
             // Diagonal officer's sash running from the near shoulder across the do chestplate to the front hip.
-            // Sub 2 in Slot.TorsoTrim sits in front of Do and Cowl, and behind the near arm and sode.
+            // Sub 2 in Slot.TorsoTrim sits over the cuirass and collar, behind the near arm.
             var chestSash = Path(912, 224)
                 .QuadTo(926, 228, 936, 244)
                 .CubicTo(910, 294, 874, 348, 838, 404)
@@ -46,7 +46,7 @@ namespace Kage
                 },
                 role: PartRole.Trim);
 
-            // Officer's waist wrap and knot over the crimson obi.
+            // Officer's waist wrap and knot over the belt.
             var beltWrap = Path(815, 386)
                 .QuadTo(869, 407, 926, 382)
                 .LineTo(926, 401)
@@ -83,10 +83,10 @@ namespace Kage
 
         static void RankMark(RigDef d)
         {
-            // One crisp mark of rank in light yellow (#E8C766) on the near shoulder guard (over the Footman's plain ring at 912, 270).
+            // One mark of rank in light yellow on the near sleeve.
             var badge = new List<(Vector2[], Color)>
             {
-                // Dark lacquer backing plate so the light-yellow emblem pops clearly on the slate sode.
+                // Dark lacquer backing plate on the sleeve.
                 Mark(OrderPalette.Lacquer, V(912, 248, 932, 268, 914, 288, 892, 268)),
                 // Light-yellow diamond emblem.
                 Mark(Yellow, V(912, 252, 928, 268, 914, 284, 896, 268)),

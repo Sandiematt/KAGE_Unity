@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: e32bd3d0527e5ad48917a93b2c107d95
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: guard.low_00
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 2
+        width: 162
+        height: 206
+      alignment: 9
+      pivot: {x: 0.4074074, y: 0.015048544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5982c2ef2db229749b65226fa0fdae2b
+      internalID: 499049292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 136
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5147059, y: 0.014622642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae97153af06fc9749aeffca003f1fd80
+      internalID: 246779024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_02
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 2
+        width: 134
+        height: 204
+      alignment: 9
+      pivot: {x: 0.47761193, y: 0.007843138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35f3b02244519eb409e1068aacdb12b5
+      internalID: 371145681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_03
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 2
+        width: 148
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5101351, y: 0.0105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 632d4fccd8a3d1f42ac32c3bc9f3ef84
+      internalID: 1071696173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_04
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 2
+        width: 146
+        height: 196
+      alignment: 9
+      pivot: {x: 0.51369864, y: 0.010714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a43ccd1db2011409c74faab603ee17
+      internalID: -1935599777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_05
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 218
+        width: 144
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.015979381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76771eb7c2d85444288b6f0d00f82d49
+      internalID: -393236459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_06
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 218
+        width: 140
+        height: 192
+      alignment: 9
+      pivot: {x: 0.54642856, y: 0.013541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2c72813ba59c23488b67fa2518ef064
+      internalID: 190690485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 218
+        width: 142
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5316901, y: 0.010714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad3683dbfea79a64d87fd23a1771eac3
+      internalID: -1281312843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_08
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 218
+        width: 170
+        height: 184
+      alignment: 9
+      pivot: {x: 0.44117647, y: 0.008695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6892b754636f764aa364af37dad388b
+      internalID: 1040045757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_09
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 584
+        width: 166
+        height: 158
+      alignment: 9
+      pivot: {x: 0.45180723, y: 0.013291139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7205e5483f0bd549861bee72699e17d
+      internalID: -139673482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 584
+        width: 164
+        height: 160
+      alignment: 9
+      pivot: {x: 0.3628049, y: 0.013125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f09d829a6045a74dad316568fb426cf
+      internalID: 1575668956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 418
+        width: 188
+        height: 162
+      alignment: 9
+      pivot: {x: 0.34042552, y: 0.019135803}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5838e1a2388ff4f44b0c474e6628d872
+      internalID: -1543030288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_12
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 418
+        width: 218
+        height: 160
+      alignment: 9
+      pivot: {x: 0.30504587, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6ba4a09b6b22b14ea7d246e32f3896b
+      internalID: 1484609639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_13
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 418
+        width: 214
+        height: 160
+      alignment: 9
+      pivot: {x: 0.317757, y: 0.013125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a91073f23780fce45ae5706df0915994
+      internalID: -1321018521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_14
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 418
+        width: 210
+        height: 160
+      alignment: 9
+      pivot: {x: 0.32619047, y: 0.01625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb1a32107fc7c264d9f6f7d2be743b75
+      internalID: 750551633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_15
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 584
+        width: 202
+        height: 158
+      alignment: 9
+      pivot: {x: 0.3440594, y: 0.010126582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29450b696cb413e4ebf1e698e88a1b20
+      internalID: 1606760340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_16
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 584
+        width: 192
+        height: 158
+      alignment: 9
+      pivot: {x: 0.36979166, y: 0.016455697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4353e571903e5d845b7e6d6e15208894
+      internalID: -248876643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 748
+        width: 180
+        height: 156
+      alignment: 9
+      pivot: {x: 0.4027778, y: 0.013461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 202fb75413edbbd46a08f0dfd07daeb8
+      internalID: -950917640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_18
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 748
+        width: 172
+        height: 156
+      alignment: 9
+      pivot: {x: 0.42732558, y: 0.019871796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73409bfd40ca2594eb34d861e7263c07
+      internalID: 555775207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_19
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 748
+        width: 172
+        height: 154
+      alignment: 9
+      pivot: {x: 0.43023255, y: 0.013636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eb0999129d2f70419faefb455058f6a
+      internalID: -420503377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_20
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 748
+        width: 170
+        height: 154
+      alignment: 9
+      pivot: {x: 0.43823528, y: 0.02012987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd2225bb503193a478c979865b3d8e34
+      internalID: -759646881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_21
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 908
+        width: 172
+        height: 152
+      alignment: 9
+      pivot: {x: 0.43313953, y: 0.0138157895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6fc1404f4a425742854e300f0b89eec
+      internalID: -63356386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_22
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 1064
+        width: 174
+        height: 150
+      alignment: 9
+      pivot: {x: 0.43103448, y: 0.010666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9436bf054bf78a94d89e8999e730913b
+      internalID: -1550513154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_23
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 1064
+        width: 178
+        height: 150
+      alignment: 9
+      pivot: {x: 0.4213483, y: 0.010666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5725ff11620dd224c91e954e0c1b2379
+      internalID: -1075351221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1064
+        width: 184
+        height: 150
+      alignment: 9
+      pivot: {x: 0.4048913, y: 0.014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08a624e1f88e514096ff4643651bf6d
+      internalID: -453060116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_25
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 908
+        width: 190
+        height: 150
+      alignment: 9
+      pivot: {x: 0.39210525, y: 0.020666666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9745b4257cc5604499970068e01e5d8
+      internalID: 747826891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 908
+        width: 194
+        height: 152
+      alignment: 9
+      pivot: {x: 0.37371135, y: 0.010526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07895a394f48345409fef6dbe067d484
+      internalID: 1369518234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_27
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 748
+        width: 182
+        height: 154
+      alignment: 9
+      pivot: {x: 0.37362638, y: 0.013636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4715e37f1475b6429e2161821bda015
+      internalID: 884201661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_28
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 908
+        width: 166
+        height: 152
+      alignment: 9
+      pivot: {x: 0.37650603, y: 0.0138157895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b72955eaeb346004599f9008b5a6c34a
+      internalID: 188772451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_29
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 908
+        width: 158
+        height: 152
+      alignment: 9
+      pivot: {x: 0.37341774, y: 0.0138157895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b35c6bda3ab61c643a287b8e5e13054f
+      internalID: -31447514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_30
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1064
+        width: 152
+        height: 150
+      alignment: 9
+      pivot: {x: 0.37171054, y: 0.014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec88eaa42b4a9a34a9a9bd1a79feb40c
+      internalID: -24188671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_31
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 1064
+        width: 150
+        height: 148
+      alignment: 9
+      pivot: {x: 0.38, y: 0.020945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c070c45da6c9b4ead3b0c87e02fbd4
+      internalID: -329603267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_32
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 584
+        width: 158
+        height: 160
+      alignment: 9
+      pivot: {x: 0.4113924, y: 0.01625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 719c50f7dd1b1f046a9c674dba450808
+      internalID: 1996273363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_33
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 218
+        width: 160
+        height: 186
+      alignment: 9
+      pivot: {x: 0.434375, y: 0.011290323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0386851e4a272ad43b4531ad061cfafe
+      internalID: 1719682539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guard.low_34
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 2
+        width: 170
+        height: 200
+      alignment: 9
+      pivot: {x: 0.39117646, y: 0.013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 653142446112f06419ebd24f4086bb30
+      internalID: 2047057505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2ac8058c9b92f8d4388e312b276e956d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      guard.low_00: 499049292
+      guard.low_01: 246779024
+      guard.low_02: 371145681
+      guard.low_03: 1071696173
+      guard.low_04: -1935599777
+      guard.low_05: -393236459
+      guard.low_06: 190690485
+      guard.low_07: -1281312843
+      guard.low_08: 1040045757
+      guard.low_09: -139673482
+      guard.low_10: 1575668956
+      guard.low_11: -1543030288
+      guard.low_12: 1484609639
+      guard.low_13: -1321018521
+      guard.low_14: 750551633
+      guard.low_15: 1606760340
+      guard.low_16: -248876643
+      guard.low_17: -950917640
+      guard.low_18: 555775207
+      guard.low_19: -420503377
+      guard.low_20: -759646881
+      guard.low_21: -63356386
+      guard.low_22: -1550513154
+      guard.low_23: -1075351221
+      guard.low_24: -453060116
+      guard.low_25: 747826891
+      guard.low_26: 1369518234
+      guard.low_27: 884201661
+      guard.low_28: 188772451
+      guard.low_29: -31447514
+      guard.low_30: -24188671
+      guard.low_31: -329603267
+      guard.low_32: 1996273363
+      guard.low_33: 1719682539
+      guard.low_34: 2047057505
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

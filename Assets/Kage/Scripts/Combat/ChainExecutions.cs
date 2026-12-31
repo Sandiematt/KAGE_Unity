@@ -7,7 +7,7 @@ namespace Kage
     /// <summary>
     /// The rules of Kage's chained executions (docs/chain-executions.md): a mini-boss he finishes dies by one fast kill of the weapon in his hands, and an
     /// attack button about the lethal blow takes him straight to the next foe in reach, one kill flowing into the other. Mini-bosses
-    /// (<see cref="FinisherTier.MiniBoss"/>) and the Order's footmen and runners (<see cref="Takes"/>): never a sub-boss, a boss or a brother in the spar. Who can be next and which kill it is are decided
+    /// (<see cref="FinisherTier.MiniBoss"/>) and the Order's rank and file (<see cref="Takes"/>): never a sub-boss, a boss or a brother in the spar. Who can be next and which kill it is are decided
     /// here; what happens on each frame is Fighter.ChainExecution.cs, the kills are Finishers.Chain.cs, and the numbers <see cref="ChainExecutionTuning"/>.
     /// </summary>
     public static class ChainExecutions
@@ -21,7 +21,7 @@ namespace Kage
         /// chain at all. They are no mini-bosses for it: they get no finisher alone, and no place of a mini-boss in a fight. The tutorial's Hollow falls as the lesson has it.
         /// </summary>
         public static bool Takes(Fighter foe) => foe != null && !foe.isPlayer &&
-            (Finishers.TierOf(foe) == FinisherTier.MiniBoss || (T.ordinaryFoes && foe.CharacterId is OrderFootman.Id or OrderRunner.Id));
+            (Finishers.TierOf(foe) == FinisherTier.MiniBoss || (T.ordinaryFoes && foe.CharacterId is OrderFootman.Id or OrderRunner.Id or OrderGuard.Id));
 
         /// <summary>
         /// The weapon family he kills with now: that of the weapon whole in his hands, else his fists. A second-phase weapon has no kill of its own yet, and its

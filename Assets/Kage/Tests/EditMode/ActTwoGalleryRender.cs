@@ -22,7 +22,7 @@ namespace Kage.Tests
     /// <code>Unity -batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who tsugumi -what strips</code>
     /// <code>Unity -batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who kuroe -what strips,shots,phases</code>
     /// <list type="bullet">
-    /// <item><c>-who</c> akari, tsugumi, sayo, utsushi, kasane, ward, mimic, shade, flicker, husk, Act I's kuroe, garan, hisame, shiden, several with commas,
+    /// <item><c>-who</c> akari, tsugumi, sayo, utsushi, kasane, ward, mimic, shade, flicker, husk, Act I's kuroe, garan, hisame, shiden, Act III's guard, several with commas,
     /// or all (all — or leaving <c>-who</c> out — still means Act II's ten only).</item>
     /// <item><c>-what</c> lineup, sheet, blows, fight, phases, strips, shots, roads, wave, several with commas (needed). <c>index</c> takes none: it writes README.md anew
     /// from the pictures that lie in the folder, such as after they were made smaller. Every other run writes that page as well.</item>
@@ -45,7 +45,7 @@ namespace Kage.Tests
         const string Tag = "[Act2 gallery] ";
         static readonly string[] Kinds = { "lineup", "sheet", "blows", "fight", "phases", "strips", "shots", "roads", "wave", "index" };
 
-        /// <summary>Act II's ten, Act I's four sub-bosses and Raikon, with the stage each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
+        /// <summary>Act II's ten, Act I's four sub-bosses and Raikon, and Act III's as they are made, with the stage each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
         static readonly (string id, string stage)[] Cast =
         {
             (Akari.Id, "act2.boss"),
@@ -53,10 +53,11 @@ namespace Kage.Tests
             (HollowWard.Id, "act2.stretch2"), (HollowMimic.Id, "act2.stretch2"),
             (HollowShade.Id, "act2.stretch1"), (HollowFlicker.Id, "act2.stretch1"), (HollowHusk.Id, "act2.stretch3"),
             (Kuroe.Id, "act1.sub1"), (Garan.Id, "act1.sub2"), (Hisame.Id, "act1.sub3"), (Shiden.Id, "act1.sub4"), (Raikon.Id, "act1.boss"),
+            (OrderGuard.Id, "act3.stretch1"),
         };
 
         static bool IsActOne(string stage) => stage.StartsWith("act1.", StringComparison.Ordinal);
-        static (string id, string stage)[] ActTwoCast => Cast.Where(c => !IsActOne(c.stage)).ToArray();
+        static (string id, string stage)[] ActTwoCast => Cast.Where(c => c.stage.StartsWith("act2.", StringComparison.Ordinal)).ToArray();
         static (string id, string stage)[] ActOneCast => Cast.Where(c => IsActOne(c.stage)).ToArray();
 
         static readonly List<string> Written = new(), Failed = new();
@@ -124,7 +125,7 @@ namespace Kage.Tests
                 foreach (string kind in what) if (!Kinds.Contains(kind)) throw new ArgumentException($"-what {kind}: it is one of {string.Join(", ", Kinds)}");
                 foreach (string name in List("-who"))
                 {
-                    var found = name == "all" ? ActTwoCast : Cast.Where(c => c.id == name || c.id == "hollow_" + name).ToArray();
+                    var found = name == "all" ? ActTwoCast : Cast.Where(c => c.id == name || c.id == "hollow_" + name || c.id == "order_" + name).ToArray();
                     if (found.Length == 0) throw new ArgumentException($"-who {name}: it is one of {string.Join(", ", Cast.Select(c => c.id))} or all");
                     who.AddRange(found.Where(c => !who.Contains(c)));
                 }

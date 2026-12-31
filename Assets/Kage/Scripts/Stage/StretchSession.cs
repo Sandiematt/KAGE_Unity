@@ -56,6 +56,7 @@ namespace Kage
         sealed class Foe { public Fighter fighter; public int koFrame = -1; public bool extra; }
 
         int _cleared, _enc = -1, _wave = -1, _waveNumber, _next;
+        int _guards;
         bool _waveLive, _begun;
 
         public StretchData Data { get; }
@@ -276,6 +277,7 @@ namespace Kage
         void SpawnFoe(string requestedId, float x, float facing)
         {
             var def = ResolveFoe(requestedId, Data.Chapter);
+            if (def.id == OrderGuard.Id && ++_guards % 2 == 0) OrderGuard.Wait(def);
             var f = _builder.Spawn(def, 1, _foeInput(def));
             f.ResetForRound(x, facing);
             f.BeginFight();

@@ -59,7 +59,6 @@ namespace Kage.Rules
             "order_lamp" => "order_chainthrower",
             "order_dancer" => "hollow_flicker",
             "order_breaker" => "order_ironclad",
-            "order_guard" => "order_footman",
             _ => foe,
         };
 

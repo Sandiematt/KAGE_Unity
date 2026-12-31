@@ -1,7 +1,7 @@
 namespace Kage.CombatLab
 {
     /// <summary>
-    /// The close-range strings of the eight mini-bosses (CloseString.cs), cut from the blows they are made of: each blow from its windup to the
+    /// The close-range strings of road foes (CloseString.cs), cut from the blows they are made of: each blow from its windup to the
     /// drawings that lead over to the next one, the last one to the end of its recovery. Each needs about three drawings for every four frames of the string, and no exposure of two
     /// may stay longer than four frames (SubBossDrawingRateTests).
     /// </summary>
@@ -9,6 +9,9 @@ namespace Kage.CombatLab
     {
         static partial void OfMiniBosses(Table t)
         {
+            t.For("OrderGuard");
+            t.Clip(OrderGuardMoves.Inside).Cut("guard.boot", 0, 6).Cut("guard.low", 2, 10).Strikes(4, 9).As("slash");
+
             t.For("OrderIronclad");
             t.Clip(OrderIroncladMoves.BootAndHaul).Cut("cleaver.kick", 0, 5).Cut("cleaver.slam", 1, 14).Strikes(3, 12).As("slash");
             t.Clip(OrderIroncladMoves.HaftAndHammer).Cut("ironclad.ram", 0, 6).Cut("cleaver.kick", 1, 5).Cut("ironclad.sunder", 1, 14).Strikes(3, 9, 18).As("slash");

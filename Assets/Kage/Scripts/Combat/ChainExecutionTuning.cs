@@ -18,7 +18,7 @@ namespace Kage
         public bool openAlone = false;
 
         // ---- who can be next ----
-        /// <summary>The Order's footmen and runners die in a chain too, and one may open it. Alone they fall at once, as they always did.</summary>
+        /// <summary>The Order's footmen, runners and fortress guards can open or follow in a chain. Alone they fall at once.</summary>
         public bool ordinaryFoes = true;
         /// <summary>How far from Kage the next mini-boss of the chain may stand.</summary>
         public float chainAcquireRange = 5.5f;

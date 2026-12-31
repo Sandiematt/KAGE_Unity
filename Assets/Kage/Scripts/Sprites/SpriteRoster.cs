@@ -196,6 +196,7 @@ namespace Kage
             ["kuroe"] = (79, 36),
             ["order_chainthrower"] = (14, 7),
             ["order_footman"] = (18, 8),
+            ["order_guard"] = (15, 7),
             ["order_ironclad"] = (23, 11),
             ["order_runner"] = (15, 7),
             ["order_shieldbearer"] = (27, 12),
