@@ -39,6 +39,7 @@ namespace Kage.Tests
             }
             foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
+            if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
         }
 
@@ -149,6 +150,35 @@ namespace Kage.Tests
                 Debug.Log($"{Tag}climb: top at frame {top}, down again at {landed}, on floor {kage.Floor:0.00} at {kage.Pos.y:0.00}");
                 Save(sheet, Path.Combine(folder, "climb-" + id + ".png"));
             }
+        }
+
+        /// <summary>The prelude's road: the toll before and after it takes his weapon, the guards he meets with empty hands, and the merchant's stall.</summary>
+        static void Prelude(string folder)
+        {
+            using var stage = new ActTwoGalleryStage(Rules.GameRules.PreludeStageId);
+            var (kage, people) = (stage.Hero, new FightStager(stage.Fight, stage.Hero, stage.Rig));
+            stage.Ground(1f, 27f);
+            PreludeStaging.SetUp(Rules.GameRules.PreludeStageId, kage.transform.parent, people, new RoadBystanders());
+            void Shoot(string name, float x, float middle, float size, string talks)
+            {
+                stage.Stand(kage, x, 1f, new ScriptedInput());
+                stage.Look(new Vector2(middle, size * .62f), size);
+                people.ActorFor(TollSoldier.Id)?.Play(talks == TollSoldier.Id ? ActorPose.Talk : ActorPose.Stand);
+                people.ActorFor(Merchant.Id)?.Play(talks == Merchant.Id ? ActorPose.Talk : ActorPose.Stand);
+                for (int i = 0; i < 40; i++) { stage.Step(); people.Tick(1f / 60f); }
+                Save(stage.Shoot(W, H), Path.Combine(folder, "prelude-" + name + ".png"));
+            }
+            Shoot("1-toll", 5f, 6.1f, 2.3f, TollSoldier.Id);
+            kage.Character.family = WeaponFamilies.Fists;                    // as StageWorld.TakePlayersWeapon does
+            kage.Character.weaponId = Rules.GameRules.BareHands;
+            kage.Character.weaponLevel = 1;
+            kage.EquipWeapon(Rules.GameRules.BareHands);
+            Shoot("2-empty-hands", 5f, 6.1f, 2.3f, null);
+            Shoot("3-stall", 20f, 21.2f, 2.5f, Merchant.Id);
+            Shoot("4-stall-wide", 20f, 21f, 3.6f, null);
+            stage.Enter(OrderGuard.Id);
+            stage.Stand(stage.Foe, 14.6f, -1f, stage.Still(stage.Foe));
+            Shoot("5-guard", 13.1f, 13.8f, 2.8f, null);
         }
 
         static void Save(Texture2D shot, string file)

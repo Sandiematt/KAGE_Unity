@@ -266,17 +266,25 @@ def crop_white_bg(im, thresh=246):
     return rgba.crop((x0, y0, x1, y1)) if x1 > x0 and y1 > y0 else rgba
 
 
-def build_review_sheet(out_dir: Path, weapons, neighbors, sheet_path: Path):
-    """Review contact sheet: each new weapon beside the owner's picture and two of today's weapons at the exact same scale."""
-    n1, n2 = neighbors[0], neighbors[1]
+# Default two Phase-1 neighbours per weapon for the review contact sheet
+ROW_NEIGHBORS = {
+    "kannuki":  ("tsubame", "kagetsu"),
+    "hibari":   ("kagetsu", "mumei"),
+    "tetsugan": ("onikiri", "iwakudaki"),
+    "yamaneko": ("tsubame", "yamigama"),
+}
+
+
+def build_review_sheet(out_dir: Path, weapons, default_neighbors, sheet_path: Path):
+    """Review contact sheet: each new weapon beside the owner's picture and two of today's weapons at the exact same Armory tile & big_w scale."""
     col_w = [260, 320, 260, 320, 320, 320]
     headers = [
         "OWNER REF",
-        "NEW ui_w (0.72x)",
-        "NEW icon_w (0.76x)",
+        "NEW ui_w (tile scale)",
+        "NEW icon_w / 1:1 tile",
         "NEW big_w (1800x900)",
-        f"TODAY: {n1} (0.72x / big_w)",
-        f"TODAY: {n2} (0.72x / big_w)",
+        "TODAY NEIGHBOUR 1 (tile / big_w)",
+        "TODAY NEIGHBOUR 2 (tile / big_w)",
     ]
     row_h = 376
     head_h = 40
@@ -291,12 +299,12 @@ def build_review_sheet(out_dir: Path, weapons, neighbors, sheet_path: Path):
         draw.text((x + 10, 12), h, fill=(255, 224, 130, 255))
         x += cw
 
-    # Exact uniform scale across new ui_w and both today's ui_w (392x230 * 0.72 = 282x166 fits inside 296x176 with zero clamping)
-    ui_scale = 0.72
+    # Uniform 96:58 Armory-tile fit box (276x167 inside 296x180) so weapons of different PNG resolutions compare at identical in-game display scale
     big_scale = 296.0 / 1800.0  # 1800x900 -> 296x148 at identical scale across new and today's weapons
 
     for r, wid in enumerate(weapons):
         spec = CATALOG[wid]
+        n1, n2 = ROW_NEIGHBORS.get(wid, tuple(default_neighbors))
         y = head_h + r * row_h
         bg = (64, 68, 78, 255) if r % 2 == 0 else (54, 58, 68, 255)
         draw.rectangle([0, y, W - 1, y + row_h - 1], fill=bg)
@@ -317,27 +325,26 @@ def build_review_sheet(out_dir: Path, weapons, neighbors, sheet_path: Path):
         draw.text((x + 10, y + 8), f"{wid.upper()} ({spec.ref or 'no ref'})", fill=(255, 224, 130, 255))
         x += cw
 
-        # Col 1: NEW ui_w (same 0.72x scale as today's ui_w, same 296x180 box)
+        # Col 1: NEW ui_w (fitted into exact 276x167 Armory-tile aspect box, same as neighbours)
         cw = col_w[1]
         draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
         draw.rectangle([x + 12, y + 28, x + 308, y + 208], fill=(40, 42, 50, 255), outline=(120, 106, 72, 255))
-        paste_fit(sheet, new_ui, (x + 14, y + 30, x + 306, y + 206), fixed_scale=ui_scale)
-        # Lower half: zoomed crop of ui_w on light card to check ink edges & alpha cleanliness
+        paste_fit(sheet, new_ui, (x + 22, y + 35, x + 298, y + 202))
+        # Lower half: ui_w on light card to check ink edges & alpha cleanliness
         draw.rectangle([x + 12, y + 216, x + 308, y + row_h - 12], fill=(235, 234, 230, 255))
-        paste_fit(sheet, new_ui, (x + 16, y + 220, x + 304, y + row_h - 16), fixed_scale=0.62)
+        paste_fit(sheet, new_ui, (x + 20, y + 222, x + 300, y + row_h - 18))
         draw.text((x + 10, y + 8), f"ui_w_{wid} {new_ui.size[0]}x{new_ui.size[1]}", fill=(220, 226, 236, 255))
         x += cw
 
-        # Col 2: NEW icon_w
+        # Col 2: NEW icon_w + simulated 1:1 Armory tile (96x58 weapon inside 127x110 card)
         cw = col_w[2]
         draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
         draw.rectangle([x + 10, y + 28, x + cw - 10, y + 208], fill=(40, 42, 50, 255), outline=(120, 106, 72, 255))
         paste_fit(sheet, new_icon, (x + 14, y + 32, x + cw - 14, y + 204), fixed_scale=0.76)
-        # Simulated Armory tile (96x58 weapon inside 127x110 card) at 1:1
         tx, ty = x + (cw - 127) // 2, y + 236
         draw.rectangle([tx, ty, tx + 127, ty + 110], fill=(22, 22, 28, 255), outline=(180, 150, 90, 255))
         paste_fit(sheet, new_ui, (tx + 15, ty + 10, tx + 111, ty + 68))
-        draw.text((tx + 28, ty + 84), wid.upper(), fill=(235, 225, 200, 255))
+        draw.text((tx + 24, ty + 84), wid.upper(), fill=(235, 225, 200, 255))
         draw.text((x + 10, y + 8), f"icon_w_{wid} {new_icon.size[0]}x{new_icon.size[1]}", fill=(220, 226, 236, 255))
         x += cw
 
@@ -351,14 +358,14 @@ def build_review_sheet(out_dir: Path, weapons, neighbors, sheet_path: Path):
         draw.text((x + 10, y + 8), f"big_w_{wid} {new_big.size[0]}x{new_big.size[1]}", fill=(220, 226, 236, 255))
         x += cw
 
-        # Cols 4 & 5: Today's two neighbours at the EXACT same ui_scale (296x180 box) and big_scale (296x148 box)
+        # Cols 4 & 5: Today's two neighbours at the EXACT same tile box (276x167) and big_scale (296x148)
         for nid in (n1, n2):
             cw = col_w[4]
             draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
             n_ui = Image.open(out_dir / f"ui_w_{nid}.png").convert("RGBA")
             n_big = Image.open(out_dir / f"big_w_{nid}.png").convert("RGBA")
             draw.rectangle([x + 12, y + 28, x + 308, y + 208], fill=(40, 42, 50, 255), outline=(120, 106, 72, 255))
-            paste_fit(sheet, n_ui, (x + 14, y + 30, x + 306, y + 206), fixed_scale=ui_scale)
+            paste_fit(sheet, n_ui, (x + 22, y + 35, x + 298, y + 202))
             draw.rectangle([x + 12, y + 216, x + 308, y + row_h - 12], fill=(34, 36, 44, 255), outline=(160, 130, 80, 255))
             paste_fit(sheet, n_big, (x + 12, y + 216, x + 308, y + row_h - 12), fixed_scale=big_scale)
             draw.text((x + 10, y + 8), f"{nid} ui:{n_ui.size[0]}x{n_ui.size[1]}", fill=(180, 210, 240, 255))
@@ -375,7 +382,8 @@ def main():
     ap.add_argument("--out", default=str(UI_IMG))
     ap.add_argument("--weapons", nargs="*", default=list(PHASE1_WEAPONS))
     ap.add_argument("--review", default=None, help="Path for review contact sheet beside owner ref & today's weapons")
-    ap.add_argument("--neighbors", nargs=2, default=["tsubame", "kagetsu"], help="Two existing weapons to compare against")
+    ap.add_argument("--review-weapons", nargs="*", default=None, help="Weapons to include as rows on the review sheet (defaults to --weapons)")
+    ap.add_argument("--neighbors", nargs=2, default=["tsubame", "kagetsu"], help="Fallback two existing weapons to compare against")
     ns = ap.parse_args()
 
     masters_dir = Path(ns.masters)
@@ -401,7 +409,7 @@ def main():
         print(f"[compose_art] Wrote big_w_{wid} (1800x900), ui_w_{wid} ({spec.ui_size[0]}x{spec.ui_size[1]}), icon_w_{wid} ({spec.icon_size[0]}x{spec.icon_size[1]}){meta_note}")
 
     if ns.review:
-        build_review_sheet(out_dir, ns.weapons, ns.neighbors, Path(ns.review))
+        build_review_sheet(out_dir, ns.review_weapons or ns.weapons, ns.neighbors, Path(ns.review))
 
 
 if __name__ == "__main__":

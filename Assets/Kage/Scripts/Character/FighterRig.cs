@@ -783,7 +783,7 @@ namespace Kage
 
         public void Flash(Color c, float amount, float decay = 18f)
         {
-            _flashColor = c;
+            _flashColor = BrightSky.Flash(c);
             _flash = Mathf.Max(_flash, amount);
             _flashDecay = decay;
             ApplyTint();

@@ -181,6 +181,7 @@ namespace Kage
             int seed = 17;
             foreach (char ch in painter.Name) seed = (seed * 31 + ch) & 0x7fff;
             painter.Paint(new BackdropCanvas(top, cam, spanStart, spanEnd, seed));
+            if (location == Location.Fortress) top.gameObject.AddComponent<BrightSky>();
             return top;
         }
     }

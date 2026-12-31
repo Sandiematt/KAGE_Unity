@@ -22,7 +22,7 @@ namespace Kage
 
         // Metres along the road; the scenes begin at 5 and 20 (the story script). The stall is past the gate by more than RoadBystanders.GateReach, so it is
         // still there after the fight.
-        const float SoldierX = 7.1f, StallX = 21f;
+        const float SoldierX = 7.1f, StallX = 21.9f;
 
         /// <summary>Puts the soldier and the merchant on the prelude's road. Does nothing on any other stage.</summary>
         public static void SetUp(string stageId, Transform root, FightStager stager, RoadBystanders bystanders)
