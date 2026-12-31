@@ -88,7 +88,7 @@ CLIPS = {
     'shizune.crossOut': exam([(0,GREAT+'slash',7),(5,GREAT+'slash',12),(9,GREAT+'slash',15),(12,GREAT+'slash',15),(15,GREAT+'slash',19),(18,GREAT+'slash',22),(26,AXE+'melee combo attack ver. 1',72),(34,AXE+'melee combo attack ver. 1',80),(44,AXE+'melee combo attack ver. 1',81),
                               (47,AXE+'melee combo attack ver. 1',87),(50,AXE+'melee combo attack ver. 1',89),(60,AXE+'melee combo attack ver. 1',96),(74,AXE+'melee combo attack ver. 1',106)],
                              [0,5,9,12,12,15,18,20,27,34,34,47,50,53,62,74], [-13,70,116,122,122,28,-10,-16,110,164,164,-3,-11,-12,-10,-13], [4,2,0,0,0,6,9,8,2,-2,-2,7,9,8,5,4], [5,11],
-                             weapon_yaw=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], head_yaw=2, wind=[.72,.6,.5,.5,.5,1.,1.,.8,.6,.35,.35,1.,1.,.9,.8,.72]),
+                             breathe=True, head_yaw=2, wind=[.72,.6,.5,.5,.5,1.,1.,.8,.6,.35,.35,1.,1.,.9,.8,.72]),
     # Down on her back heel, and a reap that never leaves the deck.
     'shizune.underline': exam(GREAT+'slash (5)', [2,5,11,14,14,14,19,22,24,27,33,38,44], [-13,20,4,-7,-10,-10,-8,-14,-18,-19,-16,-12,-13], [4,2,0,-2,-2,-2,2,8,9,8,5,4,4], [7], kind='low',
                               weapon_yaw=[0,60,140,180,180,180,120,8,0,0,0,0,0], head_yaw=2, wind=[.72,.5,.5,.4,.4,.4,.7,1.,1.,.8,.6,.7,.72]),
@@ -99,10 +99,10 @@ CLIPS = {
     'shizune.openingQuestion': exam([(0,GREAT+'run (2)',1),(18,GREAT+'run (2)',19),(24,STAB,20),(27,STAB,31),(30,STAB,35),(33,STAB,38),(42,STAB,46),(54,STAB,57)], [0,4,8,12,16,20,24,24,27,30,33,42,54],
                                      [-13,120,186,188,188,150,4,1,-3,-3,-1,1,-13], [4,2,0,0,0,-4,-8,-9,9,11,9,5,4], [8], kind='thrust', hands=['both']+['right']*5+['both']*7, wind=[.72,.9,1.1,1.2,1.2,1.1,.8,.7,1.2,1.2,1.,.8,.72]),
     # Across at the head, back at the ribs, both arms up. She stops. Then it falls.
-    'shizune.runningHand': exam(AXE+'melee combo attack ver. 2', [15,18,21,21,27,30,37,41,45,49,60,68,70,70,74,78,81,86,94,103,112],
+    'shizune.runningHand': exam(AXE+'melee combo attack ver. 2', [15,18,21,21,27,30,37,41,45,49,60,70,70,70,74,78,81,86,94,103,112],
                                  [-13,60,4,0,2,3,2,0,-2,-4,80,100,104,106,60,24,-10,-16,-17,-15,-13], [4,2,0,0,4,3,0,0,7,7,2,2,2,2,3,2,1,1,2,3,4], [4,8,15], head_yaw=2,
-                                 weapon_yaw=[0,60,170,180,20,0,-150,-180,-20,0,0,0,0,0,0,0,0,0,0,0,0], hands=['both','both','both','both','both','both','right','right','both','both']+['both']*11,
-                                 point=aimed(21,RightArm={11:104,12:106,13:106},RightForeArm={11:88,12:90,13:90},LeftArm={11:70,12:72,13:72},LeftForeArm={11:92,12:94,13:94}),
+                                 breathe=True, weapon_yaw=[0,60,170,180,20,0,-150,-180,-20,0,0,0,0,0,0,0,0,0,0,0,0], hands=['both','both','both','both','both','both','right','right','both','both']+['both']*11,
+                                 point=aimed(21,RightArm={11:106,12:106,13:106},RightForeArm={11:90,12:90,13:90},LeftArm={11:72,12:72,13:72},LeftForeArm={11:94,12:94,13:94}),
                                  wind=[.72,.6,.5,.5,1.,1.,.8,.7,1.,.9,.6,.35,.35,.35,.8,1.2,1.2,.9,.7,.7,.72]),
     # She turns on the way in, twice: one at the head, one at the feet.
     'shizune.twoLeaves': exam([(0,GREAT+'high spin attack',1),(7,GREAT+'high spin attack',9),(14,GREAT+'high spin attack',22),(17,GREAT+'high spin attack',29),(20,GREAT+'high spin attack',33),(28,LOW,12),(34,LOW,18),(38,LOW,28),(40,LOW,32),(43,LOW,34),(52,LOW,46),(64,LOW,60)],

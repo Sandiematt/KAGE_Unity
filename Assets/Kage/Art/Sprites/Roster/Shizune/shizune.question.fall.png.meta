@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 4bd715c9a4a1c4a44be1d641193dfe10
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shizune.question.fall_00
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 1462
+        width: 408
+        height: 314
+      alignment: 9
+      pivot: {x: 0.41482842, y: 0.007882166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ccd0ce745baafa468744d0fb3ae5c32
+      internalID: 1857021652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_01
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 536
+        width: 314
+        height: 436
+      alignment: 9
+      pivot: {x: 0.53423566, y: 0.0045298166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eac92064305540c40851dff6c5008c89
+      internalID: 2019277633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_02
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 536
+        width: 250
+        height: 454
+      alignment: 9
+      pivot: {x: 0.627, y: 0.005451542}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c079ff241c7d63c4b85c1e7c7f66703d
+      internalID: -1977828867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_03
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 536
+        width: 244
+        height: 484
+      alignment: 9
+      pivot: {x: 0.6260246, y: 0.006146694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b37f7c83fa5edc4191613b69dbb917e
+      internalID: 1065950616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_04
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 536
+        width: 246
+        height: 506
+      alignment: 9
+      pivot: {x: 0.6351626, y: 0.006867589}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5af824c5870d1d459ff2c13e7788acc
+      internalID: -1208695464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 536
+        width: 248
+        height: 512
+      alignment: 9
+      pivot: {x: 0.63810486, y: 0.006787109}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afe841dc688c54746aad248ccac77060
+      internalID: 559190710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_06
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 2
+        width: 254
+        height: 520
+      alignment: 9
+      pivot: {x: 0.6387795, y: 0.0057211537}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49b329968bf8bc6408f4f74f27af1988
+      internalID: -784336274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_07
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 2
+        width: 254
+        height: 522
+      alignment: 9
+      pivot: {x: 0.640748, y: 0.0056992336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92fdff92f74f8e4999a233f978ceceb
+      internalID: 641388320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_08
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 2
+        width: 254
+        height: 522
+      alignment: 9
+      pivot: {x: 0.640748, y: 0.0056992336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0ea875c55d526448a1ea95fec8442d1
+      internalID: -893359817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_09
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 2
+        width: 254
+        height: 522
+      alignment: 9
+      pivot: {x: 0.640748, y: 0.0047413795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9cd7a73eff0dc3438cc92121c0d917b
+      internalID: 658025246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_10
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 2
+        width: 256
+        height: 522
+      alignment: 9
+      pivot: {x: 0.6376953, y: 0.0047413795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8019fda6f32ca54794b96b9ea43f227
+      internalID: -1855047232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_11
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 2
+        width: 256
+        height: 524
+      alignment: 9
+      pivot: {x: 0.6376953, y: 0.0056774807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fc1458904baa7c498d0992a0990971f
+      internalID: 196577524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 262
+        height: 530
+      alignment: 9
+      pivot: {x: 0.634542, y: 0.0065566036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 915163dc3ce1da140bcec6bbc74e90d1
+      internalID: -2055456870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_13
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 536
+        width: 312
+        height: 502
+      alignment: 9
+      pivot: {x: 0.55528843, y: 0.0059262947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee2b47db71603be4ea1aa0c8114eeec3
+      internalID: -807595690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_14
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 1052
+        width: 484
+        height: 356
+      alignment: 9
+      pivot: {x: 0.38274795, y: 0.008356742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92378b43081fa254aa6c71e3e4ba799e
+      internalID: 1017315121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_15
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 1462
+        width: 522
+        height: 268
+      alignment: 9
+      pivot: {x: 0.3587165, y: 0.012966418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1210ba6deae2e58468680465c6bf4198
+      internalID: -89174079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_16
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1462
+        width: 530
+        height: 266
+      alignment: 9
+      pivot: {x: 0.35518867, y: 0.0130639095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa0c2ec3c57d684aadbd0cf09d64b5f
+      internalID: 1234310516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1786
+        width: 516
+        height: 262
+      alignment: 9
+      pivot: {x: 0.36482558, y: 0.0075381678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ca12bb7f5dc7d64aa853f3bc219ba25
+      internalID: 299988589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_18
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1786
+        width: 498
+        height: 262
+      alignment: 9
+      pivot: {x: 0.376004, y: 0.015171756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e3dc855b7aaafa44aacab646cd413d4
+      internalID: -232841864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_19
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1786
+        width: 480
+        height: 258
+      alignment: 9
+      pivot: {x: 0.38489583, y: 0.0115310075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa620f04682884a4fae4754178fef4ef
+      internalID: -1825688264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2052
+        width: 470
+        height: 256
+      alignment: 9
+      pivot: {x: 0.3888298, y: 0.013574218}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63e41a9e6a0c18a48bea24d2b93faa2c
+      internalID: -313485029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_21
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 2052
+        width: 464
+        height: 254
+      alignment: 9
+      pivot: {x: 0.38739225, y: 0.009744095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 918a1e0972db22e47b4e0f2618a984ec
+      internalID: -228155288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_22
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 2052
+        width: 458
+        height: 254
+      alignment: 9
+      pivot: {x: 0.38482532, y: 0.013681103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610b65448e0cbde4390cbac1b11949e2
+      internalID: -441238638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_23
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 2052
+        width: 450
+        height: 252
+      alignment: 9
+      pivot: {x: 0.37944445, y: 0.011805556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56812d09a8732c742bca91d5fc4c91f5
+      internalID: 95062326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2312
+        width: 448
+        height: 252
+      alignment: 9
+      pivot: {x: 0.38002232, y: 0.011805556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb56c04c7b4d57d429a8ba2b6ed7e2ad
+      internalID: 519194900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_25
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 2312
+        width: 448
+        height: 252
+      alignment: 9
+      pivot: {x: 0.37890625, y: 0.013789683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a53d6dbcf8a3b499de1ac148a31d53
+      internalID: -765378601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_26
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 2312
+        width: 438
+        height: 250
+      alignment: 9
+      pivot: {x: 0.3635845, y: 0.0139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58c930a609a260b4b962f861c690fe22
+      internalID: -904933214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_27
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 2312
+        width: 434
+        height: 250
+      alignment: 9
+      pivot: {x: 0.35426268, y: 0.0159}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af1a51926ce72a54e9aa43b497eb9b6c
+      internalID: -1862411701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_28
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 1786
+        width: 450
+        height: 258
+      alignment: 9
+      pivot: {x: 0.38722223, y: 0.009593023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68f00b8cf919b549bdec4d5550c3fc7
+      internalID: 635464483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1462
+        width: 424
+        height: 320
+      alignment: 9
+      pivot: {x: 0.4298349, y: 0.010859375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da0d089bc574c584cb47f7ddbc5bf95c
+      internalID: -1994415870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_30
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1052
+        width: 306
+        height: 400
+      alignment: 9
+      pivot: {x: 0.5825163, y: 0.0074375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2fa3e2192263844083329a77b5f597d
+      internalID: 956417239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_31
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 536
+        width: 288
+        height: 412
+      alignment: 9
+      pivot: {x: 0.6102431, y: 0.0072208736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e043253cbec3d1146b74b82568521c95
+      internalID: -524132795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1052
+        width: 282
+        height: 406
+      alignment: 9
+      pivot: {x: 0.6037234, y: 0.0073275864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148480120ef91db44a9b6fffb46639ff
+      internalID: 992119874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_33
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1052
+        width: 282
+        height: 406
+      alignment: 9
+      pivot: {x: 0.6037234, y: 0.008559113}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c19049d604d5ae045b47cbb08c92c099
+      internalID: 1692238013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.question.fall_34
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 1052
+        width: 282
+        height: 406
+      alignment: 9
+      pivot: {x: 0.60195035, y: 0.008559113}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0adf5d76b4ea845805e1a6c7c065e3
+      internalID: 1875287663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 074f98eba685f3646af43d6911d98829
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shizune.question.fall_00: 1857021652
+      shizune.question.fall_01: 2019277633
+      shizune.question.fall_02: -1977828867
+      shizune.question.fall_03: 1065950616
+      shizune.question.fall_04: -1208695464
+      shizune.question.fall_05: 559190710
+      shizune.question.fall_06: -784336274
+      shizune.question.fall_07: 641388320
+      shizune.question.fall_08: -893359817
+      shizune.question.fall_09: 658025246
+      shizune.question.fall_10: -1855047232
+      shizune.question.fall_11: 196577524
+      shizune.question.fall_12: -2055456870
+      shizune.question.fall_13: -807595690
+      shizune.question.fall_14: 1017315121
+      shizune.question.fall_15: -89174079
+      shizune.question.fall_16: 1234310516
+      shizune.question.fall_17: 299988589
+      shizune.question.fall_18: -232841864
+      shizune.question.fall_19: -1825688264
+      shizune.question.fall_20: -313485029
+      shizune.question.fall_21: -228155288
+      shizune.question.fall_22: -441238638
+      shizune.question.fall_23: 95062326
+      shizune.question.fall_24: 519194900
+      shizune.question.fall_25: -765378601
+      shizune.question.fall_26: -904933214
+      shizune.question.fall_27: -1862411701
+      shizune.question.fall_28: 635464483
+      shizune.question.fall_29: -1994415870
+      shizune.question.fall_30: 956417239
+      shizune.question.fall_31: -524132795
+      shizune.question.fall_32: 992119874
+      shizune.question.fall_33: 1692238013
+      shizune.question.fall_34: 1875287663
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

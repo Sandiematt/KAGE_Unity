@@ -217,6 +217,7 @@ namespace Kage
             ["raikon"] = (240, 107),
             ["sayo"] = (126, 56),
             ["shiden"] = (114, 51),
+            ["shizune"] = (197, 88),
             ["tsugumi"] = (131, 59),
             ["utsushi"] = (116, 52),
             ["young_kage"] = (42, 19),

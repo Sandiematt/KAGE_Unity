@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 6d632a47d8db91f42a2dc27f714b21d3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shizune.measure_00
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 2
+        width: 180
+        height: 372
+      alignment: 9
+      pivot: {x: 0.6458333, y: 0.01202957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 776175d4db366fa4587bdf6dbbfde748
+      internalID: -762827324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_01
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 2
+        width: 214
+        height: 324
+      alignment: 9
+      pivot: {x: 0.58528036, y: 0.009182098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52adc08f945c37240a1aa49769e9361d
+      internalID: 1883097886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_02
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 2
+        width: 252
+        height: 296
+      alignment: 9
+      pivot: {x: 0.58035713, y: 0.013429054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fe1dca56513cf045aad41edaf78d6f5
+      internalID: -60174131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_03
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 386
+        width: 314
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5660828, y: 0.01287037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba6acee51de1c5748b25632edaa68313
+      internalID: 1726170987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_04
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 684
+        width: 362
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5517956, y: 0.012966418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6f652f35024c874b88bce2de0669454
+      internalID: 752213423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_05
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 684
+        width: 362
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5531768, y: 0.012966418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c79a3ef72f9bc444a0c9f31cc6d9624
+      internalID: -992324668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_06
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 386
+        width: 364
+        height: 268
+      alignment: 9
+      pivot: {x: 0.551511, y: 0.01483209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66f2859e12f0a1a469cafc69044cc07c
+      internalID: -1433472239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_07
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 386
+        width: 364
+        height: 268
+      alignment: 9
+      pivot: {x: 0.551511, y: 0.01483209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1acd2c6485d6cc445a1afe2a50c18414
+      internalID: 507248705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 684
+        width: 364
+        height: 268
+      alignment: 9
+      pivot: {x: 0.47458792, y: 0.012966418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18abd253ba269cb41991452b0a97fd14
+      internalID: -1131081005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_09
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 684
+        width: 432
+        height: 258
+      alignment: 9
+      pivot: {x: 0.3755787, y: 0.017344961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fe9dcee153bd56429094c52bf1c68bb
+      internalID: 1687360896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_10
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 956
+        width: 466
+        height: 242
+      alignment: 9
+      pivot: {x: 0.3385193, y: 0.01642562}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e95ec0146b73c4988c87b3f10b707c
+      internalID: 60186948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_11
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 956
+        width: 470
+        height: 240
+      alignment: 9
+      pivot: {x: 0.33457446, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af6d82837b188634393468f75d2c8bd3
+      internalID: -524643841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_12
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 1208
+        width: 476
+        height: 238
+      alignment: 9
+      pivot: {x: 0.33560926, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b2f5645910a5548a0bc248cbaa4143
+      internalID: -42081603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1208
+        width: 480
+        height: 238
+      alignment: 9
+      pivot: {x: 0.33697918, y: 0.016701682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85f882f13a55e294a9d4707ae8d60c03
+      internalID: 20309583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_14
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 1208
+        width: 476
+        height: 238
+      alignment: 9
+      pivot: {x: 0.33981094, y: 0.016701682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2708818c713cf14a9ce05b05c446e43
+      internalID: 1544889757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_15
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1208
+        width: 474
+        height: 238
+      alignment: 9
+      pivot: {x: 0.34124473, y: 0.018802522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6acad755902210a45809f1bd5ab190c8
+      internalID: 434078083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1450
+        width: 468
+        height: 238
+      alignment: 9
+      pivot: {x: 0.34561965, y: 0.018802522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a20cef561ea0bfb45ac8cf830c3f0777
+      internalID: -1566811622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_17
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 1450
+        width: 460
+        height: 236
+      alignment: 9
+      pivot: {x: 0.3451087, y: 0.012605933}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2f2b463305532a4f99a61122516bf7a
+      internalID: 1187823470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_18
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1450
+        width: 450
+        height: 236
+      alignment: 9
+      pivot: {x: 0.3427778, y: 0.012605933}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5632368d5bb3e94448e43d5f5163f1b7
+      internalID: 1066728853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_19
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 1450
+        width: 426
+        height: 238
+      alignment: 9
+      pivot: {x: 0.33861503, y: 0.01460084}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b100bb725c5a58f4a9a7d1b573881b4d
+      internalID: 751752223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_20
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 956
+        width: 408
+        height: 240
+      alignment: 9
+      pivot: {x: 0.34620097, y: 0.012395834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 055a6fa2b98257f47983fca11f3ad55d
+      internalID: 863139529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 956
+        width: 354
+        height: 248
+      alignment: 9
+      pivot: {x: 0.40324858, y: 0.018044354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73dba3ac95f85e24ba7abb11b837c94b
+      internalID: 182957126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_22
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 684
+        width: 324
+        height: 266
+      alignment: 9
+      pivot: {x: 0.44212964, y: 0.014943609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c4d9b3b03920ee4f9886292eddf4859
+      internalID: 1157831470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_23
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 386
+        width: 292
+        height: 290
+      alignment: 9
+      pivot: {x: 0.48715752, y: 0.013706896}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eebfecc85c74c0a45ae19c431750e642
+      internalID: -1821000933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_24
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 2
+        width: 270
+        height: 302
+      alignment: 9
+      pivot: {x: 0.53425926, y: 0.0148178805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef6c03d7f3f6ac4b9d0f456d7427451
+      internalID: 1887382659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_25
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 2
+        width: 274
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5337591, y: 0.009983221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2acf97dbfa59094dbffe818f5b81f11
+      internalID: 1991263866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 386
+        width: 280
+        height: 294
+      alignment: 9
+      pivot: {x: 0.52410716, y: 0.011819728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b5f78bf918be1344ab567745f5d766b
+      internalID: -77954103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 386
+        width: 278
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5188849, y: 0.011018518}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7fea02dd7f73fc4c9525f14a149aa8a
+      internalID: 1331008631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_28
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 2
+        width: 256
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5283203, y: 0.014916667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae6a6a766dd9f9d4398a1c37557f3ee5
+      internalID: -1939436258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_29
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 2
+        width: 222
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5754505, y: 0.011830357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ec4f54c0a36f0c4b80a41e02b6ef8d7
+      internalID: -910046165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.measure_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 174
+        height: 380
+      alignment: 9
+      pivot: {x: 0.65373564, y: 0.007828947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee1791f88392b434ca05b53f90090a61
+      internalID: -862691909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ebddaa63531907b4295a48a02db59c89
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shizune.measure_00: -762827324
+      shizune.measure_01: 1883097886
+      shizune.measure_02: -60174131
+      shizune.measure_03: 1726170987
+      shizune.measure_04: 752213423
+      shizune.measure_05: -992324668
+      shizune.measure_06: -1433472239
+      shizune.measure_07: 507248705
+      shizune.measure_08: -1131081005
+      shizune.measure_09: 1687360896
+      shizune.measure_10: 60186948
+      shizune.measure_11: -524643841
+      shizune.measure_12: -42081603
+      shizune.measure_13: 20309583
+      shizune.measure_14: 1544889757
+      shizune.measure_15: 434078083
+      shizune.measure_16: -1566811622
+      shizune.measure_17: 1187823470
+      shizune.measure_18: 1066728853
+      shizune.measure_19: 751752223
+      shizune.measure_20: 863139529
+      shizune.measure_21: 182957126
+      shizune.measure_22: 1157831470
+      shizune.measure_23: -1821000933
+      shizune.measure_24: 1887382659
+      shizune.measure_25: 1991263866
+      shizune.measure_26: -77954103
+      shizune.measure_27: 1331008631
+      shizune.measure_28: -1939436258
+      shizune.measure_29: -910046165
+      shizune.measure_30: -862691909
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: b746518d8cd986340907e844958cd394
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shizune.hem_00
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 2
+        width: 180
+        height: 366
+      alignment: 9
+      pivot: {x: 0.6375, y: 0.006762295}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f86379b07f4ee048a8a4457143b5f92
+      internalID: -647546122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_01
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 2
+        width: 206
+        height: 326
+      alignment: 9
+      pivot: {x: 0.57888347, y: 0.0075920247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6317e4c82143d534a83b785ce596c069
+      internalID: 2050209248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_02
+      rect:
+        serializedVersion: 2
+        x: 2462
+        y: 2
+        width: 192
+        height: 298
+      alignment: 9
+      pivot: {x: 0.67317706, y: 0.011661074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3db9f5e0888d3264893cadd531653aa7
+      internalID: 402269244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_03
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 674
+        width: 282
+        height: 268
+      alignment: 9
+      pivot: {x: 0.6214539, y: 0.011100747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 128bcb312e3224a4596df9d55003b6b6
+      internalID: -1124807781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_04
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 674
+        width: 344
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6344477, y: 0.01287037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2de001cc6259a845b51f3e2ebf043a7
+      internalID: 1815043679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_05
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 674
+        width: 348
+        height: 270
+      alignment: 9
+      pivot: {x: 0.63577586, y: 0.01287037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1401bf9946a5704f9b182ee0f493c3a
+      internalID: -1749606890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_06
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 674
+        width: 352
+        height: 270
+      alignment: 9
+      pivot: {x: 0.63991475, y: 0.011018518}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6767442eaba2f714da49ad455b9fea5d
+      internalID: 69432880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 674
+        width: 354
+        height: 272
+      alignment: 9
+      pivot: {x: 0.64336157, y: 0.016452206}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54151b5d7ccbe754a84ebb82a1161547
+      internalID: 79757998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_08
+      rect:
+        serializedVersion: 2
+        x: 2192
+        y: 386
+        width: 356
+        height: 272
+      alignment: 9
+      pivot: {x: 0.64396065, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de05bc7a52c776b499bfb73cde3bf39d
+      internalID: -532002676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_09
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 386
+        width: 358
+        height: 274
+      alignment: 9
+      pivot: {x: 0.6459497, y: 0.010857664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa239bd988e93bb498fd61743fcfac56
+      internalID: 74834013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_10
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 674
+        width: 206
+        height: 270
+      alignment: 9
+      pivot: {x: 0.717233, y: 0.011018518}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7b6498a6fafcae4695ec24c74b911f6
+      internalID: -1586642122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_11
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 950
+        width: 482
+        height: 240
+      alignment: 9
+      pivot: {x: 0.3563278, y: 0.018645834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e361122f5a85ac74182ccc59c5cda278
+      internalID: 1703222322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_12
+      rect:
+        serializedVersion: 2
+        x: 2228
+        y: 950
+        width: 458
+        height: 240
+      alignment: 9
+      pivot: {x: 0.3695415, y: 0.014479167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b69ebd9cbce227479fff842b7e11dd9
+      internalID: -2012047976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_13
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 950
+        width: 444
+        height: 242
+      alignment: 9
+      pivot: {x: 0.3766892, y: 0.012293388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4346378447b317d4592249b6e808ffcb
+      internalID: -33467825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_14
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 950
+        width: 434
+        height: 244
+      alignment: 9
+      pivot: {x: 0.38191244, y: 0.012192623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42f9d4851a7031a4e9c95bf858c41b66
+      internalID: 1540800550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_15
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 950
+        width: 426
+        height: 248
+      alignment: 9
+      pivot: {x: 0.38673708, y: 0.018044354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95d5e6392dff8564c85f102d3edf79ee
+      internalID: -1659183144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 950
+        width: 420
+        height: 250
+      alignment: 9
+      pivot: {x: 0.38988096, y: 0.0159}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dad8f239f3155d643959c3262ecdcc24
+      internalID: -1750097685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_17
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 674
+        width: 412
+        height: 254
+      alignment: 9
+      pivot: {x: 0.39502427, y: 0.01761811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21f3b9051f02a834fa2a718cf2e94112
+      internalID: 249346207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_18
+      rect:
+        serializedVersion: 2
+        x: 1912
+        y: 674
+        width: 388
+        height: 266
+      alignment: 9
+      pivot: {x: 0.4091495, y: 0.011184211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 293ce392ab647cf4081527edd28b5dd9
+      internalID: -1481808643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_19
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 386
+        width: 374
+        height: 274
+      alignment: 9
+      pivot: {x: 0.42179143, y: 0.014507299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee4cb5adf9aa4364d94576ee36d40d79
+      internalID: 898024363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_20
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 386
+        width: 364
+        height: 280
+      alignment: 9
+      pivot: {x: 0.4278846, y: 0.0141964285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9540289dce10aa346ad6f32861474bea
+      internalID: 1263485377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_21
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 386
+        width: 364
+        height: 282
+      alignment: 9
+      pivot: {x: 0.46085164, y: 0.015868794}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 599822157c9344d4ab43a3e984fa97e9
+      internalID: 148126812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_22
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 386
+        width: 360
+        height: 282
+      alignment: 9
+      pivot: {x: 0.47847223, y: 0.012322695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba21835c87d465e42bd064988b87a934
+      internalID: 657772477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 386
+        width: 346
+        height: 284
+      alignment: 9
+      pivot: {x: 0.49783236, y: 0.012235915}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424ef79b88b00bf4ebd745b3ba6b3615
+      internalID: 89293889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_24
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 2
+        width: 300
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5275, y: 0.007638889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6472587379db0249ad81fe779d99b01
+      internalID: 1171479413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_25
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 2
+        width: 270
+        height: 344
+      alignment: 9
+      pivot: {x: 0.54907405, y: 0.010101744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5505d5eda4922e449a53d0682ab24eba
+      internalID: 1307657180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_26
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 2
+        width: 228
+        height: 368
+      alignment: 9
+      pivot: {x: 0.6655702, y: 0.01080163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb2e4b2c9e42e3a4bb3fb8b4049781e6
+      internalID: 1001210965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_27
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 2
+        width: 222
+        height: 372
+      alignment: 9
+      pivot: {x: 0.6677928, y: 0.010685484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c3da5513e674dd46852889730ee71b8
+      internalID: -1336044151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_28
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 2
+        width: 206
+        height: 360
+      alignment: 9
+      pivot: {x: 0.6201456, y: 0.012430555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef26616fb10942c4f82e26b35c6a330e
+      internalID: -1215634917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_29
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 2
+        width: 212
+        height: 326
+      alignment: 9
+      pivot: {x: 0.5978774, y: 0.009125767}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb0e764300f68d84ea3e12f8e9873a88
+      internalID: -1643591641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_30
+      rect:
+        serializedVersion: 2
+        x: 2244
+        y: 2
+        width: 214
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5759346, y: 0.0109276725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30c2fae94e67808469d9c9b9d53dcff2
+      internalID: 1429328992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_31
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 2
+        width: 206
+        height: 338
+      alignment: 9
+      pivot: {x: 0.57888347, y: 0.0102810655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c226533e4ff0ece49825d822c3e44ff5
+      internalID: -611571567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shizune.hem_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 172
+        height: 380
+      alignment: 9
+      pivot: {x: 0.65552324, y: 0.010460527}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53d7e900253d39647a04b3ac43a1b687
+      internalID: -328895340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: afa0f6edaa5010741ac3f3b87f3e4fd9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shizune.hem_00: -647546122
+      shizune.hem_01: 2050209248
+      shizune.hem_02: 402269244
+      shizune.hem_03: -1124807781
+      shizune.hem_04: 1815043679
+      shizune.hem_05: -1749606890
+      shizune.hem_06: 69432880
+      shizune.hem_07: 79757998
+      shizune.hem_08: -532002676
+      shizune.hem_09: 74834013
+      shizune.hem_10: -1586642122
+      shizune.hem_11: 1703222322
+      shizune.hem_12: -2012047976
+      shizune.hem_13: -33467825
+      shizune.hem_14: 1540800550
+      shizune.hem_15: -1659183144
+      shizune.hem_16: -1750097685
+      shizune.hem_17: 249346207
+      shizune.hem_18: -1481808643
+      shizune.hem_19: 898024363
+      shizune.hem_20: 1263485377
+      shizune.hem_21: 148126812
+      shizune.hem_22: 657772477
+      shizune.hem_23: 89293889
+      shizune.hem_24: 1171479413
+      shizune.hem_25: 1307657180
+      shizune.hem_26: 1001210965
+      shizune.hem_27: -1336044151
+      shizune.hem_28: -1215634917
+      shizune.hem_29: -1643591641
+      shizune.hem_30: 1429328992
+      shizune.hem_31: -611571567
+      shizune.hem_32: -328895340
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

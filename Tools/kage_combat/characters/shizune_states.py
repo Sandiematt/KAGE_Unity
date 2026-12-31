@@ -62,7 +62,7 @@ CLIPS = {
     # The haft across her, both hands on it. She hardly gives.
     **both('Block', dict(source=IDLE, frames=[1,4,8,14], blade=[REST,84,76,74], slide=[BESIDE,-12,-10,-10], hands=['right','both','both','both'], left=['back']+['loose']*3, cancel=0, enter=True,
                          stand=dict(front=14,back=14,reach=.97,flat=True), bend=dict(Spine=[-9,-4,0,0]), point=keyed_arms([(-64,24),(-60,20),(-56,16),(-56,16)],[(-120,-150),(-40,30),(-20,44),(-20,44)])),
-           dict(blade=[OVER,30,70,74], slide=[ABOVE,-4,-10,-10], hands='both', left='loose', stand=dict(front=21,back=20,reach=.95,flat=True), bend=dict(Spine=[-6,-3,0,0]),
+           dict(stance_yaw=68, chest_yaw=59, blade=[OVER,30,70,74], slide=[ABOVE,-4,-10,-10], hands='both', left='loose', stand=dict(front=21,back=20,reach=.95,flat=True), bend=dict(Spine=[-6,-3,0,0]),
                 point=keyed_arms([(124,82),(20,60),(-52,20),(-56,16)],[(44,40),(20,46),(-14,46),(-20,44)]))),
     **both('Parry', dict(source=IDLE, frames=[14,16,18,20,23,26], blade=[74,54,28,30,56,74], slide=-10, hands='both', cancel=3, stance_yaw=60, chest_yaw=[52,60,40,36,44,52], stand=dict(front=15,back=14,reach=.965,flat=True),
                          bend=dict(Spine=[0,-6,6,7,2,0]), point=keyed_arms([(-56,16),(-64,20),(-34,10),(-32,8),(-48,14),(-56,16)],[(-20,44),(-10,54),(-24,18),(-26,16),(-22,34),(-20,44)])),

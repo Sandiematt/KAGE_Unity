@@ -57,6 +57,7 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 | raikon (2026-12-31) | – | 239.4 | 106.6 | – |
 | sayo | 631.76 | 125.35 | 55.84 | 1.42 |
 | shiden | 568.85 | 113.15 | 50.41 | 2.05 |
+| shizune (2026-12-31) | – | 196.6 | 87.6 | – |
 | tsugumi | 658.06 | 130.55 | 58.16 | 2.13 |
 | utsushi | 578.72 | 115.06 | 51.29 | 1.74 |
 | young_kage | 206.15 | 41.96 | 18.77 | 0.78 |

@@ -46,7 +46,6 @@ namespace Kage.Rules
         /// <summary>The character to spawn and preload. Remove one line as each Act III fighter joins the catalog (SAN-314).</summary>
         public static string StageCharacterId(string chapter, string foe) => chapter != "act3" && chapter != "interlude2" ? foe : foe switch
         {
-            "shizune" => "shiden",
             "moro" => "kasane",
             "nagi" => "tsugumi",
             "soma" => "sayo",
