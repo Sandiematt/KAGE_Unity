@@ -56,7 +56,7 @@ namespace Kage
             public bool right;
             public RectTransform root;
             public Vector2 basePos;
-            public Text name, sub, hpValue, rageIcon, rageReady, rageKey, kunai;
+            public Text name, sub, hpValue, rageIcon, rageReady, rageKey, kunai, gateHeal;
             public HudBar chip, fill, posture;
             public Image postureTrack;
             public RawImage portrait;
@@ -215,6 +215,9 @@ namespace Kage
 
             if (!right)
             {
+                // what a gate gives back: over the end of the bar, short of the road strip
+                p.gateHeal = Lbl(body, "", UiFont.Num, 20, Hex("#ffe39b"), TrackW - 72f, 4.4f, 60f, 24.8f, TextAnchor.MiddleRight);
+                p.gateHeal.gameObject.SetActive(false);
                 BuildRageRow(body, p);
                 BuildTimingDots(body, p);
             }
@@ -390,7 +393,19 @@ namespace Kage
 
             // health
             float low = v.Low ? 1f + 0.5f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * Mathf.PI / 0.7f)) : 1f;
-            float flash = 1f + v.Hurt * 1.4f;
+            // a gate's health lights the bar while it fills, and stands over its end for as long as the session says
+            bool healed = v.GateHeal > 0;
+            float flash = 1f + v.Hurt * 1.4f + (healed ? .8f * Mathf.Clamp01(1f - v.GateHealAge / .7f) : 0f);
+            if (p.gateHeal != null && p.gateHeal.gameObject.activeSelf != healed) p.gateHeal.gameObject.SetActive(healed);
+            if (p.gateHeal != null && healed)
+            {
+                const float shown = StretchSession.GateHealShown / 60f;
+                string text = "+" + v.GateHeal;
+                if (p.gateHeal.text != text) p.gateHeal.text = text;
+                p.gateHeal.color = A(Hex("#ffe39b"), Mathf.Clamp01((shown - v.GateHealAge) / .35f));
+                // it comes up out of the bar
+                p.gateHeal.rectTransform.anchoredPosition = new Vector2(TrackW - 72f, -4.4f - 9f * Mathf.Pow(1f - Mathf.Clamp01(v.GateHealAge / .18f), 2f));
+            }
             p.fill.SetFill(v.Hp);
             p.chip.SetFill(v.Chip);
             p.fill.SetColors(Brighten(p.right ? HpRed : PlayerHpTop, low * flash),

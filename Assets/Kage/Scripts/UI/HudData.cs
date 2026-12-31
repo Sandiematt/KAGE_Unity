@@ -58,6 +58,9 @@ namespace Kage
         /// <summary>A gate is shut: the wave and the foes left read instead of the encounter count.</summary>
         public bool InEncounter;
         public int Wave, WaveCount, FoesLeft;
+        /// <summary>What the gate that has just opened gives Kage back, in the hit points his bar shows, and the seconds since; 0 when there is nothing to say.</summary>
+        public int GateHeal;
+        public float GateHealAge;
         /// <summary>The stretch is over (cleared or failed).</summary>
         public bool Finished;
     }

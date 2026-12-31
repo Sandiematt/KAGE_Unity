@@ -58,6 +58,8 @@ namespace Kage
         DownloadLine downloadLine;
         string toldOfWeapon;            // the weapon set the player has been told is late
         ToastLayer toasts;
+        // Said while the ink is over the screen: a toast is up for 2.6 s only, and nobody would see it (the merchant's coins, his word at parting)
+        readonly List<(string eyebrow, string title, bool red)> lateToasts = new List<(string, string, bool)>();
         StageHudPanel stageHud;
         InfoView info = InfoView.None;
         int worldAttempt;
@@ -134,7 +136,7 @@ namespace Kage
             download = new DownloadOverlay(this, Stage);
             downloadLine = new DownloadLine(Stage);
             toasts = ToastLayer.Create(Stage);
-            Controller.Toasted += (e, t, red) => { toasts.Show(e, t, red); KageAudio.PlayUi(red ? "ui_toast_alert" : "ui_toast_normal"); };
+            Controller.Toasted += (e, t, red) => { if (loading) lateToasts.Add((e, t, red)); else ShowToast(e, t, red); };
             // the menus' own sound player (focus, confirm, wipes, pause, toasts); its wind-and-taiko bed stays off: the menu theme plays here
             var menuAudio = new GameObject("MenuAudio");
             menuAudio.transform.SetParent(transform, false);
@@ -806,9 +808,24 @@ namespace Kage
             }
         }
 
+        void ShowToast(string eyebrow, string title, bool red)
+        {
+            toasts.Show(eyebrow, title, red);
+            KageAudio.PlayUi(red ? "ui_toast_alert" : "ui_toast_normal");
+        }
+
+        /// <summary>What was said under the ink, once the new screen is in view and no act is being unlocked over it.</summary>
+        void TellLateToasts()
+        {
+            if (lateToasts.Count == 0 || loading || (Controller.Screen == FlowScreen.Campaign && ((CampaignScreen)panels[FlowScreen.Campaign]).Unlocking)) return;
+            foreach (var (eyebrow, title, red) in lateToasts) ShowToast(eyebrow, title, red);
+            lateToasts.Clear();
+        }
+
         void Update()
         {
             if (Controller == null) return;
+            TellLateToasts();
             if (!loading) WatchWeaponDownload();
             if (!loading) sprites.ReleaseUnused();     // a pending read may be taking the set back
             // Complete a non-blocking Loadout weapon swap the frame its Idle sheet is ready.

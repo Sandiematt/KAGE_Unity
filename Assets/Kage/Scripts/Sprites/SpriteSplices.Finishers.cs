@@ -1,7 +1,18 @@
+using System.Linq;
+
 namespace Kage.CombatLab
 {
     public static partial class SpriteSplices
     {
+        /// <summary>
+        /// The sets of the second phase's weapons. None of them has a finisher of its own: he kills with his hands and feet (<see cref="Finishers.WeaponOf(string, string)"/>,
+        /// <see cref="ChainExecutions.FamilyOf"/>), and they borrow the drawings those are cut from.
+        /// </summary>
+        static readonly string[] SecondPhase =
+        {
+            "KageKannuki", "KageHibari", "KageTetsugan", "KageYamaneko", "KageShiranui", "KageKurokiba", "KageNisshoku", "KageRyujin", "KageTenkai",
+        };
+
         /// <summary>
         /// The quick finishers of a sub-boss (Finishers.Thunderclap, Hailfall, BrokenGate), out of the drawings the mini-bosses' longer ones are cut from. One exposure is four frames and has
         /// three drawings, as in the sources: what is faster is that only the last of each windup and the first of each recoil are left.
@@ -10,7 +21,7 @@ namespace Kage.CombatLab
         {
             const string fists = SpriteClips.FinisherPunchBarrage, legs = SpriteClips.FinisherLegCombo, cross = SpriteClips.FinisherKnockoutBlow;
             foreach (string set in new[] { "Kage", "KageKagetsu", "KageShizuka", "KageBare", "KageTsubame", "KageOnikiri",
-                         "KageMizuchi", "KageNichirin", "KageYamigama", "KageIwakudaki", "KageTachi", "KageYari" })
+                         "KageMizuchi", "KageNichirin", "KageYamigama", "KageIwakudaki", "KageTachi", "KageYari" }.Concat(SecondPhase))
             {
                 t.For(set).Clip(Finishers.Thunderclap).Cut(fists, 1, 5).Cut(legs, 8, 11).Cut(legs, 15, 17).Cut(legs, 21, 32).Strikes(3, 7, 10, 16).As("unarmed");
                 t.Clip(Finishers.Hailfall).Cut(fists, 1, 5).Cut(fists, 8, 9).Cut(fists, 13, 14).Cut(fists, 18, 19).Cut(fists, 22, 29).Cut(fists, 33, 36)
@@ -72,6 +83,13 @@ namespace Kage.CombatLab
                 t.For(set).Clip(Finishers.BrokenReed).Cut("Grab", 1, 2).Cut("Uppercut", 1, 3).Cut("PalmStrike2", 1, 6).Strikes(3, 6).As("unarmed");
                 t.Clip(Finishers.KneeGate).Cut(fists, 1, 4).Cut(legs, 8, 14).Strikes(3, 6).As("unarmed");
                 t.Clip(Finishers.HeelGate).Cut(legs, 1, 5).Cut("SpinKick", 1, 7).Strikes(3, 7).As("unarmed");
+                t.Clip(Finishers.IronCross).Cut(fists, 1, 4).Cut(cross, 5, 11).Strikes(3, 5).As("unarmed");
+            }
+            // the two of them that need no drawing but the finishers' own, which every set of the second phase borrows
+            foreach (string set in SecondPhase)
+            {
+                const string fists = SpriteClips.FinisherPunchBarrage, legs = SpriteClips.FinisherLegCombo, cross = SpriteClips.FinisherKnockoutBlow;
+                t.For(set).Clip(Finishers.KneeGate).Cut(fists, 1, 4).Cut(legs, 8, 14).Strikes(3, 6).As("unarmed");
                 t.Clip(Finishers.IronCross).Cut(fists, 1, 4).Cut(cross, 5, 11).Strikes(3, 5).As("unarmed");
             }
         }

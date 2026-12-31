@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace Kage.CombatLab
 {
     public static partial class SpriteSplices
@@ -27,7 +29,7 @@ namespace Kage.CombatLab
             // These drawings keep both hands free on every set, including the old painted-hair loans to Tachi
             // and Yari. His ordinary kicks would put the equipped weapon back into his hand between punches.
             foreach (string set in new[] { "Kage", "KageKagetsu", "KageShizuka", "KageBare", "KageTsubame", "KageOnikiri",
-                         "KageMizuchi", "KageNichirin", "KageYamigama", "KageIwakudaki", "KageTachi", "KageYari" })
+                         "KageMizuchi", "KageNichirin", "KageYamigama", "KageIwakudaki", "KageTachi", "KageYari" }.Concat(SecondPhase))
             {
                 const string fists = SpriteClips.FinisherPunchBarrage, legs = SpriteClips.FinisherLegCombo, cross = SpriteClips.FinisherKnockoutBlow;
                 t.For(set).Clip(Finishers.BreakingWave).Cut(fists, 0, 11).Cut(legs, 2, 32)

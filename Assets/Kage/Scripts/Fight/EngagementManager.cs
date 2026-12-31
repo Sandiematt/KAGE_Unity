@@ -201,7 +201,8 @@ namespace Kage
             foreach (var shot in owner.ctx.Projectiles)
                 if (shot != null && shot.Owner == owner && shot.Alive) return true;
             foreach (var hazard in owner.ctx.Hazards)
-                if (hazard != null && hazard.Owner == owner && hazard.Alive) return true;
+                // a fire that already lies there burning is no blow of his any more: the others need not wait until it is out (the Lamp Caster's)
+                if (hazard != null && hazard.Owner == owner && hazard.Alive && !(hazard.Def.noHit && hazard.Struck)) return true;
             return false;
         }
 

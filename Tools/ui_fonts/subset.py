@@ -22,7 +22,10 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 
@@ -54,6 +57,7 @@ FONT_SPECS = {
         "chars": (
             " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz{|}~"
             "\u00b7\u00c1\u00c9\u00cd\u00d3\u00d7\u00da\u00dd\u00e1\u00e9\u00ed\u00f3\u00fa\u00fd\u0301"
+            "\u014c\u014d\u016a\u016b"       # the long vowels of names: Ryūjin, Yūrei
             "\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2039\u203a\u25c6\u3001"
             "きぎてでのまよれ\u3099兄光兜刃器定対岩師度弟影後憶戦斬昇易最月武残流燕砕神終者蛟計記設鎌鎧閃闇難雷静音響鬼"
             + ACT3_COMMON
@@ -67,6 +71,7 @@ FONT_SPECS = {
         "chars": (
             " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz{|}~"
             "\u00b7\u00c1\u00c9\u00cd\u00d3\u00d7\u00da\u00dd\u00e1\u00e9\u00ed\u00f3\u00fa\u00fd\u0301"
+            "\u014c\u014d\u016a\u016b"       # the long vowels of names: Ryūjin, Yūrei
             "\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2039\u203a\u25c6\u3001"
             "きぎてでのまよれ\u3099兄光兜刃器定対岩師度弟影後憶戦斬昇易最月武残流燕砕神終者蛟計記設鎌鎧閃闇難雷静音響鬼"
             + ACT3_COMMON
@@ -134,8 +139,43 @@ def verify_preserved(old_font: TTFont, new_font: TTFont, label: str) -> None:
             raise RuntimeError(f"{label}: outline/metric mismatch for U+{cp:04X} ({chr(cp)})")
 
 
+# Shippori Mincho has no long vowels: each is made of the vowel and the font's own macron, which stands this far over a small letter.
+LONG_VOWELS = {"\u014c": "O", "\u014d": "o", "\u016a": "U", "\u016b": "u"}
+MACRON_GAP = 95
+
+
+def add_long_vowels(font: TTFont, codepoints: list[int]) -> None:
+    cmap = font.getBestCmap()
+    for long, base in LONG_VOWELS.items():
+        if ord(long) not in codepoints or ord(long) in cmap or not {ord(base), 0xAF} <= set(cmap):
+            continue
+        glyphs, letter, macron, name = font.getGlyphSet(), cmap[ord(base)], cmap[0xAF], f"uni{ord(long):04X}"
+        boxes = []
+        for g in (letter, macron):
+            pen = BoundsPen(glyphs)
+            glyphs[g].draw(pen)
+            boxes.append(pen.bounds)
+        (l, _, r, top), (ml, bottom, mr, _) = boxes
+        up = max(0, top + 60 - bottom) if base.isupper() else top + MACRON_GAP - bottom
+        out = TTGlyphPen(None)
+        for g, shift in ((letter, (0, 0)), (macron, (round((l + r - ml - mr) / 2), up))):
+            pen = DecomposingRecordingPen(glyphs)
+            glyphs[g].draw(pen)
+            pen.replay(TransformPen(out, (1, 0, 0, 1, *shift)))
+        font.setGlyphOrder(font.getGlyphOrder() + [name])
+        font["glyf"][name] = out.glyph()
+        font["glyf"][name].recalcBounds(font["glyf"])
+        font["hmtx"][name] = font["hmtx"][letter]
+        if "vmtx" in font:
+            font["vmtx"][name] = font["vmtx"][letter]
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[ord(long)] = name
+
+
 def build_subset(src_path: Path, codepoints: list[int]) -> bytes:
     src = TTFont(src_path, recalcBBoxes=False, recalcTimestamp=False)
+    add_long_vowels(src, codepoints)
     src_cmap = src.getBestCmap()
     missing = [cp for cp in codepoints if cp not in src_cmap]
     if missing:

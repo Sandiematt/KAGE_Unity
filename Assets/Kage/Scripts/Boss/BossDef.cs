@@ -215,6 +215,7 @@ namespace Kage
             Register(Shizune.Boss());              // Shizune: The Lesson and The Examination (SAN-343)
             Register(Moro.Boss());                 // Moro: Live Line and Short Circuit (SAN-344)
             Register(Nagi.Boss());                 // Nagi: The Toll and The Hush (SAN-345)
+            Register(Soma.Boss());                 // Soma: One Cut and Two Breaths (SAN-346)
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

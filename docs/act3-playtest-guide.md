@@ -50,11 +50,6 @@ These match the **Controls** screen inside the Pause menu (**Esc** or **P**, gam
 
 These parts are still being made. Do not look for them in this build yet:
 
-- Sub-bosses **Moro** (Stage 8) and **Soma** (Stage 13) — still being made.
-- Road foes **Eaves Stalker**, **Powder Bearer**, **Lamp Caster** and **Vow Dancer** — stand-ins appear in their waves for now.
-- The final waves and climbing arenas of the eight Act III roads — right now the eight roads have short, flat test waves.
-- Effects and sounds for the Act III sub-bosses — plain marks show on the ground for now.
-- Custom visual effects for the three Legendary weapons (**Nisshoku**, **Ryūjin**, **Tenkai**) — they use shared effects for now (the six Rare and Epic weapons already have their own effects and sounds).
 - Rage arts and weapon finishers for the nine new weapons — the Rage Art button does nothing, and knock-outs use Kage's mixed unarmed finishers.
 - **Takashi's** fight (Stage 14) — shown as Coming Soon on the map.
 
@@ -66,7 +61,7 @@ Start the short road right after Akari.
 
 1. **The toll soldier:** walk right. An Order soldier stops Kage and takes all of his old weapons for this walk. (Your save keeps them — they still work in Acts I and II.) Try skipping the talk once with **Tab** too: Kage should still lose his weapon.
 2. **The walk:** fight two **Fortress Guards** with bare hands, one after the other. They are softer here than on Act III's roads (60% health and slower to attack).
-3. **The merchant:** walk on to the stall under the yellow awning. Talking to the merchant (or skipping the talk) clears the road with no coin reward and opens **The Merchant's Catalogue**.
+3. **The merchant:** walk on to the stall under the yellow awning. Talking to the merchant (or skipping the talk) clears the road and opens **The Merchant's Catalogue**. There is no coin reward, but if you have less than 1,200 coins he fills your purse up to 1,200, once, so that you can always buy a rare weapon.
 4. **Check leaving empty-handed:** if you have enough coins to buy a weapon and press Back, he should ask once before letting you leave empty-handed.
 5. **The Act III map:** leaving goes straight to the new light-yellow map with its sun and 14 stages. Open the Armory from the title or a loadout: you should now see a **First Phase** / **Second Phase** switch above the weapon details. In Act III only Second Phase weapons (or bare hands) can be equipped; in Acts I and II you can use either phase.
 
@@ -146,17 +141,15 @@ Each of the eight roads is about one mini-boss. He comes alone in the first wave
 - **Hall Breaker:** huge axe, bare chest, no constant armour except during his heavy chop, leap and battle cry. Every miss leaves him wide open. In arenas he chops ledges out from under Kage for five seconds.
 - **Mute Twins:** always a pair, no voice. Watch the yellow tie on each sleeve: it pulls straight before they cut. They vault over Kage to surround him and strike from both sides at once (**Scissors**). When one falls, the other fights faster.
 
-If a foe looks like somebody from Act I, his own figure is not in the build yet and a stand-in is playing him.
-
-**Look at:** is a wave too long or too short (it should take about a minute)? Without a helmet or hairstyle that heals, Kage gets no health back along a road: do 22 to 30 foes wear him down too far? In the arenas, can you always get up and down, and does anybody ever stand where nobody can reach him?
+**Look at:** is a wave too long or too short (it should take about a minute)? A quarter of your full health comes back each time a gate opens, except the last one of a road (the bar fills, a gold number like "+65" stands over its end, and you hear the gate): do you notice it, and is it enough for 22 to 30 foes, or too much? In the arenas, can you always get up and down, and does anybody ever stand where nobody can reach him?
 
 ---
 
-## Step 5: The three ready sub-bosses
+## Step 5: The five sub-bosses
 
-Every Act III sub-boss wears yellow and has two phases that share no attacks. Their custom visual effects and sounds are still coming, so ground dangers show plain marks for now.
+Every Act III sub-boss wears yellow and has two phases that share no attacks.
 
-For each of the three, **try pressing only one attack button** for a stretch, then play normally. Tell us if one button still wins.
+For each of the five, **try pressing only one attack button** for a stretch, then play normally. Tell us if one button still wins.
 
 ### Stage 3 — Gonryu, the Gate Warden
 Heavy, cannot be thrown, carries the long bar of the outer gate.
@@ -185,7 +178,19 @@ Takashi's first pupil, fighting with a long naginata.
 
 **Look at:** do you notice her floor tap when you repeat a string? Can you read the freeze in Phase 2 and the three poses of her ultimate?
 
-*(Stage 8 — **Moro** is still coming.)*
+### Stage 8 — Moro, the Conduit Warden
+Keeper of the pipes, bowed under a hank of cable, with one great arm. Heavy, cannot be thrown.
+
+- **Phase 1 (*Live Line*):** strikes from 2 to 3 m with one cable, and takes the floor away in pieces.
+  - **Lay the Line:** the cable lies down on the deck. Where it lay, a stretch of floor goes live for three seconds. Jump over it.
+  - **Ground him:** stay on the far side of the live stretch. When Moro lays the whole cable or his fist across it, the current goes back into him: he hangs there with his lantern out for two seconds and takes more damage.
+  - **Long Span:** the cable stands up behind him, his whole back bends. Go in under his arm.
+- **Phase 2 (*Short Circuit*, from half health):** throws off the hank and uses both cables at once, before and behind him.
+  - **Short Circuit:** two copper ends bite into the deck, then the current jumps between them. Don't stand between them.
+  - **High Line, Low Line:** duck, then jump.
+- **Ultimate (*Everything On*, below 34% health):** one cable high (**duck**), one low (**jump**), then both over him in one arch: **come in to his feet**. It grounds him.
+
+**Look at:** can you tell a live stretch from a harmless mark? Do you find out that you can lead him over his own current?
 
 ### Stage 10 — Nagi, the Stilled Bell
 A blind bell monk carrying a bronze bell without a tongue.
@@ -204,14 +209,27 @@ A blind bell monk carrying a bronze bell without a tongue.
 
 **Look at:** can you read Phase 2 cleanly with sound low or off? Does the quiet-feet rule feel clear and fun?
 
-*(Stage 13 — **Soma**, and Stage 14 — **Takashi**, are still coming.)*
+### Stage 13 — Soma, the Silent Blademaster
+Takashi's last student: a long sword on the back, a short one tied shut in the belt. Never speaks.
+
+- **Phase 1 (*One Cut*):** stands still, makes one cut, and puts the sword away again.
+  - **Watch the feet, not the hand.** If the front foot slides out, the cut comes. If the feet stay together, it is a feint (**Nothing**): walk in and strike.
+  - Each cut has one answer: blade level behind the neck → **duck**; Soma sinks low → **jump**; blade straight up → **go in under it**; point forward → **roll through**.
+  - **Eyes Shut:** if you hack away at Soma, the head sinks and the eyes go dark. Stop. The next blow you strike is turned aside and answered.
+- **Phase 2 (*Two Breaths*, from half health):** throws the scabbard along the floor (**jump it**), then fights with both swords, always two cuts. The second goes where the answer to the first would take you.
+  - **Reed and Root:** duck, then jump. **Through and Back:** roll twice. **Door and Wall:** go in under the first and stay there. **Two Shores** (one high, one low): step in close, or parry.
+- **Ultimate (*The Last Stair*, once, below 25% health):** a cut right through where you stand, then a look back at where you are, then a second cut there. Dodge both, and Soma kneels for two and a half seconds.
+
+**Look at:** do you notice the feet? Is the feint fair? Does one-button play lose here?
+
+*(Stage 14 — **Takashi** is still coming.)*
 
 ---
 
 ## What nobody has checked yet
 
 - How every one of the nine new weapons feels in real play (speed, reach, and whether the special tricks come out easily).
-- Whether pressing only one attack button still beats Gonryu, Shizune or Nagi.
+- Whether pressing only one attack button still beats any of the five sub-bosses (a computer player that does only that now takes more than it deals).
 - Whether the first Mirror Guard on Road 1 is fair with bare hands.
 - Playing the prelude and buying your first Act III weapon with dev mode off (coins, locks, and going back to earlier acts).
 - Climbing, dropping through ledges, picking up and throwing things, and the one-time help slips in Play mode.

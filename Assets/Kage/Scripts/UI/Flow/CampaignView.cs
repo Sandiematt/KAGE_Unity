@@ -226,7 +226,7 @@ namespace Kage
                 BossArt = bossArt,
                 BossCardArt = boss ? PaintedCard(ch) : null,
                 Kanji = sel.Kanji ?? "",
-                PortraitFoe = sub ? GameRules.StageCharacterId(ch.Id, sel.Enemy) : null,
+                PortraitFoe = sub ? sel.Enemy : null,
                 FoeName = sub || boss ? (sel.Foe ?? (foe != null ? foe.Name : sel.Name)) : "",
                 FoeTitle = sub || boss ? (sel.FoeTitle ?? (foe != null ? foe.Title : null)) ?? "" : "",
                 Taunt = sub && foe != null && !string.IsNullOrEmpty(foe.Taunt) ? foe.Taunt : "",

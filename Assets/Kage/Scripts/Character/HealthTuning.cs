@@ -11,6 +11,12 @@ namespace Kage
         public const double Default = 100.0 / 232.0;
         public double healthScale = Default;
 
+        /// <summary>
+        /// The share of his full health that Kage gets back as a gate opens on a road of Act III, whose roads are twice as long as those before them (SAN-358). Not at the last
+        /// gate, and on no other road (<see cref="StretchSession.GateHeal"/>). 0 = nothing.
+        /// </summary>
+        public float gateHealShare = 0.25f;
+
         /// <summary>Per-character pacing multipliers (SAN-110): a foe's <see cref="CharacterDef.healthMul"/>. Unlisted characters are 1.</summary>
         public System.Collections.Generic.List<CharacterHealthMul> multipliers = new System.Collections.Generic.List<CharacterHealthMul>();
 

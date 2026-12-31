@@ -73,7 +73,7 @@ static class P
         Console.Write(JsonSerializer.Serialize(new
         {
             roads = roads.Select(Road),
-            foes = foes.Select(p => new { chapter = p.Chapter, id = p.f, plays = GameRules.StageCharacterId(p.Chapter, p.f), hp = JsTables.Enemy(p.f)?.Hp ?? 0, def = JsTables.Enemy(p.f)?.Def ?? 0 }),
+            foes = foes.Select(p => new { chapter = p.Chapter, id = p.f, plays = p.f, hp = JsTables.Enemy(p.f)?.Hp ?? 0, def = JsTables.Enemy(p.f)?.Def ?? 0 }),
             weapons = GameRules.SecondPhaseWeapons, bought = Gear(true), bare = Gear(false),
         }));
     }

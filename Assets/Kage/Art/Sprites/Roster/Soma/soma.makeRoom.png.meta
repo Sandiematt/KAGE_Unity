@@ -1,0 +1,881 @@
+fileFormatVersion: 2
+guid: 4701461b5bd1bfa479d0570919d53730
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: soma.makeRoom_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 112
+        height: 302
+      alignment: 9
+      pivot: {x: 0.63616073, y: 0.009685431}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 366c13e648d02a84a8d335642bec1629
+      internalID: -338990469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_01
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2
+        width: 150
+        height: 300
+      alignment: 9
+      pivot: {x: 0.49833333, y: 0.00975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f98e02d1bb9da4d9f5caeff3470642
+      internalID: 785758338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_02
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 2
+        width: 134
+        height: 300
+      alignment: 9
+      pivot: {x: 0.46455225, y: 0.011416666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5118362c309033478fde2c75977a386
+      internalID: 561300161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_03
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 2
+        width: 126
+        height: 300
+      alignment: 9
+      pivot: {x: 0.49007937, y: 0.013083333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 996a0020c0beb704fb5b7e16a39c59ce
+      internalID: 477319992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_04
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 2
+        width: 124
+        height: 298
+      alignment: 9
+      pivot: {x: 0.546371, y: 0.011493289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 776b8f125c507e94980737d4cfb7b5f5
+      internalID: 1587285007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_05
+      rect:
+        serializedVersion: 2
+        x: 2096
+        y: 2
+        width: 124
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.008192567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f24fc7006430c2d4e93350fd68a6df89
+      internalID: 1869876085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_06
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 2
+        width: 128
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5683594, y: 0.013260135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4801d9c18f2cdf9408570dcfe9294e8a
+      internalID: -201451982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_07
+      rect:
+        serializedVersion: 2
+        x: 2402
+        y: 2
+        width: 132
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.009948979}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eb18e23f33ed1948beeba8d4a25f1b3
+      internalID: -742800510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 308
+        width: 150
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5516667, y: 0.013441781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 591d221131277fd42bd08bf910c6bcd4
+      internalID: -1144664951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_09
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 308
+        width: 228
+        height: 278
+      alignment: 9
+      pivot: {x: 0.54495615, y: 0.0087230215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3566fab98ae1064c90131aee999a983
+      internalID: -1745142264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_10
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 308
+        width: 240
+        height: 276
+      alignment: 9
+      pivot: {x: 0.553125, y: 0.008786232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d484545e9a6abed4e94d0b59a70073f5
+      internalID: 597402556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_11
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 308
+        width: 250
+        height: 274
+      alignment: 9
+      pivot: {x: 0.549, y: 0.008850365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2373de472b8dd4690b17ef35576061
+      internalID: 1567899766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_12
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 308
+        width: 254
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5462598, y: 0.010753676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 037261a37b2f5354c95aef01904471a6
+      internalID: -1111861038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_13
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 308
+        width: 252
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5347222, y: 0.010753676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d58e68697a2a143bd729cb2e913d19
+      internalID: 29207838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_14
+      rect:
+        serializedVersion: 2
+        x: 2488
+        y: 308
+        width: 244
+        height: 272
+      alignment: 9
+      pivot: {x: 0.52766395, y: 0.010753676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03509ca435bb7904b9f1f0c889e896a3
+      internalID: -1240714060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_15
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 308
+        width: 230
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5206522, y: 0.008850365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5af60b2b0bfe774cb0e3bc4a1536b4f
+      internalID: 1659277550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_16
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 308
+        width: 222
+        height: 280
+      alignment: 9
+      pivot: {x: 0.5033784, y: 0.010446428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0afdbc914770d1c439cf7b6ecd775f79
+      internalID: -1529581385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_17
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 308
+        width: 216
+        height: 284
+      alignment: 9
+      pivot: {x: 0.4965278, y: 0.013820423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba302f49496abd546b413c69f01cdb46
+      internalID: -253042374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_18
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 308
+        width: 204
+        height: 288
+      alignment: 9
+      pivot: {x: 0.48406863, y: 0.01015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 007f80f6456d4c1428d31de1fc3aac86
+      internalID: -1270406463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_19
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 308
+        width: 196
+        height: 290
+      alignment: 9
+      pivot: {x: 0.47831634, y: 0.008362069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71450e2a69df2a843b0628b28fa31572
+      internalID: -309040166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_20
+      rect:
+        serializedVersion: 2
+        x: 2538
+        y: 2
+        width: 186
+        height: 292
+      alignment: 9
+      pivot: {x: 0.47715053, y: 0.010017123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d49d283f8076541b39c144cb44ca64
+      internalID: 1836645363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_21
+      rect:
+        serializedVersion: 2
+        x: 2224
+        y: 2
+        width: 174
+        height: 294
+      alignment: 9
+      pivot: {x: 0.45545977, y: 0.009948979}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ced4056824d784aae2def0975ffb63
+      internalID: -1145767006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_22
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 2
+        width: 170
+        height: 296
+      alignment: 9
+      pivot: {x: 0.47205883, y: 0.013260135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ef50e6a605cef34293d587198d5c17c
+      internalID: 273465039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_23
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 2
+        width: 144
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5121528, y: 0.009881757}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 526aec282796459468a534aec40e439d
+      internalID: -7419151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_24
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 2
+        width: 138
+        height: 296
+      alignment: 9
+      pivot: {x: 0.49456522, y: 0.008192567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9276807c9415a00468d846672570b393
+      internalID: -1933378576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_25
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 2
+        width: 128
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5136719, y: 0.013171141}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8761101db84bba643bc327c5e07f3690
+      internalID: -1056176262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_26
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 2
+        width: 126
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5535714, y: 0.011493289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6776cbda1b6a1bd4dbdecf2de5be9fd6
+      internalID: -1979243656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_27
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 2
+        width: 112
+        height: 298
+      alignment: 9
+      pivot: {x: 0.6316964, y: 0.008137584}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f8250e97ea8b940a63f3976b1e34c0
+      internalID: -179223023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_28
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 2
+        width: 110
+        height: 300
+      alignment: 9
+      pivot: {x: 0.62954545, y: 0.00975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9dd134fe3b18745bbc4dd341b901ff
+      internalID: 1688448956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_29
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 2
+        width: 110
+        height: 300
+      alignment: 9
+      pivot: {x: 0.625, y: 0.008083333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308b190ee69a1374eaf10b77735414d4
+      internalID: -1386204696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_30
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 2
+        width: 110
+        height: 302
+      alignment: 9
+      pivot: {x: 0.62045455, y: 0.01134106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1209f0dcae66bad439828095c1b9a39f
+      internalID: -169574796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.makeRoom_31
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 2
+        width: 108
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6226852, y: 0.009685431}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c607dcd0d6b69498642f2e05b03379
+      internalID: 1081239578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 798e98a2b3db306439578a50adead1b9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      soma.makeRoom_00: -338990469
+      soma.makeRoom_01: 785758338
+      soma.makeRoom_02: 561300161
+      soma.makeRoom_03: 477319992
+      soma.makeRoom_04: 1587285007
+      soma.makeRoom_05: 1869876085
+      soma.makeRoom_06: -201451982
+      soma.makeRoom_07: -742800510
+      soma.makeRoom_08: -1144664951
+      soma.makeRoom_09: -1745142264
+      soma.makeRoom_10: 597402556
+      soma.makeRoom_11: 1567899766
+      soma.makeRoom_12: -1111861038
+      soma.makeRoom_13: 29207838
+      soma.makeRoom_14: -1240714060
+      soma.makeRoom_15: 1659277550
+      soma.makeRoom_16: -1529581385
+      soma.makeRoom_17: -253042374
+      soma.makeRoom_18: -1270406463
+      soma.makeRoom_19: -309040166
+      soma.makeRoom_20: 1836645363
+      soma.makeRoom_21: -1145767006
+      soma.makeRoom_22: 273465039
+      soma.makeRoom_23: -7419151
+      soma.makeRoom_24: -1933378576
+      soma.makeRoom_25: -1056176262
+      soma.makeRoom_26: -1979243656
+      soma.makeRoom_27: -179223023
+      soma.makeRoom_28: 1688448956
+      soma.makeRoom_29: -1386204696
+      soma.makeRoom_30: -169574796
+      soma.makeRoom_31: 1081239578
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -106,7 +106,9 @@ namespace Kage
             return foe != null && Glyph.TryGetValue(foe, out g) ? g : "影";
         }
 
-        const float W = 1200f, Pad = 44f, TopY = 158f, TileH = 124f, Gap = 18f;
+        // four across: with Act III's the foes fill four rows, which is what fits in the height of an overlay card (OverlayKit.Centered)
+        const int Columns = 4;
+        const float W = 1480f, Pad = 44f, TopY = 158f, TileH = 111f, Gap = 16f;
 
         public TrophiesOverlay(GameFlow flow, RectTransform stage) : base(flow, stage, "Trophies") { }
 
@@ -124,7 +126,7 @@ namespace Kage
             var rows = new System.Collections.Generic.List<CampaignStage>();
             foreach (var st in GameRules.Stages) if (!st.ComingSoon && (st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo")) rows.Add(st);
             const float w = W;
-            int lines = Mathf.Max(1, (rows.Count + 2) / 3);
+            int lines = Mathf.Max(1, (rows.Count + Columns - 1) / Columns);
             float gridBottom = TopY + lines * TileH + (lines - 1) * Gap;
             float btnY = gridBottom + 26f;
             float h = btnY + 52f + 32f;
@@ -140,12 +142,12 @@ namespace Kage
                 Ui.Diamond(card, Pad + 8 + i * 24, y + 10, 12, got ? Ui.Acc : Ui.PanelA(0.9f), got ? Ui.Gold : Ui.GoldDim, 1.2f);
             }
 
-            float colW = (w - Pad * 2 - Gap * 2) / 3f;
+            float colW = (w - Pad * 2 - Gap * (Columns - 1)) / Columns;
             for (int i = 0; i < rows.Count; i++)
             {
                 var st = rows[i];
                 bool got = GameRules.DefeatedCount(s, st.Id) > 0;
-                float x = Pad + (i % 3) * (colW + Gap), ty = TopY + (i / 3) * (TileH + Gap);
+                float x = Pad + (i % Columns) * (colW + Gap), ty = TopY + (i / Columns) * (TileH + Gap);
                 var rt = HomeKit.Tile(card, x, ty, colW, TileH, got, "Tro_" + st.Id);
                 string foe = st.Foe ?? st.Name;
                 // the foe's kanji in a home diamond: crimson with a gold edge once fallen, dark until then

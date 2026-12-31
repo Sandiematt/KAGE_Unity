@@ -65,6 +65,8 @@ namespace Kage
                 Wave = s.WaveNumber,
                 WaveCount = s.WaveCount,
                 FoesLeft = s.FoesLeft,
+                GateHeal = s.GateHeal > 0f ? Mathf.Max(1, Mathf.RoundToInt(s.GateHeal / HealthScale)) : 0,
+                GateHealAge = s.GateHealAge / 60f,
                 Finished = s.Cleared || s.Failed,
             };
         }

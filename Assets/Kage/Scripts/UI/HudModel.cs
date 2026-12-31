@@ -23,6 +23,9 @@ namespace Kage
         /// <summary>The bar is full and the weapon in his hands has a rage art: the Rage Art button starts it. The pop is 1 as that begins, falling to 0.</summary>
         public bool RageReady;
         public float RageReadyPop;
+        /// <summary>The hit points a gate gives back (0: none now), and the seconds since it opened.</summary>
+        public int GateHeal;
+        public float GateHealAge;
         public bool KunaiShown;
         public int Kunai;
         public float Posture;
@@ -149,6 +152,7 @@ namespace Kage
             Road.WavePulse = 0f;
             Player.Hurt = Foe.Hurt = Boss.Hurt = Boss.PhaseGlitch = Player.TimingPulse = Player.RageReadyPop = 0f;
             Player.TimingState = HudTimingState.Ready;
+            Player.GateHeal = 0;
             Callouts.Clear();
             FightLine.Reset();
             if (_boss != null) SetPhase(0);
@@ -355,6 +359,9 @@ namespace Kage
             var r = f.Road;
             Road.Visible = f.Layout == HudLayout.Stretch && r.Active;
             Road.Fill = Mathf.Clamp01(r.Progress);
+            if (r.GateHeal > 0 && Player.GateHeal == 0) KageAudio.PlayUi("hud_gate_open");
+            Player.GateHeal = r.GateHeal;
+            Player.GateHealAge = r.GateHealAge;
             Road.Marks.Clear();
             if (r.EncounterAt != null)
                 for (int i = 0; i < r.EncounterAt.Length; i++) Road.Marks.Add(new HudRoadView.Mark { At = r.EncounterAt[i], Done = i < r.EncountersCleared });

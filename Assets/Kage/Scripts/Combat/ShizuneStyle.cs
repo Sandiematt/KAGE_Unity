@@ -89,8 +89,9 @@ namespace Kage
             InLesson("Walk up to him", StyleResponse.StepIn(14)).Within(2.9f, 4.4f).Chance(0.7f);
 
             // ---- The Examination: she asks
+            // her memory puts the questions on: it is made here for a fight that began in this phase
             Rule("The last examination", StyleResponse.Ability(ShizuneAbilities.LastExamination))
-                .When(v => Exam(v) && v.Self.health <= v.Self.maxHealth * ShizuneExamination.AsksAt).Within(1.0f, 3.2f).Chance(0.6f);
+                .When(v => Exam(v) && v.Self.health <= v.Self.maxHealth * ShizuneExamination.AsksAt && ShizuneMemory.Of(v.Self) != null).Within(1.0f, 3.2f).Chance(0.6f);
             Rule("The low guard: the running hand", StyleResponse.Ability(ShizuneAbilities.RunningHand))
                 .KageGuarding().When(v => Exam(v) && v.Kage.LowGuard).Within(1.0f, 2.7f).Cooldown(80);
             Rule("The standing guard: underline it", StyleResponse.Move(Btn.S, dy: -1))

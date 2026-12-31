@@ -54,9 +54,19 @@ namespace Kage
             moveRate1 = 1.06f, moveRate2 = 1.18f, damage1 = 1.62f, damage2 = 1.80f, cooldown1 = 0.60f, cooldown2 = 0.46f, phase2Speed = 1.26f,
         };
 
-        // ---- 5: Soma
+        // ---- 5: Soma (SAN-346)
+        /// <summary>
+        /// The last one before Takashi. He does less than any of them and each thing he does costs more: slower on his feet than Nagi, his moves at their written pace, the longest pauses of the act. In the
+        /// second phase two cuts come where one did. Over Nagi in how well he reads and in what a blow costs, and with more health than anybody but Takashi.
+        /// </summary>
+        public static readonly SubBossTier Soma = new()
+        {
+            id = "soma", rank = 5,
+            groundSpeed = 1.44f, runInBeyond = 3.8f, skill = 0.48f,
+            moveRate1 = 1.00f, moveRate2 = 1.16f, damage1 = 1.66f, damage2 = 1.84f, cooldown1 = 0.72f, cooldown2 = 0.50f, phase2Speed = 1.28f,
+        };
 
         /// <summary>The rungs there are, in Act III order.</summary>
-        public static readonly SubBossTier[] Ladder = { Gonryu, Shizune, Moro, Nagi };
+        public static readonly SubBossTier[] Ladder = { Gonryu, Shizune, Moro, Nagi, Soma };
     }
 }

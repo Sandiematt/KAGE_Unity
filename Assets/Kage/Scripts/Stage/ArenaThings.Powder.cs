@@ -34,7 +34,7 @@ namespace Kage
 
         /// <summary>Whether a Powder Bearer is in a wave of <paramref name="road"/>: he brings his kegs to a road that has no things of its own.</summary>
         static bool HasBearers(StretchData road) => Array.Exists(road.Encounters, e =>
-            Array.Exists(e.Waves, w => Array.Exists(w, id => GameRules.StageCharacterId(road.Chapter, id) == OrderPowder.Id)));
+            Array.Exists(e.Waves, w => Array.Exists(w, id => id == OrderPowder.Id)));
 
         // ---------------------------------------------------------------- how many burn
 

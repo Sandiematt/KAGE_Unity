@@ -54,6 +54,8 @@ namespace Kage.Tests
             if (One("-kegs") is { } kegs) foreach (string id in kegs.Split(',')) Try("kegs " + id, () => Kegs(id, folder));
             if (One("-knife") is { } knives) Try("knife " + knives, () => Knife(knives));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
+            if (One("-ultimates") is { } great) foreach (string id in great.Split(',')) foreach (string keys in new[] { "stands", "throws", "rolls" }) Try("ultimate of " + id, () => Ultimate(id, keys));
+            if (One("-heal") is { } heals) foreach (string id in heals.Split(',')) Try("heal " + id, () => Heal(id, folder));
             EditorApplication.Exit(code);
         }
 
@@ -110,7 +112,7 @@ namespace Kage.Tests
             using (stage)
             {
                 var foes = stage.Road.Encounters[_at].Waves.OrderBy(w => w.Length).Last();
-                foreach (string foe in foes) stage.Enter(Rules.GameRules.StageCharacterId(stage.Road.Chapter, foe));
+                foreach (string foe in foes) stage.Enter(foe);
                 float middle = stage.X;
                 var spots = new System.Collections.Generic.List<Vector2>();
                 if (floors != null) foreach (var l in Here(floors).OrderByDescending(l => l.Top)) { spots.Add(new Vector2(l.Middle - .7f, l.Top)); spots.Add(new Vector2(l.Middle + .9f, l.Top)); }
@@ -516,6 +518,106 @@ namespace Kage.Tests
                 }
                 Debug.Log($"{Tag}knife {id}: the ledge is at {ledge.Top:0.00}, the knife flew at {high:0.00}, and struck the guard on it at frame {struck}");
             }
+        }
+
+        /// <summary>
+        /// Everything a sub-boss of Act III begins in twenty seconds of the last fifth of his health, against a Kage who stands there, one who throws whenever he can, and one who rolls at every
+        /// blow: that his ultimate comes, goes through all its parts and ends. In the log only.
+        /// </summary>
+        static void Ultimate(string id, string keys)
+        {
+            var root = new GameObject("Ultimate");
+            var simulation = Physics2D.simulationMode;
+            try
+            {
+                var b = new FightBuilder(root.transform, 4711, manualClock: true);
+                b.AddGround();
+                var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new Keys
+                {
+                    at = i =>
+                    {
+                        var (me, foe) = (b.Loop.Context.Fighters[0], b.Loop.Context.Fighters[1]);
+                        int to = foe.Pos.x > me.Pos.x ? 1 : -1;
+                        float gap = Mathf.Abs(foe.Pos.x - me.Pos.x);
+                        if (keys == "throws") return gap > .75f ? new FrameInput { dx = to } : new FrameInput { dx = to, p = i % 7 == 0 };
+                        if (keys == "rolls" && foe.IsAttacking && foe.move.hits.Any(h => h.from - foe.moveFrame is > 2 and < 8)) return new FrameInput { dash = true, dx = to };
+                        return default;
+                    },
+                });
+                var boss = b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = .7f });
+                var ctx = b.Build();
+                ctx.Begin();
+                kage.ResetForRound(-1f, 1f); kage.BeginFight();
+                boss.ResetForRound(1.2f, -1f); boss.BeginFight();
+                boss.Phases.JumpTo(boss.Phases.Count - 1);
+                var said = new System.Text.StringBuilder();
+                int thrown = 0;
+                ctx.Events.Published += e => { if (e.Type == CombatEventType.MoveStarted && e.Source == boss) said.Append(' ').Append(ctx.Clock.Frame).Append(':').Append(e.MoveId?.Replace(id + ".", "")); };
+                for (int frame = 0; frame < 1200; frame++)
+                {
+                    boss.health = boss.maxHealth * .2f;
+                    kage.health = kage.maxHealth;
+                    var was = boss.state;
+                    b.Loop.StepHeadless();
+                    if (boss.state == FState.Thrown && was != FState.Thrown) { thrown++; said.Append(" THROWN"); }
+                }
+                Debug.Log($"{Tag}ultimate of {id}, Kage {keys}, thrown {thrown} times:{said}");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = simulation;
+            }
+        }
+
+        /// <summary>
+        /// A road's session from its first wave to its end, with a hurt Kage and foes a touch fells: what each gate gives him back, and the HUD's sign for it. In the
+        /// log a line for each gate. On a road of another act nothing comes back.
+        /// </summary>
+        static void Heal(string id, string folder)
+        {
+            using var stage = new ActTwoGalleryStage(id);
+            var kage = stage.Hero;
+            var builder = (FightBuilder)typeof(ActTwoGalleryStage).GetField("_builder", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(stage);
+            stage.Heal = false;
+            stage.Fight.Floors = null;
+            stage.Stand(kage, 1f, 1f, new Keys
+            {
+                at = i =>
+                {
+                    var foe = kage.opponent != null && kage.opponent.state != FState.KO ? kage.opponent : null;
+                    float off = foe != null ? foe.Pos.x - kage.Pos.x : 9f;
+                    return Mathf.Abs(off) > 1.1f ? new FrameInput { dx = foe != null ? (int)Mathf.Sign(off) : 1 } : new FrameInput { s = i % 9 == 0 };
+                },
+            });
+            var road = new StretchSession(stage.Fight, builder, stage.Road, kage, foeLevel: .1f);
+            road.Begin();
+            using var hud = new KageGalleryHud(stage.Fight, () => kage, () => null, null, stage.Rig.cam, W, H);
+            hud.Hud.BindStretch(road);
+            UiClock.Reset();
+            UiClock.Freeze(100f);
+            int shots = 0, gates = 0, opened = -1;
+            float had = 0f;
+            for (int frame = 0; frame < 60 * 200 && !road.Cleared; frame++)
+            {
+                foreach (var f in road.Foes) if (f.state != FState.KO) f.health = Mathf.Min(f.health, 1f);
+                if (road.GateClosed) kage.health = kage.maxHealth * (gates == 0 ? .3f : .9f);
+                float before = kage.health;
+                stage.Step();
+                UiClock.Advance(1f / 60f);
+                hud.Tick();
+                if (road.EncountersCleared > gates) { gates = road.EncountersCleared; opened = frame; had = before; }
+                int since = opened < 0 ? -1 : frame - opened;
+                if (since == 100) Debug.Log($"{Tag}heal {id}: gate {gates} of {road.EncounterCount} opened, he had {had:0} of {kage.maxHealth:0} and now has {kage.health:0}");
+                if (gates != 1 || since is not (4 or 20 or 60) || shots > 2) continue;
+                stage.Look(new Vector2(kage.Pos.x, 2f), 3.1f);
+                stage.Step();
+                Save(hud.Over(stage.Shoot(W, H)), Path.Combine(folder, $"heal-{id}-{++shots}.png"));
+            }
+            Debug.Log($"{Tag}heal {id}: {(road.Cleared ? "cleared" : "NOT CLEARED")}, {road.StretchWave} of {road.TotalWaves} waves");
+            road.Dispose();
+            UiClock.Reset();
         }
 
         /// <summary>The prelude's road: the toll before and after it takes his weapon, the guards he meets with empty hands, and the merchant's stall.</summary>

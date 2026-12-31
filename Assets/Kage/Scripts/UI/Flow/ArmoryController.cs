@@ -49,6 +49,9 @@ namespace Kage
             CatalogueTitle = string.IsNullOrEmpty(title) ? "Weapons" : title;
         }
 
+        /// <summary>The phase it opens on, with the other one a step away.</summary>
+        internal void OpenOn(WeaponPhase phase) { Phase = phase; }
+
         public SaveData Save { get { return save; } }
 
         public ArmoryView View { get { return ArmoryView.Build(save, Tab, selected, Phase, stageId); } }

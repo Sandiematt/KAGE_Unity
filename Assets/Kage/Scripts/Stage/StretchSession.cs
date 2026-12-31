@@ -34,6 +34,8 @@ namespace Kage
         public const int BetweenWaves = 48;
         /// <summary>A fallen foe stays on the road this many frames, then is removed (JS: it fades after 2.2 s), so a long stretch never piles up bodies.</summary>
         public const int CorpseFrames = 132;
+        /// <summary>The frames in which a gate's health comes back, and for how long the HUD says so.</summary>
+        public const int GateHealFrames = 30, GateHealShown = 90;
 
         /// <summary>A foe the session spawned: its fighter id, the id the road asked for and the character that came (the same id: a foe with no character is an error).</summary>
         public readonly struct SpawnRecord
@@ -58,6 +60,8 @@ namespace Kage
         int _cleared, _enc = -1, _wave = -1, _waveNumber, _next;
         int _guards;
         bool _waveLive, _begun;
+        float _healEach;
+        int _healAge = GateHealShown;
 
         public StretchData Data { get; }
         public StretchState State { get; private set; } = StretchState.Walking;
@@ -127,6 +131,14 @@ namespace Kage
         public int WaveNumber => _enc >= 0 ? Mathf.Max(0, _wave + 1) : 0;
         /// <summary>Waves in the current encounter; 0 while walking.</summary>
         public int WaveCount => _enc >= 0 ? Data.Encounters[_enc].Waves.Length : 0;
+        /// <summary>
+        /// The health Kage gets back from the gate that has just opened (<see cref="HealthTuning.gateHealShare"/>), no more than he lacked, for as long as the HUD shows it;
+        /// 0 at any other time. It counts the fight's own frames, so a pause holds it.
+        /// </summary>
+        public float GateHeal => _healAge < GateHealShown && State is StretchState.Walking or StretchState.Encounter ? _gateHeal : 0f;
+        float _gateHeal;
+        /// <summary>Frames of the fight since that gate opened.</summary>
+        public int GateHealAge => _healAge;
         /// <summary>Waves started so far in the whole stretch (the number <c>WaveStarted</c> carries), and all the stretch has.</summary>
         public int StretchWave => _waveNumber;
         public int TotalWaves => Data.TotalWaves;
@@ -186,6 +198,7 @@ namespace Kage
                 return;
             }
             RemoveCorpses();
+            TickGateHeal();
 
             if (_enc < 0)
             {
@@ -237,6 +250,26 @@ namespace Kage
             ApplyBounds();
             _ctx.Things?.EmptyHands();
             GateChanged?.Invoke(i, false);
+            HealAtGate();
+        }
+
+        /// <summary>
+        /// Act III's roads have 8 to 10 waves, so a gate that opens before the last gives Kage a share of his full health back. What his gear heals comes on top, and neither
+        /// takes him over the full.
+        /// </summary>
+        void HealAtGate()
+        {
+            float share = Data.Chapter == "act3" ? Tuning.Get<HealthTuning>().gateHealShare : 0f, lacks = _kage.maxHealth - _kage.health;
+            if (share <= 0f || lacks <= 0f || _kage.health <= 0f || _cleared >= EncounterCount) return;
+            _gateHeal = Mathf.Min(share * _kage.maxHealth, lacks);
+            _healEach = share * _kage.maxHealth / GateHealFrames;
+            _healAge = 0;
+        }
+
+        void TickGateHeal()
+        {
+            if (_healAge >= GateHealShown) return;
+            if (_healAge++ < GateHealFrames && _kage.health > 0f) _kage.health = Mathf.Min(_kage.maxHealth, _kage.health + _healEach);
         }
 
         void ApplyBounds()

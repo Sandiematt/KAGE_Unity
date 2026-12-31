@@ -323,7 +323,7 @@ namespace Kage
         public float Mass { get => rb.mass; set => rb.mass = value; }
         /// <summary>The legacy switch (combat.json): the old manual push and knockback that ignores mass.</summary>
         bool LegacyPhysics => ctx != null && ctx.LegacyHits;
-        public bool CanBeThrown => Grounded && (state == FState.Idle || state == FState.Walk || state == FState.Run || state == FState.Skid || state == FState.Crouch || (state == FState.Blockstun && !FairT.protectBlockstun) || (state == FState.Attack && move != null && !move.isThrow && !BaseInvulnerable()));
+        public bool CanBeThrown => Grounded && (state == FState.Idle || state == FState.Walk || state == FState.Run || state == FState.Skid || state == FState.Crouch || (state == FState.Blockstun && !FairT.protectBlockstun) || (state == FState.Attack && move != null && !move.isThrow && moveFrame > move.unflinchingTo && !BaseInvulnerable()));
         public bool IsAttacking => state == FState.Attack && move != null;
         /// <summary>True while dashing forward along the ground (routes Dash + S / Dash + P to each weapon's dash attack).</summary>
         public bool IsForwardDash => state == FState.Dash && !_dashAir && _dashDir > 0;

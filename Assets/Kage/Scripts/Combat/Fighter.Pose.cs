@@ -326,6 +326,7 @@ namespace Kage
                 case Shizune.Id: return second ? _secondStance ??= ShizuneMoves.Exam() : _firstStance ??= ShizuneMoves.Lesson();
                 case Moro.Id: return second ? _secondStance ??= MoroMoves.Reared() : _firstStance ??= MoroMoves.Slack();
                 case Nagi.Id: return second ? _secondStance ??= NagiMoves.Hushed() : _firstStance ??= NagiMoves.Stilled();
+                case Soma.Id: return second ? _secondStance ??= SomaMoves.Open() : _firstStance ??= SomaMoves.Still();
                 default: return null;
             }
         }

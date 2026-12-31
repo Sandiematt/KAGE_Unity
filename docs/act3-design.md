@@ -91,18 +91,19 @@ The waves are in `Rules/StageTable.ActThree.cs`, the arenas in `StageTable.ActTh
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 The Outer Gate | Mirror Guard | Numbers. Alone, then with one guard, fair for bare hands; then more and more of them | 3, 8, 22 | 50 % | 63 s | Toll yard: a low ledge, one chain, crate and jar before the fight begins, open floor after |
 | 2 The Barbican Stairs | Eaves Stalker | Climbing. From the road first, from over the stairs at the end | 3, 9, 22 | 59 % | 50 s | Two flights of stone and a perch on a chain |
-| 3 The Hall of Records | Order Halberdier | Reach. He holds the aisle and hooks up through the shelves | 3, 9, 24 | 67 % | 64 s | One long gallery with a gap, at the height of his hook |
-| 4 The Conduit Galleries | Lamp Caster | Numbers. Fire on the floor while a crowd presses | 3, 9, 28 | 57 % | 64 s | Two long pipes, one over the other |
-| 5 The Pump House | Powder Bearer | Climbing. Kegs against high ground, both ways | 4, 10, 29 | 62 % | 52 s | Two towers and a cradle between; a high walk over the sump, with kegs to drop |
-| 6 The Silent Belfry | Vow Dancer | Rhythm. Kicks out of the sway, on beams | 4, 10, 30 | 63 % | 47 s | Three beams, each shorter than the one below; three landings round the bell's shaft |
-| 7 The Lord's Barracks | Hall Breaker | Numbers. The barracks turns out, and he takes the planks from under Kage | 4, 10, 30 | 60 % | 59 s | Bunks with a long one across; a row of three planks and a loft |
-| 8 The Last Stair | Mute Twins, and all the others | Climbing. Everybody met on the way up | 4, 10, 29 | 83 % | 45 s | Two high landings over a low one; the stair that folds back on itself |
+| 3 The Hall of Records | Order Halberdier | Reach. He holds the aisle and hooks up through the shelves | 3, 9, 24 | 67 % | 55 s | One long gallery with a gap, at the height of his hook |
+| 4 The Conduit Galleries | Lamp Caster | Numbers. Fire on the floor while a crowd presses | 3, 9, 28 | 57 % | 56 s | Two long pipes, one over the other |
+| 5 The Pump House | Powder Bearer | Climbing. Kegs against high ground, both ways | 4, 10, 29 | 62 % | 49 s | Two towers and a cradle between; a high walk over the sump, with kegs to drop |
+| 6 The Silent Belfry | Vow Dancer | Rhythm. Kicks out of the sway, on beams | 4, 10, 30 | 63 % | 44 s | Three beams, each shorter than the one below; three landings round the bell's shaft |
+| 7 The Lord's Barracks | Hall Breaker | Numbers. The barracks turns out, and he takes the planks from under Kage | 4, 10, 30 | 60 % | 55 s | Bunks with a long one across; a row of three planks and a loft |
+| 8 The Last Stair | Mute Twins, and all the others | Climbing. Everybody met on the way up | 4, 10, 29 | 83 % | 42 s | Two high landings over a low one; the stair that folds back on itself |
 
 - **Laid out** by one rule: an encounter's 1500 px, then 500 px of empty road. The fight begins 700 px into a flat one and 320 px into an arena, 800 px in the first, where ledge, chain, crate and jar are learned in peace.
 - **Who comes when.** The first wave of a road is its mini-boss alone (the Twins are two). Nobody comes before his own road. Three different ones in a wave only on roads 7 and 8. Never two Lamp Casters, never two Powder Bearers with a Stalker.
 - **The two roads before one sub-boss.** The one of numbers (1, 4, 7) has more foes to a wave and ends on open road. The one of climbing (2, 5, 8) has more of its waves in arenas and ends in one.
 - **An arena** lets Kage up to every ledge by a jump of 215 px at most, a leap or a climb. Ledges are no higher than 383 px where Halberdiers fight and 480 px where a Hall Breaker does, and the Twins never need a climb.
-- **How long a wave takes** is reckoned, not measured. Act I's four roads took 55.7 to 59.7 s a wave ([ADR-0010](adr/0010-js-content-tables-units-and-health-scale.md), 2026-12-30). Divided into their foes' health (over what defence lets through) that is 4.5 to 4.9 damage a second at x1, 4.76 on average. The same rate goes at the act's foes, with the damage of a player who puts every coin into the weapon he holds: he comes to roads 1 and 2 with bare hands and buys Hibari before road 3. With bare hands all the way it is 50 to 77 s. It takes every weapon for as good as Mumei, bare hands too, and knows nothing of ledges, mirrors or dodges.
+- **How long a wave takes** is reckoned, not measured. Act I's four roads took 55.7 to 59.7 s a wave ([ADR-0010](adr/0010-js-content-tables-units-and-health-scale.md), 2026-12-30). Divided into their foes' health (over what defence lets through) that is 4.5 to 4.9 damage a second at x1, 4.76 on average. The same rate goes at the act's foes, with the damage of a player who puts every coin into the weapon he holds: he comes to the merchant with an empty purse, buys Kannuki with what the merchant adds to it, and raises it from there. With bare hands all the way it is 50 to 77 s. It takes every weapon for as good as Mumei, bare hands too, and knows nothing of ledges, mirrors or dodges.
+- **Health at the gates (SAN-358).** Each time a gate opens, except the last of a road, Kage gets a quarter of his full health back in half a second: twice on roads 1 to 4, three times on roads 5 to 8. The bar lights and fills, "+58" or whatever a quarter of his health is stands over its end, and the gate is heard (`hud_gate_open`). The share is `gateHealShare` in `Tuning/health.json`. Whoever has his full health sees and hears nothing. Healing gear comes on top, and neither goes over the full. The prelude and the roads of Acts I and II give nothing back. It is in `StretchSession.HealAtGate`.
 - **Memory.** The fullest is road 8 with all nine sets: about 293 MiB and 173 for Kage on a desktop, 135 and 108 on a phone, whose budget is 256.
 
 ## The arenas
@@ -133,21 +134,40 @@ The source is [the owner's page](reference/final-act-weapons/index.html) with it
 
 The merchant sells all nine, and all nine can be used in Act III (the owner, 2026-12-31; his page had kept the legendary three for Act IV). The legendary ones are meant to be dear: a first clear of the act pays about 3,700 to 5,600 coins, so one of them takes savings.
 
+### What a player can pay (SAN-358)
+
+Reckoned with the game's own rules, each stage won once with a B. A road of the act then pays 215 coins and a sub-boss 470, and everything before the act 4,920 with the 250 of a new save. (All C: 195, 430 and 4,480. All S: 295, 645 and 6,610.) A lost fight still pays a quarter of the base. Every weapon of the second phase, the legendary ones too, is raised for the same coins: 320, 480, 630, 770, 930, 1,080, 1,230, together 5,440.
+
+Coins in the purse when he spends nothing in the act but the 1,200 for Kannuki. In brackets: when he buys nothing at all.
+
+| Where he stands | Paid since | Spent all he had before | Spent half (2,460) | Spent nothing | What that is enough for |
+| --- | --- | --- | --- | --- | --- |
+| At the merchant's | | 1,200 (all of it the merchant's) | 2,460 | 4,920 | A rare one for everybody; with half his coins any rare one; with all of them any epic one |
+| After Gonryu | 900 | 900 (2,100) | 2,160 (3,360) | 4,620 (5,820) | Kannuki to level 3 (800) |
+| After Shizune | 685 | 1,585 (2,785) | 2,845 (4,045) | 5,305 (6,505) | Half: Yamaneko as a second weapon. Nothing spent and nothing bought: Nisshoku |
+| After Moro | 900 | 2,485 (3,685) | 3,745 (4,945) | 6,205 (7,405) | Half: Shiranui or Kurokiba instead. Nothing spent before: Nisshoku beside Kannuki |
+| After Nagi | 685 | 3,170 (4,370) | 4,430 (5,630) | 6,890 (8,090) | All spent before: Yamaneko or Shiranui as a second weapon |
+| After Soma | 900 | 4,070 (5,270) | 5,330 (6,530) | 7,790 (8,990) | Half and nothing bought: Nisshoku. Tenkai only for who saved from the first stage on and bought nothing |
+
+- **Everybody can buy a rare one: this failed, and is mended.** Who put every coin into upgrades came to the merchant with 0 to about 700, and the cheapest weapon costs 1,200. Now the merchant fills the purse up to the price of his cheapest weapon, once, with the first clear of the prelude (`GameRules.MerchantsAdvance`). A short notice says so. Who has 1,200 or more gets nothing, a replay gives nothing, and no price and no other reward changed. A lower price would not have helped an empty purse, and a reward for everybody would have brought the legendary ones nearer for those who had saved.
+- **The legendary ones are dear: holds.** Without savings from the earlier acts, and with Bs, none can be paid for in a first clear of this one. After that a replay pays half.
+- **Nobody is sent back: holds.** Who arrives with nothing and puts everything into Kannuki has it at level 3 after Gonryu, 4 after Shizune, 5 after Moro and 6 after Nagi. All nine deal their blows' own damage at level 1, so a dear one is not needed to go on.
+
 ## Two phases of weapons
 
 - **First phase**: the nine weapons of today. **Second phase**: the nine above.
 - In `act3.*` only second-phase weapons can be held. Everywhere else both can.
 - Each phase remembers its own equipped weapon. Going into Act III and back never unequips anything.
 - The soldier of the prelude takes the first-phase weapons for the story. The save keeps them: they stay owned and work in the earlier acts.
-- With no second-phase weapon owned, Kage fights Act III with his bare hands. A player who has cleared Act II once can afford at least one rare weapon.
+- With no second-phase weapon owned, Kage fights Act III with his bare hands. Whoever reaches the merchant can afford at least one rare weapon: he fills a short purse up to the price of the cheapest.
 
 ## The prelude
 
-One short road, `interlude2.road`. A soldier of the Order stops Kage at the fortress toll and takes his weapons. He walks on with empty hands. At the end of the road the merchant opens his catalogue, and from then on the Armory shows its second phase. A line or two each on the existing dialogue box is enough: no new scene work. It pays no reward, and clearing it opens Act III.
+One short road, `interlude2.road`. A soldier of the Order stops Kage at the fortress toll and takes his weapons. He walks on with empty hands. At the end of the road the merchant opens his catalogue, and from then on the Armory shows its second phase. A line or two each on the existing dialogue box is enough: no new scene work. It pays no reward but what the merchant adds to a short purse ("What a player can pay"), and clearing it opens Act III.
 
 **The road (SAN-334).** 24 m: the toll at 5 m, two Fortress Guards one after the other from 12 m to the gate at 16.5 m, the stall at 22 m. The two talks are road scenes of `story_script.json`. The soldier takes the weapons on the cue `kage_weapons`, which a skip applies too, and only this attempt's Kage loses them. The guards here have 60% of a Fortress Guard's health and attack less (`StageFoe`).
 
-**The stall (SAN-335).** The end of the scene at his stall (`interlude2.road.merchant`), played or skipped, calls `StageWorld.ReachMerchant()`. If the story script has no such scene, the end of the walk does. Meeting him clears the road. The flow saves that ordinary, reward-free clear before opening the Armory on Second Phase alone. This one clear unlocks both Act III and the weapons, so quitting before the stall leaves the road to walk again and quitting in the catalogue leaves both open. Each purchase saves the payment, ownership and second weapon slot together. The earlier acts keep their phase choice.
+**The stall (SAN-335).** The end of the scene at his stall (`interlude2.road.merchant`), played or skipped, calls `StageWorld.ReachMerchant()`. If the story script has no such scene, the end of the walk does. Meeting him clears the road. The flow saves that ordinary clear, with what the merchant adds to a short purse, before opening the Armory on Second Phase alone. This one clear unlocks both Act III and the weapons, so quitting before the stall leaves the road to walk again and quitting in the catalogue leaves both open. Each purchase saves the payment, ownership and second weapon slot together. The earlier acts keep their phase choice.
 
 Leaving goes straight to the Act III map, even on a replay. The first close records `storyFlags["merchant.catalogue"]` for the Armory reminder alone. Quitting before closing still lets the player see it on a replay. Replaying opens the same shop and grants nothing.
 

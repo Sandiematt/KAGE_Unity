@@ -87,6 +87,17 @@ namespace Kage.Rules
             return (60 + 45 * ChapterOf(stageId).Diff) * RewardTypeMul(StageRewardType(stageId));
         }
 
+        /// <summary>
+        /// The coins the merchant puts to a purse that holds less than his cheapest weapon costs, so that nobody who gets to him has to go into Act III with bare hands
+        /// (docs/act3-design.md, "The weapons"). Once, with the prelude's first clear; nothing for whoever can pay.
+        /// </summary>
+        public static int MerchantsAdvance(SaveData save)
+        {
+            int cheapest = int.MaxValue;
+            foreach (var id in SecondPhaseWeapons) cheapest = Math.Min(cheapest, WeaponPrices[id]);
+            return Math.Max(0, cheapest - save.coins);
+        }
+
         public static int FirstClearGems(RewardType type)
         {
             return type == RewardType.Boss ? 5 : type == RewardType.Sub ? 2 : 0;
@@ -127,7 +138,7 @@ namespace Kage.Rules
             double baseCoins = StageBaseCoins(stageId);
             var o = new StageOutcome { Stage = stageId, Win = r.win, Rating = RateFight(r) };
 
-            // Neither interlude pays or records a fight. Only the spar is interrupted and clears regardless of the result.
+            // Neither interlude pays for the fight or records one. Only the spar is interrupted and clears regardless of the result.
             if (st.Kind == StageKind.Spar || stageId == PreludeStageId)
             {
                 if (st.Kind == StageKind.Spar)
@@ -143,6 +154,7 @@ namespace Kage.Rules
                 o.FirstClear = clear.FirstClear;
                 o.Unlocks.AddRange(clear.Unlocks);
                 o.Next = clear.Next;
+                if (o.FirstClear && stageId == PreludeStageId) save.coins += o.Coins = MerchantsAdvance(save);
                 return o;
             }
 

@@ -1,0 +1,1111 @@
+fileFormatVersion: 2
+guid: a9ad37b5ccd04e44e8debdc27863dad2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walk@two_00
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 1164
+        width: 340
+        height: 376
+      alignment: 9
+      pivot: {x: 0.5389706, y: 0.006449468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1831492a9dbe45f42aa8c4e35a139c1b
+      internalID: 206396811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_01
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 778
+        width: 340
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5360294, y: 0.0076973685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4220e01cfb2078348a550a3724146fb3
+      internalID: -887152039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 390
+        width: 340
+        height: 382
+      alignment: 9
+      pivot: {x: 0.53455883, y: 0.008965968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d03b619a0795dbe4c82a5da53d495b2a
+      internalID: 1702512294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_03
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 390
+        width: 340
+        height: 382
+      alignment: 9
+      pivot: {x: 0.5330882, y: 0.0063481675}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38bc3662e0af735438189b9b073134be
+      internalID: 1709914990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.533284, y: 0.0076171877}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c27710f2d499fb74b99f748c759a475d
+      internalID: 286968889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_05
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53180474, y: 0.006315104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a496d9e4282c677459edc90788907941
+      internalID: 99448281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_06
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 2
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53180474, y: 0.006315104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2eab8782e134e148aa91d9024928934
+      internalID: 992978782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_07
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 2
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53180474, y: 0.006315104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ed18a50bdc4b87429cc8008bbbfd70a
+      internalID: -534837519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_08
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 2
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53180474, y: 0.0076171877}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda5034ccfa92e04fa4e50f3ab80b7f3
+      internalID: 619482802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 778
+        width: 338
+        height: 382
+      alignment: 9
+      pivot: {x: 0.53476334, y: 0.007657068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6912672bc6e39a84990510404d79e9d7
+      internalID: 359453411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_10
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 778
+        width: 338
+        height: 380
+      alignment: 9
+      pivot: {x: 0.53476334, y: 0.0063815787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07545ea01ad694b4d9b6c87ce426a1c1
+      internalID: 648636814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_11
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1164
+        width: 340
+        height: 378
+      alignment: 9
+      pivot: {x: 0.5360294, y: 0.010383598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e92bfbdc0f1e442a749a31522ae9d5
+      internalID: -790439309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_12
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 1548
+        width: 340
+        height: 374
+      alignment: 9
+      pivot: {x: 0.5389706, y: 0.006483957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3720a2826cc0e440b061a95a0860bf7
+      internalID: -62941117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1926
+        width: 340
+        height: 370
+      alignment: 9
+      pivot: {x: 0.54044116, y: 0.009256757}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 322f261b1863dd045b24a9511276f503
+      internalID: -203005986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_14
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2300
+        width: 342
+        height: 368
+      alignment: 9
+      pivot: {x: 0.53874266, y: 0.006589674}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1f78dc4d02649745aaaf1133375c4a6
+      internalID: 1988004123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 2300
+        width: 342
+        height: 368
+      alignment: 9
+      pivot: {x: 0.53874266, y: 0.00794837}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 490abf4065dd5484ea8253b2680b0ba2
+      internalID: 859580338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_16
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 2300
+        width: 342
+        height: 368
+      alignment: 9
+      pivot: {x: 0.53874266, y: 0.006589674}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cee281dae0fb14419c7fa7af1c93f5d
+      internalID: 1626070947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1926
+        width: 342
+        height: 370
+      alignment: 9
+      pivot: {x: 0.53874266, y: 0.010608108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26cf7aefe704254408074e9b792130f1
+      internalID: -52181709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_18
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 1926
+        width: 342
+        height: 370
+      alignment: 9
+      pivot: {x: 0.5402047, y: 0.009256757}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 349a05dea813f8040ad90326ea911654
+      internalID: -437858117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_19
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1548
+        width: 342
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5402047, y: 0.006518817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d65c56a324696a4aa335e0feacd033f
+      internalID: -667539809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1548
+        width: 342
+        height: 374
+      alignment: 9
+      pivot: {x: 0.5402047, y: 0.006483957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbfc40aaef5de01418b48c88877dac40
+      internalID: -1319485904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_21
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1164
+        width: 342
+        height: 378
+      alignment: 9
+      pivot: {x: 0.53874266, y: 0.006415344}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe4285f04b65ba5438eb55f308e7cec3
+      internalID: -205071992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_22
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 778
+        width: 340
+        height: 380
+      alignment: 9
+      pivot: {x: 0.54044116, y: 0.0063815787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa587626a70f5564ea59e68dff61bbac
+      internalID: 1985579681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_23
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 390
+        width: 340
+        height: 382
+      alignment: 9
+      pivot: {x: 0.5389706, y: 0.007657068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79d74aa7ec57e8e42b96077b486f95a9
+      internalID: -542638733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_24
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 2
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5392012, y: 0.008919271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95ee7aae9aa3d1d4e8dfef709c4f4e2f
+      internalID: -818311613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 390
+        width: 338
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5362426, y: 0.006315104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac807724c66c25146a7a794f34030b84
+      internalID: -1564318349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_26
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 390
+        width: 336
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53943455, y: 0.0076171877}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2047153aabca94f4695244631151217d
+      internalID: -2115174097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_27
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 390
+        width: 336
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53943455, y: 0.010221354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e545358ab2ef0e43bbd5bb1dba9a64d
+      internalID: -415383699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_28
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 778
+        width: 336
+        height: 382
+      alignment: 9
+      pivot: {x: 0.54092264, y: 0.010274869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c3faf525d2ec1140babcdaad0daa132
+      internalID: 660822659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_29
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 778
+        width: 336
+        height: 380
+      alignment: 9
+      pivot: {x: 0.54241073, y: 0.0063815787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8568922bf3338ce44a4fee1533d41be4
+      internalID: 610216448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1164
+        width: 336
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5438988, y: 0.009013158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 484dd41078a5f904fb06b681584cfcba
+      internalID: 528745741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_31
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1164
+        width: 336
+        height: 378
+      alignment: 9
+      pivot: {x: 0.5453869, y: 0.0077380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5025280666fe06d4195b2918d924f864
+      internalID: -510935041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_32
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 1548
+        width: 336
+        height: 374
+      alignment: 9
+      pivot: {x: 0.55133927, y: 0.009157754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c83fdce23e957542847b40392f37485
+      internalID: -1905335879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_33
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 1548
+        width: 338
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5495562, y: 0.009206989}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ccdafe203ce03548a95d41c5aaa127d
+      internalID: -543596904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_34
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1926
+        width: 338
+        height: 370
+      alignment: 9
+      pivot: {x: 0.5525148, y: 0.007905405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39692b6be183a6548906b37b3bf987ba
+      internalID: 1131809882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2300
+        width: 338
+        height: 370
+      alignment: 9
+      pivot: {x: 0.55399406, y: 0.010608108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e164746ad852fb341b41b1618eb646aa
+      internalID: -1899369650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_36
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 2300
+        width: 340
+        height: 368
+      alignment: 9
+      pivot: {x: 0.55220586, y: 0.010665761}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48380a09f8bf5a14fb8596cd5bbcdca0
+      internalID: -1171438731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_37
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 2300
+        width: 340
+        height: 368
+      alignment: 9
+      pivot: {x: 0.5507353, y: 0.006589674}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e46f2d16e488a4b4aaa9011aad0a0261
+      internalID: 2042731664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_38
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 1926
+        width: 340
+        height: 370
+      alignment: 9
+      pivot: {x: 0.5492647, y: 0.009256757}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ca3cd346c1c58b45b0de3d23be74d15
+      internalID: -437653951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_39
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 1926
+        width: 342
+        height: 370
+      alignment: 9
+      pivot: {x: 0.54459065, y: 0.006554054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04aedf0bf6a7fb548bd8df43f1309836
+      internalID: -1443264512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_40
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 1548
+        width: 340
+        height: 372
+      alignment: 9
+      pivot: {x: 0.54338235, y: 0.006518817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2c0db25b0885f3449ab8f3c3693e51f
+      internalID: -1704414166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@two_41
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 1164
+        width: 340
+        height: 376
+      alignment: 9
+      pivot: {x: 0.54044116, y: 0.009109043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 773f09d37cd821f49bbfa559f2c91069
+      internalID: -1555227506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4f83411795bd563429b3b31ea46e8489
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Walk@two_00: 206396811
+      Walk@two_01: -887152039
+      Walk@two_02: 1702512294
+      Walk@two_03: 1709914990
+      Walk@two_04: 286968889
+      Walk@two_05: 99448281
+      Walk@two_06: 992978782
+      Walk@two_07: -534837519
+      Walk@two_08: 619482802
+      Walk@two_09: 359453411
+      Walk@two_10: 648636814
+      Walk@two_11: -790439309
+      Walk@two_12: -62941117
+      Walk@two_13: -203005986
+      Walk@two_14: 1988004123
+      Walk@two_15: 859580338
+      Walk@two_16: 1626070947
+      Walk@two_17: -52181709
+      Walk@two_18: -437858117
+      Walk@two_19: -667539809
+      Walk@two_20: -1319485904
+      Walk@two_21: -205071992
+      Walk@two_22: 1985579681
+      Walk@two_23: -542638733
+      Walk@two_24: -818311613
+      Walk@two_25: -1564318349
+      Walk@two_26: -2115174097
+      Walk@two_27: -415383699
+      Walk@two_28: 660822659
+      Walk@two_29: 610216448
+      Walk@two_30: 528745741
+      Walk@two_31: -510935041
+      Walk@two_32: -1905335879
+      Walk@two_33: -543596904
+      Walk@two_34: 1131809882
+      Walk@two_35: -1899369650
+      Walk@two_36: -1171438731
+      Walk@two_37: 2042731664
+      Walk@two_38: -437653951
+      Walk@two_39: -1443264512
+      Walk@two_40: -1704414166
+      Walk@two_41: -1555227506
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

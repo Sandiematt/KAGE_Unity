@@ -245,6 +245,7 @@ namespace Kage
             [Shizune.Id] = () => new ShizuneStyle(),
             [Moro.Id] = () => new MoroStyle(),
             [Nagi.Id] = () => new NagiStyle(),
+            [Soma.Id] = () => new SomaStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;

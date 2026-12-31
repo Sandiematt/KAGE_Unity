@@ -43,13 +43,6 @@ namespace Kage.Rules
         /// </summary>
         public static Location LocationOf(string stageId) => Screenplay.LocationOf(stageId);
 
-        /// <summary>The character to spawn and preload. Remove one line as each Act III fighter joins the catalog (SAN-314).</summary>
-        public static string StageCharacterId(string chapter, string foe) => chapter != "act3" && chapter != "interlude2" ? foe : foe switch
-        {
-            "soma" => "sayo",
-            _ => foe,
-        };
-
         /// <summary>
         /// Every character id a stage plays, in the order they first appear: a road's waves (with the Prologue's practice
         /// partner, <see cref="StretchData.FromId"/>), or the boss. Each must be a character of the catalog (SAN-109 test).
@@ -59,9 +52,8 @@ namespace Kage.Rules
             var ids = new List<string>();
             var st = Stage(stageId);
             if (st != null && st.ComingSoon) return ids;
-            void Add(string foe)
+            void Add(string id)
             {
-                var id = StageCharacterId(st.Chapter, foe);
                 if (!string.IsNullOrEmpty(id) && !ids.Contains(id)) ids.Add(id);
             }
             switch (WorldKindOf(stageId))

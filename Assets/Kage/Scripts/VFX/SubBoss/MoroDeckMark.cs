@@ -2,145 +2,121 @@ using UnityEngine;
 
 namespace Kage
 {
-    /// <summary>
-    /// The deck Moro has charged, drawn plainly (SAN-344): dots that lie there as a warning and run together, and then one thin jagged line that bites. The shape says which it is, so nobody has to know the
-    /// colours apart. White at heart in a dark line, so that it stands on a pale yellow floor; nothing round about it and nothing that drifts, which is Shiranui's ghost fire.
-    /// <para>It rides its hazard and goes with it. The effects ticket may put its own under the same cues (<see cref="MoroCues"/>).</para>
-    /// </summary>
-    public sealed class MoroDeckMark : MonoBehaviour
+    // The original entry points also serve the fallback registrations in MoroCues.
+    public static class MoroDeckMark
     {
-        /// <summary>The current: white, the pale green of his glaze round it, and the dark edge that carries it on a light ground.</summary>
-        internal static readonly Color Core = KMath.Hex("#FFFFFF"), Glaze = KMath.Hex("#A8F0D2"), Edge = KMath.Hex("#0E4A3C");
-        /// <summary>Seconds a jag stands before it is struck anew: three frames, as every lightning of the game.</summary>
-        const float Again = 0.05f;
-        const int Order = 40;
+        internal static void Play(Vector2 pos, in CueArgs a) => Vfx.I?.MoroDeck(pos, a);
 
-        Hazard _of;
-        Mesh _mesh;
-        MeshRenderer _r;
-        Vector2 _a, _b;
-        float _bow, _left, _t, _next, _warns;
-        int _strike;
-        readonly System.Collections.Generic.List<Vector3> _v = new();
-        readonly System.Collections.Generic.List<Color> _c = new();
-        readonly System.Collections.Generic.List<int> _i = new();
-
-        /// <summary>The cue of a stretch: <c>follow</c> is its hazard, <c>size</c> its box, <c>seconds</c> how long it warns.</summary>
-        internal static void Play(Vector2 pos, in CueArgs a)
-        {
-            if (a.follow == null) return;
-            var m = Make(a.follow);
-            m._of = a.follow.GetComponent<Hazard>();
-            m._warns = Mathf.Max(0.05f, a.seconds);
-            (m._a, m._b) = (new Vector2(-a.size.x * 0.5f, 0f), new Vector2(a.size.x * 0.5f, 0f));
-        }
-
-        /// <summary>One discharge between two places in the world.</summary>
         internal static void Flash(Fighter owner, Vector2 from, Vector2 to, float seconds, float bow = 0f)
         {
-            if (owner == null || owner.transform.parent == null) return;
-            var m = Make(owner.transform.parent);
-            (m._a, m._b, m._bow, m._left) = ((Vector2)m.transform.InverseTransformPoint(from), (Vector2)m.transform.InverseTransformPoint(to), bow, seconds);
+            if (owner != null) Vfx.I?.MoroFlash(from, to, seconds, bow);
         }
+    }
 
-        static MoroDeckMark Make(Transform under)
+    public partial class Vfx
+    {
+        /// <summary>
+        /// The deck he has charged. From the first frame of its warning two dark teeth stand at its ends, the outer edge of each on the edge of what bites, and a thin dark seam lies between them with flecks
+        /// of current in it, more of them the nearer it is. Live, a jagged line of current crawls the whole length of it, as high as it bites.
+        /// </summary>
+        internal void MoroDeck(Vector2 p, in CueArgs a)
         {
-            var m = new GameObject("Live deck").AddComponent<MoroDeckMark>();
-            m.transform.SetParent(under, false);
-            m._mesh = new Mesh { name = "Live deck" };
-            m._mesh.MarkDynamic();
-            m._r = MeshKit.MakeRenderer("Current", m.transform, m._mesh, MeshKit.Alpha, Vfx.Order - Order);
-            return m;
-        }
-
-        void Update()
-        {
-            _t += Time.deltaTime;
-            if (_of == null && _left > 0f && _t >= _left) { Destroy(gameObject); return; }
-            if (_t < _next) return;
-            _next = _t + Again;
-            _strike++;
-            _v.Clear(); _c.Clear(); _i.Clear();
-            if (_of != null && !_of.Struck) Dots(Mathf.Clamp01(_t / _warns));
-            else if (_of == null || !Stutters()) Line();
-            _mesh.Clear();
-            _mesh.SetVertices(_v);
-            _mesh.SetColors(_c);
-            _mesh.SetTriangles(_i, 0);
-        }
-
-        /// <summary>In its last half second it is there on every other strike.</summary>
-        bool Stutters() => _of != null && _of.Age > _of.TelegraphFrames + MoroFloor.Live - MoroFloor.Dies && _strike % 3 == 0;
-
-        /// <summary>The warning: dots with a dark rim that grow toward each other until they all but touch.</summary>
-        void Dots(float u)
-        {
-            float run = (_b - _a).magnitude;
-            int count = Mathf.Max(4, Mathf.RoundToInt(run / 0.16f));
-            float step = run / count, half = Mathf.Lerp(0.026f, step * 0.42f, u * u);
-            bool lit = _strike % (u > 0.7f ? 2 : 6) < (u > 0.7f ? 1 : 4);
-            for (int k = 0; k < count; k++)
+            var h = a.follow != null ? a.follow.GetComponent<Hazard>() : null;
+            if (h == null) return;
+            float half = a.size.x * .5f;
+            bool stretch = h.Def.id == MoroAbilities.LiveDeck;
+            // The hazard is the clock. No timer, transient mesh or random stream.
+            Track("MoroDeck", MeshKit.Alpha, Order + 32, float.PositiveInfinity, (r, _) =>
             {
-                float x = _a.x + (k + 0.5f) * step;
-                Box(x, half + 0.018f, 0.075f, Edge);
-                Box(x, half, 0.050f, lit ? Core : Glaze);
+                if (h == null || !h.Alive) return false;
+                int age = h.Age - h.TelegraphFrames;
+                bool live = h.Struck;
+                float near = live ? 1f : Mathf.Clamp01(1f + age / (float)(stretch ? MoroFloor.Warns : h.TelegraphFrames));
+                // the last of its live frames, in which it stutters: the line drops out, the dark and the teeth stay
+                bool dies = live && stretch && age > MoroFloor.Live - MoroFloor.Dies && age / 3 % 3 == 0;
+                if (live && !dies) MoroCrawl(r, p, half, age); else MoroSeam(r, p, half, h.Age, near);
+                for (int s = -1; s <= 1; s += 2) MoroTooth(r, p + Vector2.right * (s * half), -s, live ? 1.2f : .92f + .14f * near, live && !dies ? 1f : .35f + .4f * near);
+                return true;
+            });
+        }
+
+        /// <summary>A fang out of the deck, leaning in over the ground it marks.</summary>
+        static void MoroTooth(Ribbon r, Vector2 foot, float inward, float size, float lit)
+        {
+            Vector2 a = foot, b = foot + new Vector2(inward * .17f * size, 0f), top = foot + new Vector2(inward * .115f * size, .27f * size), belly = foot + new Vector2(inward * .015f * size, .15f * size);
+            r.AddTriangle(a, belly, b, MoroInk, MoroInk, MoroInk);
+            r.AddTriangle(belly, top, b, MoroInk, MoroInk, MoroInk);
+            Vector2 c = Vector2.Lerp(a, b, .5f) + Vector2.up * (.03f * size);
+            Color e = Color.Lerp(MoroDeep, MoroJade, lit);
+            r.AddTriangle(c + new Vector2(-inward * .035f * size, 0f), Vector2.Lerp(c, top, .78f), c + new Vector2(inward * .028f * size, 0f), e, lit > .9f ? MoroWhite : e, e);
+        }
+
+        static void MoroSeam(Ribbon r, Vector2 p, float half, int age, float near)
+        {
+            int cuts = Mathf.Clamp(Mathf.RoundToInt(half * 14f), 8, 40);
+            WardenInk.Start();
+            for (int i = 0; i <= cuts; i++)
+            {
+                float x = Mathf.Lerp(-half + .05f, half - .05f, i / (float)cuts);
+                WardenInk.To(p + new Vector2(x, .026f + .018f * (Hash(i, 21) - .5f)), .016f + .022f * Hash(i, 5), .024f);
+            }
+            WardenInk.Lay(r, -1, 1, 0, MoroInk, MoroInk, p.y - .01f);
+            // flecks: each has its own place and blinks there, quicker toward the end
+            int count = Mathf.Max(3, Mathf.RoundToInt(half * 2f / .19f));
+            for (int i = 0; i < count; i++)
+            {
+                float beat = Mathf.Repeat(age * (.035f + .05f * near) + Hash(i, 31), 1f), on = beat < .3f + .3f * near ? 1f - beat / (.3f + .3f * near) : 0f;
+                if (on <= 0f) continue;
+                float x = Mathf.Lerp(-half + .16f, half - .16f, (i + .2f + .6f * Hash(i, 14)) / count), l = (.05f + .05f * near) * (.6f + .4f * on), up = (.03f + .1f * near * Hash(i, 17)) * on;
+                Vector2 at = p + new Vector2(x, .034f);
+                WardenInk.Start();
+                WardenInk.To(at - Vector2.right * l, 0f, 0f);
+                WardenInk.To(at + new Vector2(-l * .2f, up), .017f, .014f);
+                WardenInk.To(at + new Vector2(l * .25f, up * .25f), .017f, .014f);
+                WardenInk.To(at + new Vector2(l, up * .6f), 0f, 0f);
+                WardenInk.Lay(r, -1, 1, .013f, MoroInk, MoroInk);
+                WardenInk.Lay(r, -1, 1, 0, MoroJade, MoroJade);
+                WardenInk.Lay(r, -.6f, .4f, 0, MoroWhite, MoroWhite);
             }
         }
 
-        void Box(float x, float half, float high, Color c)
+        // The points of the line go from left to right along the stretch, one place in twelve frames, and every one of them rises and falls as it goes. Under it the deck is dark.
+        static void MoroCrawl(Ribbon r, Vector2 p, float half, int age)
         {
-            float low = (0.075f - high) * 0.5f;
-            Quad(new Vector2(x - half, low), new Vector2(x + half, low), new Vector2(x + half, low + high), new Vector2(x - half, low + high), c);
-        }
-
-        /// <summary>What bites: one jagged line from end to end, with short spikes out of it, in three thicknesses one over the other.</summary>
-        void Line()
-        {
-            float run = (_b - _a).magnitude;
-            int n = Mathf.Max(5, Mathf.RoundToInt(run / 0.11f));
-            var p = new Vector2[n + 1];
-            Vector2 on = (_b - _a) / Mathf.Max(0.01f, run), off = new(-on.y, on.x);
-            if (off.y < 0f) off = -off;
-            for (int k = 0; k <= n; k++)
+            const float step = .118f;
+            float along = age / 12f, part = along - Mathf.Floor(along);
+            int first = (int)Mathf.Floor(along), cuts = Mathf.Min(48, Mathf.CeilToInt((half * 2f - .16f) / step));
+            r.Break();
+            for (int pass = 0; pass < 2; pass++)
             {
-                float u = k / (float)n, room = Mathf.Min(1f, Mathf.Min(k, n - k) / 1.5f);
-                p[k] = Vector2.Lerp(_a, _b, u) + off * (_bow * 4f * u * (1f - u) + (0.055f + 0.055f * Noise(k, 0)) * room + 0.02f);
-            }
-            foreach (var (wide, c) in new[] { (0.030f, Edge), (0.018f, Glaze), (0.008f, Core) })
-            {
-                for (int k = 0; k < n; k++) Stroke(p[k], p[k + 1], wide, wide, c);
-                for (int k = 1; k < n; k++)
+                if (pass == 1) WardenInk.Start();
+                for (int i = 0; i <= cuts + 1; i++)
                 {
-                    float up = Noise(k, 7);
-                    if (up < 0.45f) continue;
-                    var top = p[k] + off * (0.10f + 0.16f * up) + on * (0.06f * Noise(k, 13));
-                    Stroke(p[k], top, wide * 0.8f, 0.002f, c);
+                    float x = -half + .08f + (i - 1 + part) * step;
+                    int id = i - first + 4096;
+                    if (i > 0 && i <= cuts) x += (Hash(id % 83, 19) - .5f) * .07f;
+                    bool end = x < -half + .08f || x > half - .08f;
+                    x = Mathf.Clamp(x, -half + .08f, half - .08f);
+                    float beat = .5f + .5f * Mathf.Sin(age * .5f + id * 2.3f);
+                    float up = id % 2 == 0 ? .085f + .125f * Hash(id % 97, 6) + .03f * beat : .03f + .045f * Hash(id % 89, 8);
+                    if (end) up = .06f;
+                    Vector2 q = p + new Vector2(x, up);
+                    if (pass == 0) r.Add(new Vector2(q.x, p.y - .012f), q, MoroInk, MoroInk);
+                    else WardenInk.To(q, .026f + .008f * beat, .02f);
                 }
+                r.Break();
             }
+            MoroLay(r, .027f);
         }
 
-        void Stroke(Vector2 a, Vector2 b, float wide, float end, Color c)
-        {
-            var side = b - a;
-            side = new Vector2(-side.y, side.x).normalized;
-            Quad(a - side * wide, b - side * end, b + side * end, a + side * wide, c);
-        }
-
-        void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color paint)
-        {
-            int k = _v.Count;
-            _v.Add(a); _v.Add(b); _v.Add(c); _v.Add(d);
-            var lit = MeshKit.L(paint);
-            for (int j = 0; j < 4; j++) _c.Add(lit);
-            _i.Add(k); _i.Add(k + 2); _i.Add(k + 1); _i.Add(k); _i.Add(k + 3); _i.Add(k + 2);
-        }
-
-        /// <summary>-1 to 1, another for every strike. A picture's own scatter: no dice of the fight are thrown for it.</summary>
-        float Noise(int k, int salt) => Mathf.Repeat(Mathf.Sin(k * 12.9898f + salt * 4.1f + _strike * 78.233f) * 43758.547f, 1f) * 2f - 1f;
-
-        void OnDestroy()
-        {
-            if (_mesh != null) Destroy(_mesh);
-        }
+        internal void MoroFlash(Vector2 a, Vector2 b, float seconds, float bow) =>
+            Dyn("MoroFlash", MeshKit.Alpha, Order + 45, seconds, false, (r, u) =>
+            {
+                Vector2 middle = (a + b) * .5f + Vector2.up * bow;
+                float t = u * seconds * 60f, w = .05f * (1f - u * u);
+                if (bow <= .01f) { MoroBolt(r, a, b, t, w, .06f); return; }
+                MoroBolt(r, a, middle, t, w, .06f);
+                MoroBolt(r, middle, b, t + 31f, w, .06f);
+            });
     }
 }

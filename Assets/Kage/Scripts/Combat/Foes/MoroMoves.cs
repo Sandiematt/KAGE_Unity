@@ -99,8 +99,8 @@ namespace Kage
             callItIn = new MoveDef(MoroAbilities.CallItIn, "Call It In", 64)
                 .Cast(8, Low().Head(-4f), 0.02f, 0.52f, 0.30f, 0.12f, 0.36f, 1.06f, Ease.OutQuad)
                 .Cast(17, Low().Head(-6f), -0.02f, 0.50f, 0.25f, 0.12f, 0.36f, 1.06f)
-                .Cast(20, Tall().Hip(0.08f, -0.10f, -2f).Chest(0f), 0.56f, 1.10f, 1.45f, 1.90f, -0.14f, 0.98f, Ease.OutExpo)
-                .Cast(26, Tall().Hip(0.08f, -0.05f, 2f).Chest(6f), 0.42f, 1.68f, 0.95f, 3.30f, -0.18f, 0.96f)
+                .Cast(20, Tall().Hip(0.08f, -0.10f, -2f).Chest(0f), 0.56f, 1.10f, 1.45f, 3.25f, -0.14f, 0.98f, Ease.OutExpo)
+                .Cast(26, Tall().Hip(0.08f, -0.05f, 2f).Chest(6f), 0.42f, 1.68f, 0.95f, 4.20f, -0.18f, 0.96f)
                 .Cast(38, Tall().Hip(0.07f, -0.05f, 2f).Chest(7f), 0.38f, 1.70f, 0.85f, 3.30f, -0.18f, 0.96f)
                 .Home(64, Slack())
                 .Travel(12, 19, 0.14f).Travel(42, 54, -0.12f)
@@ -124,13 +124,13 @@ namespace Kage
             overheadLine = new MoveDef(MoroAbilities.OverheadLine, "Overhead Line", 66)
                 .Cast(8, Low().Head(-6f), 0.10f, 0.52f, 0.60f, 0.20f, 0.30f, 0.62f, Ease.OutQuad)
                 .Cast(17, Low().Head(-8f), 0.06f, 0.50f, 0.55f, 0.18f, 0.28f, 0.60f)
-                .Cast(20, Tall().Hip(0.08f, -0.10f, -2f).Chest(0f), 0.56f, 1.14f, 1.95f, 2.10f, 0.42f, 1.22f, Ease.OutExpo)
-                .Cast(27, Tall().Hip(0.06f, -0.05f, 2f).Chest(6f), 0.44f, 1.62f, 1.55f, 3.60f, 0.30f, 1.66f)
+                .Cast(20, Tall().Hip(0.08f, -0.10f, -2f).Chest(0f), 0.56f, 1.14f, 1.95f, 2.88f, 0.42f, 1.22f, Ease.OutExpo)
+                .Cast(27, Tall().Hip(0.06f, -0.05f, 2f).Chest(6f), 0.44f, 1.62f, 1.55f, 3.95f, 0.30f, 1.66f)
                 .Cast(42, Tall().Hip(0.05f, -0.05f, 2f).Chest(6f), 0.38f, 1.66f, 1.20f, 3.55f, 0.26f, 1.68f)
                 .Home(66, Reared())
                 .Travel(12, 19, 0.16f).Travel(46, 58, -0.12f)
                 .Hit(20, 27, Both, 6, HitLevel.Mid, new Vector2(1.6f, 6.0f), stun: 28, hitstop: 9, shake: 0.26f, launch: true, heavy: true, radius: 0.10f)
-                .Vector(StrikeVector.Upward).Also(0.75f, 2.00f, 1.05f, 3.50f)
+                .Vector(StrikeVector.Upward).Also(0.75f, 2.00f, 1.05f, 3.80f)
                 .Gust(20, new Vector2(4f, 10f), 0.20f).Fx(3, 3, FxKind.Glint).Fx(18, 28, FxKind.TrailBlade).Sword();
 
             GonryuCues.Beats(tap, 19);

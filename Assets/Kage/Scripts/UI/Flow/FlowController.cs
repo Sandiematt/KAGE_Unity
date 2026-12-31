@@ -218,6 +218,7 @@ namespace Kage
             if (StageId == GameRules.PreludeStageId && LastOutcome.Win && !LastOutcome.Rejected)
             {
                 OpenCatalogue(WeaponPhase.Second, "The Merchant's Catalogue", LeaveMerchant);
+                if (LastOutcome.Coins > 0) Toast("Merchant", $"He puts {UiParts.Num(LastOutcome.Coins)} coins to your purse.");
                 return;
             }
             Raise();
@@ -252,8 +253,16 @@ namespace Kage
         public void ContinueFromResults()
         {
             if (Screen != FlowScreen.Results) return;
-            bool opened = LastOutcome != null && LastOutcome.Win && LastOutcome.FirstClear && LastOutcome.Next != null;
-            ReturnToMap(opened ? LastOutcome.Next : StageId);
+            ReturnToMap(LastOutcome != null && LastOutcome.Win && LastOutcome.FirstClear ? Opened() : StageId);
+        }
+
+        /// <summary>What a first clear leads on to: the frontier. In dev mode that can lie in an earlier act, and then it is the stage after this one, or this one when none can be played after it.</summary>
+        string Opened()
+        {
+            var stages = GameRules.Stages;
+            int here = Array.FindIndex(stages, s => s.Id == StageId), next = Array.FindIndex(stages, s => s.Id == LastOutcome.Next);
+            if (next > here) return LastOutcome.Next;
+            return here + 1 < stages.Length && !stages[here + 1].ComingSoon ? stages[here + 1].Id : StageId;
         }
 
         void ReturnToMap(string id)
@@ -352,6 +361,8 @@ namespace Kage
             // only from a loadout is a weapon chosen for a stage
             Armory = new ArmoryController(Save, s => persist(s), Raise, (e, t) => Toast(e, t), Screen == FlowScreen.Loadout ? StageId : null);
             if (phase.HasValue) Armory.LimitToPhase(phase.Value, title);
+            // the Upgrade button of a lost fight: the weapons he fought it with
+            else if (Screen == FlowScreen.Results && !GameRules.StageAllows(StageId, WeaponPhase.First)) Armory.OpenOn(WeaponPhase.Second);
             armoryClosed = onClose;
             askedToLeave = false;
             Screen = FlowScreen.Armory;

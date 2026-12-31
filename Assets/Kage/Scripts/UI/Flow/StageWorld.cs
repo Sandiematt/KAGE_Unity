@@ -298,7 +298,7 @@ namespace Kage
                 }
                 Match.HandsBegan += () => Hud.Announce("HANDS ONLY", KMath.Hex("#f2cf85"), 1.1f);     // the second half of the brothers' spar
                 Hud.SetFormat(format);
-                if (foeDef.bossId != null) Hud.BindBoss(Foe, StageFoe.Bar(stage, foeDef), Fight.Events);
+                if (foeDef.bossId != null) Hud.BindBoss(Foe, BossCatalog.Get(foeDef.bossId), Fight.Events);
                 PlaceFighters();
                 Cam.targets.Add(Player.rig.Bone(B.Hips));
                 Cam.targets.Add(Foe.rig.Bone(B.Hips));
@@ -329,8 +329,7 @@ namespace Kage
             if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = OnBossPhaseDeferred;
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null, Fight.StageSprites);
             // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
-            // A stand-in's lines and speaking portrait belong to the earlier act.
-            if (Foe != null && Foe.CharacterId == GameRules.Stage(StageId).Enemy) Lines = new FightLines(Fight, Foe, script);
+            if (Foe != null) Lines = new FightLines(Fight, Foe, script);
             Hud.SetFightLineSpeakers(_portraits, script);
         }
 
@@ -854,6 +853,7 @@ namespace Kage
             float centerX = (lo + hi) * 0.5f + (800f - ResultsFreePx * 0.5f) / perUnit;
             Cam.useOverride = true;
             (Cam.overrideCenter, Cam.overrideSize) = CameraRig.Back(new Vector2(centerX, size - 0.75f), size);
+            Cam.overrideCenter.y += Player.Floor;       // beaten on a ledge, he lies up there: 0 on the road and in every flat fight
         }
 
         /// <summary>The results screen's free width for the fighters (its column and wash take the rest) and half a fighter's width with his blade, in metres.</summary>

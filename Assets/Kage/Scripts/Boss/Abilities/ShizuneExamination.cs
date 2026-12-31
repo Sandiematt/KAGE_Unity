@@ -104,6 +104,9 @@ namespace Kage
         /// <summary>Where an examination stands: which questions are left, and how many answers were right.</summary>
         internal sealed class Paper
         {
+            /// <summary>A question is put this close to the end of the one before: at her pace two frames of a move may pass in one of the fight, and none of them may be the one that counts.</summary>
+            static bool Over(Fighter f) => f.moveFrame >= f.move.total - 2;
+
             readonly int[] _order = new int[Questions];
             int _next, _right;
             bool _judged;
@@ -115,13 +118,13 @@ namespace Kage
                 if (f.move.id == LastExamination)
                 {
                     if (f.moveFrame <= 1) Shuffle(f, memory);
-                    if (f.moveFrame >= f.move.total - 1) Ask(f);
+                    if (Over(f)) Ask(f);
                     return;
                 }
                 int kind = KindOf(f.move);
                 if (kind < 0) return;
                 if (!_judged && f.moveFrame > f.move.hits[0].to) Judge(f);
-                if (f.move != null && KindOf(f.move) == kind && f.moveFrame >= f.move.total - 1) Ask(f);
+                if (f.move != null && KindOf(f.move) == kind && Over(f)) Ask(f);
             }
 
             /// <summary>The height he is weakest at comes last. The other two in an order nobody knows before the fight.</summary>

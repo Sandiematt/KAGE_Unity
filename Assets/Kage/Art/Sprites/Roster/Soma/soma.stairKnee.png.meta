@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 26159c610fae1ec459b29cca6cb79acb
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: soma.stairKnee_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 108
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6134259, y: 0.008029802}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8913a3735b43f744bb79eb9ac6d05d4b
+      internalID: 300892166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_01
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 2
+        width: 112
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5691964, y: 0.008137584}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3efe06f9498b08449aa48d6efaced40c
+      internalID: 1164375401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_02
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2
+        width: 118
+        height: 294
+      alignment: 9
+      pivot: {x: 0.5487288, y: 0.013350341}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be334a257cb0bc743859d2f6f80e4d9c
+      internalID: -1114745216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_03
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 2
+        width: 146
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5770548, y: 0.008420139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f07e476af3620448bc427ff444a772c
+      internalID: 509256837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 308
+        width: 162
+        height: 286
+      alignment: 9
+      pivot: {x: 0.5910494, y: 0.013723777}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc65e7fe2058daa4196c9dabd3b6c92d
+      internalID: 1492184022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_05
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 308
+        width: 164
+        height: 284
+      alignment: 9
+      pivot: {x: 0.58384144, y: 0.013820423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faf1e40476ba55f40a9588b23b537fe8
+      internalID: -660297161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_06
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 308
+        width: 164
+        height: 282
+      alignment: 9
+      pivot: {x: 0.58079267, y: 0.01391844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d840b5fa4538fd48abe369cc9f5d51f
+      internalID: 2102448564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_07
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 308
+        width: 164
+        height: 280
+      alignment: 9
+      pivot: {x: 0.58079267, y: 0.010446428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e648360a037d84dad2e0220703d892
+      internalID: -250553839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_08
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 308
+        width: 174
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6020115, y: 0.010597826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a35996a8e07cb1240a49257968315ecf
+      internalID: -386214406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_09
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 308
+        width: 210
+        height: 274
+      alignment: 9
+      pivot: {x: 0.60119045, y: 0.014324818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5f70e3cc0870f74a91e235b3251b5c0
+      internalID: 538638998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_10
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 308
+        width: 236
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5836864, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf91692a551326648bedf8d7ea624722
+      internalID: -1462635529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_11
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 598
+        width: 240
+        height: 254
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.009547244}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f708b9b184ede5141a7c17aba1b1776b
+      internalID: -952619300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 598
+        width: 242
+        height: 254
+      alignment: 9
+      pivot: {x: 0.5278926, y: 0.015452756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e610110c26fbb824ba5575baa5ae8bdc
+      internalID: 786523737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_13
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 598
+        width: 240
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5239583, y: 0.015575397}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74dfd5cb229fb7e47b94abc997520c8d
+      internalID: 677295571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_14
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 598
+        width: 240
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5239583, y: 0.0117}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9378b5171d72d454bae87d2318095eb4
+      internalID: 466419266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_15
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 598
+        width: 234
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5245727, y: 0.0157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 208b38d329c7b8e4086aa5a1d6bafc0f
+      internalID: -76498139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_16
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 598
+        width: 226
+        height: 248
+      alignment: 9
+      pivot: {x: 0.52986723, y: 0.011794355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8043a955562da65439edcdbaf8295b5e
+      internalID: -1600511235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_17
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 598
+        width: 218
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5332569, y: 0.0097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a500160c4f0f2643befafcdaea5227c
+      internalID: -529649108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_18
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 598
+        width: 212
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5341981, y: 0.009623016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 805c98ca7468e254f81be2ad216e6876
+      internalID: 1297527662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_19
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 598
+        width: 206
+        height: 254
+      alignment: 9
+      pivot: {x: 0.5376214, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c09afeb6fe5aa3848a4ad6832e833b7a
+      internalID: -1785304175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_20
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 308
+        width: 194
+        height: 260
+      alignment: 9
+      pivot: {x: 0.53994846, y: 0.015096154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82b46e7ffec03d746b13d940958c7053
+      internalID: -1639842576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_21
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 308
+        width: 186
+        height: 262
+      alignment: 9
+      pivot: {x: 0.547043, y: 0.011164122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1381d08b761bed428ab9176eaae369f
+      internalID: -249344463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_22
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 308
+        width: 176
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5411932, y: 0.012685185}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c418152c1755f543a71b5563ca3984b
+      internalID: -1878574568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_23
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 308
+        width: 170
+        height: 276
+      alignment: 9
+      pivot: {x: 0.53382355, y: 0.014221014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f541ce7b33218d40ad98c87d8e21cc2
+      internalID: 465072160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_24
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 2
+        width: 168
+        height: 286
+      alignment: 9
+      pivot: {x: 0.4627976, y: 0.011975524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82122d66066f7ab4eabb4b1c94bc6b74
+      internalID: -1982604569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_25
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 2
+        width: 156
+        height: 288
+      alignment: 9
+      pivot: {x: 0.45352563, y: 0.013628473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e88b9afa6ae958e488eb45964c18bbf3
+      internalID: -705265604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_26
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 2
+        width: 154
+        height: 290
+      alignment: 9
+      pivot: {x: 0.5048701, y: 0.013534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67520745eead9d445bc098234d88f7c2
+      internalID: 1077890421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_27
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 2
+        width: 136
+        height: 292
+      alignment: 9
+      pivot: {x: 0.6305147, y: 0.010017123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d6697536bee44498394d180f8f899e
+      internalID: 2128538877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_28
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 2
+        width: 136
+        height: 292
+      alignment: 9
+      pivot: {x: 0.63419116, y: 0.008304794}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5e57734b0688c9469ad6af139cf56ff
+      internalID: 1934237092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_29
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 2
+        width: 132
+        height: 294
+      alignment: 9
+      pivot: {x: 0.6458333, y: 0.01164966}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f7824f5dcce9f841b1f863ab36283f7
+      internalID: 95874338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_30
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 2
+        width: 126
+        height: 296
+      alignment: 9
+      pivot: {x: 0.64484125, y: 0.009881757}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac73ec883d1d8d04886c8464018c01b3
+      internalID: 761906881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_31
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 2
+        width: 120
+        height: 298
+      alignment: 9
+      pivot: {x: 0.6479167, y: 0.011493289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aea75eefcc4f8244ebd51539486a2e98
+      internalID: -2126334132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_32
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 2
+        width: 112
+        height: 300
+      alignment: 9
+      pivot: {x: 0.6316964, y: 0.00975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 194b907a6b26ee548aac6c3d9ca7bdcd
+      internalID: -713733678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_33
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 2
+        width: 108
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6273148, y: 0.0129966885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6242d17cf09816a4dbc054e5eab7dd6d
+      internalID: 2059403454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soma.stairKnee_34
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 108
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6226852, y: 0.009685431}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e48760bbdd53f4d904c9854b8361c5
+      internalID: -1944606100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a31b9154ef7eb174787702b7c373918a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      soma.stairKnee_00: 300892166
+      soma.stairKnee_01: 1164375401
+      soma.stairKnee_02: -1114745216
+      soma.stairKnee_03: 509256837
+      soma.stairKnee_04: 1492184022
+      soma.stairKnee_05: -660297161
+      soma.stairKnee_06: 2102448564
+      soma.stairKnee_07: -250553839
+      soma.stairKnee_08: -386214406
+      soma.stairKnee_09: 538638998
+      soma.stairKnee_10: -1462635529
+      soma.stairKnee_11: -952619300
+      soma.stairKnee_12: 786523737
+      soma.stairKnee_13: 677295571
+      soma.stairKnee_14: 466419266
+      soma.stairKnee_15: -76498139
+      soma.stairKnee_16: -1600511235
+      soma.stairKnee_17: -529649108
+      soma.stairKnee_18: 1297527662
+      soma.stairKnee_19: -1785304175
+      soma.stairKnee_20: -1639842576
+      soma.stairKnee_21: -249344463
+      soma.stairKnee_22: -1878574568
+      soma.stairKnee_23: 465072160
+      soma.stairKnee_24: -1982604569
+      soma.stairKnee_25: -705265604
+      soma.stairKnee_26: 1077890421
+      soma.stairKnee_27: 2128538877
+      soma.stairKnee_28: 1934237092
+      soma.stairKnee_29: 95874338
+      soma.stairKnee_30: 761906881
+      soma.stairKnee_31: -2126334132
+      soma.stairKnee_32: -713733678
+      soma.stairKnee_33: 2059403454
+      soma.stairKnee_34: -1944606100
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
