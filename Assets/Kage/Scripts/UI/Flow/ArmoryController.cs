@@ -22,6 +22,8 @@ namespace Kage
         public ArmoryController(SaveData save, Action<SaveData> persist, Action changed, Action<string, string> toast = null, string stageId = null)
         {
             this.stageId = stageId;
+            Phase = GameRules.StageAllows(stageId, WeaponPhase.First)
+                ? GameRules.PhaseOf(GameRules.HeldWeapon(save, stageId)) : WeaponPhase.Second;
             this.toast = toast ?? ((a, b) => { });
             this.save = save;
             this.persist = persist ?? (_ => { });
@@ -29,12 +31,20 @@ namespace Kage
         }
 
         public ArmoryTab Tab { get; private set; }
+        public WeaponPhase Phase { get; private set; }
+        public string CatalogueTitle { get; private set; }
+
+        internal void LimitToPhase(WeaponPhase phase, string title)
+        {
+            Phase = phase;
+            CatalogueTitle = string.IsNullOrEmpty(title) ? "Weapons" : title;
+        }
 
         public SaveData Save { get { return save; } }
 
-        public ArmoryView View { get { return ArmoryView.Build(save, Tab, selected); } }
+        public ArmoryView View { get { return ArmoryView.Build(save, Tab, selected, Phase, stageId); } }
 
-        /// <summary>The item the tab is on (never null: the worn item, or the list's first).</summary>
+        /// <summary>The worn item or the list's first when no selection was made. A closed phase has no selection.</summary>
         public string SelectedId { get { return View.SelectedId; } }
 
         void Raise() { changed(); }
@@ -42,15 +52,36 @@ namespace Kage
         /// <summary>Opens a tab. The selection goes back to the item worn in it.</summary>
         public void SelectTab(ArmoryTab tab)
         {
+            if (CatalogueTitle != null) return;
             Tab = tab;
             selected = null;
             Raise();
         }
 
-        /// <summary>Q / E and the shoulder buttons: the next or previous tab, stopping at the ends.</summary>
+        public void SelectPhase(WeaponPhase phase)
+        {
+            if (CatalogueTitle != null || Tab != ArmoryTab.Weapons || phase == Phase) return;
+            Phase = phase;
+            selected = null;
+            Raise();
+        }
+
+        /// <summary>Q / E and the shoulder buttons visit the two weapon phases in order, then the other tabs.</summary>
         public void StepTab(int dir)
         {
+            if (CatalogueTitle != null) return;
+            if (Tab == ArmoryTab.Weapons && dir > 0 && Phase == WeaponPhase.First)
+            {
+                SelectPhase(WeaponPhase.Second);
+                return;
+            }
+            if (Tab == ArmoryTab.Weapons && dir < 0 && Phase == WeaponPhase.Second)
+            {
+                SelectPhase(WeaponPhase.First);
+                return;
+            }
             int t = Math.Max(0, Math.Min((int)ArmoryTab.Helmets, (int)Tab + dir));
+            if (t == (int)ArmoryTab.Weapons && Tab != ArmoryTab.Weapons) Phase = WeaponPhase.Second;
             if ((ArmoryTab)t != Tab) SelectTab((ArmoryTab)t);
         }
 
@@ -61,7 +92,8 @@ namespace Kage
         public void Select(string id)
         {
             var v = View;
-            if (id == null || v.Tiles.All(t => t.Id != id)) return;
+            if (v.PhaseClosed || id == null || v.Tiles.All(t => t.Id != id)) return;
+            if (v.Kind == GearKind.Weapons && id == v.SelectedId) return;
             selected = id;
             // his hair, and a helmet he owns, go on at once. One he does not own is only tried on
             if (v.Kind == GearKind.Hairstyles && save.equipped.hairstyle != id && GameRules.Owns(save, GearKind.Hairstyles, id))
@@ -74,35 +106,37 @@ namespace Kage
 
         public bool Buy()
         {
-            if (!GameRules.BuyItem(save, ArmoryView.KindOf(Tab), SelectedId)) return false;
-            if (Tab == ArmoryTab.Helmets) GameRules.EquipItem(save, GearKind.Hairstyles, SelectedId);      // he had it on already
-            Persist();
-            toast("Acquired", GameRules.Item(ArmoryView.KindOf(Tab), SelectedId).Name);
+            var v = View;
+            if (v.PhaseClosed || !GameRules.BuyItem(save, v.Kind, v.SelectedId)) return false;
+            if (Tab == ArmoryTab.Helmets) GameRules.EquipItem(save, GearKind.Hairstyles, v.SelectedId);      // he had it on already
+            Persist(v.SelectedId);
+            toast("Acquired", v.Name);
             return true;
         }
 
         public bool Upgrade()
         {
-            if (!GameRules.UpgradeItem(save, ArmoryView.KindOf(Tab), SelectedId)) return false;
-            Persist();
-            var kind = ArmoryView.KindOf(Tab);
+            var v = View;
+            if (v.PhaseClosed || !GameRules.UpgradeItem(save, v.Kind, v.SelectedId)) return false;
+            Persist(v.SelectedId);
             int lvl;
-            GameRules.OwnedOf(save, kind).TryGetValue(SelectedId, out lvl);
-            toast("Level " + lvl, GameRules.Item(kind, SelectedId).Name + " tempered");
+            GameRules.OwnedOf(save, v.Kind).TryGetValue(v.SelectedId, out lvl);
+            toast("Level " + lvl, v.Name + " tempered");
             return true;
         }
 
         public bool Equip()
         {
-            if (!GameRules.EquipItem(save, ArmoryView.KindOf(Tab), SelectedId, stageId)) return false;
-            Persist();
+            var v = View;
+            if (v.PhaseClosed || v.PhaseRestricted || !GameRules.EquipItem(save, v.Kind, v.SelectedId, stageId)) return false;
+            Persist(v.SelectedId);
             return true;
         }
 
-        void Persist()
+        void Persist(string id)
         {
             // keep the selection on the item just acted on, whatever the row's order does
-            selected = SelectedId;
+            selected = id;
             persist(save);
             Raise();
         }

@@ -285,12 +285,21 @@ namespace Kage
         /// Opens the Armory from the title, the pre-fight loadout or the results (the JS game's Armory tile, Change gear and Upgrade).
         /// It buys, upgrades and equips through the rules and saves each change; Back returns to where it came from.
         /// </summary>
-        public bool OpenArmory()
+        public bool OpenArmory() => OpenArmory(null, null, null);
+
+        /// <summary>Opens just one weapon phase, including from the prelude's results. Back restores the caller before onClose runs.</summary>
+        public bool OpenCatalogue(WeaponPhase phase, string title, Action onClose) => OpenArmory(phase, title, onClose);
+
+        Action armoryClosed;
+
+        bool OpenArmory(WeaponPhase? phase, string title, Action onClose)
         {
             if (Screen != FlowScreen.Title && Screen != FlowScreen.Loadout && Screen != FlowScreen.Results) return false;
             ArmoryFrom = Screen;
             // only from a loadout is a weapon chosen for a stage
             Armory = new ArmoryController(Save, s => persist(s), Raise, (e, t) => Toast(e, t), Screen == FlowScreen.Loadout ? StageId : null);
+            if (phase.HasValue) Armory.LimitToPhase(phase.Value, title);
+            armoryClosed = onClose;
             Screen = FlowScreen.Armory;
             Raise();
             return true;
@@ -298,9 +307,13 @@ namespace Kage
 
         void CloseArmory()
         {
+            var onClose = armoryClosed;
+            armoryClosed = null;
             Armory = null;
             Screen = ArmoryFrom;
-            Raise();
+            onClose?.Invoke();
+            // A callback such as ContinueFromResults has already announced the destination.
+            if (Screen == ArmoryFrom) Raise();
         }
 
         // ---------------- back ----------------

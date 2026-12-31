@@ -24,6 +24,14 @@ namespace Kage
         public string Key;
 
         public Texture2D Texture { get { return Ui.Tex(Key); } }
+
+        /// <summary>Renders and icons can land separately. Only ask for textures when drawing the screen.</summary>
+        public string WeaponPicture(string id)
+        {
+            if (Texture != null) return Key;
+            string icon = "icon_w_" + id;
+            return Source == ArtSource.WeaponRender && Ui.Tex(icon) != null ? icon : null;
+        }
     }
 
     /// <summary>
@@ -36,7 +44,18 @@ namespace Kage
         // JS WEAPON_ART: the weapons that have a render
         static readonly HashSet<string> Renders = new HashSet<string> { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" };
 
-        public static bool HasRender(string weaponId) { return weaponId != null && Renders.Contains(weaponId); }
+        public static bool HasRender(string weaponId) => Renders.Contains(weaponId) || GameRules.PhaseOf(weaponId) == WeaponPhase.Second;
+
+        /// <summary>Ink only, using the family's outline until the weapon has art of its own.</summary>
+        public static void Silhouette(Transform parent, string id, float x, float y, float w, float h)
+        {
+            string key = "icon_w_" + id;
+            if (Ui.Tex(key) == null) key = "icon_w_" + WeaponFamilies.ReferenceWeapon(WeaponFamilies.FamilyIdOf(id));
+            Ui.Glow(parent, x + w / 2, y + h / 2, w * .56f, Ui.A(Ui.Bone, .28f), 1.2f);
+            if (Ui.Tex(key) != null) Ui.Pic(parent, key, x, y, w, h, Color.black);
+            else Ui.Shape(parent, x, y, w, h, Ui.Poly(w, h, 6,85, 24,66, 19,53, 25,50, 30,60, 94,5,
+                85,25, 35,70, 40,80, 34,84, 29,75, 11,94), Color.black, null, null, false);
+        }
 
         public static TileArt For(GearKind kind, string id)
         {

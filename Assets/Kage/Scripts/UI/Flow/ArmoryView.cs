@@ -77,6 +77,8 @@ namespace Kage
     public sealed class ArmoryView
     {
         public ArmoryTab Tab;
+        public WeaponPhase Phase;
+        public bool PhaseClosed, PhaseRestricted;
         public GearKind Kind;
         public ArmoryTile[] Tiles;
         public string SelectedId;
@@ -100,12 +102,6 @@ namespace Kage
         }
 
         static int Round(double x) { return (int)Math.Floor(x + 0.5); }
-
-        /// <summary>What he has equipped of a kind. Each phase of weapons has its own: with <paramref name="weaponId"/> the one of that weapon's phase, without it the one in his hands.</summary>
-        static string EquippedId(SaveData save, GearKind kind, string weaponId = null)
-        {
-            return kind == GearKind.Weapons ? (weaponId == null ? GameRules.HeldWeapon(save) : GameRules.EquippedWeapon(save, GameRules.PhaseOf(weaponId))) : kind == GearKind.Hairstyles ? save.equipped.hairstyle : save.equipped.armor;
-        }
 
         static int Cost(GearItem it) { return it.Price + it.Gems * 100; }
 
@@ -141,7 +137,7 @@ namespace Kage
             return idx >= 0 ? idx : GameRules.ArmorOrder.Length;
         }
 
-        public static string[] Items(ArmoryTab tab, SaveData save)
+        public static string[] Items(ArmoryTab tab, SaveData save, WeaponPhase phase = WeaponPhase.First)
         {
             var kind = KindOf(tab);
             if (kind == GearKind.Hairstyles)
@@ -157,7 +153,7 @@ namespace Kage
                     .Select(i => i.Id)
                     .ToArray();
             }
-            return OrderWeapons(items).Select(i => i.Id).ToArray();
+            return OrderWeapons(items.Where(i => GameRules.PhaseOf(i.Id) == phase)).Select(i => i.Id).ToArray();
         }
 
         /// <summary>The save of the preview Kage: the equipped gear with the selection swapped in. The real save is not touched.</summary>
@@ -186,11 +182,19 @@ namespace Kage
             return preview;
         }
 
-        public static ArmoryView Build(SaveData save, ArmoryTab tab, string selectedId = null)
+        public static ArmoryView Build(SaveData save, ArmoryTab tab, string selectedId = null, WeaponPhase phase = WeaponPhase.First, string stageId = null)
         {
             var kind = KindOf(tab);
-            var ids = Items(tab, save);
-            string worn = EquippedId(save, kind);
+            var ids = Items(tab, save, phase);
+            if (kind == GearKind.Weapons && !GameRules.IsPhaseOpen(save, phase))
+                return new ArmoryView
+                {
+                    Tab = tab, Kind = kind, Phase = phase, PhaseClosed = true,
+                    Tiles = ids.Select(tid => new ArmoryTile { Id = tid, Locked = true }).ToArray(),
+                    Stats = Array.Empty<ArmoryStat>(), Boxes = Array.Empty<ArmoryBox>(),
+                };
+            string worn = kind == GearKind.Weapons ? GameRules.EquippedWeapon(save, phase)
+                : kind == GearKind.Hairstyles ? save.equipped.hairstyle : save.equipped.armor;
             string id = selectedId;
             if (id == null || !ids.Contains(id)) id = worn;
             if (!ids.Contains(id) && ids.Length > 0) id = ids[0];
@@ -219,7 +223,7 @@ namespace Kage
             if (owned < 0) owned = 0;
             int lv1 = Math.Max(1, owned);
             int max = GameRules.MaxLevel(kind, id);
-            bool equipped = EquippedId(save, kind, id) == id;
+            bool equipped = worn == id;
             bool canUp = owned > 0 && owned < max;
             int next = Math.Min(max, lv1 + 1);
 
@@ -227,6 +231,8 @@ namespace Kage
             {
                 Tab = tab,
                 Kind = kind,
+                Phase = phase,
+                PhaseRestricted = kind == GearKind.Weapons && !GameRules.StageAllows(stageId, phase),
                 SelectedId = id,
                 TierId = GameRules.ItemTier(kind, id, lv1),
                 Name = item.Name,
@@ -285,9 +291,13 @@ namespace Kage
             v.Boxes = boxes.ToArray();
 
             v.Primary = PrimaryButton(save, kind, item, owned, max);
-            v.Equip = equipped
-                ? new ArmoryButton { Label = "Equipped", Enabled = false }
-                : new ArmoryButton { Label = "Equip", Enabled = GameRules.CanEquip(save, kind, id) };
+            // A loadout can choose the other phase's remembered weapon without changing either slot.
+            bool canSwitch = equipped && kind == GearKind.Weapons && (stageId != null || phase == WeaponPhase.First)
+                && GameRules.HeldWeapon(save, stageId) != id;
+            if (v.PhaseRestricted) v.Equip = new ArmoryButton { Label = "Unavailable" };
+            else if (canSwitch) v.Equip = new ArmoryButton { Label = "Use", Enabled = true };
+            else if (equipped) v.Equip = new ArmoryButton { Label = "Equipped" };
+            else v.Equip = new ArmoryButton { Label = "Equip", Enabled = GameRules.CanEquip(save, kind, id) };
 
             v.Tiles = ids.Select(tid =>
             {
@@ -301,7 +311,7 @@ namespace Kage
                     TierId = GameRules.ItemTier(kind, tid, Math.Max(1, lvl)),
                     Level = lvl,
                     Owned = lvl > 0,
-                    Equipped = EquippedId(save, kind, tid) == tid,
+                    Equipped = worn == tid,
                     Locked = it.Exclusive && lvl <= 0,
                     Art = GearArt.For(kind, tid),
                     Selected = tid == id,

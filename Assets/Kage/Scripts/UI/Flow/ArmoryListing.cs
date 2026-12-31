@@ -9,7 +9,7 @@ namespace Kage
     /// </summary>
     public enum ArmoryClass
     {
-        /// <summary>(a) Drawn on Kage in fights, and the player can get it in the Prologue or Act I (starter, shop or an Act I reward).</summary>
+        /// <summary>(a) Drawn on Kage in fights and obtainable in the campaign, including the merchant's weapons.</summary>
         Implemented,
         /// <summary>(b) Planned for a later act: no drawing yet, or no way to get it before then.</summary>
         LaterAct,
@@ -39,8 +39,6 @@ namespace Kage
             var it = GameRules.Item(kind, id);
             if (it == null || it.Enemy || it.Retired) return ArmoryClass.Placeholder;
             if (GameRules.IsWithheld(kind, id) || !Drawn(it) || !Obtainable(it)) return ArmoryClass.LaterAct;
-            // the merchant's, from the prelude on: not in the list of the first phase, which asks here without a save
-            if (kind == GearKind.Weapons && GameRules.PhaseOf(id) == WeaponPhase.Second) return ArmoryClass.LaterAct;
             return ArmoryClass.Implemented;
         }
 
@@ -64,7 +62,7 @@ namespace Kage
             }
         }
 
-        /// <summary>True when the player can get the item in the Prologue or Act I: the starter, the shop, or a stage reward of the tables (which hold only those two chapters).</summary>
+        /// <summary>True for the starter, a shop item or a campaign reward. The view checks whether the shop is open.</summary>
         public static bool Obtainable(GearItem it)
         {
             if (!it.Exclusive && !it.NgOnly) return true;

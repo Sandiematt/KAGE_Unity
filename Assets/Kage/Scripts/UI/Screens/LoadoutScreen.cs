@@ -323,12 +323,14 @@ namespace Kage
             Ui.Frame(plain, 0, 0, CardW, 70, 1, Ui.A(Ui.GoldDim, 0.8f));
             var wash = Ui.Box(rt, 0, 0, CardW, 70, Color.clear, "Focus");
             // the Armory's own picture of the weapon: its render, or the JS drawing for the weapons without one (Shinsen, Raikō no Tachi, ...)
-            string tex = GearArt.For(GearKind.Weapons, w.Id).Key;
-            if (Ui.Tex(tex) != null)
+            string tex = GearArt.For(GearKind.Weapons, w.Id).WeaponPicture(w.Id);
+            if (tex != null)
             {
                 var pic = Ui.Pic(rt, tex, 24, 7, CardW - 48, 33);
                 Fit(pic, CardW - 48, 33);
             }
+            else if (GameRules.PhaseOf(w.Id) == WeaponPhase.Second)
+                GearArt.Silhouette(rt, w.Id, 24, 7, CardW - 48, 33);
             else
             {
                 string k;

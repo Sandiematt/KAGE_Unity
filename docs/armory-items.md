@@ -1,10 +1,10 @@
-# What the Armory lists (SAN-85, SAN-108)
+# What the Armory lists (SAN-85, SAN-108, SAN-328)
 
 The Armory has Weapons, Hairstyles, Armor and Helmets tabs. The gear lists come from `ArmoryListing` and `ArmoryView.Items`.
 
 ## The classes
 
-- **(a) Implemented**: drawn on Kage in fights (a registered weapon family with its own drawing, an `ArmorVisuals` look, or the starter's own design), and the player can get it in the Prologue or Act I (starter, sold in the shop, or granted by an Act I stage in `JsTables.Stages`). Listed.
+- **(a) Implemented** gear has a registered weapon family, an `ArmorVisuals` look or the starter's own design. The player starts with it, can buy it or can earn it in the campaign. The merchant's weapons count even while they borrow another weapon's sprites.
 - **(b) Later act**: planned, with no Unity implementation yet: no drawing, no way to get it before a later act, or a stand-in for a family that is out of scope. Not listed.
 - **(c) Placeholder**: enemy-only or retired JS gear that was never meant for the player. Not listed (it never was).
 
@@ -25,9 +25,17 @@ Since 2026-12-25 the Hairstyles, Helmets and Armor tabs show the Kage of the fig
 
 The profile shows him with the weapon he has equipped, framed so that scarf and blade are in the picture (`ProfileKage`). Campaign sub-boss cards show each foe's current sprite set (`ProfileKage.EnsureFoe`), loaded one at a time in the background and released on close. The HUD medal (`HudPortrait`) and dialogue portraits (`StoryPortraits.Shoot`) use Kage's dressed sprites and each sprite foe's current Idle sprite.
 
-Pictures of the game show the tabs as described, and him in his gear ([review pictures](../Screenshots/review/kage-gear/README.md)). Nobody has used the screens by hand yet. What to try and the commands are in [ADR-0016](adr/0016-gear-on-the-sprite-kage.md#not-played-yet).
+The [review pictures](../Screenshots/review/kage-gear/README.md) show Kage in his gear before the phase switch was added. What to try and the commands are in [ADR-0016](adr/0016-gear-on-the-sprite-kage.md#not-played-yet).
 
 ## Weapons
+
+The switch above the weapon details opens **First Phase** or **Second Phase**. Q and E or the shoulder buttons visit them in order, then Hairstyles, Armor and Helmets. Until the road beyond Akari's court is cleared, the second phase shows nine silhouettes and a merchant hint. Dev mode opens both phases immediately.
+
+Each phase marks its own equipped weapon. From an Act III loadout the Armory opens on Second Phase. First Phase still allows purchases and upgrades there, but the player can only equip a second-phase weapon. Without one, Kage fights bare-handed. From an earlier loadout, **Use** switches to the other phase's remembered weapon. Equipping a second-phase weapon from the title, results or merchant keeps the earlier acts' phase choice ([save rules](adr/0009-save-schema-and-dev-mode.md#notes-from-the-implementation-2026-12-31-san-313-two-phases-of-weapons)).
+
+From the prelude results, `flow.OpenCatalogue(WeaponPhase.Second, title, flow.ContinueFromResults)` shows the merchant's weapons alone. Back restores the calling screen before invoking the supplied action once. Opening a catalogue uses the same unlock rules as the Armory.
+
+### First Phase
 
 In the order of the Armory: by tier, and inside a tier by price. Yari and Yamigama changed places on 2026-12-29 (`GameRules.WeaponTiers`, `WeaponPrices`).
 
@@ -48,6 +56,18 @@ In the order of the Armory: by tier, and inside a tier by price. Yari and Yamiga
 | Mugen no Ha | "Finish the Epilogue" | katana | (b) | removed |
 | Bare Hands | what Kage fights with when no weapon is held | fists | fallback | never an item |
 | 30 foe weapons (Shadow Daggers, Chain Hook, Raider Cleaver, Bokken, ...) | foes only | | (c) | never listed |
+
+### Second Phase
+
+All nine [merchant weapons](act3-design.md#the-weapons) are class (a). The three legendary weapons use the same rainbow tier line as Yari and Iwakudaki.
+
+| Tier | Weapons and coin prices |
+| --- | --- |
+| Rare | Kannuki 1,200 · Hibari 1,500 · Tetsugan 1,800 |
+| Epic | Yamaneko 2,600 · Shiranui 3,000 · Kurokiba 3,400 |
+| Legendary | Nisshoku 6,000 · Ryūjin 7,000 · Tenkai 8,500 |
+
+The Armory and loadout use `ui_w_<id>` or `icon_w_<id>` from CoreUI. Until either arrives, the tile shows a dark family silhouette and the weapon's name. The illustration behind Kage appears when `big_w_<id>` is available. The live preview uses `SpriteRoster.KageSet`, which picks the family's stand-in until the weapon's own set is built.
 
 ## Hairstyles
 
@@ -96,14 +116,12 @@ Helmet health scales the total from Kage's level and armor. Damage, movement spe
 
 ## Counts
 
-The current campaign offers nine weapons, five hairstyles, fourteen helmets and ten armors, including two reward armors.
+The current campaign offers eighteen weapons in two phases of nine, five hairstyles, fourteen helmets and ten armors, including two reward armors.
 
 ## Withheld weapons
 
 The owner removed four boss weapons for now (Shinsen is meant to come only after Act 2 or 3): Shinsen, Raikō no Tachi, Kagehira & Yūrei and Mugen no Ha. `GameRules.IsWithheld` names them. A stage reward never grants them, the Armory and the loadout's weapon row never list them, and `ArmoryListing.Classify` reports them as (b). The table rows, the weapon families and the foes' own copies of the blades (Raikon still fights with his tachi) are untouched. Delete an id from `WithheldWeapons` in `GameRules.Campaign.cs` to turn one back on.
 
-The nine weapons of the second phase ([act3-design.md](act3-design.md#the-weapons)) are (b) here as well: the merchant sells them from the prelude on, and this list knows no save.
-
 ## Turning an item back on
 
-Give the item a drawing and a way to get it in a stage's `reward` (or the shop), and `ArmoryListing.Classify` reports it as (a): nothing in the Armory changes. The one explicit exception is `ArmoryListing.StandIns` (Iwakudaki, until a hammer family exists).
+Give the item a drawing and a way to get it in a stage's `reward` or the shop. `ArmoryListing.Classify` then reports it as (a). `ArmoryListing.StandIns` is empty. Iwakudaki has its own drawing and belongs to the cleaver family.

@@ -16,6 +16,7 @@ namespace Kage
         float scroll, cardScroll, cardMax;
         // what the last build showed: the entrances (tiles rising, the details fading in) play when the tab, the row or the item changes, like the JS render
         ArmoryTab? builtTab;
+        WeaponPhase builtPhase;
         string builtSelection;
         bool enterTiles, enterDetail;
         RectTransform tileContent, cardsFront, cardsBack;
@@ -29,7 +30,7 @@ namespace Kage
 
         ArmoryController A { get { return C.Armory; } }
 
-        protected override string DefaultFocus { get { return A != null ? "tile:" + A.SelectedId : null; } }
+        protected override string DefaultFocus => A?.SelectedId is string id ? "tile:" + id : "phase:" + A?.Phase;
 
         bool focusTile;
 
@@ -51,7 +52,7 @@ namespace Kage
             // Restoring the previous tile after a new selection can pan the selected armor offscreen.
             bool armorSelection = builtTab == ArmoryTab.Armor && enterDetail &&
                                   (key == null || key.StartsWith("tile:"));
-            return (focusTile || armorSelection) && A != null ? "tile:" + A.SelectedId : key;
+            return (focusTile || armorSelection) && A != null ? DefaultFocus : key;
         }
 
         // ---------------- build ----------------
@@ -78,19 +79,22 @@ namespace Kage
                 else Backdrop(back);
             }
 
-            enterTiles = Fresh || builtTab != v.Tab;
+            enterTiles = Fresh || builtTab != v.Tab || builtPhase != v.Phase;
             enterDetail = enterTiles || builtSelection != v.SelectedId;
-            builtTab = v.Tab; builtSelection = v.SelectedId;
-            if (!headwear)
+            builtTab = v.Tab; builtSelection = v.SelectedId; builtPhase = v.Phase;
+            if (!headwear && !v.PhaseClosed)
                 Ui.Label(Root, v.Kanji, UiFont.Brush, armor ? 46 : 64, Ui.A(Ui.Bone, 0.2f), armor ? 44 : 64, armor ? 98 : 150, 400, armor ? 60 : 80, TextAnchor.UpperLeft);
             if (!string.IsNullOrEmpty(v.PreviewKey)) Preview(v, back);
             if (armor) ArmorBody(v, save, back);
             else if (headwear) HeadwearGallery(v);
+            else if (v.PhaseClosed) ClosedWeapons(v);
             else
             {
                 Detail(v);
                 Actions(v, Root, 1020, 752, 540);
-                Tiles(v, save);
+                Ui.Label(Root, "Only Second Phase weapons can be used in Act III.", UiFont.Body, 18,
+                    v.PhaseRestricted ? Ui.Gold : Ui.Bone, 1020, 824, 540, 36, TextAnchor.MiddleCenter);
+                Tiles(v);
             }
             Header(v);
             if (world != null)
@@ -111,7 +115,8 @@ namespace Kage
         {
             if (v.Tab == ArmoryTab.Weapons)
             {
-                world.ShowWeapon(ArmoryView.PreviewSave(save, ArmoryTab.Weapons, v.SelectedId));
+                if (v.PhaseClosed) world.ShowNone();
+                else world.ShowWeapon(ArmoryView.PreviewSave(save, ArmoryTab.Weapons, v.SelectedId));
                 return;
             }
             if (v.Kind == GearKind.Hairstyles)
@@ -138,12 +143,13 @@ namespace Kage
 
         void Preview(ArmoryView v, RectTransform back)
         {
+            var art = Ui.Tex(v.PreviewKey);
+            if (art == null) return;
             // Place on the backdrop canvas behind the live sprite Kage when the studio exists, so the weapon's cast shadow sways over the sun behind him.
             var parent = back != null ? back : Root;
             var holder = Ui.Node(parent, "Preview", 0, 96, ArmoryPreviewMotion.Width, ArmoryPreviewMotion.Height);
             holder.gameObject.AddComponent<RectMask2D>();
             var w = JsTables.Weapon(v.SelectedId);
-            var art = Ui.Tex(v.PreviewKey);
             ArmoryBladeSway.Build(holder, art, w != null ? w.Len : 0, v.SelectedId);
             if (enterDetail) UiFx.In(holder, UiAnims.WFade(.35f));
         }
@@ -156,6 +162,18 @@ namespace Kage
             Ui.Box(Root, 0, 0, 1600, 96, Ui.PanelA(0.92f), "HeaderBand");
             Ui.Box(Root, 0, 95, 1600, 1, Ui.A(Ui.GoldDim, 0.45f), "HeaderRule");
             UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
+            UiParts.Pills(Root, C.Save, 1560f, 26f);
+            if (A.CatalogueTitle != null)
+            {
+                Ui.Label(Root, A.CatalogueTitle, UiFont.Title, 36, Ui.Bone, 118, 0, 1080, 96, TextAnchor.MiddleLeft);
+                return;
+            }
+            if (v.Tab == ArmoryTab.Weapons)
+            {
+                Ui.Box(Root, 1020, 108, 540, 52, Ui.PanelA(.9f));
+                Tab("First Phase", "phase:First", 1026, 110, 260, v.Phase == WeaponPhase.First, () => A.SelectPhase(WeaponPhase.First));
+                Tab("Second Phase", "phase:Second", 1294, 110, 260, v.Phase == WeaponPhase.Second, () => A.SelectPhase(WeaponPhase.Second));
+            }
             var title = Ui.Label(Root, "ARMORY", UiFont.Title, 36, Ui.Bone, 118, 0, 300, 96, TextAnchor.MiddleLeft, 0f);
             float titleW = UiParts.Width(title);
             string[] names = { "Weapons", "Hairstyles", "Armor", "Helmets" };
@@ -176,29 +194,32 @@ namespace Kage
             for (int i = 0; i < names.Length; i++)
             {
                 int idx = i;
-                bool on = (int)v.Tab == i;
-                var rt = Ui.Node(Root, "Tab_" + names[i], x, 24, widths[i], 48);
-                var tabPlate = Ui.Chamfer(0, 4, widths[i], 40, 6f);
-                if (on)
-                {
-                    Ui.Shape(rt, 0, 0, widths[i], 48, tabPlate, Ui.A(Ui.Acc, 0.34f), Ui.A(Ui.Deep, 0.16f), null, false, "TabBg");
-                    Ui.Stroke(rt, 0, 0, widths[i], 48, tabPlate, 1.2f, Ui.A(Ui.Gold, 0.65f), -1.2f, "TabBorder");
-                    Ui.Box(rt, 12f, 42f, widths[i] - 24f, 2f, Ui.Gold, "TabRule");
-                }
-                var hoverBar = Ui.Box(rt, 14f, 42f, widths[i] - 28f, 2f, Color.clear, "TabHover");
-                var t = Ui.Label(rt, names[i].ToUpperInvariant(), UiFont.Title, 20, on ? Ui.Bone : Ui.Muted, 0, 0, widths[i], 48, TextAnchor.MiddleCenter, 2.4f);
-                var tabRing = Ui.Ring(rt, widths[i], 48, tabPlate, 2f, 1.5f);
-                var tabTween = UiFocusTween.On(rt, .16f, k =>
-                {
-                    tabRing.color = Ui.A(Ui.Gold, 0.85f * k);
-                    t.color = on ? Ui.Bone : Color.Lerp(Ui.Muted, Ui.Bone, k);
-                    if (!on) hoverBar.color = Ui.A(Ui.Gold, 0.65f * k);
-                });
-                UiParts.Make(rt, Nav, "tab:" + i, () => A.SelectTab((ArmoryTab)idx), f => tabTween.Set(f));
-                if (on && enterTiles) UiFx.In(rt, UiAnims.WFade(.25f));
+                Tab(names[i], "tab:" + i, x, 24, widths[i], (int)v.Tab == i, () => A.SelectTab((ArmoryTab)idx));
                 x += widths[i] + 32f;
             }
-            UiParts.Pills(Root, C.Save, 1560f, 26f);
+        }
+
+        void Tab(string name, string key, float x, float y, float width, bool on, System.Action select)
+        {
+            var rt = Ui.Node(Root, "Tab_" + name, x, y, width, 48);
+            var tabPlate = Ui.Chamfer(0, 4, width, 40, 6f);
+            if (on)
+            {
+                Ui.Shape(rt, 0, 0, width, 48, tabPlate, Ui.A(Ui.Acc, 0.34f), Ui.A(Ui.Deep, 0.16f), null, false, "TabBg");
+                Ui.Stroke(rt, 0, 0, width, 48, tabPlate, 1.2f, Ui.A(Ui.Gold, 0.65f), -1.2f, "TabBorder");
+                Ui.Box(rt, 12f, 42f, width - 24f, 2f, Ui.Gold, "TabRule");
+            }
+            var hoverBar = Ui.Box(rt, 14f, 42f, width - 28f, 2f, Color.clear, "TabHover");
+            var t = Ui.Label(rt, name.ToUpperInvariant(), UiFont.Title, 20, on ? Ui.Bone : Ui.Muted, 0, 0, width, 48, TextAnchor.MiddleCenter, 2.4f);
+            var tabRing = Ui.Ring(rt, width, 48, tabPlate, 2f, 1.5f);
+            var tabTween = UiFocusTween.On(rt, .16f, k =>
+            {
+                tabRing.color = Ui.A(Ui.Gold, 0.85f * k);
+                t.color = on ? Ui.Bone : Color.Lerp(Ui.Muted, Ui.Bone, k);
+                if (!on) hoverBar.color = Ui.A(Ui.Gold, 0.65f * k);
+            });
+            UiParts.Make(rt, Nav, key, select, f => tabTween.Set(f));
+            if (on && enterTiles) UiFx.In(rt, UiAnims.WFade(.25f));
         }
 
         // ---------------- weapons: the detail panel ----------------
@@ -355,7 +376,8 @@ namespace Kage
 
         void Detail(ArmoryView v)
         {
-            const float PanelX = 1020f, PanelY = 108f, PanelW = 540f, Max = 634f;
+            const float PanelX = 1020f, PanelW = 540f;
+            float PanelY = A.CatalogueTitle == null ? 172f : 108f, Max = 742f - PanelY;
             var det = Ui.Node(Root, "Detail", PanelX, PanelY, PanelW, Max);
             if (enterDetail) UiFx.In(det, UiAnims.WFade(.3f));
             var bg = Ui.Box(det, 0, 0, PanelW, Max, Ui.PanelA(0.90f));
@@ -396,7 +418,7 @@ namespace Kage
                 bool ok = buy ? A.Buy() : v.Primary.Action == ArmoryAction.Upgrade && A.Upgrade();
                 KageAudio.PlayUi(!ok ? "ui_toast_alert" : buy ? "ui_armory_buy" : "ui_armory_upgrade");
             });
-            Button(p, "equip", x + bw + 14f, y, bw, v.Equip, v.Equipped ? ButtonStyle.Gold : ButtonStyle.Equip, () =>
+            Button(p, "equip", x + bw + 14f, y, bw, v.Equip, v.Equipped && !v.Equip.Enabled && !v.PhaseRestricted ? ButtonStyle.Gold : ButtonStyle.Equip, () =>
             {
                 KageAudio.PlayUi(!A.Equip() ? "ui_toast_alert" : v.Kind == GearKind.Weapons ? "ui_armory_equip_weapon" : "ui_armory_equip_armor");
             });
@@ -490,7 +512,26 @@ namespace Kage
 
         // ---------------- weapons: the row of tiles ----------------
 
-        void Tiles(ArmoryView v, SaveData save)
+        void ClosedWeapons(ArmoryView v)
+        {
+            const float step = TileW + TileGap;
+            float x = (1600 - v.Tiles.Length * step + TileGap) / 2;
+            var panel = Ui.Node(Root, "ClosedWeapons", x - 24, 350, 1648 - 2 * x, 206);
+            Ui.Box(panel, 0, 0, panel.sizeDelta.x, 206, Ui.PanelA(.94f));
+            Ui.Frame(panel, 0, 0, panel.sizeDelta.x, 206, 1, Ui.GoldDim);
+            Ui.Label(panel, "A merchant beyond Akari’s court sells these weapons.", UiFont.Mincho, 26,
+                Ui.Bone, 0, 0, panel.sizeDelta.x, 72, TextAnchor.MiddleCenter);
+            for (int i = 0; i < v.Tiles.Length; i++)
+            {
+                var tile = Ui.Node(panel, "Locked", 24 + i * step, 72, TileW, 110);
+                Ui.Box(tile, 0, 0, TileW, 110, Ui.Panel);
+                Ui.Frame(tile, 0, 0, TileW, 110, 1, Ui.GoldDim);
+                GearArt.Silhouette(tile, v.Tiles[i].Id, 13.5f, 26, 100, 58);
+                PadLock(tile, TileW - 22, 8, Ui.Muted);
+            }
+        }
+
+        void Tiles(ArmoryView v)
         {
             tileIndex = 0;
             int n = v.Tiles.Length;
@@ -539,13 +580,19 @@ namespace Kage
 
             bool drawn = t.Art.Source != ArtSource.WeaponRender;
             var tint = t.Owned ? Color.white : drawn ? new Color(0.8f, 0.8f, 0.8f, 0.7f) : new Color(0.5f, 0.5f, 0.5f, 0.45f);
-            var picture = t.Art.Texture;
+            string picture = t.Art.WeaponPicture(t.Id);
             if (picture != null)
             {
                 bool render = t.Art.Source == ArtSource.WeaponRender;
                 float aw = render ? 96f : 100f, ah = 58f;
-                var pic = Ui.Pic(rt, t.Art.Key, (TileW - aw) / 2f, 10f, aw, ah, tint);
+                var pic = Ui.Pic(rt, picture, (TileW - aw) / 2f, 10f, aw, ah, tint);
                 FitPic(pic, aw, ah);
+            }
+            else
+            {
+                GearArt.Silhouette(rt, t.Id, 20.5f, t.Owned ? 14 : 6, 86, 50);
+                if (!t.Owned) Ui.Label(rt, t.Name.ToUpperInvariant(), UiFont.Title, 13, t.Selected ? Ui.Gold : Ui.Bone,
+                    0, 57, TileW, 20, TextAnchor.MiddleCenter, .6f);
             }
             if (t.Equipped) Ui.Diamond(rt, 14f, 14f, 8f, Ui.Gold, Ui.Gold, 0f);
             if (!t.Owned) PadLock(rt, TileW - 8f - 14f, 8f, Ui.Muted);
