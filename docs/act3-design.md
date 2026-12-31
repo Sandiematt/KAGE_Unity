@@ -1,0 +1,126 @@
+# Act III: The Fortress of Silence
+
+The contract for Act III's tickets: names, ids, order and scope. A ticket that needs another id or name changes it here first. Asked for by the owner on 2026-12-31. The tickets are the sub-issues of SAN-311 in Linear, and the label `account:...` says which account works on one.
+
+## Scope
+
+**In:** the nine weapons of the final acts and their combat, a prelude in which Kage loses his weapons and meets a merchant, an Armory in two phases, eight checkpoints with climbing arenas, four new mini-bosses, five sub-bosses, a light yellow look, and a "Coming soon" place for Takashi.
+
+**Not now, by the owner's order:** rage arts and finishers for the new weapons, Takashi's fight, story scenes, painted backgrounds. A new weapon behaves as Mumei does for the first (no art, no prompt), and kills with the mixed finishers that any weapon without its own falls back on.
+
+## The map
+
+Two chapters follow `act2`. "Checkpoint" is the owner's word for a **stretch** (`StageKind.Stretch`). The number of checkpoints before each sub-boss alternates: 2, 1, 2, 1, 2.
+
+| # | Stage id | Kind | Name |
+| --- | --- | --- | --- |
+| | `interlude2.road` | stretch | Empty Hands (chapter `interlude2`, "The Disarming") |
+| 1 | `act3.stretch1` | stretch | The Outer Gate |
+| 2 | `act3.stretch2` | stretch | The Barbican Stairs |
+| 3 | `act3.sub1` | sub-boss | **Gonryu**, the Gate Warden |
+| 4 | `act3.stretch3` | stretch | The Hall of Records |
+| 5 | `act3.sub2` | sub-boss | **Shizune**, the First Disciple |
+| 6 | `act3.stretch4` | stretch | The Conduit Galleries |
+| 7 | `act3.stretch5` | stretch | The Pump House |
+| 8 | `act3.sub3` | sub-boss | **Moro**, the Conduit Warden |
+| 9 | `act3.stretch6` | stretch | The Silent Belfry |
+| 10 | `act3.sub4` | sub-boss | **Nagi**, the Stilled Bell |
+| 11 | `act3.stretch7` | stretch | The Lord's Barracks |
+| 12 | `act3.stretch8` | stretch | The Last Stair |
+| 13 | `act3.sub5` | sub-boss | **Soma**, the Silent Blademaster |
+| 14 | `act3.boss` | boss | **Takashi**, the Master's Flow (`ComingSoon = true`) |
+
+Gonryu, Shizune, Moro, Soma and Takashi come from [the progression plan](power-scaling-and-progression-plan.md). Nagi is new: the act had four sub-bosses and the owner wants five.
+
+Location: `Location.Fortress`, for every Act III stage. It has no painter, so `LocationBackdrop` gives it the neutral fallback, tinted light yellow. The owner makes the scenes later.
+
+## The sub-bosses
+
+Two phases each, two stances, no attack clip shared between them, at least two close-range answers in each phase, as in Act II ([ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)). Black faces, white eyes, told apart by outline first.
+
+| Id | Who | Weapon | How the fight is won |
+| --- | --- | --- | --- |
+| `gonryu` | Broad as the gate he keeps. Iron boards on chest and shoulders, gold studs | The gate's own bar, two men long | Phase 1 he holds the road and pushes Kage back; phase 2 he drops the boards, swings the bar freely and leaves openings. Heavy, cannot be thrown |
+| `shizune` | Takashi's first pupil, upright and exact, grey hair in a plain knot | A naginata | She knows Kage's school: she punishes a string he repeats. Phase 2 she stops waiting and leads |
+| `moro` | Wound in pipe and cable, one arm larger than the other | Two live conduit lashes | He charges stretches of floor; Kage makes him ground himself. Phase 2 the lashes move together |
+| `nagi` | A blind bell monk, very still, sleeves to the floor | A bronze bell without its clapper | Rings travel at three heights; a ring parried goes back. Phase 2 silences part of the arena: in it her tells are seen and not heard |
+| `soma` | The last student, slim, bareheaded, never speaks | An odachi | Few cuts, all of them final. One draw, one answer. Phase 2 draws the short sword as well |
+
+## The checkpoints
+
+| | Act I and II | Act III |
+| --- | --- | --- |
+| Roads | 4 each | 8 |
+| Encounters on a road | 2 to 3 | 3, from `stretch5` on 4 |
+| Waves on a road | 4 to 6 | 8 to 10 |
+| Foes on a road | 9 to 17 | 22 to 30 |
+| At once | 4 at most | 4 at most (memory, and the engagement rules) |
+
+Every wave has a mini-boss, and half of a road's foes or more are mini-bosses. The eight known ones return (Ironclad, Shieldbearer, Chainthrower, Shade, Flicker, Husk, Mimic, Ward) with four new ones:
+
+| Id | Name | What is new about it |
+| --- | --- | --- |
+| `order_halberdier` | Order Halberdier | The longest reach on the roads; its rising cut hits who stands on a ledge |
+| `order_stalker` | Eaves Stalker | Climbs, drops on Kage from above, throws knives from a ledge |
+| `order_powder` | Powder Bearer | Lobs powder kegs that Kage can pick up, or strike back, before they burst |
+| `order_mute` | Mute Twin | Comes in twos; the pair strike on alternate beats and give no cry |
+
+## The arenas
+
+Every road has one encounter in a **climbing arena**, and from `stretch5` on two. Inside its gates it has:
+
+- **Ledges**: platforms Kage jumps up through, stands and fights on, and drops down through (crouch + jump).
+- **Climbs**: marked places (a chain, a scaffold, a wall of studs) that carry him to a ledge too high to jump to.
+- **Throwables**: things lying about that he picks up, carries and throws at foes: a crate, a lantern, a jar, a powder keg.
+
+Foes use the ledges too. A foe that cannot climb never stands helpless under one: it waits out of reach, throws, or knocks him down. Flat fights, which is every existing stage, must play exactly as before.
+
+## The weapons
+
+The source is [the owner's page](reference/final-act-weapons/index.html) with its [prompts](reference/final-act-weapons/prompts.md): grip, moves, trait, reach and opener frames of each. Its numbers are targets for the prototype. Each has a sprite set `kage_<id>` and files of its own.
+
+| Id | Name | Tier | Starts from family | Wins by | Price | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| `kannuki` | Kannuki, gatebolt tonfa | rare | `twin` | punishing after a block | 1200 | Claude Sanjay |
+| `hibari` | Hibari, jitte | rare | `katana` | catching and redirecting | 1500 | Claude Personal |
+| `tetsugan` | Tetsugan, basalt kanabo | rare | `cleaver` | bracing against a rush | 1800 | Claude Fury ME |
+| `yamaneko` | Yamaneko, wildcat claws | epic | `twin` | chasing a launch | 2600 | Claude Personal |
+| `shiranui` | Shiranui, twinblade staff | epic | `spear` | reversing the spin | 3000 | Claude Sanjay |
+| `kurokiba` | Kurokiba, bearded masakari | epic | `cleaver` | breaking a retreat | 3400 | Claude Fury ME |
+| `nisshoku` | Nisshoku, eclipse crescents | legendary | `twin` | alternating sun and moon | 4800 | Claude Personal |
+| `ryujin` | Ryūjin, dragon trident | legendary | `spear` | catching a landing | 5400 | Claude Fury ME |
+| `tenkai` | Tenkai, rift greatblade | legendary | `tachi` | choosing the second strike | 6200 | Claude Sanjay |
+
+The page gives the six rare and epic ones to Act III and the three legendary ones to Act IV (The Core). So all nine are built, the merchant sells the first six, and the legendary ones stand in his catalogue locked, with the hint "The Core".
+
+## Two phases of weapons
+
+- **First phase**: the nine weapons of today. **Second phase**: the nine above.
+- In `act3.*` only second-phase weapons can be held. Everywhere else both can.
+- Each phase remembers its own equipped weapon. Going into Act III and back never unequips anything.
+- The soldier of the prelude takes the first-phase weapons for the story. The save keeps them: they stay owned and work in the earlier acts.
+- With no second-phase weapon owned, Kage fights Act III with his bare hands. A player who has cleared Act II once can afford at least one rare weapon.
+
+## The prelude
+
+One short road, `interlude2.road`. A soldier of the Order stops Kage at the fortress toll and takes his weapons. He walks on with empty hands. At the end of the road the merchant opens his catalogue, and from then on the Armory shows its second phase. A line or two each on the existing dialogue box is enough: no new scene work. It pays no reward, and clearing it opens Act III.
+
+## The look
+
+Light yellow where Act II is pink: the map's sky, moon, ground and drifting petals, the chapter's accents, the fallback background. Same layout language, same triangles and diamonds, same change between acts, opening from the middle. No tree and no detailed village: both were tried in earlier acts and taken out.
+
+| Use | Colour |
+| --- | --- |
+| Sky, top to bottom | `#A8883A`, `#D9BE72`, `#F4E6B0` |
+| Moon | `#FFF6D8` |
+| Ground | `#4A3A14` |
+| Petals, light and deep | `#FFF1C2`, `#E8C766` |
+
+The map has to hold 14 places where it held 9.
+
+## Working rules
+
+- Nobody runs EditMode or PlayMode tests unless the owner asks. Check C# with `py Tools/kage_compile.py`.
+- The owner's Unity Editor may be open. Don't start a second one on this folder and don't close his.
+- Write only the files your ticket names. Shared registries belong to the foundation tickets.
+- Don't commit or push. The main agent reviews, commits and pushes.
