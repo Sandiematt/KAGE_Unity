@@ -43,7 +43,7 @@ namespace Kage.Tests
         }
 
         public static IEnumerable<string> Weapons() =>
-            new[] { "mumei", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.KageWeapons.Keys);
+            new[] { "mumei", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.WeaponsWithASet);
 
         (FightLoop loop, Fighter kage, Fighter foe) Fight(string weapon, float distance)
         {

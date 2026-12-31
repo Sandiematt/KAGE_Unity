@@ -29,6 +29,15 @@ namespace Kage.Tests
         [TestCase("iwakudaki", "cleaver")]
         [TestCase("raiko_no_tachi", "tachi")]
         [TestCase("raikon_tachi", "tachi")]
+        [TestCase("kannuki", "twin")]
+        [TestCase("hibari", "katana")]
+        [TestCase("tetsugan", "cleaver")]
+        [TestCase("yamaneko", "twin")]
+        [TestCase("shiranui", "spear")]
+        [TestCase("kurokiba", "cleaver")]
+        [TestCase("nisshoku", "twin")]
+        [TestCase("ryujin", "spear")]
+        [TestCase("tenkai", "tachi")]
         public void A_weapon_fights_with_the_family_of_its_JS_base(string weapon, string family)
         {
             Assert.AreEqual(family, WeaponFamilies.FamilyIdOf(weapon));
@@ -121,7 +130,8 @@ namespace Kage.Tests
         [Test]
         public void The_dev_weapon_cycle_offers_the_player_weapons_of_the_registered_families()
         {
-            CollectionAssert.AreEqual(new[] { "fists", "tsubame", "kagetsu", "onikiri", "mizuchi", "yamigama", "iwakudaki", "shizuka", "shinsen", "raiko_no_tachi", "kagehira_yurei", "mugen_no_ha", "mumei", "nichirin" }, WeaponFamilies.PlayableWeapons());
+            CollectionAssert.AreEqual(new[] { "fists", "tsubame", "kagetsu", "onikiri", "mizuchi", "yamigama", "iwakudaki", "shizuka", "shinsen", "raiko_no_tachi", "kagehira_yurei", "mugen_no_ha", "mumei", "nichirin",
+                "kannuki", "hibari", "tetsugan", "yamaneko", "shiranui", "kurokiba", "nisshoku", "ryujin", "tenkai" }, WeaponFamilies.PlayableWeapons());
         }
 
         // ---- the heavy tachi (SAN-81) ----

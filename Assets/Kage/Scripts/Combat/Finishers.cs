@@ -436,6 +436,7 @@ namespace Kage
         /// </summary>
         public static FinisherWeapon WeaponOf(string weaponId, string familyId)
         {
+            if (GameRules.PhaseOf(weaponId) == WeaponPhase.Second) return FinisherWeapon.Bare;       // none has a finisher of its own: hands and feet, as with the twin blades
             string root = weaponId != null ? JsTables.Weapon(weaponId)?.Base : null;
             if (weaponId == "iwakudaki" || root == "iwakudaki") return FinisherWeapon.Hammer;
             if (weaponId is "nichirin" or "vanguard_yari") return FinisherWeapon.Yari;

@@ -159,14 +159,20 @@ namespace Kage
         /// <summary>One frame of the pull: the target slides <paramref name="speed"/> m/s towards the fighter, inside the stage.</summary>
         void PullTarget(float speed)
         {
-            var t = opponent;
-            if (t == null || t.rb == null || speed <= 0f) return;
-            if (t.state is FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory || !t.HittableBy(PullProbe)) return;
+            if (speed > 0f) DrawIn(opponent, speed * Time.fixedDeltaTime, PullStopDistance);
+        }
+
+        /// <summary><paramref name="t"/> slides <paramref name="most"/> metres towards him, no nearer than <paramref name="stop"/>, inside the stage. False when it can't be drawn, or is there.</summary>
+        bool DrawIn(Fighter t, float most, float stop)
+        {
+            if (t == null || t.rb == null) return false;
+            if (t.state is FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory || !t.HittableBy(PullProbe)) return false;
             float dx = Pos.x - t.Pos.x;
-            if (Mathf.Abs(dx) <= PullStopDistance) return;
-            float step = Mathf.Min(speed * Time.fixedDeltaTime, Mathf.Abs(dx) - PullStopDistance);
+            if (Mathf.Abs(dx) <= stop) return false;
+            float step = Mathf.Min(most, Mathf.Abs(dx) - stop);
             float x = Mathf.Clamp(t.rb.position.x + Mathf.Sign(dx) * step, StageMin, StageMax);
             t.rb.position = new Vector2(x, t.rb.position.y);
+            return true;
         }
 
         // ---------------------------------------------------------------- the escape

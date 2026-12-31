@@ -15,6 +15,7 @@ namespace Kage
     /// <item><b>Defence</b>: a guard or a parry opens the riposte (<see cref="NoteDefended"/>, <see cref="TryRiposte"/>); the cleaver's
     /// swings are armoured (<see cref="StyleArmoured"/>, read by the armour check).</item>
     /// <item><b>The scabbard</b>: Shizuka's sheathed frames (<see cref="MoveDef.sheathFrom"/>) and the silent cuts they leave.</item>
+    /// <item><b>The second phase</b>: its hooks are in Fighter.Style.Hooks.cs, and called from here.</item>
     /// </list>
     /// </summary>
     public partial class Fighter
@@ -59,6 +60,7 @@ namespace Kage
             _riposteLeft = 0;
             _hookLeft = 0; _hookBy = null;
             _echoes.Clear();
+            ResetStyleHooks();
             if (rig != null && rig.Sheathed) rig.SetSheathed(false);
         }
 
@@ -86,6 +88,7 @@ namespace Kage
         void StyleTick()
         {
             FxStep();                       // the weapon in his hands, a move that broke off, a footfall (Fighter.Weapon.cs)
+            if (_chargeBounced && state is not (FState.Hitstun or FState.Launched or FState.Down)) _chargeBounced = false;      // the combo on him is over
             if (Style == null) { if (_hookLeft > 0 && --_hookLeft == 0) _hookBy = null; return; }
             if (_riposteLeft > 0)
             {
@@ -101,6 +104,7 @@ namespace Kage
             EchoStep();
             SheathStep();
             QuakeStep();
+            StyleHooksTick();
         }
 
         // =====================================================================================
@@ -146,7 +150,7 @@ namespace Kage
             _styleCall = StyleCall.None;
             var s = Style;
             if (s == null || w == null) return 1f;
-            float dmg = s.damageMul;
+            float dmg = s.damageMul * StyleHooksShape(t, w, ref info);
             if (s.postureMul != 1f) info.posture = s.postureMul;
             if (!w.sword) return dmg;
             if (s.HasSweetSpot)
@@ -197,6 +201,7 @@ namespace Kage
             _styleCall = StyleCall.None;
             var s = Style;
             if (s == null || info.window < 0 || info.origin != HitOrigin.Melee || info.w == null) return;
+            StyleHooksAfter(t, info, res);
             var tf = t as Fighter;
             if (res == HitResult.Hit)
             {
@@ -250,8 +255,10 @@ namespace Kage
         }
 
         /// <summary>This fighter guarded or parried a blow: the weapon's riposte is open for its window.</summary>
-        void NoteDefended()
+        /// <param name="lastMoment">A parry, or a guard pressed almost in time for one.</param>
+        void NoteDefended(bool lastMoment)
         {
+            if (lastMoment) NoteLastMomentBlock();
             if (Style == null || !Style.HasRiposte) return;
             _riposteLeft = Style.riposteFrames;
         }

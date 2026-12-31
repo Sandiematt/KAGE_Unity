@@ -24,6 +24,7 @@ namespace Kage
     /// <item><b>Raikō no Tachi</b>, Thunder Poise: few and heavy cuts; a parry takes the most off a foe's guard, and one stroke breaks it.</item>
     /// <item><b>Mumei</b>, Plain Steel (the common starter): the katana set with no trait at all.</item>
     /// </list>
+    /// The nine of the second phase are in files of their own (KannukiStyle.cs to TenkaiStyle.cs).
     /// Foe weapons have no style: they fight exactly as their family does.
     /// </summary>
     public static class WeaponStyles
@@ -152,6 +153,17 @@ namespace Kage
                 moveMul = 0.94f, dashMul = 0.95f,
                 parryPosture = 1.25f, parryStagger = 8, parryPush = 0.9f,
             });
+
+            // the second phase: each in files of its own, in the merchant's order
+            Add(KannukiStyle.Build());
+            Add(HibariStyle.Build());
+            Add(TetsuganStyle.Build());
+            Add(YamanekoStyle.Build());
+            Add(ShiranuiStyle.Build());
+            Add(KurokibaStyle.Build());
+            Add(NisshokuStyle.Build());
+            Add(RyujinStyle.Build());
+            Add(TenkaiStyle.Build());
         }
 
         // =====================================================================================

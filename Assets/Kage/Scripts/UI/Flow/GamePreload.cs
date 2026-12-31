@@ -43,7 +43,7 @@ namespace Kage
         {
             var list = new List<string>(3);
             void Add(string id) { if (!string.IsNullOrEmpty(id) && !list.Contains(id)) list.Add(id); }
-            string equipped = save?.equipped?.weapon;
+            string equipped = save == null ? null : GameRules.HeldWeapon(save);
             Add(equipped == null ? KageCharacter.Id : (SpriteRoster.KageSet(equipped) ?? KageCharacter.Id));
             Add(KageCharacter.Id);
             Add(SpriteRoster.KageBare);

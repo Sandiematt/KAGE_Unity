@@ -395,7 +395,7 @@ namespace Kage
         {
             var carry = CarryStance(time);
             if (carry != null)
-                PoseLib.Carry(carry, _target, _runBlend, Style?.heavyStep == true || Family.grip == GripPose.HeavyTwoHand);
+                PoseLib.Carry(carry, _target, _runBlend, Style?.heavyStep == true || HeldGrip == GripPose.HeavyTwoHand);
             return carry;
         }
 
@@ -528,8 +528,8 @@ namespace Kage
                 _trailBlade.Tick(blade, rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, BladeTipLocal, 0.38f)), rig.World(B.Sword, BladeTipLocal * 1.04f));
             bool twin = CharacterId == KageCharacter.Id && Dual;
             Vector2 nearTip = twin ? NearBladeBaseLocal + Vector2.right * TwinMoves.BladeLength : NearBladeTipLocal;
-            _trailBladeN.Tick(bladeN, rig.World(B.HandN, Vector2.Lerp(NearBladeBaseLocal, nearTip, .38f)),
-                rig.World(B.HandN, twin ? nearTip : nearTip + Vector2.right * .02f));
+            _trailBladeN.Tick(bladeN, rig.World(NearBladeBone, Vector2.Lerp(NearBladeBaseLocal, nearTip, .38f)),
+                rig.World(NearBladeBone, twin ? nearTip : nearTip + Vector2.right * .02f));
             Vector2 fistC = rig.World(B.HandN, def.fistLocal);
             if (fist && CharacterId == KageCharacter.Id)
                 foreach (var hit in move.hits)

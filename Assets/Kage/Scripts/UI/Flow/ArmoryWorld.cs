@@ -149,7 +149,7 @@ namespace Kage
         {
             rowShown = null;
             string key = "weapon|" + KageCharacter.LoadoutKey(save);
-            string wantSet = SpriteRoster.KageSet(save.equipped.weapon) ?? SpriteRoster.KageBare;
+            string wantSet = SpriteRoster.KageSet(GameRules.HeldWeapon(save)) ?? SpriteRoster.KageBare;
             EnsureSet(wantSet);
             if (Signature != key) SetFrame(WeaponFrame(null));
             Stand(key, () => Raise(new List<SaveData> { save }, new List<float> { 0f }, key, density: 1, unarmed: false), () =>

@@ -94,13 +94,23 @@ namespace Kage.Rules
             { "kagetsu", "rare" }, { "tsubame", "rare" },
             { "shizuka", "epic" }, { "onikiri", "epic" }, { "mizuchi", "epic" }, { "yamigama", "epic" },
             { "nichirin", JsTables.Legendary.Id }, { "iwakudaki", JsTables.Legendary.Id },
+            // the second phase (docs/act3-design.md)
+            { "kannuki", "rare" }, { "hibari", "rare" }, { "tetsugan", "rare" },
+            { "yamaneko", "epic" }, { "shiranui", "epic" }, { "kurokiba", "epic" },
+            { "nisshoku", JsTables.Legendary.Id }, { "ryujin", JsTables.Legendary.Id }, { "tenkai", JsTables.Legendary.Id },
         };
 
         /// <summary>
         /// Prices that moved with the tiers: Kagetsu is no longer the free starter (Mumei is), so it is sold; Yamigama costs what the Yari did, below
-        /// both legendary weapons, so that the price still climbs with the tier.
+        /// both legendary weapons, so that the price still climbs with the tier. The prices of the second phase are the merchant's.
         /// </summary>
-        public static readonly Dictionary<string, int> WeaponPrices = new Dictionary<string, int> { { "kagetsu", 300 }, { "yamigama", 2100 } };
+        public static readonly Dictionary<string, int> WeaponPrices = new Dictionary<string, int>
+        {
+            { "kagetsu", 300 }, { "yamigama", 2100 },
+            { "kannuki", 1200 }, { "hibari", 1500 }, { "tetsugan", 1800 },
+            { "yamaneko", 2600 }, { "shiranui", 3000 }, { "kurokiba", 3400 },
+            { "nisshoku", 6000 }, { "ryujin", 7000 }, { "tenkai", 8500 },
+        };
 
         /// <summary>The weapon every new save starts with and every save always owns.</summary>
         public const string StarterWeaponId = "mumei";

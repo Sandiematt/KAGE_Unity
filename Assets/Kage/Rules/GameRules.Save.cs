@@ -121,7 +121,7 @@ namespace Kage.Rules
             }
 
             // a slot wearing something unowned or unknown goes back to the starter item
-            if (!Owns(s, GearKind.Weapons, s.equipped.weapon ?? "")) s.equipped.weapon = StarterWeapon;
+            RepairWeaponSlots(s);
             s.equipped.hairstyle = Hairstyles.Resolve(s.equipped.hairstyle);
             // helmets were free until 2026-12-29: whoever wore one then keeps it. Unknown ones are dropped, the JS game's among them
             bool freeHelmets = s.owned.helmets == null;

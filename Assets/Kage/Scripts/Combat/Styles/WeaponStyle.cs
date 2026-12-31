@@ -116,12 +116,147 @@ namespace Kage
         /// <summary>The palette of the weapon's trail and strikes (<see cref="WeaponLook"/>); null = the fighter's own effect colours.</summary>
         public WeaponLook look;
 
+        // =====================================================================================
+        //  HOOKS OF THE SECOND PHASE (docs/weapon-styles.md). Read in Fighter.Style.Hooks.cs. Off by default.
+        // =====================================================================================
+        /// <summary>How the weapon is held, where it is not as its family's (a jitte in one hand over the katana's moves); null = the family's grip.</summary>
+        public GripPose? grip;
+        /// <summary>Metres from the guard to the tip, before the upgrades' reach; 0 = the family's.</summary>
+        public float bladeLength;
+        /// <summary>
+        /// The second edge at the far end of a shaft: <see cref="HitPoint.BladeN"/> strikes from <see cref="rearFrom"/> to <see cref="rearTo"/> metres behind the guard. With
+        /// <see cref="rearTo"/> 0 it is the edge in the near hand, as with the twin blades, in any family.
+        /// </summary>
+        public float rearFrom, rearTo;
+        /// <summary>The weapon whose recorded swings, hits and guards it sounds like ("iwakudaki"); null = its family's.</summary>
+        public string soundsLike;
+        /// <summary>Presses that cut one of the weapon's moves short once it has landed.</summary>
+        public StyleCancel[] cancels;
+        /// <summary>
+        /// For so many frames after a last-moment block (a parry, or a guard pressed just too early for one) the <see cref="CancelWhen.LastMomentBlock"/> cancels are open,
+        /// for one use. 0 = never.
+        /// </summary>
+        public int lastMomentFrames;
+        /// <summary>Frames of a move in which the weapon is braced: a foe that rushes onto it is shoved away at once.</summary>
+        public RushBrace[] braces;
+        /// <summary>Metres a second at which a foe on its feet or in an attack counts as rushing. A dash always does.</summary>
+        public float rushSpeed = 2.4f;
+        /// <summary>
+        /// The charge: a blow of <see cref="chargeMoves"/> that lands stores one, up to <see cref="chargeMax"/>; a blow of <see cref="chargeSpends"/> that lands
+        /// spends one. A clean hit taken, a throw or a new round clears them.
+        /// </summary>
+        public string[] chargeMoves;
+        public int chargeMax = 1;
+        public ChargeSpend[] chargeSpends;
+        /// <summary>
+        /// The place: where a blow of <see cref="placeMarks"/> lands stays open for <see cref="placeFrames"/>, one at a time. A Weapon press in the direction of one of
+        /// <see cref="placeAnswers"/> plays that answer and uses the place up. <see cref="placeReach"/>: how near he must be, metres along the floor; 0 = anywhere.
+        /// </summary>
+        public PlaceMark[] placeMarks;
+        public int placeFrames = 60;
+        public float placeReach;
+        public PlaceAnswer[] placeAnswers;
+        /// <summary>
+        /// The catch: a blow of these moves that lands on a falling foe (<see cref="Fighter.IsFalling"/>) opens the <see cref="CancelWhen.CaughtFalling"/> cancels of the move, and
+        /// knocks the foe by <see cref="catchKb"/> (x away from him) in place of the window's own; zero = the window's own.
+        /// </summary>
+        public string[] catchMoves;
+        public UnityEngine.Vector2 catchKb;
+        /// <summary>Blows that pull the foe a short step in.</summary>
+        public HookPull[] pulls;
+        /// <summary>Launchers that, landed clean, allow one more strike in the air before he comes down.</summary>
+        public string[] airStrikeAfter;
+
         /// <summary>True when the style changes anything a fight can see: a style that sets nothing is the family exactly.</summary>
         public bool HasMomentum => tempoPerHit > 0f && tempoMax > 0f;
         public bool HasSweetSpot => tipZone > 0f || innerZone > 0f;
         public bool HasHook => hookFrames > 0;
         public bool HasRiposte => riposteFrames > 0 && riposte != null;
         public bool HasQuake => quakes != null && quakes.Length > 0;
+    }
+
+    /// <summary>What opens a <see cref="StyleCancel"/>, beside a blow of the move having landed.</summary>
+    public enum CancelWhen
+    {
+        Landed,
+        /// <summary>He blocked at the last moment a little while ago (<see cref="WeaponStyle.lastMomentFrames"/>). One use.</summary>
+        LastMomentBlock,
+        /// <summary>The move caught a falling foe (<see cref="WeaponStyle.catchMoves"/>).</summary>
+        CaughtFalling,
+        /// <summary>He is in the air with one more strike allowed (<see cref="WeaponStyle.airStrikeAfter"/>). One use.</summary>
+        AirStrike,
+    }
+
+    /// <summary>
+    /// From frame <see cref="from"/> of a move that has landed, <see cref="button"/> starts <see cref="into"/>; null = what the button plays with the direction held.
+    /// It goes before the move's own link (<see cref="MoveDef.chain"/>) on the same button.
+    /// </summary>
+    public struct StyleCancel
+    {
+        public string moveId;
+        public Btn button;
+        public int from;
+        public CancelWhen when;
+        public MoveDef into;
+    }
+
+    /// <summary>The frames of a move in which a foe rushing in, up to <see cref="reach"/> metres ahead, sets off <see cref="shove"/>.</summary>
+    public struct RushBrace
+    {
+        public string moveId;
+        public int from, to;
+        public float reach;
+        public MoveDef shove;
+    }
+
+    /// <summary>
+    /// A move whose landed blow spends a charge: its damage (0 = as it is), the speed it throws the foe up at (x away from him; zero = the window's own push), and whether the
+    /// foe is sure to bounce off the floor when it comes down, once in a combo.
+    /// </summary>
+    public struct ChargeSpend
+    {
+        public string moveId;
+        public float damage;
+        public UnityEngine.Vector2 launch;
+        public bool bounce;
+    }
+
+    /// <summary>A move whose landed blow leaves a place. From <see cref="cancelFrom"/> on, an answer may cut the rest of it short; 0 = only once it is over.</summary>
+    public struct PlaceMark
+    {
+        public string moveId;
+        public int cancelFrom;
+    }
+
+    /// <summary>
+    /// What answers a place: <see cref="move"/>, on <see cref="button"/> (None = Weapon) held forward (1), back (-1) or neither (0). He may step into the place from frame
+    /// <see cref="stepFrom"/> to <see cref="stepTo"/>, up to <see cref="stepStop"/> metres short of it, never past a foe or off the stage; and <see cref="cut"/> may open there on
+    /// <see cref="cutFrame"/>, as wide as its radius.
+    /// </summary>
+    public struct PlaceAnswer
+    {
+        public int forward;
+        public Btn button;
+        public MoveDef move;
+        public int stepFrom, stepTo;
+        public float stepStop;
+        public int cutFrame;
+        public HitWindow cut;
+    }
+
+    /// <summary>
+    /// A blow that pulls: hit window <see cref="window"/> of the move (-1 = any) draws the foe it lands on up to <see cref="metres"/> closer in <see cref="frames"/>, no nearer
+    /// than <see cref="stopAt"/> (at least the width of a body) and never past the edge of the stage. It has no push of its own then.
+    /// </summary>
+    public struct HookPull
+    {
+        public string moveId;
+        public int window;
+        public float metres;
+        public int frames;
+        public float stopAt;
+        /// <summary>Only a foe on its way back is hooked; any other takes the blow as it is written.</summary>
+        public bool retreatingOnly;
     }
 
     /// <summary>A move that shakes the floor (the hammer's tremor), the frame its head meets the floor and how far ahead of the feet.</summary>

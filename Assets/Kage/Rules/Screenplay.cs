@@ -24,6 +24,8 @@ namespace Kage.Rules
         CityOfEchoes,
         /// <summary>The Interlude spar (SAN-158): Takashi's training yard as the brothers remember it, drawn as a memory.</summary>
         TrainingYard,
+        /// <summary>Act III, from the outer gate to Takashi.</summary>
+        Fortress,
     }
 
     /// <summary>
@@ -43,6 +45,7 @@ namespace Kage.Rules
             Location.GateBridge => "The Gate Bridge",
             Location.CityOfEchoes => "The City of Echoes",
             Location.TrainingYard => "The Training Yard",
+            Location.Fortress => "The Fortress of Silence",
             _ => l.ToString(),
         };
 

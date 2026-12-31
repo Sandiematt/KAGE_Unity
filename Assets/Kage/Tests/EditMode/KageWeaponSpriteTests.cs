@@ -15,7 +15,7 @@ namespace Kage.Tests
     /// </summary>
     public class KageWeaponSpriteTests
     {
-        static IEnumerable<string> Weapons() => SpriteRoster.KageWeapons.Keys;
+        static IEnumerable<string> Weapons() => SpriteRoster.WeaponsWithASet;
 
         GameObject _root;
         SimulationMode2D _mode;

@@ -97,8 +97,8 @@ namespace Kage
         /// <summary>This fighter's blade, grip and frame for <see cref="ParryContactSolver"/>.</summary>
         internal DefenderBladeSpec ParryBladeSpec()
         {
-            bool polearm = Family != null && Family.grip == GripPose.Polearm;
-            bool heavy = Family != null && Family.grip == GripPose.HeavyTwoHand;
+            bool polearm = HeldGrip == GripPose.Polearm;
+            bool heavy = HeldGrip == GripPose.HeavyTwoHand;
             return new DefenderBladeSpec
             {
                 rigDef = def,
@@ -191,7 +191,7 @@ namespace Kage
             if (wood) GameFeel.Hitstop(LastParryPerfect ? 7 : 4);
             else if ((goesOn || info.parryable) && !attacker.GuardBroken) GameFeel.Hitstop(t.stringHitstopFrames);      // rings come one after the other, as the blows of a string do
             else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendaryArmed && LastParryPerfect ? (SunBlade ? 1 : 2) : 0));
-            NoteDefended();                                                // a parry opens the weapon's riposte (Fighter.Style.cs)
+            NoteDefended(true);                                            // a parry opens the weapon's riposte (Fighter.Style.cs)
             if (PresentsCombat) GameFeel.Shake(wood ? .14f : t.shake);
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
             Vector2 at = LastParryContact;

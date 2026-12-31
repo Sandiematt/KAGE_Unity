@@ -50,6 +50,9 @@ namespace Kage
         {
             { "kagetsu", Katana }, { "fists", Fists }, { "tsubame", Twin }, { "mizuchi", Spear },
             { "yamigama", Chain }, { "onikiri", Cleaver }, { "iwakudaki", Cleaver },
+            // the second phase: the family each starts from (docs/act3-design.md)
+            { "kannuki", Twin }, { "hibari", Katana }, { "tetsugan", Cleaver }, { "yamaneko", Twin }, { "shiranui", Spear },
+            { "kurokiba", Cleaver }, { "nisshoku", Twin }, { "ryujin", Spear }, { "tenkai", Tachi },
         };
 
         /// <summary>Weapons whose family isn't their JS base's: the heavy tachi has its own family in Unity (its JS base is Onikiri).</summary>

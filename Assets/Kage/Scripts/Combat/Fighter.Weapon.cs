@@ -28,10 +28,10 @@ namespace Kage
         bool BareHanded => SwordBroken || !HasBlade || WeaponLeft || HandsOnly;
 
         /// <summary>The stance's two-handed grip is held: a whole blade held with both hands (katana, heavy tachi, polearm).</summary>
-        bool GripHeld => !BareHanded && (Family == null || Family.grip is GripPose.TwoHand or GripPose.HeavyTwoHand or GripPose.Polearm);
+        bool GripHeld => !BareHanded && HeldGrip is GripPose.TwoHand or GripPose.HeavyTwoHand or GripPose.Polearm;
 
         /// <summary>The family holds a second blade in the near hand (twin blades) and has a blade to hold.</summary>
-        public bool Dual => !BareHanded && Family != null && Family.grip == GripPose.Dual;
+        public bool Dual => !BareHanded && HeldGrip == GripPose.Dual;
 
         /// <summary>Where the near hand sits from the far hand when a held-grip pose is split for dual wield (root space, facing right).</summary>
         static readonly Vector2 DualHandOffset = new(0.14f, 0.16f);
@@ -46,10 +46,10 @@ namespace Kage
         bool _parryLockChainArc;
         float _parryLockChainAngle, _parryLockChainBow, _parryLockChainSpin;
 
-        /// <summary>HandN-local start of the second (near hand) blade: just past the fist.</summary>
-        public Vector2 NearBladeBaseLocal => def.fistLocal + Vector2.right * 0.05f;
-        /// <summary>HandN-local tip of the second blade: the same length as the first. The near hand's own axis is the blade's.</summary>
-        public Vector2 NearBladeTipLocal => NearBladeBaseLocal + Vector2.right * BladeReach;
+        /// <summary>Start of the second edge, on <see cref="NearBladeBone"/>: just past the near fist, or behind the guard of a shaft with an edge at each end.</summary>
+        public Vector2 NearBladeBaseLocal => RearEdge ? BehindGuard(Style.rearFrom) : def.fistLocal + Vector2.right * 0.05f;
+        /// <summary>Tip of the second edge, on <see cref="NearBladeBone"/>: the same length as the first along the near hand's own axis, or the far end of the shaft.</summary>
+        public Vector2 NearBladeTipLocal => RearEdge ? BehindGuard(Style.rearTo) : NearBladeBaseLocal + Vector2.right * BladeReach;
 
         Vector2 StaticBladeTip => _bladeSet ? _bladeTip : def.bladeTipLocal;
 
@@ -235,8 +235,8 @@ namespace Kage
         {
             Vector2 b = def.bladeBaseLocal, t = def.bladeTipLocal;
             float drawn = (t - b).magnitude;
-            float want = Character != null && Character.bladeLength > 0f ? Character.bladeLength : Family.bladeLength * Weapon.reach;     // a character's own blade, Raikon's painted tachi (SAN-107)
-            bool polearm = Family.grip == GripPose.Polearm;
+            float want = Character != null && Character.bladeLength > 0f ? Character.bladeLength : (Style is { bladeLength: > 0f } ? Style.bladeLength : Family.bladeLength) * Weapon.reach;     // a character's own blade, Raikon's painted tachi (SAN-107)
+            bool polearm = HeldGrip == GripPose.Polearm;
             bool ledgerSickle = WeaponId == Kasane.WeaponId;
             _bladeSet = Family.HasBlade && drawn > 0f && (polearm || ledgerSickle || Mathf.Abs(want - drawn) > 1e-3f);
             // a polearm's line is its straight shaft (the katana's blade is drawn with a slight curve)
@@ -264,13 +264,13 @@ namespace Kage
                 // each holds a blade (the near blade is posed with the pose)
                 bool dual = Dual;
                 if (dual) p.SplitHands(DualHandOffset);
-                else if (Family != null && Family.grip == GripPose.OneHand && !BareHanded) p.SplitHands(OneHandOffset);     // the near hand holds the chain's loose end
+                else if (HeldGrip == GripPose.OneHand && !BareHanded) p.SplitHands(OneHandOffset);     // the near hand holds the chain's loose end
                 p.grip = false;
                 p.dual = dual;
                 return;
             }
-            bool polearm = Family != null && Family.grip == GripPose.Polearm;
-            bool heavy = Family != null && Family.grip == GripPose.HeavyTwoHand;
+            bool polearm = HeldGrip == GripPose.Polearm;
+            bool heavy = HeldGrip == GripPose.HeavyTwoHand;
             if (!p.hasCustomGrip)
             {
                 float spacing = polearm ? Pose.PolearmSpacing : heavy ? Pose.HeavySpacing : Pose.GripSpacing;

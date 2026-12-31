@@ -19,12 +19,15 @@ namespace Kage
         /// Garb at level 1, JS health 232, defence 0.03, no perks and every multiplier 1, exactly the Kage the baseline replay was recorded with.
         /// </summary>
         /// <param name="save">Whose level and gear; null = a fresh save.</param>
-        public static CharacterDef Def(SaveData save = null)
+        public static CharacterDef Def(SaveData save = null) => Def(save, null);
+
+        /// <summary>The same, with the weapon he holds in that stage (<see cref="GameRules.HeldWeapon"/>): Act III takes only the second phase's.</summary>
+        public static CharacterDef Def(SaveData save, string stageId)
         {
             save ??= GameRules.DefaultSave(false);
-            var stats = GameRules.PlayerCombatStats(save);
+            var stats = GameRules.PlayerCombatStats(save, stageId);
             var perks = GearPerks.FromJs(stats.Perks);
-            string weapon = save.equipped?.weapon ?? GameRules.StarterWeaponId;
+            string weapon = GameRules.HeldWeapon(save, stageId);
             int weaponLevel = save.owned != null && save.owned.weapons.TryGetValue(weapon, out var lv) && lv > 0 ? lv : 1;
             return new CharacterDef
             {
@@ -50,14 +53,14 @@ namespace Kage
 
         /// <summary>
         /// A text that is the same for two saves exactly when <see cref="Def"/> builds the same Kage from them (weapon, hairstyle and armour
-        /// with their levels, and the player level). A screen that already built a fight compares it to know when to build it again.
+        /// with their levels, and the player level) for the same stage. A screen that already built a fight compares it to know when to build it again.
         /// </summary>
-        public static string LoadoutKey(SaveData save, string weaponOverride = null)
+        public static string LoadoutKey(SaveData save, string stageId = null, string weaponOverride = null)
         {
             save ??= GameRules.DefaultSave(false);
             int Lv(System.Collections.Generic.Dictionary<string, int> owned, string id) => id != null && owned != null && owned.TryGetValue(id, out var l) && l > 0 ? l : 1;
             var e = save.equipped;
-            string weapon = weaponOverride ?? e?.weapon;
+            string weapon = weaponOverride ?? GameRules.HeldWeapon(save, stageId);
             return $"{weapon}:{Lv(save.owned?.weapons, weapon)}|{Hairstyles.Resolve(e?.hairstyle)}|{e?.armor}:{Lv(save.owned?.armors, e?.armor)}|{save.level}";
         }
     }

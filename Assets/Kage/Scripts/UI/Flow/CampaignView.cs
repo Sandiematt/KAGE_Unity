@@ -24,7 +24,7 @@ namespace Kage
         /// <summary>The story frontier: the first stage not yet cleared.</summary>
         public bool IsNext;
         public bool Selected;
-        /// <summary>The name under the node: the foe's name for the boss, the stage name otherwise.</summary>
+        /// <summary>The map label. The fortress keeps the foes' full titles for their cards.</summary>
         public string Label;
         /// <summary>The small line under the label ("Stretch", "Main boss", "Stretch · Next"), or empty.</summary>
         public string TypeLine;
@@ -151,12 +151,14 @@ namespace Kage
                 bool isNext = !st.ComingSoon && st.Id == next;
                 bool big = st.Kind == StageKind.Stretch || st.Kind == StageKind.Spar;
                 string typeLine = st.ComingSoon ? "Coming soon" : isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : big ? KindName(st.Kind) : "";
-                string cardArt = st.ComingSoon && st.Kind == StageKind.Boss && !string.IsNullOrEmpty(open.BossArt) ? "boss_" + open.BossArt : null;
+                bool fortress = open.Id == "act3";
+                if (fortress && st.Kind == StageKind.SubBoss && !isNext) typeLine = KindName(st.Kind);
+                string cardArt = st.ComingSoon && st.Kind == StageKind.Boss ? PaintedCard(open) : null;
                 v.Stages[i] = new StageView
                 {
                     Id = st.Id, Name = st.Name, Kind = st.Kind, Number = n, State = state, IsNext = isNext,
                     Selected = st.Id == selected.Id,
-                    Label = st.Name,      // the screenplay's name (SAN-134): never "Sub-boss I"
+                    Label = fortress ? st.Foe ?? st.Name : st.Name,
                     TypeLine = typeLine,
                     Big = big,
                     ComingSoon = st.ComingSoon,
@@ -172,6 +174,9 @@ namespace Kage
             return v;
         }
 
+        // Only chapters with a painted record supply a key. The fortress has no such asset.
+        static string PaintedCard(CampaignChapter ch) => string.IsNullOrEmpty(ch.BossArt) ? null : "boss_" + ch.BossArt;
+
         static StageCard BuildCard(SaveData save, CampaignChapter ch, CampaignStage sel, StageView[] stages)
         {
             bool unlocked = GameRules.IsStageUnlocked(save, sel.Id), done = GameRules.IsStageComplete(save, sel.Id);
@@ -184,7 +189,7 @@ namespace Kage
             if (sel.Kind == "stretch" && sel.Road != null)
             {
                 int e = sel.Road.Encounters.Length;
-                desc = e + (e == 1 ? " encounter holds the road." : " encounters hold the road.");
+                desc = e == 0 ? "Walk to the fortress toll." : e + (e == 1 ? " encounter holds the road." : " encounters hold the road.");
             }
             else
             {
@@ -218,9 +223,9 @@ namespace Kage
                 Threat = Math.Min(3, Math.Max(1, dl)),
                 ThreatLabel = ThreatLabels[dl],
                 BossArt = bossArt,
-                BossCardArt = bossArt != null ? "boss_" + bossArt : null,
+                BossCardArt = boss ? PaintedCard(ch) : null,
                 Kanji = sel.Kanji ?? "",
-                PortraitFoe = sub ? sel.Enemy : null,
+                PortraitFoe = sub ? GameRules.StageCharacterId(ch.Id, sel.Enemy) : null,
                 FoeName = sub || boss ? (sel.Foe ?? (foe != null ? foe.Name : sel.Name)) : "",
                 FoeTitle = sub || boss ? (sel.FoeTitle ?? (foe != null ? foe.Title : null)) ?? "" : "",
                 Taunt = sub && foe != null && !string.IsNullOrEmpty(foe.Taunt) ? foe.Taunt : "",

@@ -52,6 +52,11 @@ namespace Kage
                 if (moveFrame < opens) return;
                 window = t.chainBuffer;
             }
+            else if (state == FState.Attack && move != null && StyleCancelWaits(move, out opens))
+            {
+                if (moveFrame < opens) return;
+                window = t.chainBuffer;
+            }
             else if (state == FState.Air || (state == FState.Dash && _dashAir)) window = t.airBuffer;
             else if (state == FState.Blockstun && _buffer == Btn.S && RiposteReady) window = t.riposteBuffer;
             if (++_bufferAge > window) ConsumeBuffer();

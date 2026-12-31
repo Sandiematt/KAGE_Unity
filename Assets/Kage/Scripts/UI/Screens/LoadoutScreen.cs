@@ -42,7 +42,7 @@ namespace Kage
             var stage = GameRules.Stage(C.StageId);
             if (stage == null) return null;
             var ids = new StringBuilder();
-            foreach (var w in OwnedWeapons(s)) ids.Append(w.Id).Append(',');
+            foreach (var w in OwnedWeapons(s, stage.Id)) ids.Append(w.Id).Append(',');
             return string.Join("|", stage.Id, s.level, GameRules.PlayerMaxHp(s), s.equipped.hairstyle, s.equipped.armor, s.coins, s.gems,
                 GameRules.StageRewardPreview(s, stage.Id).Coins, ids);
         }
@@ -50,7 +50,8 @@ namespace Kage
         protected override bool TryUpdate()
         {
             if (builtFor == null || builtFor != Contents()) return false;
-            foreach (var card in cards) card.select(card.id == C.Save.equipped.weapon);
+            string held = GameRules.HeldWeapon(C.Save, C.StageId);
+            foreach (var card in cards) card.select(card.id == held);
             return true;
         }
 
@@ -194,14 +195,15 @@ namespace Kage
 
         /// <summary>
         /// The weapons the row offers, in the Armory's order (<see cref="ArmoryView.OrderWeapons"/>): the starter first, then tier by
-        /// tier from common to legendary, so the legendary weapons are always the last cards.
+        /// tier from common to legendary, so the legendary weapons are always the last cards. Only the phases the stage allows; null is every weapon he owns.
         /// </summary>
-        public static List<JsWeapon> OwnedWeapons(SaveData save)
+        public static List<JsWeapon> OwnedWeapons(SaveData save, string stageId = null)
         {
             var items = new List<GearItem>();
             foreach (var w in JsTables.AllWeapons)
             {
-                if (w.Enemy || GameRules.IsWithheld(GearKind.Weapons, w.Id) || !save.owned.weapons.ContainsKey(w.Id)) continue;
+                if (w.Enemy || GameRules.IsWithheld(GearKind.Weapons, w.Id) || !save.owned.weapons.ContainsKey(w.Id)
+                    || !GameRules.StageAllows(stageId, GameRules.PhaseOf(w.Id))) continue;
                 var it = GameRules.Item(GearKind.Weapons, w.Id);
                 if (it != null) items.Add(it);
             }
@@ -215,10 +217,30 @@ namespace Kage
             Ui.Grad(Root, 0, 780, 1600, 120, Ui.A(Ui.Sky3, 0f), Ui.A(Ui.Sky3, 0.88f), false);
             Ui.Box(Root, 0, 836, 1600, 64, Ui.A(Ui.Sky3, 0.5f));
 
-            var owned = OwnedWeapons(save);
+            var owned = OwnedWeapons(save, stage.Id);
+            string held = GameRules.HeldWeapon(save, stage.Id);
 
-            var head = Ui.Label(Root, "CHOOSE WEAPON", UiFont.Title, 13, Ui.Muted, 56, 788, 300, 18, TextAnchor.MiddleLeft, 4.42f);
-            float hw = UiParts.Width(head, 4.42f);
+            var head = Ui.Label(Root, owned.Count > 0 ? "CHOOSE WEAPON" : "BARE HANDS", UiFont.Title, 13, Ui.Muted, 56, 788, 300, 18, TextAnchor.MiddleLeft, 4.42f);
+            if (owned.Count == 0) BareHands();
+            else Weapons(owned, held, UiParts.Width(head, 4.42f));
+
+            UiParts.Brush(Root, Nav, "fight", 1204, 801, 340, 78, "戦", "FIGHT", 30, 34, 10.2f, false, () => C.StartStage());
+        }
+
+        /// <summary>Act III with no weapon of the second phase: the row says why there is nothing to choose.</summary>
+        void BareHands()
+        {
+            content = null;
+            maxScroll = scroll = 0f;
+            var line = Ui.Label(Root, "Your weapons were taken at the toll. You fight with bare hands until you buy a new one.", UiFont.Title, 16, Ui.Bone, 76, 812, 980, 70, TextAnchor.MiddleLeft);
+            var plate = Ui.Node(Root, "BareHands", 56, 812, UiParts.Width(line) + 40, 70);
+            Ui.Box(plate, 0, 0, plate.sizeDelta.x, 70, Ui.PanelA(0.92f));
+            Ui.Frame(plate, 0, 0, plate.sizeDelta.x, 70, 1, Ui.Hair);
+            line.transform.SetAsLastSibling();
+        }
+
+        void Weapons(List<JsWeapon> owned, string held, float hw)
+        {
             var badge = Ui.Node(Root, "Count", 56 + hw + 8, 788, 40, 18);
             Ui.Box(badge, 0, 0, 40, 18, Ui.A(Ui.Acc, 0.3f));
             Ui.Label(badge, owned.Count.ToString(), UiFont.Title, 13, Ui.Bone, 0, 0, 40, 18, TextAnchor.MiddleCenter, 1f);
@@ -234,10 +256,8 @@ namespace Kage
             viewport.gameObject.AddComponent<RectMask2D>();
             content = Ui.Node(viewport, "Content", 0, 0, owned.Count * (CardW + CardGap), 82);
             right = scrolls ? Arrow(RowX + RowW + 8, rowY, true, () => ScrollBy(RowW * 0.7f)) : null;
-            for (int i = 0; i < owned.Count; i++) Card(content, owned[i], 2 + i * (CardW + CardGap), 6, save.equipped.weapon == owned[i].Id);
+            for (int i = 0; i < owned.Count; i++) Card(content, owned[i], 2 + i * (CardW + CardGap), 6, held == owned[i].Id);
             ShowScroll();
-
-            UiParts.Brush(Root, Nav, "fight", 1204, 801, 340, 78, "戦", "FIGHT", 30, 34, 10.2f, false, () => C.StartStage());
         }
 
         void ScrollBy(float dx)

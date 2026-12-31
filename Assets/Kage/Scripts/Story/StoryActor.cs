@@ -65,7 +65,7 @@ namespace Kage
             a.Facing = facing >= 0f ? 1f : -1f;
             a.Rig.facing = a.Facing;
             a.State = pose;
-            a._current.CopyFrom(SurvivorPoses.For(pose));
+            a._current.CopyFrom(a.PoseFor(pose));
             a.Rig.Apply(a._current);
             a.Rig.ResetSoft();
             a.Rig.Secondary(1f / 60f, Vector2.zero);
@@ -117,7 +117,7 @@ namespace Kage
             Facing = facing >= 0f ? 1f : -1f;
             Rig.facing = Facing;
             State = pose;
-            _current.CopyFrom(SurvivorPoses.For(pose));
+            _current.CopyFrom(PoseFor(pose));
             Rig.Apply(_current);
         }
 
@@ -175,8 +175,10 @@ namespace Kage
 
         void Enqueue(ActorPose pose, float seconds)
         {
-            _segments.Enqueue((SurvivorPoses.For(pose), pose, seconds));
+            _segments.Enqueue((PoseFor(pose), pose, seconds));
         }
+
+        Pose PoseFor(ActorPose pose) => PreludePoses.For(Def?.id, pose) ?? SurvivorPoses.For(pose);
 
         ActorPose LastQueued()
         {

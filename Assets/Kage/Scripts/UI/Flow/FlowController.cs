@@ -164,10 +164,10 @@ namespace Kage
             return true;
         }
 
-        /// <summary>Picks the weapon Kage takes into the fight. Only owned weapons can be picked. Saved at once.</summary>
+        /// <summary>Picks the weapon Kage takes into the fight. Only owned weapons of a phase the stage allows can be picked. Saved at once.</summary>
         public bool EquipWeapon(string id)
         {
-            if (!GameRules.EquipItem(Save, GearKind.Weapons, id)) return false;
+            if (!GameRules.StageAllows(StageId, GameRules.PhaseOf(id)) || !GameRules.EquipItem(Save, GearKind.Weapons, id, StageId)) return false;
             Persist();
             Raise();
             return true;
@@ -289,7 +289,8 @@ namespace Kage
         {
             if (Screen != FlowScreen.Title && Screen != FlowScreen.Loadout && Screen != FlowScreen.Results) return false;
             ArmoryFrom = Screen;
-            Armory = new ArmoryController(Save, s => persist(s), Raise, (e, t) => Toast(e, t));
+            // only from a loadout is a weapon chosen for a stage
+            Armory = new ArmoryController(Save, s => persist(s), Raise, (e, t) => Toast(e, t), Screen == FlowScreen.Loadout ? StageId : null);
             Screen = FlowScreen.Armory;
             Raise();
             return true;

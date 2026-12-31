@@ -101,9 +101,10 @@ namespace Kage
 
         static int Round(double x) { return (int)Math.Floor(x + 0.5); }
 
-        static string EquippedId(SaveData save, GearKind kind)
+        /// <summary>What he has equipped of a kind. Each phase of weapons has its own: with <paramref name="weaponId"/> the one of that weapon's phase, without it the one in his hands.</summary>
+        static string EquippedId(SaveData save, GearKind kind, string weaponId = null)
         {
-            return kind == GearKind.Weapons ? save.equipped.weapon : kind == GearKind.Hairstyles ? save.equipped.hairstyle : save.equipped.armor;
+            return kind == GearKind.Weapons ? (weaponId == null ? GameRules.HeldWeapon(save) : GameRules.EquippedWeapon(save, GameRules.PhaseOf(weaponId))) : kind == GearKind.Hairstyles ? save.equipped.hairstyle : save.equipped.armor;
         }
 
         static int Cost(GearItem it) { return it.Price + it.Gems * 100; }
@@ -167,7 +168,7 @@ namespace Kage
             {
                 level = save.level,
                 owned = save.owned,
-                equipped = new Equipped { weapon = e.weapon, hairstyle = e.hairstyle, armor = e.armor },
+                equipped = new Equipped { weapon = GameRules.HeldWeapon(save), hairstyle = e.hairstyle, armor = e.armor },
             };
             switch (tab)
             {
@@ -218,7 +219,7 @@ namespace Kage
             if (owned < 0) owned = 0;
             int lv1 = Math.Max(1, owned);
             int max = GameRules.MaxLevel(kind, id);
-            bool equipped = worn == id;
+            bool equipped = EquippedId(save, kind, id) == id;
             bool canUp = owned > 0 && owned < max;
             int next = Math.Min(max, lv1 + 1);
 
@@ -300,7 +301,7 @@ namespace Kage
                     TierId = GameRules.ItemTier(kind, tid, Math.Max(1, lvl)),
                     Level = lvl,
                     Owned = lvl > 0,
-                    Equipped = EquippedId(save, kind) == tid,
+                    Equipped = EquippedId(save, kind, tid) == tid,
                     Locked = it.Exclusive && lvl <= 0,
                     Art = GearArt.For(kind, tid),
                     Selected = tid == id,

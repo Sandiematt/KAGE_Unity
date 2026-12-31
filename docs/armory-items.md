@@ -102,6 +102,8 @@ The current campaign offers nine weapons, five hairstyles, fourteen helmets and 
 
 The owner removed four boss weapons for now (Shinsen is meant to come only after Act 2 or 3): Shinsen, Raikō no Tachi, Kagehira & Yūrei and Mugen no Ha. `GameRules.IsWithheld` names them. A stage reward never grants them, the Armory and the loadout's weapon row never list them, and `ArmoryListing.Classify` reports them as (b). The table rows, the weapon families and the foes' own copies of the blades (Raikon still fights with his tachi) are untouched. Delete an id from `WithheldWeapons` in `GameRules.Campaign.cs` to turn one back on.
 
+The nine weapons of the second phase ([act3-design.md](act3-design.md#the-weapons)) are (b) here as well: the merchant sells them from the prelude on, and this list knows no save.
+
 ## Turning an item back on
 
 Give the item a drawing and a way to get it in a stage's `reward` (or the shop), and `ArmoryListing.Classify` reports it as (a): nothing in the Armory changes. The one explicit exception is `ArmoryListing.StandIns` (Iwakudaki, until a hammer family exists).

@@ -7,6 +7,8 @@ namespace Kage
     {
         /// <summary>Standing, at rest.</summary>
         Stand,
+        /// <summary>Speaking, gesturing.</summary>
+        Talk,
         /// <summary>Sitting on a log by the fire.</summary>
         Sit,
         /// <summary>Half way up from the log: leaning over his knees, hands pushing on them.</summary>
@@ -72,6 +74,7 @@ namespace Kage
             "prone" or "fallen" => ActorPose.Prone,
             "sit" => ActorPose.Sit,
             "stand" => ActorPose.Stand,
+            "talk" => ActorPose.Talk,
             _ => ActorPose.LieDown,
         };
 

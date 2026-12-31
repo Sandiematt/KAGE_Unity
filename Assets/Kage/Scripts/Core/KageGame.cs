@@ -124,7 +124,7 @@ namespace Kage
             var save = SaveSource != null ? SaveSource() : SaveStore.AtPersistentDataPath().Load();
             Hud.SetPlayerLevel(save.level);
             Hud.PauseRequested += TogglePause;
-            player = fight.Spawn(KageCharacter.Def(save), 0, new PlayerInputSource());
+            player = fight.Spawn(KageCharacter.Def(save, stretchData?.Id), 0, new PlayerInputSource());
             if (stretchData != null) { BuildStretch(fight, stretchData); return; }      // the session brings the foes
             _ai = new AIInputSource();
             if (NextFoeId != null) { foeId = NextFoeId; NextFoeId = null; }
@@ -473,7 +473,10 @@ namespace Kage
         {
             var ids = new System.Collections.Generic.List<string>();
             foreach (var id in CharacterCatalog.Ids)
-                if (id != Ronin.Id && !id.StartsWith("test_") && !CharacterCatalog.Get(id).IsPlayer) ids.Add(id);
+            {
+                var def = CharacterCatalog.Get(id);
+                if (id != Ronin.Id && !id.StartsWith("test_") && !def.IsPlayer && (def.flags & CharacterFlags.NonFighter) == 0) ids.Add(id);
+            }
             ids.Sort(System.StringComparer.Ordinal);
             ids.Insert(0, Ronin.Id);
             return ids;
@@ -517,7 +520,9 @@ namespace Kage
         /// <summary>Dev (F8): equips the player's next weapon of a registered family, at level 1.</summary>
         public void CycleWeapon()
         {
-            var list = WeaponFamilies.PlayableWeapons();
+            // an Act III road takes only the second phase here too
+            var list = System.Array.FindAll(WeaponFamilies.PlayableWeapons(), id => Rules.GameRules.StageAllows(Stretch?.Data.Id, Rules.GameRules.PhaseOf(id)));
+            if (list.Length == 0) return;
             int i = System.Array.IndexOf(list, player.WeaponId);
             player.EquipWeapon(list[(i + 1) % list.Length], 1);
         }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Kage.Rules;
 using UnityEngine;
 
 namespace Kage
@@ -22,9 +23,13 @@ namespace Kage
         public static bool Takes(Fighter foe) => foe != null && !foe.isPlayer &&
             (Finishers.TierOf(foe) == FinisherTier.MiniBoss || (T.ordinaryFoes && foe.CharacterId is OrderFootman.Id or OrderRunner.Id));
 
-        /// <summary>The weapon family he kills with now: that of the weapon whole in his hands, else his fists.</summary>
+        /// <summary>
+        /// The weapon family he kills with now: that of the weapon whole in his hands, else his fists. A second-phase weapon has no kill of its own yet, and its
+        /// family's would show another weapon: his fists too.
+        /// </summary>
         public static string FamilyOf(Fighter kage) =>
-            kage == null || kage.SwordBroken || kage.WeaponLeft || kage.HandsOnly || kage.Family == null ? WeaponFamilies.Fists : kage.Family.id;
+            kage == null || kage.SwordBroken || kage.WeaponLeft || kage.HandsOnly || kage.Family == null ||
+            GameRules.PhaseOf(kage.WeaponId) == WeaponPhase.Second ? WeaponFamilies.Fists : kage.Family.id;
 
         /// <summary>
         /// The kill for <paramref name="foe"/> as link <paramref name="link"/> of a chain, from 1: one of his weapon's that his set draws, never the last one

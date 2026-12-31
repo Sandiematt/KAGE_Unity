@@ -213,7 +213,7 @@ namespace Kage.Tests
             Same(WeaponStyles.Of("nichirin").look, "#ffac19", "#fff7ca", "#190e0b");
             Same(WeaponStyles.Of("yamigama").look, "#9a3cff", "#f0c8ff", "#06020c");
             Same(WeaponStyles.Of("iwakudaki").look, "#ffb51f", "#fff1bf", "#1e1200");
-            foreach (var s in WeaponStyles.All)
+            foreach (var s in WeaponStyles.All.Where(s => Rules.GameRules.PhaseOf(s.weaponId) == Rules.WeaponPhase.First))      // the second phase brings its own
                 if (s.weaponId is not ("nichirin" or "yamigama" or "iwakudaki")) Assert.IsNull(s.look, s.weaponId);
         }
 

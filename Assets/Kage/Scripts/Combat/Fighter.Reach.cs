@@ -102,7 +102,7 @@ namespace Kage
                     return Mathf.Max(pose.Point(B.Sword, Vector2.Lerp(BladeBaseLocal, tip, window.bladeFrom)).x,
                         pose.Point(B.Sword, Vector2.Lerp(BladeBaseLocal, tip, window.bladeTo)).x);
                 case HitPoint.BladeN:
-                    return Mathf.Max(pose.Point(B.HandN, NearBladeBaseLocal).x, pose.Point(B.HandN, NearBladeTipLocal).x);
+                    return Mathf.Max(pose.Point(NearBladeBone, NearBladeBaseLocal).x, pose.Point(NearBladeBone, NearBladeTipLocal).x);
                 case HitPoint.Fist: return pose.NearFist.x;
                 case HitPoint.FistF: return pose.Point(B.HandF, def.BindLocal(B.Sword)).x;
                 case HitPoint.Hilt: return pose.Point(B.HandF, def.hiltLocal).x;

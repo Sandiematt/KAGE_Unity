@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Kage.CombatLab;
+using Kage.Rules;
 using UnityEngine;
 
 namespace Kage
@@ -31,15 +32,53 @@ namespace Kage
         };
 
         /// <summary>
-        /// Kage's set for each weapon that is not a katana. Each borrows the clips that show no weapon from his own set. One that is not built
-        /// yet leaves him to his part set.
+        /// Kage's set for each weapon that is not one of his katanas. Each borrows the clips that show no weapon from his own set. One of the first phase that is
+        /// not built leaves him to his part set, one of the second to a stand-in (<see cref="KageStandIns"/>).
         /// </summary>
         public static readonly IReadOnlyDictionary<string, string> KageWeapons = new Dictionary<string, string>
         {
             ["tsubame"] = "kage_tsubame", ["onikiri"] = "kage_onikiri", ["iwakudaki"] = "kage_iwakudaki", ["mizuchi"] = "kage_mizuchi",
             ["nichirin"] = "kage_nichirin", ["yamigama"] = "kage_yamigama", ["raiko_no_tachi"] = "kage_tachi",
             ["vanguard_yari"] = "kage_yari",        // Shiden's, which he can only be lent
+            // the second phase (docs/act3-design.md)
+            ["kannuki"] = "kage_kannuki", ["hibari"] = "kage_hibari", ["tetsugan"] = "kage_tetsugan", ["yamaneko"] = "kage_yamaneko",
+            ["shiranui"] = "kage_shiranui", ["kurokiba"] = "kage_kurokiba", ["nisshoku"] = "kage_nisshoku", ["ryujin"] = "kage_ryujin",
+            ["tenkai"] = "kage_tenkai",
         };
+
+        /// <summary>
+        /// Who draws Kage with a second-phase weapon until its own set is built: the set of its family's nearest weapon of the first phase. Nothing is to be
+        /// changed here when a set is finished. It takes over by existing (<see cref="Built"/>).
+        /// </summary>
+        static readonly Dictionary<string, string> KageStandIns = new()
+        {
+            [WeaponFamilies.Twin] = "kage_tsubame", [WeaponFamilies.Katana] = KageCharacter.Id, [WeaponFamilies.Cleaver] = "kage_onikiri",
+            [WeaponFamilies.Spear] = "kage_mizuchi", [WeaponFamilies.Tachi] = "kage_tachi",
+        };
+
+        /// <summary>The weapons of <see cref="KageWeapons"/> that have to have a drawing of their own: a second-phase one from the day its set is built.</summary>
+        public static IEnumerable<string> WeaponsWithASet =>
+            KageWeapons.Where(w => GameRules.PhaseOf(w.Key) == WeaponPhase.First || Built(w.Value)).Select(w => w.Key);
+
+        /// <summary>The stand-in for a weapon's set, or null: it has its own, or it is of the first phase.</summary>
+        static string StandIn(string weaponId, string own) =>
+            GameRules.PhaseOf(weaponId) == WeaponPhase.Second && !Built(own) && KageStandIns.TryGetValue(WeaponFamilies.FamilyIdOf(weaponId) ?? "", out string other) ? other : null;
+
+        static readonly Dictionary<string, bool> BuiltSets = new();
+
+        /// <summary>
+        /// There is a set of this id. Where the list of sets can't be waited for and has not come yet, the answer is yes: the set is then asked for by name, and
+        /// asked again once the list is in.
+        /// </summary>
+        internal static bool Built(string set)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying) return System.IO.File.Exists(AddressableSprites.Folder + set + ".asset");
+#endif
+            if (BuiltSets.TryGetValue(set, out bool built)) return built;
+            if (!AddressableSprites.CatalogRead(wait: true)) return true;
+            return BuiltSets[set] = AddressableSprites.Exists(AddressableSprites.Address(set));
+        }
 
         /// <summary>
         /// The sets drawn with his hair on, spiked as it always was: Raiko no Tachi's and Shiden's yari's. Gear needs
@@ -55,11 +94,14 @@ namespace Kage
         /// <summary>His sets beside his plain katana's and his empty-handed one: a folder of sheets each.</summary>
         public static IEnumerable<string> KageSets => KageKatanas.Values.Concat(KageWeapons.Values).Where(id => id != KageCharacter.Id).Distinct();
 
-        /// <summary>The set that draws Kage with a weapon whole in his hands. Null for a weapon no set shows: a foe's but for the yari, or young Kage's bokken.</summary>
-        internal static string KageSet(string weaponId) =>
+        /// <summary>
+        /// The set that draws Kage with a weapon whole in his hands: for one of the second phase whose set is not built, its stand-in. Null for a weapon no set
+        /// shows: a foe's but for the yari, or young Kage's bokken.
+        /// </summary>
+        public static string KageSet(string weaponId) =>
             weaponId == null ? null
             : KageKatanas.TryGetValue(weaponId, out string katana) ? katana
-            : KageWeapons.TryGetValue(weaponId, out string id) ? id
+            : KageWeapons.TryGetValue(weaponId, out string id) ? StandIn(weaponId, id) ?? id
             : WeaponFamilies.FamilyIdOf(weaponId) == WeaponFamilies.Fists ? KageBare : null;
 
         /// <summary>One of Kage's sets, which a change of weapon can ask for: his katana's, his empty-handed one or another weapon's.</summary>
@@ -103,6 +145,8 @@ namespace Kage
             {
                 id = EmptyHands(f) ? KageBare : KageSet(f.WeaponId);
                 if (id == null) return null;
+                if (f.WeaponId != null && KageWeapons.TryGetValue(f.WeaponId, out string own) && id != own && id != KageBare && Missed.Add(own))
+                    Debug.Log($"{own} is not built: {id} stands in for it.", f);
             }
             // A stage has its sets ready, so a wave arrives, and a sword breaks, without reading any.
             var set = f.ctx?.StageSprites is StageSprites ready ? ready.Get(id) : Get(id);
@@ -117,7 +161,11 @@ namespace Kage
         static readonly HashSet<string> Missed = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatic() => Missed.Clear();
+        static void ResetStatic()
+        {
+            Missed.Clear();
+            BuiltSets.Clear();
+        }
 
         // Rounded up per set, no mipmaps. Desktop uses BC7/BC4, Android and WebGL use
         // ASTC 6x6 (16 bytes per block) and R8. Hair-on sets include their old KageLent clips.
@@ -160,6 +208,9 @@ namespace Kage
             ["young_rem"] = (41, 19),
         };
 
+        // A weapon of his that nobody has measured yet: as much as his largest, and the usual loan.
+        static readonly (int desktop, int mobile) NewWeaponMiB = (99, 62), NewWeaponLoanMiB = (18, 11);
+
         static readonly Dictionary<string, (int desktop, int mobile)> BorrowedFromKageMiB = new()
         {
             [KageBare] = (42, 26),
@@ -175,8 +226,12 @@ namespace Kage
         internal static long EstimatedBytes(string setId, bool kageResident = false)
         {
             if (string.IsNullOrEmpty(setId)) return 0;
-            if (!OwnSizeMiB.TryGetValue(setId, out var own)) return 350 * MiB;
-            var extra = !kageResident && BorrowedFromKageMiB.TryGetValue(setId, out var loan) ? loan : default;
+            if (!OwnSizeMiB.TryGetValue(setId, out var own))
+            {
+                if (!IsKages(setId)) return 350 * MiB;
+                own = NewWeaponMiB;
+            }
+            var extra = kageResident ? default : BorrowedFromKageMiB.TryGetValue(setId, out var loan) ? loan : OwnSizeMiB.ContainsKey(setId) ? default : NewWeaponLoanMiB;
             return (PlatformQuality.Constrained ? own.mobile + extra.mobile : own.desktop + extra.desktop) * MiB;
         }
 

@@ -180,7 +180,7 @@ namespace Kage
 
         /// <summary>
         /// Of Kage's sets only the one of the weapon he has equipped, and his bare one when this stage can leave him empty-handed: a foe that breaks
-        /// weapons, or a sub-boss his spear can be left in. With no save he has his first katana.
+        /// weapons, a sub-boss his spear can be left in, or the soldier of the prelude. With no save he has his first katana.
         /// </summary>
         internal HashSet<string> Needed(string stageId, SaveData save)
         {
@@ -190,9 +190,9 @@ namespace Kage
             if (stage != null && stage.ComingSoon) return ids;
             if (stage != null && stage.Kind == StageKind.Spar) { ids.Add(YoungKage.Id); ids.Add(YoungRem.Id); return ids; }     // the brothers, whatever Kage owns
 
-            string weapon = save?.equipped?.weapon;
+            string weapon = save == null ? null : GameRules.HeldWeapon(save, stageId);
             if ((weapon == null ? KageCharacter.Id : SpriteRoster.KageSet(weapon)) is string his) ids.Add(his);
-            if (AnyHands || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon)) ids.Add(SpriteRoster.KageBare);
+            if (AnyHands || stageId == GameRules.PreludeStageId || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon)) ids.Add(SpriteRoster.KageBare);
             if (stageId == StretchData.DevFootmenId)
             {
                 foreach (var encounter in StretchData.DevFootmen().Encounters)

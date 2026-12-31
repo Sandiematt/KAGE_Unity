@@ -20,7 +20,7 @@ namespace Kage.Tests
         /// <summary>Frames of the longest stun a blow of a foe's gives him: 30, and what a counter hit or a whiff punish adds.</summary>
         const float LongestStun = 40f;
 
-        static readonly string[] Weapons = new[] { "mumei", "shinsen", "mugen_no_ha", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.KageWeapons.Keys).Distinct().ToArray();
+        static readonly string[] Weapons = new[] { "mumei", "shinsen", "mugen_no_ha", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.WeaponsWithASet).Distinct().ToArray();
 
         /// <summary>The sets he can be drawn from.</summary>
         public static IEnumerable<string> SetIds() => SpriteSheetMemory.Sets().Select(s => s.name).Where(SpriteRoster.IsKages);

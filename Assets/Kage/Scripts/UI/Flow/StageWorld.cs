@@ -58,15 +58,15 @@ namespace Kage
 
         internal bool CanSwapWeapon(string stageId, SaveData save) =>
             phase == Phase.Tableau && Kind != StageWorldKind.Spar      // young Kage's bokken is fixed (SAN-158)
-            && StageId == stageId && Player.WeaponId != save.equipped.weapon
-            && LoadoutKey == KageCharacter.LoadoutKey(save, Player.WeaponId);
+            && StageId == stageId && Player.WeaponId != GameRules.HeldWeapon(save, stageId)
+            && LoadoutKey == KageCharacter.LoadoutKey(save, stageId, Player.WeaponId);
 
         /// <summary>The weapon set id waiting for its Idle sheet to arrive during a non-blocking Loadout swap; null when current.</summary>
         internal string PendingWeaponSetId { get; private set; }
 
         internal void SwapWeapon(SaveData save, bool deferVisual = false)
         {
-            var equipped = KageCharacter.Def(save);
+            var equipped = KageCharacter.Def(save, StageId);
             string wantSet = SpriteRoster.KageSet(equipped.weaponId);
             var bank = Fight?.StageSprites;
             if (deferVisual && bank != null && wantSet != null && Player.Sprites != null)
@@ -83,7 +83,19 @@ namespace Kage
             Player.Character.weaponId = equipped.weaponId;
             Player.Character.weaponLevel = equipped.weaponLevel;
             Player.EquipWeapon(equipped.weaponId, equipped.weaponLevel);
-            LoadoutKey = KageCharacter.LoadoutKey(save);
+            LoadoutKey = KageCharacter.LoadoutKey(save, StageId);
+        }
+
+        /// <summary>
+        /// Empties Kage's hands for the rest of this road: the soldier of the prelude (<see cref="GameRules.PreludeStageId"/>, whose empty-handed sheets are
+        /// read with the stage). The save is not touched, and a retry builds a new world, in which he sets out with his weapon again.
+        /// </summary>
+        public void TakePlayersWeapon()
+        {
+            Player.Character.family = WeaponFamilies.Fists;
+            Player.Character.weaponId = GameRules.BareHands;
+            Player.Character.weaponLevel = 1;
+            Player.EquipWeapon(GameRules.BareHands);
         }
 
         /// <summary>Completes a deferred Loadout weapon visual swap once the new weapon's Idle sheet is resident.</summary>
@@ -132,12 +144,12 @@ namespace Kage
         readonly Dictionary<Fighter, Transform> _foeShadows = new();
         readonly InputDeviceTracker _device = new();
 
-        /// <summary>The stage's base AI level. Act II roads rise in the same proportion as its sub-bosses, rounded to 0.57 (SAN-162).</summary>
+        /// <summary>The stage's base AI level. Roads rise in the same proportion as sub-bosses (SAN-162, SAN-314).</summary>
         public static float FoeLevel(StageWorldKind kind, string chapterId = null) => kind switch
         {
             StageWorldKind.Boss => 0.85f,
-            StageWorldKind.SubBoss => chapterId == "act2" ? 0.8f : 0.7f,
-            StageWorldKind.Road => chapterId == "act2" ? 0.57f : 0.5f,
+            StageWorldKind.SubBoss => chapterId == "act3" ? 0.9f : chapterId == "act2" ? 0.8f : 0.7f,
+            StageWorldKind.Road => chapterId == "act3" ? 0.64f : chapterId == "act2" ? 0.57f : 0.5f,
             _ => 0.5f,
         };
 
@@ -165,7 +177,7 @@ namespace Kage
         void Build(string stageId, SaveData save, StageSprites sprites, bool spriteFighters)
         {
             StageId = stageId;
-            LoadoutKey = KageCharacter.LoadoutKey(save);
+            LoadoutKey = KageCharacter.LoadoutKey(save, stageId);
             var stage = GameRules.Stage(stageId);
             Kind = GameRules.WorldKindOf(stageId);        // a stage the campaign doesn't have is an error here, not a placeholder foe
             float foeLevel = FoeLevel(Kind, stage.Chapter);
@@ -174,7 +186,7 @@ namespace Kage
             CharacterDef foeDef = null;
             if (!road)
             {
-                foeDef = CharacterCatalog.Get(stage.Enemy);
+                foeDef = StageFoe.Get(stage.Chapter, stage.Enemy);
                 if (foeDef == null) throw new InvalidOperationException($"stage {stageId}: its foe '{stage.Enemy}' is not a character");
             }
             FoeName = road ? stage.Name : (!string.IsNullOrEmpty(stage.Foe) ? stage.Foe : foeDef.displayName);
@@ -215,7 +227,7 @@ namespace Kage
             Hud.gameObject.SetActive(false);
 
             // the save's equipped weapon, hairstyle and armour (SAN-84); in the spar, young Kage, who ignores them all (SAN-158)
-            Player = fight.Spawn(Kind == StageWorldKind.Spar ? YoungKage.Def() : KageCharacter.Def(save), 0, new PlayerInputSource());
+            Player = fight.Spawn(Kind == StageWorldKind.Spar ? YoungKage.Def() : KageCharacter.Def(save, stageId), 0, new PlayerInputSource());
             if (!road)
             {
                 Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel });
@@ -269,7 +281,7 @@ namespace Kage
                 Match.MatchEnded += _ => OnMatchEnded();
                 Match.HandsBegan += () => Hud.Announce("HANDS ONLY", KMath.Hex("#f2cf85"), 1.1f);     // the second half of the brothers' spar
                 Hud.SetFormat(format);
-                if (foeDef.bossId != null) Hud.BindBoss(Foe, BossCatalog.Get(foeDef.bossId), Fight.Events);
+                if (foeDef.bossId != null) Hud.BindBoss(Foe, StageFoe.Bar(stage, foeDef), Fight.Events);
                 PlaceFighters();
                 Cam.targets.Add(Player.rig.Bone(B.Hips));
                 Cam.targets.Add(Foe.rig.Bone(B.Hips));
@@ -299,7 +311,8 @@ namespace Kage
             if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = OnBossPhaseDeferred;
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null, Fight.StageSprites);
             // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
-            if (Foe != null) Lines = new FightLines(Fight, Foe, script);
+            // A stand-in's lines and speaking portrait belong to the earlier act.
+            if (Foe != null && Foe.CharacterId == GameRules.Stage(StageId).Enemy) Lines = new FightLines(Fight, Foe, script);
             Hud.SetFightLineSpeakers(_portraits, script);
         }
 
@@ -333,7 +346,7 @@ namespace Kage
                 if (scene != null && scene.stage == StageId && Story.Plays(scene))
                     foreach (var step in scene.steps)
                         if (step != null && step.kind != StoryStepKind.Cue) Add(step.speaker);
-            if (Foe != null && Array.Exists(script.fightLines, l => l != null && l.speaker == Foe.CharacterId)) Add(Foe.CharacterId);
+            if (Lines != null && Array.Exists(script.fightLines, l => l != null && l.speaker == Foe.CharacterId)) Add(Foe.CharacterId);
             return found;
         }
 

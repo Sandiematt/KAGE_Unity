@@ -106,7 +106,7 @@ namespace Kage.Tests
             {
                 save.equipped.weapon = weapon;
                 sprites.Prepare("act1.sub1", save);
-                string set = SpriteRoster.KageWeapons.TryGetValue(weapon, out string id) ? id : weapon == "fists" ? SpriteRoster.KageBare :
+                string set = SpriteRoster.KageWeapons.ContainsKey(weapon) ? SpriteRoster.KageSet(weapon) : weapon == "fists" ? SpriteRoster.KageBare :
                     weapon == "kagehira_yurei" ? null : SpriteRoster.KageKatanas[weapon];      // withheld from the player, and drawn by no set yet
                 // a spear can stay in the sub-boss he finishes with it: his empty hands come along (Finishers.LeavesWeapon)
                 var held = set == null ? new string[0] : Finishers.LeavesWeapon(weapon) ? new[] { set, SpriteRoster.KageBare } : new[] { set };

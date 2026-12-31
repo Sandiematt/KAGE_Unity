@@ -211,7 +211,7 @@ namespace Kage
             Portrait(card, s);
 
             float cx = Pad + PortW + ColGap, cw = W - Pad - cx;
-            string[] ids = { s.equipped.weapon, s.equipped.hairstyle, s.equipped.armor };
+            string[] ids = { GameRules.HeldWeapon(s), s.equipped.hairstyle, s.equipped.armor };
             GearKind[] kinds = { GearKind.Weapons, GearKind.Hairstyles, GearKind.Armors };
             string[] kindNames = { "Weapon", "Headwear", "Armor" };
             for (int i = 0; i < 3; i++)

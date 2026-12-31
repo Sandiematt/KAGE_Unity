@@ -4,6 +4,8 @@
 - Affects: SAN-62, SAN-64 (builds it), SAN-67, SAN-73, SAN-84, SAN-90, SAN-109
 
 > **2026-12-29** — The save stays at version 2. Loading drops the retired `difficulty` and `difficultyPicked` keys while preserving progress and other extension data. All fights use one tuning.
+>
+> **2026-12-31** — The save remembers one equipped weapon for each phase of weapons (SAN-313, notes at the end). It stays at version 2.
 
 ## Context
 
@@ -94,3 +96,15 @@ A finished stage hands `GameRules.CompleteStage(save, stageId, FightResult resul
 
 - `SaveSettings` gained optional fields: `voice` (the voices' own switch) and `soundVol`, `musicVol`, `voiceVol` (1 to 100). `sound`, `music` and `voice` are still the on/off switches: a volume of 0 turns the switch off and keeps the last volume. A save without the fields gets full volumes; `v` stays 2.
 - Turning dev mode off still replaces the save with a fresh one, but the player's settings carry over: they are not progress.
+
+## Notes from the implementation (2026-12-31, SAN-313: two phases of weapons)
+
+Act III takes only the second phase of weapons ([the design contract](../act3-design.md)). The rules are in `GameRules.Phases.cs`.
+
+- `Equipped` gained two optional fields. `weapon` is now the first phase's choice, `weapon2` the second's (absent while he has chosen none), and `phase` (1 or 2) says which of them he holds where both are allowed. `v` stays 2. A save from before has neither field: its weapon is the first phase's, the second has none, and Acts I and II load as they were.
+- **Nothing reads the slots to learn what is in his hands.** `GameRules.HeldWeapon(save, stageId)` is the one answer for the loadout, the fight, the sheets read for it, a retry and a replay. In `act3.*` it can only return an owned second-phase weapon or bare hands (`fists`), whatever the save says.
+- Equipping goes to the slot of the weapon's own phase and leaves the other alone. A first-phase weapon also goes into his hands in the earlier acts. A second-phase one does so only when it is picked for one of their stages (the loadout, or the Armory opened from it). Picked for Act III or in the Armory from the title or the results, it leaves the earlier acts' weapon as it was.
+- His first purchase from the merchant fills an empty second slot. When he owns second-phase weapons and has chosen none (the dev grants), the first he owns in the merchant's order counts as chosen.
+- Loading repairs the slots: an unowned or unknown weapon, or one of the other phase, goes back to the starter (`weapon`) or to none (`weapon2`), and any other `phase` than 2 with a second weapon to hold is 1.
+- The second phase is open once `interlude2.road` is cleared, and in dev mode. `BuyItem` refuses its weapons before that. The soldier of the prelude takes nothing from the save: the first-phase weapons stay owned.
+- Dev mode owns everything but can't take a first-phase weapon into an Act III fight either.

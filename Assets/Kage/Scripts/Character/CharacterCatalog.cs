@@ -58,6 +58,8 @@ namespace Kage
             Add(FootmanBoss.Def());        // dev only: the two-phase test boss (SAN-102)
             Add(YoungKage.Def());          // the Interlude spar's player: fixed, ignores the loadout (SAN-158)
             Add(YoungRem.Def());           // the Interlude spar's foe (SAN-158)
+            Add(TollSoldier.Def());        // the Act III prelude Order officer (SAN-316, NonFighter)
+            Add(Merchant.Def());           // the Act III prelude weapon merchant (SAN-316, NonFighter)
 
             // ---- part sets ----
             Add(new KagePartSet());
@@ -86,6 +88,8 @@ namespace Kage
             Add(new YoungPartSet(YoungKage.Id, YoungPartSet.KageTones));   // SAN-158
             Add(new YoungPartSet(YoungRem.Id, YoungPartSet.RemTones));     // SAN-158
             Add(new SurvivorPartSet());    // a speaker's look: no character entry here, he never fights (SAN-136)
+            Add(new TollSoldierPartSet());
+            Add(new MerchantPartSet());
             foreach (var p in CheckpointNpc.PartSets()) Add(p);
         }
 

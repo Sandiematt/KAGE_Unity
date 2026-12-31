@@ -39,6 +39,8 @@ namespace Kage
             var it = GameRules.Item(kind, id);
             if (it == null || it.Enemy || it.Retired) return ArmoryClass.Placeholder;
             if (GameRules.IsWithheld(kind, id) || !Drawn(it) || !Obtainable(it)) return ArmoryClass.LaterAct;
+            // the merchant's, from the prelude on: not in the list of the first phase, which asks here without a save
+            if (kind == GearKind.Weapons && GameRules.PhaseOf(id) == WeaponPhase.Second) return ArmoryClass.LaterAct;
             return ArmoryClass.Implemented;
         }
 

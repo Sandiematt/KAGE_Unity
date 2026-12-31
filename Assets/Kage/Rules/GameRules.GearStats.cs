@@ -163,11 +163,11 @@ namespace Kage.Rules
 
         /// <summary>
         /// Everything the equipped gear does for Kage in a fight: health, damage reduction (capped at 50 %), the weapon's
-        /// damage multiplier and the equipped armour perks.
+        /// damage multiplier and the equipped armour perks. The weapon is the one he holds in the stage (null: in the menus).
         /// </summary>
-        public static PlayerGearStats PlayerCombatStats(SaveData save)
+        public static PlayerGearStats PlayerCombatStats(SaveData save, string stageId = null)
         {
-            string a = save.equipped.armor, w = save.equipped.weapon;
+            string a = save.equipped.armor, w = HeldWeapon(save, stageId);
             var stats = new PlayerGearStats
             {
                 Hp = PlayerMaxHp(save),

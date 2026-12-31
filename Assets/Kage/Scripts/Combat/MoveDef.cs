@@ -65,6 +65,8 @@ namespace Kage
         /// fighter's feet and up. Hand and rings are one window with one hit log, so they strike, are guarded and are parried once, wherever along the line he stands. Null: only the forearm.
         /// </summary>
         public System.Func<float, (Vector2 from, Vector2 to)> line;
+        /// <summary>A launch by this window comes down hard enough to bounce, however low it was (a spent charge, <see cref="ChargeSpend.bounce"/>).</summary>
+        public bool bounce;
         /// <summary>It never throws him off his feet, not even out of the air: he reels a moment and drops (the rings of Tenfold Judgment, which come one after the other).</summary>
         public bool keepsFeet;
         /// <summary>
@@ -161,6 +163,8 @@ namespace Kage
         public MoveDef counterAnswer;
         /// <summary>The counter window catches only a melee blow from the front (the JS counter stance); a projectile, a hazard or a blow from behind lands as usual.</summary>
         public bool counterFrontOnly;
+        /// <summary>What else the counter window asks of the blow (a jitte's fork: a high cut of a weapon, no low blow, no kick); null = nothing.</summary>
+        public System.Func<HitInfo, bool> counterWhen;
         public int gravityOffFrom = -1, gravityOffTo = -1;
         /// <summary>Armour frames (ADR-0006): light hits (windows without <c>heavy</c>) don't flinch the fighter during them. Applied by the armour check (SAN-80).</summary>
         public int armorFrom = -1, armorTo = -1;

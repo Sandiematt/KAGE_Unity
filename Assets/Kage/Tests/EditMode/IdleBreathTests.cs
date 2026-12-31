@@ -13,7 +13,7 @@ namespace Kage.Tests
     public class IdleBreathTests
     {
         const float Frame = 1f / 60f;
-        static readonly string[] Weapons = new[] { "mumei", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.KageWeapons.Keys).Distinct().ToArray();
+        static readonly string[] Weapons = new[] { "mumei", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.WeaponsWithASet).Distinct().ToArray();
 
         [Test]
         public void ABreath_IsSlow_AndSmooth_AndComesFromNothing()

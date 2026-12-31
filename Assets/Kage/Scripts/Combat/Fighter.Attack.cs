@@ -39,6 +39,7 @@ namespace Kage
             int dy = !FairT.queueInputs && inp.dy != 0 ? inp.dy : _bufferDy;
             int f = FairT.queueInputs ? _bufferFwd : fwd != 0 ? fwd : turned ? -_bufferFwd : _bufferFwd;
             if (_buffer == Btn.X && dy < 0 && TrySpecialDown()) return true;
+            if (TryPlaceAnswer(f, dy)) return true;              // the place his last blow left (Fighter.Style.Hooks.cs)
             var m = moves.Select(_buffer, f, dy, !Grounded, this);
             if (m == null) { if (FairT.queueInputs) ConsumeBuffer(); return false; }
             m = Armed(m);
@@ -100,8 +101,10 @@ namespace Kage
             int f = moveFrame;
             if (_moveTicks == 1) BeginFxMove(m);                  // the first sign of it on his weapon (Fighter.Weapon.cs)
             if (BraceStep(m)) return;                             // a rush onto a braced spear sets off the thrust (SAN-106)
+            if (StyleBraceStep(m)) return;                        // and onto a braced weapon of Kage's the shove (Fighter.Style.Hooks.cs)
             if (ExecutionStep(m, inp, fwd)) return;               // a chained execution: on to the next mini-boss, or out by a guard or a dash (Fighter.ChainExecution.cs)
 
+            if (StyleCancelStep(m)) return;                       // his weapon lets a press cut it short (Fighter.Style.Hooks.cs)
             if (TryLink(m)) return;
 
             if (DashCancelStep(m, fwd)) return;                        // a landed twin cut flows into a dash (Fighter.Style.cs)

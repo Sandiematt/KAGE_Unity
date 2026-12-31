@@ -15,10 +15,13 @@ namespace Kage
         readonly Action<SaveData> persist;
         readonly Action changed;
         readonly Action<string, string> toast;
+        readonly string stageId;
         string selected;
 
-        public ArmoryController(SaveData save, Action<SaveData> persist, Action changed, Action<string, string> toast = null)
+        /// <param name="stageId">The stage whose loadout the Armory was opened from; null from anywhere else.</param>
+        public ArmoryController(SaveData save, Action<SaveData> persist, Action changed, Action<string, string> toast = null, string stageId = null)
         {
+            this.stageId = stageId;
             this.toast = toast ?? ((a, b) => { });
             this.save = save;
             this.persist = persist ?? (_ => { });
@@ -91,7 +94,7 @@ namespace Kage
 
         public bool Equip()
         {
-            if (!GameRules.EquipItem(save, ArmoryView.KindOf(Tab), SelectedId)) return false;
+            if (!GameRules.EquipItem(save, ArmoryView.KindOf(Tab), SelectedId, stageId)) return false;
             Persist();
             return true;
         }

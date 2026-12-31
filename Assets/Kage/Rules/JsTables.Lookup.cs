@@ -28,7 +28,7 @@ namespace Kage.Rules
             return id != null && map.TryGetValue(id, out row) ? row : null;
         }
 
-        /// <summary>The weapon with this id (a JS row or one of <see cref="UnityWeapons"/>), or null.</summary>
+        /// <summary>The weapon with this id (a JS row, one of <see cref="UnityWeapons"/> or of <see cref="SecondPhaseRows"/>), or null.</summary>
         public static JsWeapon Weapon(string id)
         {
             if (weaponById == null) weaponById = Index(AllWeapons, w => w.Id);
@@ -70,7 +70,7 @@ namespace Kage.Rules
 
         static JsWeapon[] allWeapons;
 
-        /// <summary>The JS weapon rows, then <see cref="UnityWeapons"/>: everything a listing, the dev unlock or the save repair walks.</summary>
+        /// <summary>The JS weapon rows, then <see cref="UnityWeapons"/> and <see cref="SecondPhaseRows"/>: everything a listing, the dev unlock or the save repair walks.</summary>
         public static JsWeapon[] AllWeapons
         {
             get
@@ -78,6 +78,7 @@ namespace Kage.Rules
                 if (allWeapons != null) return allWeapons;
                 var list = new List<JsWeapon>(Weapons);
                 list.AddRange(UnityWeapons);
+                list.AddRange(SecondPhaseRows);
                 return allWeapons = list.ToArray();
             }
         }
@@ -96,10 +97,14 @@ namespace Kage.Rules
             return Find(armorById, id);
         }
 
-        /// <summary>The foe with this id (the Prologue, Act I, Interlude and Act II foes; not Akari), or null.</summary>
+        /// <summary>The foe with this id in the JS or Act III rows, or null.</summary>
         public static JsEnemy Enemy(string id)
         {
-            if (enemyById == null) enemyById = Index(Enemies, e => e.Id);
+            if (enemyById == null)
+            {
+                enemyById = Index(Enemies, e => e.Id);
+                foreach (var e in ActThreeEnemies) enemyById.Add(e.Id, e);
+            }
             return Find(enemyById, id);
         }
 

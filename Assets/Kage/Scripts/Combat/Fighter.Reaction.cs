@@ -122,6 +122,7 @@ namespace Kage
             LastHitDamage = info.dmg;
             LastHitCounter = res == HitResult.Hit && _hitCounter;
             LastHitPunish = res == HitResult.Hit && _hitPunish;
+            if (res == HitResult.Hit && !_absorbedHit) StyleHitTaken();      // a stored charge is lost (Fighter.Style.Hooks.cs)
             ctx?.Engagement.Contact(info.attacker, this, res);
             if (info.attacker != null && info.origin != HitOrigin.Hazard)
             {
@@ -172,7 +173,7 @@ namespace Kage
             // step 4, the counter window. Mirror Guard: parry and teleport-slash behind the attacker; a counter stance (Censure): turn
             // the blow aside and answer it where it stands
             if (state == FState.Attack && move != null && move.counterFrom >= 0 && moveFrame >= move.counterFrom && moveFrame <= move.counterTo && w.level != HitLevel.Unblockable
-                && (!move.counterFrontOnly || CounterCatches(info)) && (!move.counterLightOnly || !(w.heavy || w.breaksWeapon)))
+                && (!move.counterFrontOnly || CounterCatches(info)) && (move.counterWhen == null || move.counterWhen(info)) && (!move.counterLightOnly || !(w.heavy || w.breaksWeapon)))
             {
                 if (move.counterAnswer != null) TriggerCounterAnswer(info, move.counterAnswer);
                 else TriggerCounter(info.attacker);
@@ -272,7 +273,7 @@ namespace Kage
             if (!Grounded && v.y < 1.5f && info.kb.y >= 0f) v.y = Mathf.Max(v.y, 1.5f * jm);
             bool falling = state == FState.Launched;     // a juggle: the body keeps the turn it has (the pose read below is stale mid-fall)
             SetState(FState.Launched);
-            _bounces = info.kb.y < 0f ? -1 : 0;     // spiked: guaranteed ground bounce
+            _bounces = info.kb.y < 0f || info.w is { bounce: true } ? -1 : 0;     // spiked: guaranteed ground bounce
             Knock(v);
             _lastVy = v.y;
             // tumble: knocked backwards -> turn onto the back, knocked forwards -> onto the front, and stop there (docs/combat-flow.md):

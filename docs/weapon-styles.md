@@ -364,3 +364,31 @@ python Tools/kage_test.py . "PacingTuningTests|MoveFrameDataTests|CombatFlowTest
 ```
 
 `WeaponStyleFightTests`, `SickleFamilyFightTests`, `CleaverFamilyFightTests`, `EffectCueTests` and `KunaiTests` are PlayMode tests, which `kage_test.py` does not run.
+
+## Hooks of the second phase (2026-12-31, SAN-312)
+
+The nine weapons of Act III ([act3-design.md](act3-design.md#the-weapons)) are in every registry and fight as the family each starts from. What a weapon does of its own goes in its own files: `<Name>Style.cs` and `<Name>Moves.cs` in `Combat/Styles`, `<Name>Fx.cs` in `VFX/Weapons`, and its sprite set `kage_<id>`. Until that set is built, `SpriteRoster` draws him with the set of the family's nearest weapon of today and says so once in the log. The set takes over by existing.
+
+The rules the owner's page asks for and a style could not say before are fields of `WeaponStyle`, off by default, read in `Fighter.Style.Hooks.cs` and nowhere else. No weapon of the first phase sets one. Move ids name the moves, and frames are the move's own.
+
+| Field | What it does | For |
+| --- | --- | --- |
+| `HitPoint.BladeN`, `rearFrom`, `rearTo` | A window with `BladeN` strikes with the edge in the near hand, in any family. With `rearTo` above 0 it strikes with the far end of the shaft, from `rearFrom` to `rearTo` metres behind the guard. The set draws that end as its off weapon (`Off_Hilt`, `Off_Tip`). | Shiranui; the pairs of Kannuki, Yamaneko and Nisshoku |
+| `cancels` (`StyleCancel`: `moveId`, `button`, `from`, `when`, `into`) | Once the move has landed, a press cuts it short from frame `from`, before the move's own link. `into` null plays what the button has. `when` is `Landed`, `LastMomentBlock`, `CaughtFalling` or `AirStrike`. | Shiranui's faster reverse cut (`Landed`), and the rows below |
+| `lastMomentFrames` | After a parry, or a guard pressed just too early for one, the `LastMomentBlock` cancels are open for so many frames, for one use. | Kannuki |
+| `braces` (`RushBrace`: `moveId`, `from`, `to`, `reach`, `shove`), `rushSpeed` | In these frames of a swing, a foe that rushes in within `reach` metres sets off `shove`. A dash is a rush, and so is a run or an attack at `rushSpeed` or faster. | Tetsugan |
+| `chargeMoves`, `chargeMax`, `chargeSpends` (`ChargeSpend`: `moveId`, `damage`, `launch`, `bounce`) | A landed blow of the first stores a charge, one of the second spends it: more damage, a launch, a sure bounce once in a combo. A guarded blow spends nothing. A clean hit taken, a throw or a new round clears it. Read it with `Fighter.StyleCharge`. | Nisshoku |
+| `placeMarks` (`PlaceMark`: `moveId`, `cancelFrom`), `placeFrames`, `placeReach`, `placeAnswers` (`PlaceAnswer`: `forward`, `button`, `move`, `stepFrom`, `stepTo`, `stepStop`, `cutFrame`, `cut`) | A landed blow leaves one place in the world for `placeFrames`. A Weapon press in an answer's direction plays it and uses the place up: a step into it that stops at a foe and at the edge of the stage, or a blow that opens there. That blow can be guarded and dodged, not parried. Read it with `StylePlace` and `StylePlaceLeft`. | Tenkai |
+| `Fighter.IsFalling`, `catchMoves`, `catchKb` | `IsFalling`: in the air and on the way down. A blow of `catchMoves` that lands on such a foe knocks it by `catchKb` and opens the move's `CaughtFalling` cancels. | Ryūjin |
+| `pulls` (`HookPull`: `moveId`, `window`, `metres`, `frames`, `stopAt`, `retreatingOnly`) | The blow draws the foe in where it would push it away, no nearer than a body's width and never past the edge of the stage. A heavy foe comes less far. `window` counts from 0; -1 is any. | Kurokiba |
+| `airStrikeAfter` | A launcher that lands clean allows one more strike before he comes down: when the first is over, or out of it with an `AirStrike` cancel. | Yamaneko |
+| `MoveDef.counterWhen` | What a counter window asks of the blow. A high cut of a weapon, say, so that low blows and kicks beat the catch. A grab beats every counter window already. | Hibari |
+| `grip`, `bladeLength`, `soundsLike` | The grip and the length where they are not the family's, and the weapon whose recorded sounds it borrows. | Hibari (one hand), all nine, Tetsugan (`iwakudaki`) |
+
+A move that a style names in `into`, `shove` or `PlaceAnswer.move` is a static `MoveDef`, as Shizuka's `Counter` is. List it in the weapon's `All` too, so the tools and the tests find it. Colours are `look = new WeaponLook(main, core, dark)`. Leave `legendary` off: it brings the Yari's and the hammer's own shared effects.
+
+The effects of these hooks are traits (`WeaponFx.Trait`): `opening`, `brace`, `charge`, `spend`, `chargeLost`, `place`, `placeCut`, `catch`, `pull`. One the weapon does not draw shows a small shared sign; `chargeLost` shows none.
+
+None of the nine has a rage art or a finisher. The Rage Art key does nothing, as with Mumei. A beaten foe gets the mixed finishers, and a chained execution the bare hands' kills (`Finishers.WeaponOf`, `ChainExecutions.FamilyOf`).
+
+Not played and not tested yet: `SecondPhaseWeaponTests` covers the registries and most of the hooks, and nobody has run it.

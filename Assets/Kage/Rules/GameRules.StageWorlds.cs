@@ -43,6 +43,26 @@ namespace Kage.Rules
         /// </summary>
         public static Location LocationOf(string stageId) => Screenplay.LocationOf(stageId);
 
+        /// <summary>The character to spawn and preload. Remove one line as each Act III fighter joins the catalog (SAN-314).</summary>
+        public static string StageCharacterId(string chapter, string foe) => chapter != "act3" && chapter != "interlude2" ? foe : foe switch
+        {
+            "gonryu" => "garan",
+            "shizune" => "shiden",
+            "moro" => "kasane",
+            "nagi" => "tsugumi",
+            "soma" => "sayo",
+            "order_halberdier" => "hollow_ward",
+            "order_stalker" => "hollow_flicker",
+            "order_powder" => "order_chainthrower",
+            "order_mute" => "hollow_shade",
+            "order_mirror" => "order_shieldbearer",
+            "order_lamp" => "order_chainthrower",
+            "order_dancer" => "hollow_flicker",
+            "order_breaker" => "order_ironclad",
+            "order_guard" => "order_footman",
+            _ => foe,
+        };
+
         /// <summary>
         /// Every character id a stage plays, in the order they first appear: a road's waves (with the Prologue's practice
         /// partner, <see cref="StretchData.FromId"/>), or the boss. Each must be a character of the catalog (SAN-109 test).
@@ -52,7 +72,11 @@ namespace Kage.Rules
             var ids = new List<string>();
             var st = Stage(stageId);
             if (st != null && st.ComingSoon) return ids;
-            void Add(string id) { if (!string.IsNullOrEmpty(id) && !ids.Contains(id)) ids.Add(id); }
+            void Add(string foe)
+            {
+                var id = StageCharacterId(st.Chapter, foe);
+                if (!string.IsNullOrEmpty(id) && !ids.Contains(id)) ids.Add(id);
+            }
             switch (WorldKindOf(stageId))
             {
                 case StageWorldKind.Road:
@@ -61,7 +85,7 @@ namespace Kage.Rules
                     foreach (var p in road.Prompts) Add(p.Partner);
                     break;
                 default:
-                    Add(Stage(stageId).Enemy);
+                    Add(st.Enemy);
                     break;
             }
             return ids;

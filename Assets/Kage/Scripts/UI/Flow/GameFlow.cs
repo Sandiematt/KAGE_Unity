@@ -235,13 +235,13 @@ namespace Kage
                 && World.CanSwapWeapon(Controller.StageId, Controller.Save))
             {
                 double swapT0 = TransitionTiming.Now;
-                string wantSet = SpriteRoster.KageSet(Controller.Save.equipped.weapon);
+                string wantSet = SpriteRoster.KageSet(GameRules.HeldWeapon(Controller.Save, Controller.StageId));
                 if (!coverBuilds || string.IsNullOrEmpty(wantSet) || sprites.StepIdle(wantSet, 0.008))
                 {
                     if (!coverBuilds) sprites.Prepare(Controller.StageId, Controller.Save);
                     World.SwapWeapon(Controller.Save, deferVisual: false);
                     sprites.ReleaseUnused();
-                    TransitionTiming.Log("Loadout weapon swap (resident)", swapT0, $"{Controller.Save.equipped.weapon}, {sprites.ResidentBytes / (1024 * 1024)} MiB");
+                    TransitionTiming.Log("Loadout weapon swap (resident)", swapT0, $"{World.Player.WeaponId}, {sprites.ResidentBytes / (1024 * 1024)} MiB");
                 }
                 else
                 {
@@ -277,7 +277,7 @@ namespace Kage
         bool WorldFitsTableau()
         {
             var c = Controller;
-            return World != null && World.StageId == c.StageId && World.phase == StageWorld.Phase.Tableau && World.LoadoutKey == KageCharacter.LoadoutKey(c.Save);
+            return World != null && World.StageId == c.StageId && World.phase == StageWorld.Phase.Tableau && World.LoadoutKey == KageCharacter.LoadoutKey(c.Save, c.StageId);
         }
 
         /// <summary>
@@ -660,7 +660,7 @@ namespace Kage
         void EnsureStageWorld()
         {
             var c = Controller;
-            if (World != null && World.StageId == c.StageId && World.phase == StageWorld.Phase.Tableau && World.LoadoutKey == KageCharacter.LoadoutKey(c.Save))
+            if (World != null && World.StageId == c.StageId && World.phase == StageWorld.Phase.Tableau && World.LoadoutKey == KageCharacter.LoadoutKey(c.Save, c.StageId))
             {
                 if (World.PendingWeaponSetId != null || sprites.NeedsPrefetch(c.StageId, c.Save))
                 {
@@ -812,7 +812,7 @@ namespace Kage
                 {
                     World.FinishPendingWeaponSprites();
                     TransitionTiming.Log("Loadout weapon swap (async Idle)", weaponSwapStart,
-                        $"{Controller.Save.equipped.weapon}, {sprites.ResidentBytes / (1024 * 1024)} MiB");
+                        $"{World.Player.WeaponId}, {sprites.ResidentBytes / (1024 * 1024)} MiB");
                 }
             }
             // the splash has only its slash sounds: the menu theme waits until it is dismissed

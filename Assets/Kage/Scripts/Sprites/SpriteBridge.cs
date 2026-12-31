@@ -330,7 +330,7 @@ namespace Kage
             {
                 HitPoint.Blade when f.WhipPoint(fk, move, window, at) is { } whip => whip,      // Kasane's casts land with the weight, not with his sickle
                 HitPoint.Blade => Along(B.Sword, f.BladeBaseLocal, f.BladeTipLocal + f.BladeDirLocal * (move.ExtensionAt(at) * f.Weapon.reach)),
-                HitPoint.BladeN => Ahead(fk.Point(B.HandN, f.NearBladeBaseLocal), fk.Point(B.HandN, f.NearBladeTipLocal)),
+                HitPoint.BladeN => Ahead(fk.Point(f.NearBladeBone, f.NearBladeBaseLocal), fk.Point(f.NearBladeBone, f.NearBladeTipLocal)),
                 HitPoint.Fist => fk.NearFist,
                 HitPoint.FistF => fk.Point(B.HandF, f.def.BindLocal(B.Sword)),
                 HitPoint.Hilt => fk.Point(B.HandF, f.def.hiltLocal),

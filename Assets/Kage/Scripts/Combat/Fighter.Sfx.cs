@@ -39,10 +39,11 @@ namespace Kage
             get
             {
                 if (SwordBroken) return "fists";
-                switch (WeaponId)
+                string like = Style?.soundsLike ?? WeaponId;
+                switch (like)
                 {
                     case "nichirin": case "mumei": case "kagetsu": case "shizuka": case "tsubame": case "mizuchi": case "yamigama": case "onikiri": case "iwakudaki": case "fists":
-                        return WeaponId;
+                        return like;
                 }
                 switch (Family?.id)
                 {

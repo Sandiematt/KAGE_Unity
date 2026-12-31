@@ -87,7 +87,7 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------------------------------------- with what
         static bool HasSet(string weapon) => Katanas.Contains(weapon) || WeaponFamilies.FamilyIdOf(weapon) == WeaponFamilies.Fists ||
-            SpriteRoster.KageWeapons.TryGetValue(weapon, out string set) && SpriteRoster.Get(set) != null;
+            SpriteRoster.KageWeapons.ContainsKey(weapon) && SpriteRoster.Get(SpriteRoster.KageSet(weapon)) != null;      // its own, or its stand-in
 
         [Test]
         public void EveryWeaponWithASet_ShowsHisSprites_AndEveryOtherWeaponTheRig()

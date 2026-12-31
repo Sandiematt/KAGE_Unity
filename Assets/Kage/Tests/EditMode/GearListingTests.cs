@@ -41,7 +41,7 @@ namespace Kage.Tests
         [Test]
         public void The_pre_fight_weapon_row_shows_owned_weapons_in_the_Armory_order_with_the_legendaries_last()
         {
-            var row = LoadoutScreen.OwnedWeapons(Dev()).Select(w => w.Id).ToArray();
+            var row = LoadoutScreen.OwnedWeapons(Dev()).Select(w => w.Id).Where(id => GameRules.PhaseOf(id) == WeaponPhase.First).ToArray();
             CollectionAssert.AreEqual(Weapons(Dev()), row, "the same order as the Armory's weapon list");
             CollectionAssert.AreEqual(new[] { "nichirin", "iwakudaki" }, row.Skip(row.Length - 2).ToArray(), "the two legendary weapons are the last cards");
 

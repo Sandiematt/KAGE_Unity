@@ -10,7 +10,8 @@ namespace Kage
     {
         public readonly Color col, hot, deep;
 
-        WeaponLook(string col, string hot, string deep) { this.col = KMath.Hex(col); this.hot = KMath.Hex(hot); this.deep = KMath.Hex(deep); }
+        /// <summary>For a weapon whose style brings its colours in a file of its own.</summary>
+        internal WeaponLook(string col, string hot, string deep) { this.col = KMath.Hex(col); this.hot = KMath.Hex(hot); this.deep = KMath.Hex(deep); }
 
         /// <summary>Yari: gold, a pale sun core, a scorched brown.</summary>
         public static readonly WeaponLook Sun = new("#ffac19", "#fff7ca", "#190e0b");

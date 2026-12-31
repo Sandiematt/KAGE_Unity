@@ -272,7 +272,7 @@ namespace Kage
 
         void SpawnFoe(string requestedId, float x, float facing)
         {
-            var def = ResolveFoe(requestedId);
+            var def = ResolveFoe(requestedId, Data.Chapter);
             var f = _builder.Spawn(def, 1, _foeInput(def));
             f.ResetForRound(x, facing);
             f.BeginFight();
@@ -284,9 +284,9 @@ namespace Kage
         /// The character for a foe id on a road: the catalog's entry. An id with no character is a mistake in the road's data, so it throws
         /// (<see cref="InvalidOperationException"/>) rather than putting some other foe in its place (SAN-109 removed the Footman fallback).
         /// </summary>
-        public static CharacterDef ResolveFoe(string requestedId)
+        public static CharacterDef ResolveFoe(string requestedId, string chapter = null)
         {
-            var def = CharacterCatalog.Get(requestedId);
+            var def = StageFoe.Get(chapter, requestedId);
             if (def == null) throw new InvalidOperationException($"stretch foe '{requestedId}' is not a character of the catalog");
             return def;
         }

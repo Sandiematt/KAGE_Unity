@@ -83,6 +83,7 @@ namespace Kage.Rules
         /// <summary>Base coins of a stage: (60 + 45 x chapter tier) x the reward type multiplier.</summary>
         public static double StageBaseCoins(string stageId)
         {
+            if (stageId == PreludeStageId) return 0;
             return (60 + 45 * ChapterOf(stageId).Diff) * RewardTypeMul(StageRewardType(stageId));
         }
 
@@ -126,19 +127,22 @@ namespace Kage.Rules
             double baseCoins = StageBaseCoins(stageId);
             var o = new StageOutcome { Stage = stageId, Win = r.win, Rating = RateFight(r) };
 
-            // the spar can't be lost and has no winner: whatever the health bars said, Takashi interrupted it (JS applyFightResult). It
-            // clears the stage, records no win or loss and pays nothing (SAN-158: no rewards)
-            if (st.Kind == StageKind.Spar)
+            // Neither interlude pays or records a fight. Only the spar is interrupted and clears regardless of the result.
+            if (st.Kind == StageKind.Spar || stageId == PreludeStageId)
             {
-                o.Win = o.Interrupted = true;
-                o.Rating = RateFight(new FightResult { win = true, hpLeft = r.hpLeft, time = r.time, maxCombo = r.maxCombo, parries = r.parries, flawless = r.flawless });
+                if (st.Kind == StageKind.Spar)
+                {
+                    o.Win = o.Interrupted = true;
+                    o.Rating = RateFight(new FightResult { win = true, hpLeft = r.hpLeft, time = r.time, maxCombo = r.maxCombo, parries = r.parries, flawless = r.flawless });
+                }
                 o.LevelBefore = save.level;
                 o.XpBefore = save.xp;
-                var spar = MarkStageCleared(save, stageId);
-                if (spar == null) { o.Rejected = true; return o; }
-                o.FirstClear = spar.FirstClear;
-                o.Unlocks.AddRange(spar.Unlocks);
-                o.Next = spar.Next;
+                if (!o.Win) return o;
+                var clear = MarkStageCleared(save, stageId);
+                if (clear == null) { o.Rejected = true; return o; }
+                o.FirstClear = clear.FirstClear;
+                o.Unlocks.AddRange(clear.Unlocks);
+                o.Next = clear.Next;
                 return o;
             }
 

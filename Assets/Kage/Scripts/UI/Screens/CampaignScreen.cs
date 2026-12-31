@@ -428,7 +428,15 @@ namespace Kage
             int n = view.Stages.Length;
             var pos = new Vector2[n];
             for (int i = 0; i < n; i++)
-                pos[i] = n == 9 ? Slots[i] : n == 1 ? new Vector2(340, 420) : Slots[Mathf.RoundToInt(i * 8f / (n - 1))];
+            {
+                // Keep all fourteen nodes selectable on two zigzags until the fortress map lands (SAN-327).
+                if (n == 14)
+                {
+                    int column = i < 7 ? i : 13 - i;
+                    pos[i] = new Vector2(76 + 88 * column, (i < 7 ? UpperY : LowerY) + (column % 2) * 77);
+                }
+                else pos[i] = n == Slots.Length ? Slots[i] : n == 1 ? new Vector2(340, 420) : Slots[Mathf.RoundToInt(i * 8f / (n - 1))];
+            }
 
             // the road between the nodes
             for (int i = 0; i + 1 < n; i++)

@@ -416,6 +416,7 @@ namespace Kage.Rules
                     },
                 },
             },
+            ActThreeStages.Prelude, ActThreeStages.Fortress,
         };
 
         static StageTable()

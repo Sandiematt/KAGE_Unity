@@ -124,6 +124,9 @@ namespace Kage
         /// <item>"tempo": a landed blow or a parry built momentum; how much there is, 0 to 1. It drains by itself (Kage.Momentum).</item>
         /// <item>"sheathe": the blade clicks home and a silent cut is set on the foe at the place given; "echo": it opens. Its size, .8 or 1.3.</item>
         /// <item>"quake": the weapon or a fist meets the deck, at the drawn blow; the radius in metres. Once for a landing, however many shared effects it has.</item>
+        /// <item>The second phase (docs/weapon-styles.md): "opening" (a last-moment block opened its cancel), "brace" (a rush met the braced weapon), "spend" (a charge goes
+        /// into the blow), "place" (a blow leaves its place), "catch" (a falling foe is caught), "pull" (the hook draws; dir is the way): 1. "charge": how full it is, up to 1.
+        /// "chargeLost": 0. "placeCut": the cut opens at the place; its radius.</item>
         /// </list>
         /// </summary>
         public virtual bool Trait(string trait, Vector2 at, Vector2 dir, float amount) => false;

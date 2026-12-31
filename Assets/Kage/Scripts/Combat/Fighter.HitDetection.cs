@@ -63,7 +63,7 @@ namespace Kage
                 }
                     break;
                 case HitPoint.BladeN:
-                    for (int i = 1; i <= 5; i++) into.Add(rig.World(B.HandN, Vector2.Lerp(NearBladeBaseLocal, NearBladeTipLocal, i / 5f)));
+                    for (int i = 1; i <= 5; i++) into.Add(rig.World(NearBladeBone, Vector2.Lerp(NearBladeBaseLocal, NearBladeTipLocal, i / 5f)));
                     if (Character != null && Character.armStrikes) ArmLine(B.ArmNL, B.HandN, into);
                     break;
             }
@@ -395,7 +395,7 @@ namespace Kage
                         break;
                     }
                     a = rig.World(B.Sword, BladeBaseLocal); b = rig.World(B.Sword, BladeTipLocal); break;
-                case HitPoint.BladeN: a = rig.World(B.HandN, NearBladeBaseLocal); b = rig.World(B.HandN, NearBladeTipLocal); break;
+                case HitPoint.BladeN: a = rig.World(NearBladeBone, NearBladeBaseLocal); b = rig.World(NearBladeBone, NearBladeTipLocal); break;
                 case HitPoint.Fist: a = rig.World(B.ArmNL, Vector2.zero); b = rig.World(B.HandN, def.fistLocal); break;
                 case HitPoint.FistF: a = rig.World(B.ArmFL, Vector2.zero); b = rig.World(B.HandF, def.BindLocal(B.Sword)); break;
                 case HitPoint.Hilt: a = rig.World(B.ArmFL, Vector2.zero); b = rig.World(B.HandF, def.hiltLocal); break;
@@ -456,7 +456,7 @@ namespace Kage
                     }
                     else { la = k.Point(B.Sword, BladeBaseLocal); lb = k.Point(B.Sword, BladeTipLocal); }
                     break;
-                case HitPoint.BladeN: la = k.Point(B.HandN, NearBladeBaseLocal); lb = k.Point(B.HandN, NearBladeTipLocal); break;
+                case HitPoint.BladeN: la = k.Point(NearBladeBone, NearBladeBaseLocal); lb = k.Point(NearBladeBone, NearBladeTipLocal); break;
                 case HitPoint.Fist: la = k.pos[(int)B.ArmNL]; lb = k.Point(B.HandN, def.fistLocal); break;
                 case HitPoint.FistF: la = k.pos[(int)B.ArmFL]; lb = k.Point(B.HandF, def.BindLocal(B.Sword)); break;
                 case HitPoint.Hilt: la = k.pos[(int)B.ArmFL]; lb = k.Point(B.HandF, def.hiltLocal); break;
@@ -518,6 +518,7 @@ namespace Kage
                 info.dmg = StyleScale(DamageCalc.For(this, t, w.dmg, true, !w.fixedDamage), styleDmg);
             }
             var res = t.ReceiveHit(info);
+            info.w = w;                                              // a spent charge gave the foe a copy of the window (Fighter.Style.Hooks.cs)
             OnHitResolved(t, info, res);
         }
 
