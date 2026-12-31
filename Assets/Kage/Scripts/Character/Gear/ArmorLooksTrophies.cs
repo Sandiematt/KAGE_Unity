@@ -13,7 +13,7 @@ namespace Kage
     /// <item>Shirabe-do (<c>operative_vest</c>, sub-bosses/sayo): lacquered strips ticked in lilac, a strap of pale message slips, a small sode.</item>
     /// <item>Kasane Haori (<c>ledger_coat</c>, sub-bosses/kasane): a slate haori shingled with ledger pages, a violet ruled collar band, a pasted skirt panel.</item>
     /// <item>Tetsumon-do (<c>gate_plate</c>, sub-bosses/gonryu): iron boards, two straps of gold gate studs, the kannuki bar, a studded square sode.</item>
-    /// <item>Kudamaki-do (<c>conduit_harness</c>, sub-bosses/moro): a leather do crossed by two glass tubes of violet light round a ring, a canister on the back.</item>
+    /// <item>Kudamaki-do (<c>conduit_harness</c>, sub-bosses/moro): a leather do crossed by two glass tubes of Moro's white green current round a ring, a canister on the back.</item>
     /// <item>Mei-En Garb (<c>mei_en</c>, bosses/akari): two overlapping dark plates edged sakura pink, a pink sash with blossoms hung from the belt.</item>
     /// <item>Kysmei Robe (<c>kysmei</c>, bosses/witness): a violet-edged crossed robe with a gem, crimson veins, a rune sigil, a standing collar and drifting shards.</item>
     /// <item>Kurokumo Yoroi (<c>tyrant</c>, sub-bosses/echo_warden): heavy black iron laced in ember red with burnt veins, spiked gorget and sode, a black cape.</item>
@@ -181,15 +181,15 @@ namespace Kage
 
         // ---------------------------------------------------------------- Kudamaki-do
 
-        /// <summary>Kudamaki-do (the conduit harness): a leather do under two straps crossed over the chest, each coiled with a glass tube of violet light, a ring where they cross, a canister on the back.</summary>
+        /// <summary>Kudamaki-do (the conduit harness): a leather do under two straps crossed over the chest, each coiled with a glass tube of white green light, a ring where they cross, a canister on the back.</summary>
         public static void ConduitHarness(ArmorArt a)
         {
-            Color violet = C("#a587ff"), violetLit = C("#c9bdff"), glass = C("#2c2640"), canVio = C("#141020");
+            Color current = C("#7fe6bf"), currentLit = C("#e2fff3"), glass = C("#1f3a32"), canister = C("#101a18");
             // the canister strapped high on his back, beside the torso
-            a.Fill(B.Chest, ChestOrder - 6, canVio, true, 954, 244, 992, 244, 998, 330, 988, 338, 958, 338, 952, 330);
+            a.Fill(B.Chest, ChestOrder - 6, canister, true, 954, 244, 992, 244, 998, 330, 988, 338, 958, 338, 952, 330);
             a.Line(B.Chest, ChestOrder - 6, IronHi, 3f, 954, 262, 996, 262);
             a.Line(B.Chest, ChestOrder - 6, IronHi, 3f, 954, 322, 996, 322);
-            a.Fill(B.Chest, ChestOrder - 5, violet, false, 966, 274, 986, 274, 986, 312, 966, 312);
+            a.Fill(B.Chest, ChestOrder - 5, current, false, 966, 274, 986, 274, 986, 312, 966, 312);
             // the leather do
             a.Fill(B.Chest, ChestOrder, LeatherBase, true, 822, 258, 811, 300, 809, 352, 846, 362, 900, 362, 944, 356, 946, 298, 936, 262, 890, 250);
             a.Line(B.Chest, ChestOrder, Black, 2f, 850, 258, 852, 360);
@@ -202,13 +202,13 @@ namespace Kage
                 a.Line(B.Chest, ChestOrder, Black, 15f, s.from.x, s.from.y, s.to.x, s.to.y);
                 a.Line(B.Chest, ChestOrder, LeatherHi, 10.5f, s.from.x, s.from.y, s.to.x, s.to.y);
                 a.Line(B.Chest, ChestTopOrder, glass, 4.4f, Wave(s.from, s.to, 0f, 1f));
-                a.Line(B.Chest, ChestGlowOrder, violet, 3f, Wave(s.from, s.to, 3.6f, 3.4f), 1.7f);
+                a.Line(B.Chest, ChestGlowOrder, current, 3f, Wave(s.from, s.to, 3.6f, 3.4f), 1.7f);
             }
             // the ring where they cross, with a lit core
             Vector2 c = new(876, 305);
             a.Outline(B.Chest, ChestTopOrder, Black, 7f, ArmorArt.Circle(c.x, c.y, 17f, 14));
             a.Outline(B.Chest, ChestTopOrder, IronHi, 3.4f, ArmorArt.Circle(c.x, c.y, 17f, 14));
-            a.Disc(B.Chest, ChestGlowOrder, violetLit, c.x, c.y, 8.5f, 1.9f);
+            a.Disc(B.Chest, ChestGlowOrder, currentLit, c.x, c.y, 8.5f, 1.9f);
         }
 
         // ---------------------------------------------------------------- Mei-En Garb

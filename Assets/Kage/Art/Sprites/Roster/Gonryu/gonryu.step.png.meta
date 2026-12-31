@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 2b922928d2c3fce4796c7218bda54e2d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 61.71875
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gonryu.step_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 366
+        height: 260
+      alignment: 9
+      pivot: {x: 0.30601093, y: 0.014230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f5c6f64130fe2745a7bb4605062c3ab
+      internalID: -1969626968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 266
+        width: 268
+        height: 250
+      alignment: 9
+      pivot: {x: 0.3097015, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2007f083749be6a4a8f9df9ae7cba64d
+      internalID: -1272970519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_02
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 266
+        width: 188
+        height: 238
+      alignment: 9
+      pivot: {x: 0.43085107, y: 0.011344538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f2e4a71f6bd3f84d9e804091f07a090
+      internalID: -810784094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_03
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 266
+        width: 188
+        height: 226
+      alignment: 9
+      pivot: {x: 0.44680852, y: 0.011946903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1a02e5b25628294fbea7a854e68f7bb
+      internalID: 1649896954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_04
+      rect:
+        serializedVersion: 2
+        x: 2432
+        y: 266
+        width: 264
+        height: 206
+      alignment: 9
+      pivot: {x: 0.60227275, y: 0.013106796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5bea5eeac0c3814cae2c51ce8514afc
+      internalID: -529552421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_05
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 266
+        width: 300
+        height: 200
+      alignment: 9
+      pivot: {x: 0.62333333, y: 0.0085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82580dcc74b27d4a900186f6ec4a3ee
+      internalID: -947036972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_06
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 520
+        width: 334
+        height: 194
+      alignment: 9
+      pivot: {x: 0.6407186, y: 0.008762887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc2b215eb0f59664aae6e30607055354
+      internalID: 601801386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_07
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 520
+        width: 338
+        height: 194
+      alignment: 9
+      pivot: {x: 0.6449704, y: 0.013917526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a927c8731134b364d9f1b25a66a34c6c
+      internalID: -1286506540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_08
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 520
+        width: 346
+        height: 192
+      alignment: 9
+      pivot: {x: 0.64450866, y: 0.0140625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc177e2aff85905499dc710bad662a92
+      internalID: 182797084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_09
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 520
+        width: 348
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6465517, y: 0.0140625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13c33fc6bd2df9846bc0d7433ee4d13a
+      internalID: 1176788379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_10
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 520
+        width: 356
+        height: 190
+      alignment: 9
+      pivot: {x: 0.6488764, y: 0.014210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 968f0182bfc69334c8ca76f1e7cafa28
+      internalID: -434181268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_11
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 520
+        width: 282
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5106383, y: 0.01968085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b15d574258df59e47ac8f8180e1ff6ee
+      internalID: -264026671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_12
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 722
+        width: 364
+        height: 182
+      alignment: 9
+      pivot: {x: 0.15934066, y: 0.020329671}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed0a46b004a5e242bde6d4c977003b4
+      internalID: 394462035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_13
+      rect:
+        serializedVersion: 2
+        x: 2590
+        y: 722
+        width: 366
+        height: 178
+      alignment: 9
+      pivot: {x: 0.1420765, y: 0.015168539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3364f23f793414a489e192a7c136d725
+      internalID: -1230853084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_14
+      rect:
+        serializedVersion: 2
+        x: 2216
+        y: 722
+        width: 370
+        height: 180
+      alignment: 9
+      pivot: {x: 0.14054054, y: 0.020555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad517623beda1f44fa344ca1162f8d34
+      internalID: -512776349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_15
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 722
+        width: 374
+        height: 180
+      alignment: 9
+      pivot: {x: 0.13636364, y: 0.020555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d27de0243ec6bc64e81324c64f6afebf
+      internalID: -2085810104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_16
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 722
+        width: 372
+        height: 180
+      alignment: 9
+      pivot: {x: 0.13440861, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e577d5c5af0b94d9e6783c1ef91b94
+      internalID: -351194458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_17
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 722
+        width: 368
+        height: 182
+      alignment: 9
+      pivot: {x: 0.13043478, y: 0.020329671}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 514d66456b67fe349b31ef501fe298c8
+      internalID: -333974741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_18
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 722
+        width: 360
+        height: 184
+      alignment: 9
+      pivot: {x: 0.125, y: 0.014673913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53762b926081e8b4f85e3596c63a16cc
+      internalID: 929133976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_19
+      rect:
+        serializedVersion: 2
+        x: 2722
+        y: 520
+        width: 358
+        height: 186
+      alignment: 9
+      pivot: {x: 0.12569833, y: 0.019892473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611f4d21747c21d45b209139123f49a1
+      internalID: 965157841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 722
+        width: 352
+        height: 186
+      alignment: 9
+      pivot: {x: 0.125, y: 0.014516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ea9298401691c349ba0c7609fc6f4c8
+      internalID: -1147293791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_21
+      rect:
+        serializedVersion: 2
+        x: 2090
+        y: 520
+        width: 342
+        height: 190
+      alignment: 9
+      pivot: {x: 0.12865497, y: 0.014210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d115af0b40b7a744482eb575226ce703
+      internalID: -592002917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 520
+        width: 342
+        height: 198
+      alignment: 9
+      pivot: {x: 0.12865497, y: 0.018686868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e6ae96335ce29d4da1a457715351428
+      internalID: -1698023697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_23
+      rect:
+        serializedVersion: 2
+        x: 2084
+        y: 266
+        width: 344
+        height: 212
+      alignment: 9
+      pivot: {x: 0.13372093, y: 0.012735849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 022ad1cb2dd20c6488d4e4a30d65ba98
+      internalID: -206640246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_24
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 266
+        width: 344
+        height: 220
+      alignment: 9
+      pivot: {x: 0.13662791, y: 0.012272728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9f5d6b913e33364ebeeee4e7af4fbbb
+      internalID: 1286626067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_25
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 266
+        width: 352
+        height: 234
+      alignment: 9
+      pivot: {x: 0.16761364, y: 0.011538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b15aa45fa5009f42bed00b0e0c7f35f
+      internalID: -518217245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_26
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 266
+        width: 356
+        height: 240
+      alignment: 9
+      pivot: {x: 0.17977528, y: 0.01125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb47ef47d8f26df4abcc6f4496745da4
+      internalID: -1400725755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_27
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 266
+        width: 358
+        height: 246
+      alignment: 9
+      pivot: {x: 0.19553073, y: 0.0109756095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f1ffafd58634184fb6078f099f4dc84
+      internalID: 1057442095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_28
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2
+        width: 364
+        height: 254
+      alignment: 9
+      pivot: {x: 0.22802198, y: 0.010629921}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 813c49471dac4ae4b81133cef0ed9417
+      internalID: 1643632713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_29
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 2
+        width: 366
+        height: 258
+      alignment: 9
+      pivot: {x: 0.24590164, y: 0.010465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1428e8c772e3e6445949bd7bf0cee7c3
+      internalID: -1591692668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_30
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 2
+        width: 366
+        height: 260
+      alignment: 9
+      pivot: {x: 0.28688523, y: 0.0103846155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11306ccbaef13640bf368c7b84dc7d4
+      internalID: 975944090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_31
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 2
+        width: 366
+        height: 260
+      alignment: 9
+      pivot: {x: 0.30054644, y: 0.014230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 178d1e5c11dc2cd439e494f11f577941
+      internalID: -1973902702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_32
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 2
+        width: 366
+        height: 260
+      alignment: 9
+      pivot: {x: 0.30601093, y: 0.014230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 182909f964fb3194299e286783b742ae
+      internalID: 1199882625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_33
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 2
+        width: 366
+        height: 260
+      alignment: 9
+      pivot: {x: 0.30601093, y: 0.014230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d4cfc90906e96643ad55efa91323807
+      internalID: 721102775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.step_34
+      rect:
+        serializedVersion: 2
+        x: 2222
+        y: 2
+        width: 366
+        height: 258
+      alignment: 9
+      pivot: {x: 0.30601093, y: 0.010465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94c13c89518dd6b458c9eb27335f99be
+      internalID: 1963407954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 41784a5922d544740b003593254ab050
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gonryu.step_00: -1969626968
+      gonryu.step_01: -1272970519
+      gonryu.step_02: -810784094
+      gonryu.step_03: 1649896954
+      gonryu.step_04: -529552421
+      gonryu.step_05: -947036972
+      gonryu.step_06: 601801386
+      gonryu.step_07: -1286506540
+      gonryu.step_08: 182797084
+      gonryu.step_09: 1176788379
+      gonryu.step_10: -434181268
+      gonryu.step_11: -264026671
+      gonryu.step_12: 394462035
+      gonryu.step_13: -1230853084
+      gonryu.step_14: -512776349
+      gonryu.step_15: -2085810104
+      gonryu.step_16: -351194458
+      gonryu.step_17: -333974741
+      gonryu.step_18: 929133976
+      gonryu.step_19: 965157841
+      gonryu.step_20: -1147293791
+      gonryu.step_21: -592002917
+      gonryu.step_22: -1698023697
+      gonryu.step_23: -206640246
+      gonryu.step_24: 1286626067
+      gonryu.step_25: -518217245
+      gonryu.step_26: -1400725755
+      gonryu.step_27: 1057442095
+      gonryu.step_28: 1643632713
+      gonryu.step_29: -1591692668
+      gonryu.step_30: 975944090
+      gonryu.step_31: -1973902702
+      gonryu.step_32: 1199882625
+      gonryu.step_33: 721102775
+      gonryu.step_34: 1963407954
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

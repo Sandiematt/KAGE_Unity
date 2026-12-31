@@ -58,7 +58,7 @@ namespace Kage
         {
             if (StoryFacing || opponent == null || opponent.state == FState.Thrown) return;      // a story scene turned it (SAN-142)
             var t = FlowT;
-            float dx = opponent.Pos.x - Pos.x;
+            float dx = ToFoe;
             if (Mathf.Abs(dx) <= t.turnDeadZone || Mathf.Sign(dx) == facing) return;
             if (_sinceTurn < t.turnHoldFrames && Mathf.Abs(dx) < t.turnForceDistance) return;     // no flip-flop over a foe crossing close
             SetFacing(Mathf.Sign(dx));
@@ -72,7 +72,7 @@ namespace Kage
         {
             if (!FlowT.turnOnMoveStart || opponent == null || !Grounded) return false;
             if (opponent.state is FState.Thrown or FState.KO) return false;
-            float dx = opponent.Pos.x - Pos.x;
+            float dx = ToFoe;
             if (Mathf.Abs(dx) <= FlowT.turnDeadZone || Mathf.Sign(dx) == facing) return false;
             SetFacing(dx, true);
             return true;

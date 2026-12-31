@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: 32f5a211c3e402e49b4f2ef9108c1607
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 61.71875
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gonryu.openHand_00
+      rect:
+        serializedVersion: 2
+        x: 2764
+        y: 298
+        width: 398
+        height: 280
+      alignment: 9
+      pivot: {x: 0.7072864, y: 0.011607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6d1c2874004f874a8af172180438191
+      internalID: -1458968984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_01
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 2
+        width: 378
+        height: 288
+      alignment: 9
+      pivot: {x: 0.73941797, y: 0.011284722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86688c0ac6d5bdc44b9acfde3934c056
+      internalID: 669359987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 360
+        height: 292
+      alignment: 9
+      pivot: {x: 0.7569444, y: 0.0077054794}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f88994073483a49499780f8c7b86d806
+      internalID: 753034866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_03
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 2
+        width: 360
+        height: 292
+      alignment: 9
+      pivot: {x: 0.7486111, y: 0.011130137}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78a90318b169eb9458088a766f80366e
+      internalID: 1160265079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_04
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 2
+        width: 362
+        height: 288
+      alignment: 9
+      pivot: {x: 0.73342544, y: 0.011284722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51fb1b950c27294f8df9849bc1c2a1d
+      internalID: -1470806926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_05
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 2
+        width: 360
+        height: 286
+      alignment: 9
+      pivot: {x: 0.73194444, y: 0.007867133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4ec9622e3c2d1428e99a3344201b53
+      internalID: 2056958323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_06
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 2
+        width: 362
+        height: 286
+      alignment: 9
+      pivot: {x: 0.72790056, y: 0.011363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceb60c8c14f34b94790a9aa771060b47
+      internalID: 312154145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_07
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 298
+        width: 362
+        height: 284
+      alignment: 9
+      pivot: {x: 0.7251381, y: 0.007922535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0549a80321282749b6e56d42023fd21
+      internalID: -1001726714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_08
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 870
+        width: 360
+        height: 276
+      alignment: 9
+      pivot: {x: 0.7236111, y: 0.011775362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25282d0c3566df14e9b463d12ec33b4d
+      internalID: 1212956829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_09
+      rect:
+        serializedVersion: 2
+        x: 3166
+        y: 870
+        width: 404
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6918317, y: 0.008458647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db7c64c25aed2ec4c81d358c2ec8a829
+      internalID: -1854434078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_10
+      rect:
+        serializedVersion: 2
+        x: 2756
+        y: 870
+        width: 406
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6958128, y: 0.008458647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de6f8dd2375816041935ef1371e0d8cc
+      internalID: -2112888752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_11
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 870
+        width: 406
+        height: 268
+      alignment: 9
+      pivot: {x: 0.70320195, y: 0.012126866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaea1b10e6e617b4fb5c4f3b505940fe
+      internalID: 347052094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_12
+      rect:
+        serializedVersion: 2
+        x: 2346
+        y: 870
+        width: 406
+        height: 268
+      alignment: 9
+      pivot: {x: 0.7130542, y: 0.008395523}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b3d2f75fb2674443b89a5712e838687
+      internalID: -1633637085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_13
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 870
+        width: 404
+        height: 274
+      alignment: 9
+      pivot: {x: 0.7240099, y: 0.008211679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e1da301e3556984c9f21072ab5cb7c5
+      internalID: 975552671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_14
+      rect:
+        serializedVersion: 2
+        x: 2360
+        y: 298
+        width: 400
+        height: 280
+      alignment: 9
+      pivot: {x: 0.73875, y: 0.008035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a83f31b8c69e97546b99b2ac075f1853
+      internalID: -323716656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_15
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 298
+        width: 396
+        height: 282
+      alignment: 9
+      pivot: {x: 0.7512626, y: 0.007978723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3c46d5a432af5348aa8e446cc7ce2e9
+      internalID: 442396407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_16
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 586
+        width: 392
+        height: 278
+      alignment: 9
+      pivot: {x: 0.75382656, y: 0.011690647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb1d6aa480631445b1a5fe2f5e0486b
+      internalID: -1981090542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 298
+        width: 392
+        height: 284
+      alignment: 9
+      pivot: {x: 0.7563776, y: 0.0114436615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5eefa1207985154d80f3866f9e67b52
+      internalID: 1553626004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_18
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 2
+        width: 392
+        height: 286
+      alignment: 9
+      pivot: {x: 0.7563776, y: 0.011363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94c20fb5b830d24882c185facd49c45
+      internalID: -799347747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_19
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 586
+        width: 386
+        height: 278
+      alignment: 9
+      pivot: {x: 0.74740934, y: 0.011690647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a7c49f686ee6524283b6a85806fea9d
+      internalID: -1898369408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 870
+        width: 384
+        height: 276
+      alignment: 9
+      pivot: {x: 0.73307294, y: 0.008152174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a77121051ec4b0d4285a2d4d1a2fc9b4
+      internalID: 347294736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_21
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 870
+        width: 382
+        height: 276
+      alignment: 9
+      pivot: {x: 0.7185864, y: 0.011775362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b689c1a8cb8573d409dba6e16a577423
+      internalID: 487816669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_22
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 870
+        width: 384
+        height: 276
+      alignment: 9
+      pivot: {x: 0.71744794, y: 0.011775362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a6cee43776d9f47a180705c1ccada8
+      internalID: 327353423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_23
+      rect:
+        serializedVersion: 2
+        x: 3174
+        y: 586
+        width: 388
+        height: 276
+      alignment: 9
+      pivot: {x: 0.71262884, y: 0.008152174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f78d8d9ce6adb04d9c105c83a968d8a
+      internalID: 1315492515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_24
+      rect:
+        serializedVersion: 2
+        x: 1986
+        y: 586
+        width: 390
+        height: 278
+      alignment: 9
+      pivot: {x: 0.70897436, y: 0.011690647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557f0f4084d191b48bdcdcecd95b4ad6
+      internalID: -62871356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_25
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 586
+        width: 392
+        height: 278
+      alignment: 9
+      pivot: {x: 0.70790815, y: 0.008093525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c44115db0f9bd429cf866fa8fc53c6
+      internalID: -377586474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 586
+        width: 392
+        height: 280
+      alignment: 9
+      pivot: {x: 0.7104592, y: 0.011607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f2b16c7a452ce4690dbf94d9155977
+      internalID: -1244602976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_27
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 586
+        width: 390
+        height: 280
+      alignment: 9
+      pivot: {x: 0.71666664, y: 0.008035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c2f25eab8ea4142b35cf3de6b840c9
+      internalID: 1915209999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_28
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 298
+        width: 392
+        height: 282
+      alignment: 9
+      pivot: {x: 0.7155612, y: 0.011524823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a32907b32866dd469f6ad58e099702f
+      internalID: 461261035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_29
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 298
+        width: 394
+        height: 282
+      alignment: 9
+      pivot: {x: 0.714467, y: 0.007978723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9361eab3b5a52a47911c87802a72a88
+      internalID: 244353487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_30
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 2
+        width: 396
+        height: 284
+      alignment: 9
+      pivot: {x: 0.7108586, y: 0.0114436615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b2e65aa58ecec44bbbbf0e9d5e9079
+      internalID: -1306191472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_31
+      rect:
+        serializedVersion: 2
+        x: 3406
+        y: 2
+        width: 396
+        height: 284
+      alignment: 9
+      pivot: {x: 0.7108586, y: 0.007922535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f337128432372f64a941d019671a2f61
+      internalID: -1159460300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_32
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 2
+        width: 398
+        height: 284
+      alignment: 9
+      pivot: {x: 0.7072864, y: 0.0114436615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b01ce65eba2cad447ad085be0b32354f
+      internalID: 244289639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_33
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 298
+        width: 398
+        height: 282
+      alignment: 9
+      pivot: {x: 0.7072864, y: 0.011524823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b992ad8f3dc69934aaee1d6fd7e4ae35
+      internalID: 806917187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_34
+      rect:
+        serializedVersion: 2
+        x: 3166
+        y: 298
+        width: 398
+        height: 280
+      alignment: 9
+      pivot: {x: 0.7072864, y: 0.008035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a445231afa5ff72449cf54517c416654
+      internalID: 1530690494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_35
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 586
+        width: 398
+        height: 278
+      alignment: 9
+      pivot: {x: 0.7072864, y: 0.008093525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7638203bbc170c49847563ee777b1db
+      internalID: 1422549801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gonryu.openHand_36
+      rect:
+        serializedVersion: 2
+        x: 2770
+        y: 586
+        width: 400
+        height: 276
+      alignment: 9
+      pivot: {x: 0.70375, y: 0.011775362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3e5e4977fa1f1b4286b307199b225c0
+      internalID: -1623879926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ff6144d1cbb703546bf29d2e0d72fcad
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gonryu.openHand_00: -1458968984
+      gonryu.openHand_01: 669359987
+      gonryu.openHand_02: 753034866
+      gonryu.openHand_03: 1160265079
+      gonryu.openHand_04: -1470806926
+      gonryu.openHand_05: 2056958323
+      gonryu.openHand_06: 312154145
+      gonryu.openHand_07: -1001726714
+      gonryu.openHand_08: 1212956829
+      gonryu.openHand_09: -1854434078
+      gonryu.openHand_10: -2112888752
+      gonryu.openHand_11: 347052094
+      gonryu.openHand_12: -1633637085
+      gonryu.openHand_13: 975552671
+      gonryu.openHand_14: -323716656
+      gonryu.openHand_15: 442396407
+      gonryu.openHand_16: -1981090542
+      gonryu.openHand_17: 1553626004
+      gonryu.openHand_18: -799347747
+      gonryu.openHand_19: -1898369408
+      gonryu.openHand_20: 347294736
+      gonryu.openHand_21: 487816669
+      gonryu.openHand_22: 327353423
+      gonryu.openHand_23: 1315492515
+      gonryu.openHand_24: -62871356
+      gonryu.openHand_25: -377586474
+      gonryu.openHand_26: -1244602976
+      gonryu.openHand_27: 1915209999
+      gonryu.openHand_28: 461261035
+      gonryu.openHand_29: 244353487
+      gonryu.openHand_30: -1306191472
+      gonryu.openHand_31: -1159460300
+      gonryu.openHand_32: 244289639
+      gonryu.openHand_33: 806917187
+      gonryu.openHand_34: 1530690494
+      gonryu.openHand_35: 1422549801
+      gonryu.openHand_36: -1623879926
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

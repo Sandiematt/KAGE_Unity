@@ -135,7 +135,7 @@ namespace Kage
                 _walkHeld += dt;
                 float ahead = opponent != null ? (opponent.Pos.x - Pos.x) * facing : 0f;
                 bool crowded = ahead > 0f && ahead < t.crowdRange && !opponent.IsDown && SameFloor(opponent);
-                bool run = !crowded && (state == FState.Run || _walkHeld >= t.runAfter || inp.dashHeld);
+                bool run = !crowded && (state == FState.Run || _walkHeld >= t.runAfter && !walksSoftly || inp.dashHeld);
                 if (run)
                 {
                     if (state != FState.Run) SetState(FState.Run);

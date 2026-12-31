@@ -159,6 +159,40 @@ namespace Kage.Tests
             return t;
         }
 
+        /// <summary>
+        /// The same without the test runner, in each phase of a boss, and what he used: for whoever has just made one.
+        /// <code>py Tools/kage_unity.py bouts -executeMethod Kage.Tests.BossSpamReport.CommandLine -ids gonryu,kasane -seeds 4 -seconds 20 -report Logs/bouts.txt</code>
+        /// </summary>
+        public static void CommandLine()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            string One(string name, string none) { int i = System.Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1].Trim() : none; }
+            int seeds = int.Parse(One("-seeds", "4")), seconds = int.Parse(One("-seconds", "20"));
+            float level = float.Parse(One("-level", ".8"), System.Globalization.CultureInfo.InvariantCulture);
+            bool good = true;
+            using (var w = new StreamWriter(One("-report", "Logs/bouts.txt")))
+                foreach (string id in One("-ids", Kasane.Id).Split(','))
+                {
+                    int phases = Mathf.Max(1, BossCatalog.Get(id)?.Count ?? 1);
+                    for (int phase = 0; phase < phases; phase++)
+                    {
+                        var used = new Dictionary<string, int>();
+                        foreach (var (name, player) in new (string, System.Func<int, IInputSource>)[]
+                            { ("S S S S", _ => new Spammer("S")), ("PPKS", _ => new Spammer("PPKS")), ("mixed", s => new Mixer(900 + s)) })
+                            try
+                            {
+                                var t = Measure(id, player, seeds, seconds, phase, level);
+                                w.WriteLine($"{id,-10} phase {phase + 1} {name,-9} {t}");
+                                foreach (var u in t.used) used[u.Key] = used.GetValueOrDefault(u.Key) + u.Value;
+                            }
+                            catch (System.Exception e) { good = false; w.WriteLine($"{id,-10} phase {phase + 1} {name,-9} BROKE: {e}"); }
+                        w.WriteLine("    used: " + string.Join(", ", used.OrderByDescending(u => u.Value).Select(u => $"{u.Key} {u.Value}")));
+                        w.Flush();
+                    }
+                }
+            UnityEditor.EditorApplication.Exit(good ? 0 : 1);
+        }
+
         [Test]
         public void Report()
         {

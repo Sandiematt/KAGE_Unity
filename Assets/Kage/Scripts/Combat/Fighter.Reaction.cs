@@ -180,8 +180,12 @@ namespace Kage
                 return HitResult.Countered;
             }
 
-            if (TryParry(info, out var parried)) return parried;      // step 5 (SAN-91)
-            if (TryGuard(info, out var guarded)) return guarded;      // step 6
+            // Heavy melee and blows from behind sweep the mirror aside even if he holds guard.
+            if (CharacterId != OrderMirror.Id || !(IsBehind(info.attacker) || (info.origin == HitOrigin.Melee && w.heavy)))
+            {
+                if (TryParry(info, out var parried)) return parried;      // step 5 (SAN-91)
+                if (TryGuard(info, out var guarded)) return guarded;      // step 6
+            }
 
             // step 7: the hit
             _hitOnBrokenGuard = GuardBroken;        // the armour check below reads it: the break is spent next (Fighter.Armour.cs)

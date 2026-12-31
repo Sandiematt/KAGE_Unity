@@ -124,10 +124,10 @@ namespace Kage
         };
 
         /// <summary>
-        /// Act II's own sprite fighters. What reads their drawing and not the hidden rig asks this first, because Act I's fighters and Kage keep what they had:
+        /// Act II's own sprite fighters, and Act III's sub-bosses who are made as they are. What reads their drawing and not the hidden rig asks this first, because Act I's fighters and Kage keep what they had:
         /// the picture in the HUD medal, the contact shadow and the ash of a body that dissolves, and the trail of the left hand's weapon.
         /// </summary>
-        internal static bool IsActTwos(string id) => id is Akari.Id or Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id;
+        internal static bool IsActTwos(string id) => id is Akari.Id or Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id or Gonryu.Id or Shizune.Id or Moro.Id or Nagi.Id;
 
         /// <summary>
         /// The set of a character, or null when he is drawn by his part set, for a caller without a <see cref="StageSprites"/>. Where the game can't wait for a file
@@ -195,6 +195,7 @@ namespace Kage
             ["kage_yari"] = (77, 34),
             ["akari"] = (198, 89),
             ["garan"] = (141, 63),
+            ["gonryu"] = (178, 80),
             ["hisame"] = (64, 29),
             ["hollow_flicker"] = (18, 9),
             ["hollow_husk"] = (27, 12),
@@ -203,13 +204,13 @@ namespace Kage
             ["hollow_ward"] = (61, 28),
             ["kasane"] = (162, 73),
             ["kuroe"] = (79, 36),
+            ["order_breaker"] = (58, 26),
             ["order_chainthrower"] = (14, 7),
             ["order_footman"] = (18, 8),
             ["order_guard"] = (15, 7),
             ["order_halberdier"] = (51, 23),
             ["order_mirror"] = (21, 10),
             ["order_mute"] = (16, 8),
-            ["order_breaker"] = (58, 26),
             ["order_ironclad"] = (23, 11),
             ["order_runner"] = (15, 7),
             ["order_shieldbearer"] = (27, 12),

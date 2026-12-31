@@ -291,6 +291,11 @@ namespace Kage
                 Match.FightBegan += OnMatchFightBegan;
                 Match.RoundEnded += OnRoundEnded;
                 Match.MatchEnded += _ => OnMatchEnded();
+                if (Foe.CharacterId == Nagi.Id)
+                {
+                    Prompts = NagiPrompt.For(Fight, Player, IsPromptDone, OnPromptDone);       // "Walk softly", once, in the hush
+                    Prompts.PromptCleared += _ => _audio?.Play("hud_prompt_clear", SfxKind.Counter);
+                }
                 Match.HandsBegan += () => Hud.Announce("HANDS ONLY", KMath.Hex("#f2cf85"), 1.1f);     // the second half of the brothers' spar
                 Hud.SetFormat(format);
                 if (foeDef.bossId != null) Hud.BindBoss(Foe, StageFoe.Bar(stage, foeDef), Fight.Events);
@@ -645,6 +650,7 @@ namespace Kage
             // neither the boss format nor the spar has a clock, so the HUD shows none
             bool clock = Match.Format.HasClock;
             if (phase != Phase.Tableau) Hud.Tick(Player, Foe, clock ? Match.TimeLeft : 0f, 1, clock);
+            if (Prompts != null && phase != Phase.Tableau) UpdateTutorialHud();        // only a fight that has something to say (NagiPrompt)
             if (Kind == StageWorldKind.Spar)
                 Hud.SetSparCall(Match.Interrupted && !Match.Over ? Match.StateTime : -1f);
             if (phase == Phase.Scene && !_matchDone) return AfterScene();

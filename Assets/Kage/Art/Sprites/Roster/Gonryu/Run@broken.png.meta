@@ -1,0 +1,513 @@
+fileFormatVersion: 2
+guid: 49905b0f4ee454c4ca598185a5155e8c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 61.71875
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Run@broken_00
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 282
+        width: 368
+        height: 260
+      alignment: 9
+      pivot: {x: 0.73913044, y: 0.01076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fda05eb98e87db41ba1fdc875544337
+      internalID: -1504111189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_01
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 2
+        width: 364
+        height: 266
+      alignment: 9
+      pivot: {x: 0.73351645, y: 0.006766917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c3e0f527cdd75046bdfb0f9f16a5059
+      internalID: -1103288447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_02
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 2
+        width: 362
+        height: 266
+      alignment: 9
+      pivot: {x: 0.7292818, y: 0.006766917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4bcd012c724e8b409bd4ab2d9123de9
+      internalID: -1010851849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 550
+        width: 358
+        height: 258
+      alignment: 9
+      pivot: {x: 0.72625697, y: 0.010852713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b7220c0790bc934cadf00e64e9f0f3d
+      internalID: 779176894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_04
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 282
+        width: 358
+        height: 260
+      alignment: 9
+      pivot: {x: 0.72625697, y: 0.0069230767}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c01ffa7cfb520b84ba3ad46de9a0ffeb
+      internalID: -1057593758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_05
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 550
+        width: 360
+        height: 256
+      alignment: 9
+      pivot: {x: 0.7361111, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e13622dc71159f4b83fb9146fac5460
+      internalID: 306024104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_06
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 812
+        width: 362
+        height: 250
+      alignment: 9
+      pivot: {x: 0.7403315, y: 0.0072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec074675bce6b24f89452c719a1fa82
+      internalID: 1021185488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 812
+        width: 364
+        height: 254
+      alignment: 9
+      pivot: {x: 0.7417582, y: 0.011023622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57549912ff76767459bdfab7f6b0c05d
+      internalID: 423214504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_08
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 550
+        width: 378
+        height: 256
+      alignment: 9
+      pivot: {x: 0.72751325, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab2f3e8f80636a24eb51ecbf77aabb65
+      internalID: -681013397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 388
+        height: 276
+      alignment: 9
+      pivot: {x: 0.7113402, y: 0.010144928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb034cfad4259f49af11eb380e28c56
+      internalID: -88830947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_10
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 2
+        width: 388
+        height: 270
+      alignment: 9
+      pivot: {x: 0.7113402, y: 0.006666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8e81e0f4e14f6a45b63bd8b67feb852
+      internalID: 1291296768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 282
+        width: 388
+        height: 264
+      alignment: 9
+      pivot: {x: 0.7113402, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82d59f76060259f409652898c34b49d5
+      internalID: 799069380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_12
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 282
+        width: 384
+        height: 258
+      alignment: 9
+      pivot: {x: 0.7213542, y: 0.010852713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e456d26a29b71f418ba87e4eb49e382
+      internalID: -935943591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_13
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 812
+        width: 382
+        height: 252
+      alignment: 9
+      pivot: {x: 0.7251309, y: 0.011111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 497886a07e40e2c429cece3c1743320b
+      internalID: 1106524640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_14
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 812
+        width: 378
+        height: 252
+      alignment: 9
+      pivot: {x: 0.73015875, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b29f726400dd5b49a764f9bde200695
+      internalID: -1102922709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@broken_15
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 550
+        width: 372
+        height: 256
+      alignment: 9
+      pivot: {x: 0.733871, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 216e37bac04e8964c95654178863c09a
+      internalID: -751647998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 600688ff90dc8734193c7ac974548119
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Run@broken_00: -1504111189
+      Run@broken_01: -1103288447
+      Run@broken_02: -1010851849
+      Run@broken_03: 779176894
+      Run@broken_04: -1057593758
+      Run@broken_05: 306024104
+      Run@broken_06: 1021185488
+      Run@broken_07: 423214504
+      Run@broken_08: -681013397
+      Run@broken_09: -88830947
+      Run@broken_10: 1291296768
+      Run@broken_11: 799069380
+      Run@broken_12: -935943591
+      Run@broken_13: 1106524640
+      Run@broken_14: -1102922709
+      Run@broken_15: -751647998
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

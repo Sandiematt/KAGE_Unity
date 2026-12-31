@@ -60,6 +60,10 @@ namespace Kage
             Add(Utsushi.Def());
             Add(Kasane.Def());
             Add(Akari.Def());
+            Add(Gonryu.Def());             // the first Act III sub-boss (SAN-342)
+            Add(Shizune.Def());            // the second (SAN-343)
+            Add(Moro.Def());               // the third (SAN-344)
+            Add(Nagi.Def());               // the fourth (SAN-345)
             Add(FootmanBoss.Def());        // dev only: the two-phase test boss (SAN-102)
             Add(YoungKage.Def());          // the Interlude spar's player: fixed, ignores the loadout (SAN-158)
             Add(YoungRem.Def());           // the Interlude spar's foe (SAN-158)
@@ -95,6 +99,10 @@ namespace Kage
             Add(new UtsushiPartSet());
             Add(new KasanePartSet());
             Add(new AkariPartSet());
+            Add(new GonryuPartSet());
+            Add(new ShizunePartSet());
+            Add(new MoroPartSet());
+            Add(new NagiPartSet());
             Add(new YoungPartSet(YoungKage.Id, YoungPartSet.KageTones));   // SAN-158
             Add(new YoungPartSet(YoungRem.Id, YoungPartSet.RemTones));     // SAN-158
             Add(new SurvivorPartSet());    // a speaker's look: no character entry here, he never fights (SAN-136)

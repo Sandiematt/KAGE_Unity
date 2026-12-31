@@ -26,6 +26,10 @@ namespace Kage
             new StringTable { id = "sayo", chance = new[] { 0.8f, 0.92f }, beat = new[] { 6, 4 } },
             new StringTable { id = "utsushi", chance = new[] { 0.84f, 0.94f }, beat = new[] { 5, 3 } },
             new StringTable { id = "kasane", chance = new[] { 0.88f, 0.96f }, beat = new[] { 4, 2 } },
+            new StringTable { id = "gonryu", chance = new[] { 0.82f, 0.94f }, beat = new[] { 6, 3 } },
+            new StringTable { id = "shizune", chance = new[] { 0.55f, 0.95f }, beat = new[] { 8, 3 } },
+            new StringTable { id = "moro", chance = new[] { 0.60f, 0.94f }, beat = new[] { 8, 4 } },
+            new StringTable { id = "nagi", chance = new[] { 0.52f, 0.90f }, beat = new[] { 12, 5 } },
             new StringTable { id = "akari", chance = new[] { 0.72f, 0.88f, 0.96f }, beat = new[] { 8, 5, 2 } },
             new StringTable { id = "raikon", chance = new[] { 0.65f, 0.82f, 0.93f, 0.97f }, beat = new[] { 10, 6, 3, 2 } },
         };
@@ -50,6 +54,10 @@ namespace Kage
             new Deflect { id = "sayo", parry = 0.44f, dodge = 0.08f },
             new Deflect { id = "utsushi", parry = 0.32f, dodge = 0.22f },
             new Deflect { id = "kasane", parry = 0.42f, dodge = 0.14f },
+            new Deflect { id = "gonryu", parry = 0.44f, dodge = 0f },
+            new Deflect { id = "shizune", parry = 0.50f, dodge = 0.06f },
+            new Deflect { id = "moro", parry = 0.40f, dodge = 0f },
+            new Deflect { id = "nagi", parry = 0.42f, dodge = 0f },
         };
         /// <summary>Frames after a blow he has met in which he is ready for none, and how many he may meet in a row before he has struck himself or been hit.</summary>
         public int deflectRest = 75, deflectRun = 2;

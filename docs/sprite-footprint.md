@@ -40,6 +40,7 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 | kage_yari | 385.55 | 76.22 | 33.98 | 0.42 |
 | akari (2026-12-31) | – | 198.0 | 88.2 | – |
 | garan | 703.87 | 140.03 | 62.40 | 1.46 |
+| gonryu (2026-12-31) | – | 177.5 | 79.1 | – |
 | hisame | 321.05 | 63.70 | 28.39 | 1.61 |
 | hollow_flicker | 90.62 | 17.94 | 8.03 | 0.72 |
 | hollow_husk | 139.07 | 26.26 | 11.71 | 0.56 |

@@ -102,6 +102,7 @@ namespace Kage
             bool floors = self.ctx?.Floors != null, things = self.ctx?.Things != null;
             if (floors) WatchLevels(self);                          // an arena with ledges (AIInputSource.Ledges.cs)
             if (self.CharacterId == OrderMute.Id && TwinInput(self, out var twin)) return twin;
+            if (self.CharacterId == Nagi.Id && HushInput(self, out var hushed)) return hushed;       // he is not heard (AIInputSource.Nagi.cs)
             if (!floors && !things) return Decides(self);
             var input = Decides(self);
             if (floors) MindsTheLevels(self, ref input);

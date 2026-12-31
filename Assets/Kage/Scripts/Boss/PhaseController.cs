@@ -119,10 +119,11 @@ namespace Kage
             if (InStance && _f.ForcedMove == null && !(_f.IsAttacking && _f.move == Current.enterMove)) _f.QueueForcedMove(move);
         }
 
-        /// <summary>One of the eight on the two acts' ladders. Neither Raikon nor Akari is.</summary>
+        /// <summary>One of those on the three acts' ladders. Neither Raikon nor Akari is.</summary>
         static bool IsSubBoss(string id)
         {
             foreach (var tier in ActTwoSubBossLadder.Ladder) if (tier.id == id) return true;
+            foreach (var tier in ActThreeSubBossLadder.Ladder) if (tier.id == id) return true;
             return SubBossTier.For(id) != null;
         }
 

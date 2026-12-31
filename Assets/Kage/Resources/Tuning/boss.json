@@ -105,6 +105,50 @@
             ]
         },
         {
+            "id": "gonryu",
+            "chance": [
+                0.82,
+                0.94
+            ],
+            "beat": [
+                6,
+                3
+            ]
+        },
+        {
+            "id": "shizune",
+            "chance": [
+                0.55,
+                0.95
+            ],
+            "beat": [
+                8,
+                3
+            ]
+        },
+        {
+            "id": "moro",
+            "chance": [
+                0.60,
+                0.94
+            ],
+            "beat": [
+                8,
+                4
+            ]
+        },
+        {
+            "id": "nagi",
+            "chance": [
+                0.52,
+                0.90
+            ],
+            "beat": [
+                12,
+                5
+            ]
+        },
+        {
             "id": "akari",
             "chance": [
                 0.72,
@@ -148,7 +192,11 @@
         { "id": "tsugumi", "parry": 0.24, "dodge": 0.24 },
         { "id": "sayo", "parry": 0.44, "dodge": 0.08 },
         { "id": "utsushi", "parry": 0.32, "dodge": 0.22 },
-        { "id": "kasane", "parry": 0.42, "dodge": 0.14 }
+        { "id": "kasane", "parry": 0.42, "dodge": 0.14 },
+        { "id": "gonryu", "parry": 0.44, "dodge": 0 },
+        { "id": "shizune", "parry": 0.50, "dodge": 0.06 },
+        { "id": "moro", "parry": 0.40, "dodge": 0 },
+        { "id": "nagi", "parry": 0.42, "dodge": 0 }
     ],
     "deflectRest": 75,
     "deflectRun": 2,

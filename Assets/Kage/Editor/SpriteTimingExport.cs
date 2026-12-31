@@ -34,7 +34,7 @@ namespace KageEditor
             Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id, Raikon.Id,
             OrderIronclad.Id, OrderShieldbearer.Id, HollowHusk.Id, HollowShade.Id, HollowFlicker.Id, OrderFootman.Id, OrderRunner.Id, OrderChainthrower.Id,
         };
-        static readonly string[] ActTwo = { Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id };
+        static readonly string[] ActTwo = { Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id, Gonryu.Id, Shizune.Id, Moro.Id, Nagi.Id };
 
         /// <summary>Those whose blows pack.py holds to their hit points.</summary>
         static bool HasReach(string id) => id == Raikon.Id || ActTwo.Contains(id);

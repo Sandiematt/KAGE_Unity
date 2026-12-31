@@ -14,7 +14,7 @@ namespace Kage.Rules
                 "The Lesson", "The Examination"),
             SubBoss("moro", "Moro", "the Conduit Warden", "ranged", 450, 0.08, 1.55,
                 "Watch your footing down here. Every line in this hall is live, and I hold the switch.",
-                "Live Line", "Short Circuit"),
+                "Live Line", "Short Circuit", heavy: true, noGrab: true),
             SubBoss("nagi", "Nagi", "the Stilled Bell", "ranged", 480, 0.10, 1.35,
                 "The bronze has no tongue left, yet the hall still answers. Listen, while you still can.",
                 "The Toll", "The Hush"),

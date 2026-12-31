@@ -310,7 +310,7 @@ namespace Kage
         Pose _firstStance, _secondStance;
 
         /// <summary>
-        /// How Act II's four sub-bosses stand between their moves, null for anybody else. Each keeps two stances with its moves: the second from the moment its phase has
+        /// How Act II's four sub-bosses and Act III's stand between their moves, null for anybody else. Each keeps two stances with its moves: the second from the moment its phase has
         /// brought it there (<see cref="PhaseController.InStance"/>), so that the hidden skeleton stands as the drawing does.
         /// </summary>
         Pose ActTwoStance()
@@ -322,6 +322,10 @@ namespace Kage
                 case Sayo.Id: return second ? _secondStance ??= SayoMoves.Second() : _firstStance ??= SayoMoves.Quiet();
                 case Utsushi.Id: return second ? _secondStance ??= UtsushiMoves.Worn() : _firstStance ??= UtsushiMoves.Face();
                 case Kasane.Id: return second ? _secondStance ??= KasaneMoves.Balance() : _firstStance ??= KasaneMoves.Ledger();
+                case Gonryu.Id: return second ? _secondStance ??= GonryuMoves.Open() : _firstStance ??= GonryuMoves.Shut();
+                case Shizune.Id: return second ? _secondStance ??= ShizuneMoves.Exam() : _firstStance ??= ShizuneMoves.Lesson();
+                case Moro.Id: return second ? _secondStance ??= MoroMoves.Reared() : _firstStance ??= MoroMoves.Slack();
+                case Nagi.Id: return second ? _secondStance ??= NagiMoves.Hushed() : _firstStance ??= NagiMoves.Stilled();
                 default: return null;
             }
         }

@@ -211,6 +211,10 @@ namespace Kage
             Register(Raikon.Boss());               // Raikon: the Lightning Ascendant's three phases and the Final Overload
             Register(Tsugumi.Boss());              // Tsugumi: Delivery and Return to Sender (SAN-163)
             Register(Akari.Boss());                // Akari: ten iron rings, three phases and Tenfold Judgment
+            Register(Gonryu.Boss());               // Gonryu: The Shut Gate and The Broken Gate (SAN-342)
+            Register(Shizune.Boss());              // Shizune: The Lesson and The Examination (SAN-343)
+            Register(Moro.Boss());                 // Moro: Live Line and Short Circuit (SAN-344)
+            Register(Nagi.Boss());                 // Nagi: The Toll and The Hush (SAN-345)
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

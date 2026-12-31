@@ -118,7 +118,7 @@ namespace Kage
         {
             if (!SfxOn) return 0f;
             if (cat.id == SfxCategory.Splash) return SplashGain * SfxVolume;
-            return (cat.ducked ? Mathf.Min(_duck, _bed) : 1f) * SfxVolume;
+            return (cat.ducked ? Mathf.Min(_duck, _bed) : 1f) * SfxVolume * HushOf(cat.id);
         }
 
         void LateUpdate()
@@ -127,6 +127,7 @@ namespace Kage
             // warnings ring through at normal speed, including overlapping hit-stops.
             _bed = GameFeel.InHitstop ? .32f : Mathf.MoveTowards(_bed, 1f, Time.unscaledDeltaTime * 6f);
             _duck = DuckCurve(Mix, _duckFrom, Time.unscaledTime - _duckAt);
+            TickHush();
             if (_voices != null)
                 for (int c = 0; c < _voices.Length; c++)
                 {

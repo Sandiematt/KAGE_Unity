@@ -396,6 +396,9 @@ namespace Kage
         public MoveDef NoPush(int from, int to) { noPushFrom = from; noPushTo = to; return this; }
         /// <summary>Armour frames: light hits don't flinch the fighter from <paramref name="from"/> to <paramref name="to"/> (SAN-80 applies it).</summary>
         public MoveDef Armour(int from, int to) { armorFrom = from; armorTo = to; return this; }
+        /// <summary>No blow stops it until this frame, not even a heavy one: each still hurts (Nagi's One Note). -1: never.</summary>
+        public int unflinchingTo = -1;
+        public MoveDef Unflinching(int to) { unflinchingTo = to; return this; }
         public MoveDef Cancel(int from) { cancelFrom = from; return this; }
         /// <summary>Lays <paramref name="def"/> down on <paramref name="frame"/>, <paramref name="ahead"/> metres in front of the fighter (SAN-104).</summary>
         public MoveDef Hazard(int frame, HazardDef def, float ahead) { hazardFrame = frame; hazard = def; hazardAhead = ahead; return this; }
