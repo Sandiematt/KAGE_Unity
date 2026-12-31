@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Kage
 {
     /// <summary>
-    /// The way Act II opens on the campaign map: a hole with a ragged, lit edge grows out of the middle of the screen that goes, or closes into it on the way back, and what comes lies under it. One look for the
+    /// The way a chapter opens on the campaign map: a hole with a ragged, lit edge grows out of the middle of the screen that goes, or closes into it on the way back, and what comes lies under it. One look for the
     /// unlock (<see cref="ActTwoCeremony"/>) and for every change after it (<see cref="MapChange"/>). The parts that go wear one material (Kage/ActOpening); a step of the opening is five shader
     /// numbers, so nothing is drawn anew for it. Px of the 1600 x 900 stage, y down.
     /// </summary>
@@ -54,6 +54,12 @@ namespace Kage
 
         /// <summary>The radius of an opening that is <paramref name="open"/> wide, 0 to 1: at 0 nothing of it is seen and at 1 it has passed every corner.</summary>
         public static float Radius(float open) { return Mathf.Lerp(-Ragged * .55f, Reach, open); }
+
+        /// <summary>The arriving landscape lights the moving edge. The one-time ceremony has its own brighter flash.</summary>
+        public static void Set(RectTransform stage, float open, bool outside, ActLook look)
+        {
+            Set(stage, open, outside, look.Light, look.Turn);
+        }
 
         /// <summary>
         /// Puts the opening at <paramref name="open"/>, 0 to 1. <paramref name="outside"/>: what goes lies around it (Act II opens); else it lies in it (Act II closes). The colours of what goes turn as the opening starts, or before
@@ -141,10 +147,10 @@ namespace Kage
     }
 
     /// <summary>
-    /// The change between Act II and the other chapters on the map: Act II opens out of the middle of the screen, or closes into it again, a little quicker. The map that goes is not drawn a second
+    /// The change between landscapes on the map: the new chapter opens out of the middle of the screen, or closes into it again, a little quicker. The map that goes is not drawn a second
     /// time: its own parts are taken aside before the screen is built again (<see cref="Leave"/>) and laid over the new ones (<see cref="Arrive"/>), which take input from the first moment.
     /// The parts both maps have stand in the same places the whole time and move from one act's to the other's, so nothing jumps.
-    /// <para>All of it is a function of how far Act II is open, so a press in the middle turns it round where it is.</para>
+    /// <para>All of it is a function of the opening's radius, so a press in the middle turns it round where it is.</para>
     /// </summary>
     [AddComponentMenu("")]
     public sealed class MapChange : MonoBehaviour
@@ -153,8 +159,7 @@ namespace Kage
 
         // nearly even: the edge can be followed all the way over the screen, its second half as well as its first
         static readonly CubicBezier Eased = new CubicBezier(.4f, .15f, .75f, .8f);
-        static readonly Color OpenLight = Ui.A(Ui.Hex("#ff9dba"), .95f), OpenTurn = Ui.A(Ui.Hex("#c84f78"), .9f);
-        static readonly Color CloseLight = Ui.A(Ui.Hex("#f0483c"), .85f), CloseTurn = Ui.A(Ui.Hex("#7c1a20"), .9f);
+        ActLook leaving, arriving;
 
         /// <summary>A part both maps have: where each has it, and how large.</summary>
         struct Shared
@@ -173,7 +178,7 @@ namespace Kage
         float open, from, seconds;
         UiSteadyTime time;
 
-        /// <summary>How far Act II is open, 0 to 1.</summary>
+        /// <summary>How far the landscape is open, 0 to 1.</summary>
         public float Open { get { return open; } }
 
         /// <summary>Taken aside, and its new map not built yet. One that is on the screen goes with it when the screen is built again for some other reason.</summary>
@@ -182,7 +187,7 @@ namespace Kage
         /// <summary>How long a change takes that starts at <paramref name="from"/>: what is left of it, but never a flicker.</summary>
         public static float SecondsFrom(float from, bool opening) { return opening ? Mathf.Max(.3f, OpenSeconds * (1f - from)) : Mathf.Max(.25f, CloseSeconds * from); }
 
-        /// <summary>How far Act II is open <paramref name="t"/> seconds after a change that started at <paramref name="from"/>.</summary>
+        /// <summary>How far the landscape is open <paramref name="t"/> seconds after a change that started at <paramref name="from"/>.</summary>
         public static float OpenAt(float t, float from, bool opening)
         {
             return Mathf.Lerp(from, opening ? 1f : 0f, Eased.Evaluate(t / SecondsFrom(from, opening)));
@@ -192,19 +197,22 @@ namespace Kage
         /// Call before the screen is built again for another chapter: takes what is on it aside. <paramref name="running"/> is the change under way, if any: it is turned round, or carried on when the
         /// new chapter has the look that is coming already. Null when there is nothing to change or motion is off.
         /// </summary>
-        public static MapChange Leave(RectTransform screen, MapChange running, bool fromActTwo, bool toActTwo)
+        public static MapChange Leave(RectTransform screen, MapChange running, ActLook fromLook, ActLook toLook)
         {
             bool under = running != null && running.arrived;
             if (!UiClock.Animate) { if (under) HomeKit.Kill(running.gameObject); return null; }
             if (under) running.Rest();
-            if (fromActTwo == toActTwo)
+            if (fromLook == toLook)
             {
                 if (!under) return null;
                 running.arrived = false;
                 running.transform.SetParent(screen.parent, false);
                 return running;
             }
-            float at = under ? running.open : fromActTwo ? 1f : 0f;
+            // Keep the edge in place on an immediate reversal. A third landscape starts its own opening.
+            bool reverse = under && running.leaving == toLook;
+            bool outward = reverse ? !running.opening : toLook != ActLook.Night;
+            float at = reverse ? running.open : outward ? 0f : 1f;
             if (under) HomeKit.Kill(running.gameObject);
             var node = Ui.Fill(screen.parent, "Leaving");
             for (int i = 0, n = screen.childCount; i < n; i++)
@@ -213,7 +221,9 @@ namespace Kage
                 child.SetParent(node, false);
             }
             var change = node.gameObject.AddComponent<MapChange>();
-            change.opening = toActTwo;
+            change.leaving = fromLook;
+            change.arriving = toLook;
+            change.opening = outward;
             change.open = change.from = at;
             return change;
         }
@@ -252,7 +262,7 @@ namespace Kage
                 }
                 if (old.Card != null && old.Card.childCount > 0) UiFx.In(old.Card, new UiAnim("cardOut", .18f).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f));
             }
-            if (first && opening) PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44);
+            if (first && opening && arriving == ActLook.Sakura) PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44);
             Step(open);
         }
 
@@ -321,7 +331,7 @@ namespace Kage
         void Step(float share)
         {
             open = share;
-            if (inked) ActOpening.Set(stage, open, opening, opening ? OpenLight : CloseLight, opening ? OpenTurn : CloseTurn);
+            if (inked) ActOpening.Set(stage, open, opening, arriving);
             else group.alpha = opening ? 1f - open : open;
             // the nodes that go fade just ahead of the edge
             float edge = ActOpening.Radius(open);

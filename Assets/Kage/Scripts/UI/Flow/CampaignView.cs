@@ -138,6 +138,7 @@ namespace Kage
             }
 
             v.Stages = new StageView[open.Stages.Length];
+            bool fortress = open.Id == "act3";
             var counts = new System.Collections.Generic.Dictionary<string, int>();
             for (int i = 0; i < open.Stages.Length; i++)
             {
@@ -151,7 +152,6 @@ namespace Kage
                 bool isNext = !st.ComingSoon && st.Id == next;
                 bool big = st.Kind == StageKind.Stretch || st.Kind == StageKind.Spar;
                 string typeLine = st.ComingSoon ? "Coming soon" : isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : big ? KindName(st.Kind) : "";
-                bool fortress = open.Id == "act3";
                 if (fortress && st.Kind == StageKind.SubBoss && !isNext) typeLine = KindName(st.Kind);
                 string cardArt = st.ComingSoon && st.Kind == StageKind.Boss ? PaintedCard(open) : null;
                 v.Stages[i] = new StageView
