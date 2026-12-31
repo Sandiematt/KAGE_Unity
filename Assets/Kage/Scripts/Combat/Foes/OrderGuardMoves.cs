@@ -10,7 +10,7 @@ namespace Kage
         public const string Inside = "guard.inside";
         readonly MoveDef cross, lunge, low, boot, brace, inside;
         static readonly HitPoint[] Blade = { HitPoint.Blade };
-        static readonly HitPoint[] Sole = { HitPoint.FootN };
+        static readonly HitPoint[] Sole = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
 
         static Pose Cut() => new Pose().Hip(.13f, -.13f, -12f).Chest(-18f).Head(14f).Feet(.4f, -.3f)
             .HandN(.18f, 1f).HandF(.63f, 1.02f).Blade(4f);

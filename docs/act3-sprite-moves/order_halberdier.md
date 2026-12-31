@@ -12,8 +12,8 @@ Frames count from zero at 60 Hz. Damage precedes the road multiplier. Each strik
 | `halberd.sweep` Clear the Road | 60 | 24–30 | 6 | mid 11 | The head swings out of sight behind his shoulder. Block the wide return or jump it. |
 | `halberd.chop` Split the Stone | 68 | 28–34 | 7 | overhead 15 | Both arms rise. Roll through, then punish while the edge is down. |
 | `halberd.rise` Hook the Step | 56 | 20–27 | 5 | mid 12 | Blade dips beside his boot. He stays on the lower floor and hooks upward through a ledge. Move away from the lip. |
-| `halberd.butt` Ferrule | 40 | 16–21 | 4 | mid 5 | The spike turns away. Block the iron shoe of the shaft and take the next turn. |
-| `halberd.inside` Double Knock | 64 | 16–21, 40–45 | 4, 10 | mid 3, mid 5 | Two short checks. The first gives room to guard the second. |
+| `halberd.butt` Ferrule | 40 | 16–21 | 4 | mid 7, and shoves | The spike turns away. Block the iron shoe of the shaft and take the next turn. |
+| `halberd.inside` Double Knock | 64 | 16–21, 40–45 | 4, 10 | mid 5, mid 8 | Two short checks. The first gives room to guard the second. |
 
 ## Movement
 

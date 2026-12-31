@@ -83,6 +83,10 @@ namespace Kage
             // the foe style answers this attack itself (AIInputSource.Style.cs). A blow of a string he knows is met even when the style misread it.
             if (StyleOwnsBlow && !(SpamStage > 0 && !Style.StepsAside && (!Reader.OwnsCurrentAttack || (_guardFrames > 0 && _meetsOneButton)))) return;
             if (_decidedFor == opp.move || self.IsAttacking || !self.Grounded) return;
+            // his answer to the last string is on its way and is not stopped by this one: a guard now would only wipe it, and come too late
+            if (_mindsReach && _answerAsked && (_plan.Count > 0 || _curLeft > 0)) return;
+            // nor is the step he takes when one more string would break his guard (MeetOneButton)
+            if (_mindsReach && _stepsOut == _polls) return;
             var m = opp.move;
             if (_guardFrames > 0 && !ReadsThrow(m) && (!PerWindow || _stance))
             {
@@ -95,10 +99,12 @@ namespace Kage
 
             var t = T;
             float parry = lvl == HitLevel.Unblockable ? 0f : ParryChance(self, m, false), guard = Rate(profile.guardRate), dodge = profile.dodgeRate;
-            if (SpamStage > 0 && Style?.StepsAside != true) guard = Mathf.Max(guard, t.spamGuard * oneButtonGuard);
+            if (SpamStage > 0 && Style?.StepsAside != true) guard = Mathf.Max(guard, (_mindsReach && SpamStage >= 3 ? t.rateCap : t.spamGuard) * oneButtonGuard);
             if (lvl == HitLevel.Unblockable || m.isThrow) { parry = guard = 0f; dodge += t.unblockableDodgeBonus; }
             int age = UsesRole ? _polls - _attackSeenAt : opp.moveFrame;
             int wait = Mathf.Max(0, ReactFrames() - age);
+            // the string of a player he has read he expects, he does not react to it: Kage's first cut lands in eight frames, and no foe of the road ever had his guard up in time for it
+            if (_mindsReach && SpamStage >= 2) wait = 0;
             float r = R();
             bool covering = _guardFrames > 0 && lvl != HitLevel.Unblockable;
             if (r < parry + guard || covering)
@@ -224,7 +230,7 @@ namespace Kage
             bool read = SpamStage > 0;           // a player he has read is always answered
             if (read && (answer == null || GoesOver(self, self.opponent, dist, answer)) && CloseAnswer(self, self.opponent, dist, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)) is { } near) answer = near;
             else if (read && answer != null && GoesOver(self, self.opponent, dist, answer)) answer = StayBehind;        // nothing it has touches him there: the guard goes up again
-            _answerAsked = answer != null && Style?.MindsItsReach == true && SpamStage >= 2;        // Kage is still getting over it: the answer is not given up, and not stopped (MakesRoomWith)
+            _answerAsked = answer != null && MindsReach && SpamStage >= 2;        // Kage is still getting over it: the answer is not given up, and not stopped (MakesRoomWith)
             if (answer == null && !read && (!SharedPresses || R() >= T.answerChance)) return false;
             _plan.Clear(); _curLeft = 0; _think = 0;
             _guardFrames = 0; _parryTry = false; ParryAttempt = false; _parryWait = 0; _stance = false; _stanceRepress = 0;
@@ -276,7 +282,8 @@ namespace Kage
             forward = 0;
             if (MoveReach)
             {
-                bool Reaches(Btn b, int fwd) => self.moves.Select(b, fwd, 0, false, self) is var m && self.CanPoke(m, self.opponent, dist) && !GoesOver(self, self.opponent, dist, m);
+                bool Reaches(Btn b, int fwd) => self.moves.Select(b, fwd, 0, false, self) is var m && self.CanPoke(m, self.opponent, dist) && !GoesOver(self, self.opponent, dist, m) &&
+                    !(_mindsReach && SpamStage > 0 && (WouldBeCut(self, self.opponent, dist, m) || TooSlow(self, self.opponent, dist, m)));
                 if (dist < T.closeReach && Reaches(Btn.P, 0)) button = Btn.P;
                 else if (!Reaches(Btn.S, 0))
                 {
@@ -468,7 +475,7 @@ namespace Kage
         void Attack(Fighter self, float dist)
         {
             // against one it knows, a style that minds its reach presses nothing that would go over him
-            if (SpamStage > 0 && Style?.MindsItsReach == true)
+            if (SpamStage > 0 && MindsReach)
             {
                 if (CloseAnswer(self, self.opponent, dist, 0) is { } close) PlayStyle(self, close); else HoldStance(T.holdGuardMin);
                 return;
@@ -739,7 +746,7 @@ namespace Kage
             if (!whiff && AtArmsLength && FightInside(self, opp, dist)) return false;
             var ids = self.AbilityIds;
             bool kitLeft = KitLeft(self);
-            int pick = 0, beat = Style?.MindsItsReach == true && from.chainBeat != null ? from.chainBeat(self) : 0;
+            int pick = 0, beat = MindsReach && from.chainBeat != null ? from.chainBeat(self) : 0;
             foreach (var id in from.chain)
             {
                 int s = IndexOf(ids, id) + 1;

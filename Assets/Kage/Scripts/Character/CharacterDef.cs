@@ -138,6 +138,11 @@ namespace Kage
         /// 0 (the default) = it doesn't notice. Every boss and sub-boss has it.
         /// </summary>
         public float oneButtonGuard;
+        /// <summary>
+        /// For a foe without a style of his own what <see cref="FoeStyle.MindsItsReach"/> and <see cref="FoeStyle.PicksItsMoment"/> are for one with it: no blow that would pass over a Kage who stands
+        /// inside it or that he would cut into, and an answer from up close to a string he has read. Act III's mini-bosses and its guard. It takes <see cref="oneButtonGuard"/> to read anybody.
+        /// </summary>
+        public bool mindsItsReach;
         /// <summary>What he does about a Kage on a ledge above him (<see cref="LedgeWay"/>, docs/foes-on-ledges.md). Only read in an arena with ledges.</summary>
         public LedgeWay ledgeWay;
         /// <summary>

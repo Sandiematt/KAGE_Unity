@@ -31,6 +31,8 @@ namespace Kage
             d.runInBeyond = 2.9f;
             d.parryRate = .02f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = 1f;
             CloseString.Add(d, OrderBreakerMoves.Inside, 4);
             CloseString.AddShove(d, OrderBreakerMoves.KickId);
             return d;

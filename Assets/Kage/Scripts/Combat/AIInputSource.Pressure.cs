@@ -60,11 +60,11 @@ namespace Kage
 
         /// <summary>
         /// A foe who lives by stepping out of things (<see cref="evadeLimit"/>, Hisame) and has that step left, while Kage is striking at her: she keeps to it
-        /// instead of trading blows chest to chest. Against a Kage who only stands there she fights inside like the others. A sub-boss whose limit is there because he never steps out of
-        /// a blow (Gonryu, Moro, Nagi: no share of it in <see cref="BossTuning.deflects"/>) is none of these: he used to wait for a step he never took, and had no patience, no
-        /// close-range attack and no answer from behind his guard for as long as Kage went on striking.
+        /// instead of trading blows chest to chest. Against a Kage who only stands there she fights inside like the others. A limit alone does not make anybody
+        /// such a foe: one who never steps out of a blow (no share of it in <see cref="BossTuning.deflects"/>: Gonryu, Moro, Nagi, and every mini-boss) used to wait for a step he never took, and had no
+        /// patience, no close-range attack and no answer from behind his guard for as long as Kage went on striking.
         /// </summary>
-        bool SlipsAway => evadeLimit > 0 && MayEvade && Threatened && !(_role.Id == "sub" && BossTuning.Current.DeflectOf(_characterId) is { dodge: <= 0f });
+        bool SlipsAway => evadeLimit > 0 && MayEvade && Threatened && _role.Id == "sub" && BossTuning.Current.DeflectOf(_characterId) is not { dodge: <= 0f };
 
         /// <summary>Kage has struck at him lately, so a guard held against the next blow is worth it.</summary>
         bool Threatened => _seen.Count > 0 && _polls - _seen[_seen.Count - 1].frame <= T.threatFrames;
@@ -125,6 +125,7 @@ namespace Kage
         {
             if (!Eager || _unanswered == 0 || _meetsOneButton || SlipsAway || self.Busy || !self.Grounded || Swings(opp) || opp.IsDown || Rising(opp) || dist > T.oneButtonReach) return;
             _unanswered = 0;
+            if (_mindsReach && _answerAsked) return;        // it has its answer already (StrikeBack), and this would take it away again
             _insideRng ??= StyleStream(self, "inside/");
             if (!_insideRng.Chance(T.guardAnswer * LevelScale())) return;
             DropPattern();

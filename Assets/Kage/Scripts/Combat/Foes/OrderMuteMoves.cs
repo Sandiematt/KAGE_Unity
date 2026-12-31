@@ -47,7 +47,7 @@ namespace Kage
                 .Hit(24, 29, Edge, 6, HitLevel.Mid, new Vector2(.8f, .32f), stun: 17, hitstop: 6, radius: .09f)
                 .Vector(StrikeVector.Upward).Fx(12, 12, FxKind.Glint).Fx(20, 29, FxKind.TrailBlade).Sword();
 
-            inside = CloseString.Make(Inside, "Two Stitches", 62, new(cut, 16, 3), new(low, 38, 5))
+            inside = CloseString.Make(Inside, "Two Stitches", 62, new(cut, 16, 4), new(low, 38, 6))
                 .Move(0, 1, 0f).Fx(4, 4, FxKind.Glint);
             vault = new MoveDef(Vault, "Over the Wall", 28)
                 .Key(4, Guard().Hip(0, -.23f))

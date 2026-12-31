@@ -104,7 +104,7 @@ namespace Kage
                 .Key(16, new Pose().Hip(.1f, .05f, 12).Chest(14).Head(-8).LegN(105, -4, 10).FootF(.1f, .13f).HandF(-.3f, .9f).Blade(-165), Ease.OutExpo)
                 .Key(21, new Pose().Hip(.1f, .05f, 12).Chest(14).Head(-8).LegN(98, -4, 10).FootF(.1f, .13f).HandF(-.3f, .9f).Blade(-165))
                 .Key(44, Guard(), Ease.InOutQuad)
-                .Hit(16, 21, Boot, 6, HitLevel.Mid, new Vector2(4.4f, .5f), stun: 20, hitstop: 7, shake: .15f, radius: .11f, postureMul: 1.4f)
+                .Hit(16, 21, Boot, 9, HitLevel.Mid, new Vector2(4.4f, .5f), stun: 20, hitstop: 7, shake: .15f, radius: .11f, postureMul: 1.4f)
                 .Vector(StrikeVector.Thrust).Fx(14, 21, FxKind.TrailFootN);
 
             // The cry is the warning of the leap, and nothing light stops either.
@@ -114,7 +114,7 @@ namespace Kage
                 .Armour(4, 38).Cue(13, OrderBreakerLook.Cry);
             cry.then = leap;
 
-            inside = CloseString.Make(Inside, "Room to Swing", 90, new(kick, 16, 3), new(cut, 48, 8));
+            inside = CloseString.Make(Inside, "Room to Swing", 90, new(kick, 16, 5), new(cut, 48, 10));
             Carry();
         }
 

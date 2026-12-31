@@ -63,7 +63,8 @@ namespace Kage
                 Mathf.Clamp01(Level) < band.minLevel || Mathf.Clamp01(Level) > band.maxLevel || !Gate(first.gate, view) ||
                 (_readyAt.TryGetValue(pattern, out int ready) && _polls < ready)) return 0f;
             if (situation == PatternGate.Recovering && !view.Self.CanPoke(first.Resolve(view.Self), view.Kage, view.Distance)) return 0f;
-            if (WouldBeCut(view.Self, view.Kage, view.Distance, first.Resolve(view.Self), first.wait) || GoesOver(view.Self, view.Kage, view.Distance, first.Resolve(view.Self), first.wait)) return 0f;       // a player it knows would be first (AIInputSource.Defence.cs)
+            if (WouldBeCut(view.Self, view.Kage, view.Distance, first.Resolve(view.Self), first.wait) || GoesOver(view.Self, view.Kage, view.Distance, first.Resolve(view.Self), first.wait) ||
+                (_mindsReach && TooSlow(view.Self, view.Kage, view.Distance, first.Resolve(view.Self)))) return 0f;       // a player it knows would be first (AIInputSource.Defence.cs)
             float weight = band.weight;
             if (band == T.pressure && Gate(PatternGate.Cornered, view)) weight *= T.cornerWeight;
             if (band == T.pressure && Gate(PatternGate.PostureHigh, view)) weight *= T.postureWeight;

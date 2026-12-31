@@ -15,8 +15,8 @@ Frames count from zero at 60 Hz. Damage precedes the road multiplier.
 | `breaker.high` Turn the Beam | 72 | 28–33 | 8 | high 12 | Once round toward the camera, then down on his left knee. Crouch |
 | `breaker.low` Under the Beam | 70 | 27–32 | 8 | low 9 | The same turn, but he throws his leg back first. Jump |
 | `breaker.leap` Bring the Roof | 96 | 42–47 | 9 | overhead 17, posture × 2 | Off the floor from 2.5 to 4 m away. Go under him, and strike while the axe is in the floor |
-| `breaker.kick` Make Room | 44 | 16–21 | 6 | mid 6 | The knee comes up. He does it when he is crowded |
-| `breaker.inside` Room to Swing | 90 | 16–21, 48–53 | 6, 17 | mid 3, mid 8 | The boot makes room, the level cut uses it. Raise the guard after the first |
+| `breaker.kick` Make Room | 44 | 16–21 | 6 | mid 9 | The knee comes up. He does it when he is crowded |
+| `breaker.inside` Room to Swing | 90 | 16–21, 48–53 | 6, 17 | mid 5, mid 10 | The boot makes room, the level cut uses it. Raise the guard after the first |
 | `breaker.cry` Battle Cry | 38 | – | – | – | Folded up, then flung open. The leap follows |
 
 ## The ledge

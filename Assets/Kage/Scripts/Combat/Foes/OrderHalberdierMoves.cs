@@ -6,10 +6,10 @@ namespace Kage
     /// <summary>Leave the haft inside the head harmless. The only blow that works inside it uses the other end.</summary>
     public sealed class OrderHalberdierMoves : FoeMoves
     {
-        public const string Inside = "halberd.inside";
+        public const string Butt = "halberd.butt", Inside = "halberd.inside";
         readonly MoveDef thrust, sweep, chop, rise, butt, inside;
         static readonly HitPoint[] Edge = { HitPoint.Blade };
-        static readonly HitPoint[] Shoe = { HitPoint.Hilt };
+        static readonly HitPoint[] Shoe = { HitPoint.Hilt, HitPoint.FistF, HitPoint.Ring };        // and the arm behind the shoe
 
         static Pose Guard() => new Pose().Hip(0, -.12f, -4).Chest(-10).Feet(.345f, -.345f)
             .HandF(.25f, 1).Blade(23).Grip();
@@ -68,12 +68,12 @@ namespace Kage
                 .Vector(StrikeVector.Upward).Segment(.50f, 1)
                 .Fx(11, 11, FxKind.Glint).Fx(16, 28, FxKind.TrailBlade).Sword();
 
-            butt = new MoveDef("halberd.butt", "Ferrule", 40)
+            butt = new MoveDef(Butt, "Ferrule", 40)
                 .Key(10, Guard().HandF(.14f, .91f).HandN(-.2f, .91f).Blade(180))
                 .Key(16, Check(), Ease.OutExpo).Key(21, Check()).Key(40, Guard(), Ease.InOutQuad)
-                .Hit(16, 21, Shoe, 5, HitLevel.Mid, new Vector2(3.6f, .25f), stun: 16, hitstop: 5, radius: .135f)
+                .Hit(16, 21, Shoe, 7, HitLevel.Mid, new Vector2(3.6f, .25f), stun: 16, hitstop: 5, radius: .135f)
                 .Vector(StrikeVector.Thrust).Fx(13, 21, FxKind.TrailFist);
-            inside = CloseString.Make(Inside, "Double Knock", 64, new(butt, 16, 3), new(butt, 40, 5));
+            inside = CloseString.Make(Inside, "Double Knock", 64, new(butt, 16, 5), new(butt, 40, 8));
         }
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self) => air ? null : b switch
@@ -86,7 +86,7 @@ namespace Kage
         };
 
         public override IEnumerable<MoveDef> Own => new[] { thrust, sweep, chop, rise, butt };
-        public override MoveDef Ability(string id) => id == Inside ? inside : null;
+        public override MoveDef Ability(string id) => CloseString.Find(id, inside, butt);
 
         internal override AttackPattern[] Book(AiTuning t) => new[]
         {

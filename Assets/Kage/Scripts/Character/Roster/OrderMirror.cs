@@ -22,7 +22,11 @@ namespace Kage
             d.attackRate = .81f;
             d.parryRate = .03f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = .9f;
+            d.armStrikes = true;            // the edge begins past a Kage who touches him: the arm behind it meets him there
             CloseString.Add(d, OrderMirrorMoves.Inside, 5.2);
+            CloseString.AddShove(d, OrderMirrorMoves.Bash);
             return d;
         }
 

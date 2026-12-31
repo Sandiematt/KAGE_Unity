@@ -14,7 +14,7 @@ Count from zero at 60 Hz. Damage is per fighter before the road multiplier.
 | `mute.low` Hem | 48 | 20–25 | 5 | low 8 | The knot goes down with the hips. Jump or guard low. |
 | `mute.vault` Over the Wall | 28 | none | — | harmless | The nearer twin goes over Kage if both are on one side. Turn to meet the landing. |
 | `mute.cross` Scissors | 56 | 24–29 | 6 | mid 6 each | Both ties straighten. Interrupt either guard, roll or jump before the two edges meet. |
-| `mute.inside` Two Stitches | 62 | 16–21, 38–43 | 4, 10 | mid 3, low 5 | Two tugs. The second drops below the first. |
+| `mute.inside` Two Stitches | 62 | 16–21, 38–43 | 4, 10 | mid 4, low 6 | Two tugs. The second drops below the first. |
 
 Splice Agile’s Sword Fight One into the one-handed falling cut and the crouched slash (5) from Pro Sword and Shield Pack. Turn Thrust Slash into a rising diagonal for the crossed blow. Use the airborne part of the turning slash (4) for the vault. Plant both boots during each cut. Splice Two Stitches from the quick and low cuts.
 

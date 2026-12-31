@@ -2,8 +2,8 @@ namespace Kage.Rules
 {
     public static partial class JsTables
     {
-        // SAN-314. The progression plan §3.3 supplies the four original sub-bosses. The new road foes use
-        // their stand-ins' numbers until their own fights are tuned.
+        // SAN-314. The progression plan §3.3 supplies the four original sub-bosses. The new road foes began
+        // with their stand-ins' numbers; what a blow of theirs costs was measured against Act II's Ward (SAN-358).
         static readonly JsEnemy[] ActThreeEnemies =
         {
             SubBoss("gonryu", "Gonryu", "the Gate Warden", "heavy", 420, 0.12, 1.20,
@@ -21,14 +21,14 @@ namespace Kage.Rules
             SubBoss("soma", "Soma", "the Silent Blademaster", "boss", 520, 0.12, 1.36,
                 "No guard has heard him speak. Answer the first draw cleanly — few get a second breath.",
                 "One Cut", "Two Breaths", noGrab: true),
-            OrderFoe("order_halberdier", "Order Halberdier", "Archive Pike", "defensive", 210, 0.08, 0.95),
-            OrderFoe("order_stalker", "Eaves Stalker", "Rafter Scout", "agile", 140, 0.02, 0.80, 1.18),
-            OrderFoe("order_powder", "Powder Bearer", "Conduit Sapper", "ranged", 150, 0.04, 0.85),
-            OrderFoe("order_mute", "Mute Twin", "Vowed Pair", "regular", 160, 0.03, 0.85),
-            OrderFoe("order_mirror", "Mirror Guard", "Bronze Shield", "defensive", 175, 0.04, 0.85),
+            OrderFoe("order_halberdier", "Order Halberdier", "Archive Pike", "defensive", 210, 0.08, 1.00),
+            OrderFoe("order_stalker", "Eaves Stalker", "Rafter Scout", "agile", 140, 0.02, 1.10, 1.18),
+            OrderFoe("order_powder", "Powder Bearer", "Conduit Sapper", "ranged", 150, 0.04, 1.30),
+            OrderFoe("order_mute", "Mute Twin", "Vowed Pair", "regular", 160, 0.03, 1.00),
+            OrderFoe("order_mirror", "Mirror Guard", "Bronze Shield", "defensive", 175, 0.04, 1.15),
             OrderFoe("order_lamp", "Lamp Caster", "Gallery Torch", "ranged", 150, 0.04, 0.85),
-            OrderFoe("order_dancer", "Vow Dancer", "Silent Step", "agile", 140, 0.02, 0.80, 1.18),
-            OrderFoe("order_breaker", "Hall Breaker", "Plank Splitter", "heavy", 280, 0.14, 1.15, 0.90),
+            OrderFoe("order_dancer", "Vow Dancer", "Silent Step", "agile", 140, 0.02, 1.35, 1.18),
+            OrderFoe("order_breaker", "Hall Breaker", "Plank Splitter", "heavy", 280, 0.14, 1.25, 0.90),
             OrderFoe("order_guard", "Fortress Guard", "Outer Gate Watch", "regular", 170, 0.054, 0.90),
         };
 

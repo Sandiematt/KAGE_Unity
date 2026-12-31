@@ -9,7 +9,7 @@ namespace Kage
         public const string Inside = "mirror.inside", Dash = "mirror.dash", Bash = "mirror.bash";
         readonly MoveDef pair, bash, low, dash, spin, inside;
         static readonly HitPoint[] Edge = { HitPoint.Blade };
-        static readonly HitPoint[] Rim = { HitPoint.Fist };
+        static readonly HitPoint[] Rim = { HitPoint.Fist, HitPoint.Ring };        // and the arm behind the rim
 
         static Pose Ready() => new Pose().Hip(0, -.08f, -6).Chest(-7).Feet(.365f, -.365f)
             .HandN(.46f, 1.16f).HandF(.06f, .87f).Blade(-57);
@@ -44,7 +44,7 @@ namespace Kage
             bash = new MoveDef(Bash, "Bronze Knock", 44).Move(0, 1, 0f)
                 .Key(12, Ready().HandN(.24f, 1.14f).HandF(-.21f, .84f).Blade(-86))
                 .Key(16, Knock(), Ease.InCubic).Key(21, Knock()).Key(44, Ready(), Ease.InOutQuad)
-                .Hit(16, 21, Rim, 5, HitLevel.Mid, new Vector2(2.8f, .24f), stun: 16, radius: .14f)
+                .Hit(16, 21, Rim, 7, HitLevel.Mid, new Vector2(2.8f, .24f), stun: 16, radius: .14f)
                 .Vector(StrikeVector.Thrust).Fx(4, 4, FxKind.Glint).Fx(13, 21, FxKind.TrailFist);
 
             low = new MoveDef("mirror.low", "Under Glass", 56).Move(0, 1, 0f)
@@ -74,7 +74,7 @@ namespace Kage
                 .Hit(32, 37, Edge, 10, HitLevel.Mid, new Vector2(3.6f, .36f), stun: 21, hitstop: 8, heavy: true)
                 .Vector(StrikeVector.Mid).Fx(20, 20, FxKind.Glint).Fx(24, 39, FxKind.TrailBlade).Sword();
 
-            inside = CloseString.Make(Inside, "Knock Twice", 64, new(bash, 16, 3), new(bash, 40, 4))
+            inside = CloseString.Make(Inside, "Knock Twice", 64, new(bash, 16, 4), new(bash, 40, 6))
                 .Move(0, 1, 0f).Fx(4, 4, FxKind.Glint);
         }
 
@@ -87,7 +87,7 @@ namespace Kage
             _ => null,
         };
         public override IEnumerable<MoveDef> Own => new[] { pair, bash, low, dash, spin };
-        public override MoveDef Ability(string id) => id == Inside ? inside : null;
+        public override MoveDef Ability(string id) => CloseString.Find(id, inside, bash);
         internal override AttackPattern[] Book(AiTuning t) => new[]
         {
             new AttackPattern("both ways", new AiTuning.PatternBand(5, 1.54f, 88), new PatternStep(Btn.S)),

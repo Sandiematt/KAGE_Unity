@@ -24,6 +24,8 @@ namespace Kage
             d.attackRate = .78f;
             d.parryRate = .02f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = .9f;
             Keg(d, OrderPowderMoves.Lob, 4.6, 2.7f, 7.5f, .75f);
             Keg(d, OrderPowderMoves.Roll, 5.4, 2.1f, 5.2f, .7f);
             Keg(d, OrderPowderMoves.Leave, 7.5, 0f, 1.9f, .5f);

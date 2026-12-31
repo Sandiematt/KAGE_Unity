@@ -27,6 +27,7 @@ namespace Kage
             d.attackRate = .85f;
             d.parryRate = .03f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
             Cast(d, OrderLampMoves.Tongue, 4.4, 2.2f, 5.4f, .8f);
             Cast(d, OrderLampMoves.Lob, 5.2, 2.6f, 7.5f, .75f);
             // Close up there are three quick answers: the foot of the pole when Kage's string is spent, the string of it when he stays, and the ring that throws him out.
@@ -35,7 +36,7 @@ namespace Kage
             d.abilities.Add(OrderLampMoves.Butt);
             CloseString.Add(d, OrderLampMoves.Inside, 4.6);
             CloseString.AddShove(d, OrderLampMoves.Ring);
-            d.oneButtonGuard = .75f;        // one button over and over is met with the guard up, then parried, then thrown out
+            d.oneButtonGuard = .9f;        // one button over and over is met with the guard up, then parried, then thrown out
             return d;
         }
 

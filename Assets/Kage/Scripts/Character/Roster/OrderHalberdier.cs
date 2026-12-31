@@ -22,7 +22,10 @@ namespace Kage
             d.runInBeyond = 3.65f;
             d.parryRate = .04f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = 1f;
             CloseString.Add(d, OrderHalberdierMoves.Inside, 4.2);
+            CloseString.AddShove(d, OrderHalberdierMoves.Butt);
             return d;
         }
     }

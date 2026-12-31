@@ -111,6 +111,7 @@ namespace Kage
         bool _meetsOneButton, _stopped;             // the guard up now, or last up, was raised for it; it has stopped a blow since
         readonly List<(Btn button, int fwd, int dy)> _presses = new();       // the presses his last blows came from, each soon after the one before, oldest first
         bool _oneString;
+        int _stepsOut = -1;                         // the poll on which he stepped out from under a string
         int _spam, _spamIdle;                       // the account: blows thrown while he was read, less what he has done since; frames since it last changed
 
         /// <summary>
@@ -246,6 +247,7 @@ namespace Kage
                 _plan.Clear();
                 _curLeft = _comboLeft = 0;
                 Evade(self, self.opponent, style: Style != null);
+                _stepsOut = _polls;
                 return;
             }
             if (!rises && Style?.StepsAside == true) { SlipAway(self, dist); return; }
@@ -332,7 +334,7 @@ namespace Kage
         {
             // his answer from up close is held up until its first blow is over (MakesRoomWith), so it need not be the quicker of the two
             // but he gives a guard up for it only when it gives way soon: as long as it holds, the next string meets the parry
-            if (Style?.MindsItsReach == true && SpamStage >= 2 && self.PostureFill >= GivesWay && CloseAnswer(self, opp, dist, 0) != null) return true;
+            if (MindsReach && SpamStage >= 2 && self.PostureFill >= (_mindsReach ? SoonGivesWay : GivesWay) && CloseAnswer(self, opp, dist, 0) != null) return true;
             int left = (opp.IsAttacking ? opp.TicksUntil(opp.move.total) : 0) + Mathf.Max(0, _pause - (opp.IsAttacking ? 0 : _rest));
             if (!QuickPress(self, dist, out var button, out int forward)) return left >= PushAway.Windup;       // out of its reach: an ability, and those take as long
             var blow = self.moves.Select(button, forward, 0, false, self);
@@ -346,7 +348,7 @@ namespace Kage
         /// </summary>
         bool StrikeBack(Fighter self, float dist)
         {
-            if (Style?.MindsItsReach == true)
+            if (MindsReach)
             {
                 if (CloseAnswer(self, self.opponent, dist, 0) is { } close) { PlayStyle(self, close); _answerAsked = SpamStage >= 2; return true; }
             }
@@ -367,7 +369,7 @@ namespace Kage
         /// </summary>
         internal bool WouldBeCut(Fighter self, Fighter opp, float dist, MoveDef m, int lead = 0, MoveDef then = null)
         {
-            if (SpamStage <= 0 || Style?.PicksItsMoment != true || m == null || _opener == null || _opener.hits.Count == 0) return false;
+            if (SpamStage <= 0 || !PicksMoment || m == null || _opener == null || _opener.hits.Count == 0) return false;
             if (m.counterFrom >= 0 || opp.state is FState.Launched or FState.Thrown or FState.KO) return false;
             m = m.variantFor?.Invoke(self) ?? m;
             float rate = Mathf.Max(.1f, self.PlaybackRate), his = Mathf.Max(.1f, opp.PlaybackRate);
@@ -450,7 +452,7 @@ namespace Kage
         /// <summary>The same for what a response of its style starts with. One that begins with a guard or only moves its feet is never cut into.</summary>
         bool WouldBeCut(Fighter self, Fighter opp, float dist, StyleResponse response)
         {
-            if (SpamStage <= 0 || Style?.PicksItsMoment != true) return false;
+            if (SpamStage <= 0 || !PicksMoment) return false;
             int lead = 0;
             foreach (var s in response.Steps)
                 switch (s.kind)
@@ -471,7 +473,7 @@ namespace Kage
         /// </summary>
         internal bool GoesOver(Fighter self, Fighter opp, float dist, MoveDef m, int lead = 0)
         {
-            if (Style?.MindsItsReach != true || m == null) return false;
+            if (!MindsReach || m == null) return false;
             m = m.variantFor?.Invoke(self) ?? m;
             if (m.hits.Count == 0 || m.HasProjectile || m.hazard != null || m.extraHazards.Count > 0 || m.counterFrom >= 0 || m.vanishFrom >= 0) return false;
             if (!opp.Grounded || opp.IsDown) return false;
@@ -494,6 +496,7 @@ namespace Kage
         const float EdgeOfReach = .15f;             // metres: a blow that begins this near to where he stands goes by him all the same, he leans into his cut
         const float Leaning = 1.43f;                // how high he still is as he runs in and cuts: a cable at the height of a head goes over him
         const float GivesWay = .5f;                 // how full his posture is when he goes over from the guard to striking his way out of it
+        const float SoonGivesWay = .15f;            // the same for a foe of the road, whose guard is broken in half the time
         const int GetsIn = 12;                      // the frames he needs, once he can move again, to be inside it
         const int QuickTell = 24;                   // a blow it dares to begin into his string is out by this frame
 
@@ -503,7 +506,7 @@ namespace Kage
         /// </summary>
         bool TooSlow(Fighter self, Fighter opp, float dist, StyleResponse response)
         {
-            if (SpamStage <= 0 || Style?.MindsItsReach != true) return false;
+            if (SpamStage <= 0 || !MindsReach) return false;
             foreach (var s in response.Steps)
             {
                 var m = s.kind == StyleStep.Kind.Press ? self.moves.Select(s.btn, s.fwd, s.dy, !self.Grounded, self) : s.kind == StyleStep.Kind.Ability ? self.AbilityMove(s.ability) : null;
@@ -512,7 +515,14 @@ namespace Kage
             return false;
         }
 
-        bool TooSlow(Fighter self, Fighter opp, float dist, MoveDef m) => SpamStage > 0 && Style?.MindsItsReach == true && m != null &&
+        bool TooSlow(Fighter self, Fighter opp, float dist, MoveDef m)
+        {
+            // on the road he is met running, at twice the pace WouldBeCut reckons with
+            if (_mindsReach && dist > T.spamNear) dist = Mathf.Lerp(T.spamNear, dist, .5f);
+            return ComesTooLate(self, opp, dist, m);
+        }
+
+        bool ComesTooLate(Fighter self, Fighter opp, float dist, MoveDef m) => SpamStage > 0 && MindsReach && m != null &&
             (m.hits.Count == 0 || m.hits[0].from > QuickTell) &&
             (m.vaultTo >= 0 || WouldBeCut(self, opp, m.hits.Count == 0 ? dist : Mathf.Max(Mathf.Min(dist, T.spamNear), dist - Mathf.Max(0f, Fighter.Travelled(m, m.hits[0].from))), m));      // a leap comes down in his cut, and any way to go brings him into it the sooner
 
@@ -522,7 +532,7 @@ namespace Kage
         /// </summary>
         StyleResponse CloseAnswer(Fighter self, Fighter opp, float dist, int wait)
         {
-            if (Style?.MindsItsReach != true) return null;
+            if (!MindsReach) return null;
             string pick = null;
             float total = 0f;
             _insideRng ??= StyleStream(self, "inside/");
@@ -535,10 +545,39 @@ namespace Kage
                 total += weight;
                 if (_insideRng.Value() * total < weight) pick = a.id;
             }
-            if (pick == null) return null;
+            if (pick == null) return QuickAnswer(self, opp, dist, wait);
             _lastInside = pick;
             return wait > 0 ? StyleResponse.String(StyleStep.Wait(wait), StyleStep.Ability(pick)) : StyleResponse.Ability(pick);
         }
+
+        /// <summary>
+        /// The same for a foe without a style, whose one close-range string is seldom ready: the quickest blow he has on a button that reaches from here, a kick, a knock of the shaft or a short cut.
+        /// </summary>
+        StyleResponse QuickAnswer(Fighter self, Fighter opp, float dist, int wait)
+        {
+            if (!_mindsReach || SpamStage <= 0) return null;
+            (Btn button, int dy, int step) best = default;
+            int first = QuickTell;
+            foreach (var button in new[] { Btn.K, Btn.S, Btn.P })
+                foreach (int dy in new[] { 0, -1 })
+                {
+                    var m = self.moves.Select(button, 0, dy, false, self);
+                    if (m == null || m.isThrow || m.HasProjectile || m.hits.Count == 0 || m.hits[0].from >= first) continue;
+                    // a cut he has stopped leaves Kage half a step outside of a short knock: he takes that step first
+                    float near = dist - Fighter.Travelled(m, m.hits[0].from);
+                    int step = self.InStrikeRange(m, m.hits[0], opp, near) ? 0 : self.InStrikeRange(m, m.hits[0], opp, near - HalfStep) ? StepsIn : -1;
+                    if (step < 0) continue;
+                    // two blows with room for one of his between them are no answer to somebody who only presses on
+                    if (m.hits.Count > 1 && _opener?.hits.Count > 0 && m.hits[1].from - m.hits[0].from > m.hits[0].stun + _opener.hits[0].from) continue;
+                    (best, first) = ((button, dy, step), m.hits[0].from);
+                }
+            if (best.button == Btn.None) return null;
+            var press = StyleStep.Press(best.button, 0, best.dy);
+            if (best.step > 0) return wait > 0 ? StyleResponse.String(StyleStep.Wait(wait), StyleStep.Walk(1, best.step), press) : StyleResponse.String(StyleStep.Walk(1, best.step), press);
+            return wait > 0 ? StyleResponse.String(StyleStep.Wait(wait), press) : StyleResponse.Move(best.button, 0, best.dy);
+        }
+        const float HalfStep = .22f;                // metres, and the frames he takes for them
+        const int StepsIn = 6;
 
         /// <summary>
         /// Kage stands a step too far off for its close-range attacks and too near for the long ones, and none of its rules holds: it takes one of the close ones that reaches him all the same, instead of
@@ -546,7 +585,7 @@ namespace Kage
         /// </summary>
         bool ReachesIn(Fighter self, Fighter opp, float dist)
         {
-            if (Style?.MindsItsReach != true || dist <= T.insideReach || !self.Grounded || !opp.Grounded || opp.IsDown || Rising(opp) || Swings(opp) || opp.state is FState.Hitstun or FState.Thrown or FState.KO) return false;
+            if (!MindsReach || dist <= T.insideReach || !self.Grounded || !opp.Grounded || opp.IsDown || Rising(opp) || Swings(opp) || opp.state is FState.Hitstun or FState.Thrown or FState.KO) return false;
             if (CloseAnswer(self, opp, dist, 0) is not { } close || WouldBeCut(self, opp, dist, close)) return false;
             _why = "reaches in";
             PlayStyle(self, close);
@@ -556,7 +595,7 @@ namespace Kage
         /// <summary>The same for the first blow of a response of its style.</summary>
         bool GoesOver(Fighter self, Fighter opp, float dist, StyleResponse response)
         {
-            if (Style?.MindsItsReach != true) return false;
+            if (!MindsReach) return false;
             int lead = 0;
             foreach (var s in response.Steps)
                 switch (s.kind)
@@ -629,17 +668,21 @@ namespace Kage
         /// string with (<see cref="StrikeBack"/>): what it has up close takes longer than the next cut of a player who only presses on.
         /// </summary>
         internal bool MakesRoomWith(Fighter self, MoveDef m, int frame) => m != null && m.hits.Count > 0 &&
-            (m == _roomMove || m == _answerMove || (_answerAsked && AbilityOf(self, m) is { inside: true }) || (_shoveAsked && AbilityOf(self, m) is { } a && (a.pushAway || a.inside))) &&      // asked for, and begun on this very frame
+            (m == _roomMove || m == _answerMove || (_answerAsked && Answers(self, m)) || (_shoveAsked && AbilityOf(self, m) is { } a && (a.pushAway || a.inside))) &&      // asked for, and begun on this very frame
             frame <= (AbilityOf(self, m)?.inside == true ? m.hits[0].to : Fighter.LastActiveFrame(m));
 
+        /// <summary>One of his close-range attacks, or the button of a foe who has no other answer.</summary>
+        bool Answers(Fighter self, MoveDef m) => AbilityOf(self, m) is { inside: true } || (_mindsReach && m.hits.Count > 0 && m.hits[0].from <= QuickTell);
+
         /// <summary>What a blow of the player he has read weighs on his guard: he knows it is coming (<see cref="AiTuning.spamPosture"/>).</summary>
-        internal float GuardWeight => SpamStage > 0 ? T.spamPosture : 1f;
+        internal float GuardWeight => SpamStage <= 0 ? 1f : _mindsReach ? T.spamPosture * RoadGuard : T.spamPosture;
+        const float RoadGuard = .65f;               // a foe of the road has less posture, and one string over and over is no more a way through his guard than through a boss's
 
         /// <summary>
         /// The blow of a player he has read meets him in a shove or an answer that it can't stop: it hurts, and is no critical for the windup it falls into, because he took it knowing it would come. Those
         /// criticals were half of what one button dealt to a style that has to make room this often (<see cref="FoeStyle.MindsItsReach"/>).
         /// </summary>
-        internal bool Braced(Fighter self) => SpamStage > 0 && Style?.MindsItsReach == true && MakesRoomWith(self, self.move, self.moveFrame);
+        internal bool Braced(Fighter self) => SpamStage > 0 && MindsReach && MakesRoomWith(self, self.move, self.moveFrame);
 
         bool Crowded
         {
@@ -660,11 +703,12 @@ namespace Kage
             _crowded = Mathf.Clamp(_crowded + (near ? 1 : -2), 0, 2 * T.crowdFrames);
             var move = self.IsAttacking ? self.move : null;
             if (move == _shoving) { _shoveAsked = false; return; }
+            if (_mindsReach && move == null) _nextMeet = _polls;        // his own blow is over: the guard goes up behind it, before the next string
             _shoving = move;
             _roomMove = _answerMove = null;
             if (move != null)
             {
-                if (_answerAsked && AbilityOf(self, move)?.inside == true) { _answerMove = move; self.AttackTell(); }
+                if (_answerAsked && Answers(self, move)) { _answerMove = move; self.AttackTell(); }
                 _answerAsked = false;
             }
             if (move != null) _nextMeet = Mathf.Min(_nextMeet, _polls + T.spamRest);        // the answer is on its way: the guard may go up again behind it

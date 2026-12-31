@@ -58,7 +58,7 @@ namespace Kage
             push = PushAway.Blow(new MoveDef(Push, "Send Back", 62).Move(0, 1, 0f)
                 .Key(6, Ginga().Hip(0, -.04f, -2)).Key(12, Knee(0, 8).HandN(.3f, 1.2f)).Key(17, Knee(.1f, 14))
                 .Key(20, Out(.64f, .04f, 14, 1.2f, 1.1f, 72), Ease.InCubic).Key(23, Out(.66f, .05f, 16, 1.2f, 1.16f, 76), Ease.Linear).Key(25, Out(.66f, .05f, 16, 1.18f, 1.12f, 74), Ease.Linear)
-                .Key(36, Knee(.2f, 8)).Key(62, Ginga(), Ease.InOutQuad).Fx(18, 26, FxKind.TrailFootN), 20, 25, Leg, 4);
+                .Key(36, Knee(.2f, 8)).Key(62, Ginga(), Ease.InOutQuad).Fx(18, 26, FxKind.TrailFootN), 18, 25, Leg, 7);        // from the knee on: at full stretch the leg is past a Kage who touches him
 
             high = new MoveDef(High, "Bell Height", 74).Move(0, 1, 0f)
                 .Key(9, new Pose().Hip(-.02f, -.2f, 6).Chest(10).Head(-4).FootN(-.12f, .14f).FootF(.42f, .13f).HandN(.4f, 1.24f).HandF(-.16f, .7f))
@@ -108,7 +108,7 @@ namespace Kage
                 .Hit(26, 31, Leg, 6, HitLevel.Mid, new Vector2(2.6f, .3f), stun: 19, hitstop: 6, shake: .14f, radius: .11f).Vector(StrikeVector.Upward)
                 .Fx(9, 9, FxKind.Glint).Fx(23, 32, FxKind.TrailFootN);
 
-            inside = CloseString.Make(Inside, "First Step, Low Rope", 88, new(snap, 16, 3), new(sweep, 47, 4)).Move(0, 1, 0f).Fx(3, 3, FxKind.Glint);
+            inside = CloseString.Make(Inside, "First Step, Low Rope", 88, new(snap, 16, 5), new(sweep, 47, 7)).Move(0, 1, 0f).Fx(3, 3, FxKind.Glint);
         }
 
         // ---------------------------------------------------------------- over Kage

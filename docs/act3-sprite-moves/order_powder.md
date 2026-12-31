@@ -16,8 +16,8 @@ Count from zero at 60 Hz. Damage precedes the road multiplier.
 | `powder.roll` Rolling Keg | 70 | leaves his hand at 36 | low 5, burst 14 | Lit, then bowled along the floor from low down. Jump it, block low, or strike it: it flies back at him. |
 | `powder.leave` Mind the Step | 64 | set down at 24 | burst 14 | From close up. He sets a lit keg down between them and hops back from it. Its match is short. Follow him over it, or knock it after him. |
 | `powder.ram` Rack First | 82 | 30–39 | mid 8, knocks down | He bends double until the load points ahead, and throws himself after it. Step aside or guard. While he is bent and as he gets up again his rack is in front of every blow. |
-| `powder.kick` Off My Load | 46 | 16–21 | mid 4, pushes away | For who stays close. |
-| `powder.inside` Heavy Hands | 92 | 18–23, 38–43, 62–67 | mid 3, mid 3, overhead 5 | Hook, uppercut, and both fists down. The last one waits. |
+| `powder.kick` Off My Load | 46 | 16–21 | mid 7, pushes away | For who stays close. |
+| `powder.inside` Heavy Hands | 92 | 18–23, 38–43, 62–67 | mid 4, mid 4, overhead 7 | Hook, uppercut, and both fists down. The last one waits. |
 
 ## The rack
 

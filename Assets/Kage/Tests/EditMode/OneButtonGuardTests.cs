@@ -79,7 +79,7 @@ namespace Kage.Tests
         [Test]
         public void OnlyTheseAskForIt()
         {
-            CollectionAssert.AreEquivalent(BossSpamReport.Bosses.Append(OrderIronclad.Id), CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).oneButtonGuard > 0f));
+            CollectionAssert.AreEquivalent(BossSpamReport.Bosses.Append(OrderIronclad.Id).Concat(ActThreeSubBossLadder.Ladder.Select(t => t.id)).Concat(CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).mindsItsReach)), CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).oneButtonGuard > 0f));
         }
 
         [TearDown] public void TearDown() => Tuning.ClearOverrides();

@@ -28,6 +28,8 @@ namespace Kage
             d.attackRate = .85f;
             d.parryRate = .03f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = .9f;
             CloseString.Add(d, OrderStalkerMoves.Inside, 5);
             BossAbility.Reg(OrderStalkerMoves.Wall, null, 6, FromWall, OverRoad, .8f, (self, foe) => WallAt(self, foe) != null);
             d.abilities.Add(OrderStalkerMoves.Wall);

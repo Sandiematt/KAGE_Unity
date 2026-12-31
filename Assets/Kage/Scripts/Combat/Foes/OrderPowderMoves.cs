@@ -66,7 +66,7 @@ namespace Kage
                 .Key(8, At(.14f, -.08f, 4, .3f, 1.1f, .5f, 1.1f).LegN(84, -104, 8)).Key(12, At(.2f, -.02f, 10, .2f, 1.1f, .5f, 1.12f).LegN(96, -92, 8))
                 .Key(16, Booted(1.02f, .82f), Ease.InCubic).Key(21, Booted(1f, .8f), Ease.Linear)
                 .Key(29, At(.16f, -.06f, 2, .3f, 1.08f, .5f, 1.04f).LegN(60, -80, 0)).Key(46, Stands(), Ease.InOutQuad)
-                .Hit(16, 21, Boot, 4, HitLevel.Mid, new Vector2(5.2f, .5f), stun: 22, hitstop: 7, shake: .16f, radius: .12f, postureMul: 1.3f)
+                .Hit(16, 21, Boot, 7, HitLevel.Mid, new Vector2(5.2f, .5f), stun: 22, hitstop: 7, shake: .16f, radius: .12f, postureMul: 1.3f)
                 .Vector(StrikeVector.Thrust).Fx(6, 6, FxKind.Glint).Fx(14, 22, FxKind.TrailBlade);
 
             inside = new MoveDef(Inside, "Heavy Hands", 92).Move(0, 1, 0f)
@@ -77,9 +77,9 @@ namespace Kage
                 .Key(56, At(0, -.02f, 10, .06f, 1.72f, .2f, 1.74f)).Key(58, At(0, -.02f, 10, .06f, 1.72f, .2f, 1.74f))
                 .Key(62, At(.16f, -.16f, -24, .84f, 1.12f, .9f, 1.14f), Ease.InCubic).Key(64, At(.16f, -.22f, -34, .86f, .86f, .92f, .86f), Ease.Linear).Key(67, At(.15f, -.28f, -38, .8f, .6f, .86f, .6f), Ease.Linear)
                 .Key(76, At(.1f, -.24f, -28, .62f, .72f, .74f, .7f)).Key(92, Stands(), Ease.InOutQuad)
-                .Hit(18, 23, Right, 3, HitLevel.Mid, new Vector2(.5f, 0), stun: 13, hitstop: 5, shake: .08f, radius: .11f).Vector(StrikeVector.Mid)
-                .Hit(38, 43, Left, 3, HitLevel.Mid, new Vector2(.5f, .1f), stun: 15, hitstop: 5, shake: .1f, radius: .11f).Vector(StrikeVector.Upward)
-                .Hit(62, 67, Load, 5, HitLevel.Overhead, new Vector2(2.6f, .3f), stun: 22, hitstop: 8, shake: .22f, heavy: true, radius: .12f, postureMul: 1.3f).Vector(StrikeVector.HighOverhead)
+                .Hit(18, 23, Right, 4, HitLevel.Mid, new Vector2(.5f, 0), stun: 13, hitstop: 5, shake: .08f, radius: .11f).Vector(StrikeVector.Mid)
+                .Hit(38, 43, Left, 4, HitLevel.Mid, new Vector2(.5f, .1f), stun: 15, hitstop: 5, shake: .1f, radius: .11f).Vector(StrikeVector.Upward)
+                .Hit(62, 67, Load, 7, HitLevel.Overhead, new Vector2(2.6f, .3f), stun: 22, hitstop: 8, shake: .22f, heavy: true, radius: .12f, postureMul: 1.3f).Vector(StrikeVector.HighOverhead)
                 .Fx(6, 6, FxKind.Glint).Fx(48, 48, FxKind.Glint)
                 .Fx(16, 24, FxKind.TrailBlade).Fx(36, 44, FxKind.TrailBlade).Fx(60, 68, FxKind.TrailBlade);
 

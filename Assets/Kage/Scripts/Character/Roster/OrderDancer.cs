@@ -25,6 +25,8 @@ namespace Kage
             d.attackRate = .85f;
             d.parryRate = .02f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = 1f;
             CloseString.Add(d, OrderDancerMoves.Inside, 3.6);
             CloseString.AddShove(d, OrderDancerMoves.Push);
             // Under a high or level blow with one hand down, and the heel answers it. A low blow is the answer to that.

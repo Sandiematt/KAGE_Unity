@@ -19,6 +19,8 @@ namespace Kage
             d.moveSet = family => new OrderGuardMoves(family);
             d.runInBeyond = 2.2f;
             d.evadeLimit = 1;
+            d.mindsItsReach = true;
+            d.oneButtonGuard = .6f;
             d.ledgeWay = LedgeWay.Climbs;
             CloseString.Add(d, OrderGuardMoves.Inside, 3.2);
             return d;

@@ -80,7 +80,7 @@ namespace Kage
             wall.Step(HopsFrom, SetsOff);
             for (int k = HopsFrom; k <= Lands; k++) wall.Step(k, FliesOffTheWall);
 
-            inside = CloseString.Make(Inside, "Under the Eaves", 70, new(claws, 16, 3), new(rake, 40, 4)).Move(0, 1, 0f).Fx(5, 5, FxKind.Glint);
+            inside = CloseString.Make(Inside, "Under the Eaves", 70, new(claws, 16, 5), new(rake, 40, 6)).Move(0, 1, 0f).Fx(5, 5, FxKind.Glint);
         }
 
         /// <summary>It gathers, goes up, and comes down with both hands on the place its shadow lies on, and stays there bent over them: the time to strike it.</summary>

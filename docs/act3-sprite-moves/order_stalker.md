@@ -16,7 +16,7 @@ Count from zero at 60 Hz. Damage precedes the road multiplier.
 | `stalker.wall` Off the Wall | 100 | 52–57 | 9 | mid 8 | With a wall at its back it hops up to it, clings, and comes off it feet first. The cling is the warning. Duck, roll or guard. |
 | `stalker.rake` Gutter Rake | 54 | 22–27 | 5 | low 6 | The far hand goes down on the deck, the near claw sweeps under the guard. Jump or block low. |
 | `stalker.claws` Shingle Tear | 86 | 18–23, 34–39, 54–59 | 4, 8, 13 | mid 3, mid 3, mid 4 | Right, left, then both down together. The last one waits. |
-| `stalker.inside` Under the Eaves | 70 | 16–21, 40–45 | 4, 10 | mid 3, low 4 | Its answer to somebody who stands on its toes: one claw, then the rake. |
+| `stalker.inside` Under the Eaves | 70 | 16–21, 40–45 | 4, 10 | mid 5, low 6 | Its answer to somebody who stands on its toes: one claw, then the rake. |
 
 ### As drawn and as they land
 

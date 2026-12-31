@@ -24,13 +24,13 @@ Count from zero at 60 Hz. Damage precedes the road multiplier.
 | Move | Total | Live | Exposure | Level and damage | What it is |
 | --- | ---: | --- | --- | --- | --- |
 | `dancer.snap` First Step | 46 | 15–19 | 5 | mid 4 | The quick answer to somebody close. The toes, straight ahead. |
-| `dancer.push` Send Back | 62 | 20–25 | 6 | mid 4, shoves | The way out when crowded, or held down with one button (`PushAway`). Light blows don't stop it before it lands. It is never an opener. |
+| `dancer.push` Send Back | 62 | 18–25 | 6 | mid 7, shoves | The way out when crowded, or held down with one button (`PushAway`). Light blows don't stop it before it lands. It is never an opener. |
 | `dancer.high` Bell Height | 74 | 28–33 | 6 | high 9 | A hammer kick off one hand. Passes over a crouch. |
 | `dancer.sweep` Low Rope | 66 | 25–30 | 7 | low 6 | Along the boards with everything behind it. |
 | `dancer.heel` Stilled Clapper | 110 | 36–41 | 8 | mid 12, floors | The heavy one. See below. |
 | `dancer.cross` Over the Rope | 128 | 80–85 | 20 | high 8 | Over Kage on both hands from 20 to 48. Nothing protects the body on the way. It needs 1.1 m of floor behind Kage: at a wall it is Bell Height. |
 | `dancer.slip` Under the Bell | 78 | 26–31 | 6 | mid 6 | The dodge. Out of reach from 3 to 19. |
-| `dancer.inside` First Step, Low Rope | 88 | 16–20, 47–52 | 5, 17 | mid 3, low 4 | The close-range string: stand up for the first, crouch for the second. |
+| `dancer.inside` First Step, Low Rope | 88 | 16–20, 47–52 | 5, 17 | mid 5, low 7 | The close-range string: stand up for the first, crouch for the second. |
 
 ### The heel leaves it open
 

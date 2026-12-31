@@ -35,7 +35,7 @@ def over():
 
 TIMING = dict(speed=1,walk=.02167,run=.07667,moves={
     'GetUp':[30,[]], 'Roll':[30,[]], 'backflip':[34,[]],
-    'dancer.snap':[46,[[15,19]]], 'dancer.push':[62,[[20,25]]], 'dancer.high':[74,[[28,33]]], 'dancer.sweep':[66,[[25,30]]],
+    'dancer.snap':[46,[[15,19]]], 'dancer.push':[62,[[18,25]]], 'dancer.high':[74,[[28,33]]], 'dancer.sweep':[66,[[25,30]]],
     'dancer.heel':[110,[[36,41]]], 'dancer.cross':[128,[[80,85]]], 'dancer.slip':[78,[[26,31]]],
 })
 

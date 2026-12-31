@@ -234,17 +234,27 @@ namespace Kage.Tests
         {
             var args = System.Environment.GetCommandLineArgs();
             string One(string name, string none) { int i = System.Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1].Trim() : none; }
-            var ids = One("-ids", Kasane.Id).Split(',');
+            // a foe may bring his level with him: hollow_ward:.57. Kage fights with -weapon (fists: none)
+            var asked = One("-ids", Kasane.Id).Split(',').Select(i => i.Split(':')).ToArray();
+            var ids = asked.Select(i => i[0]).ToArray();
+            foreach (var i in asked) if (i.Length > 1) Levels[i[0]] = float.Parse(i[1], System.Globalization.CultureInfo.InvariantCulture);
+            _weapon = One("-weapon", null);
             try
             {
-                for (int phase = 0; phase < 2; phase++)
+                for (int phase = 0; phase < Mathf.Max(1, ids.Max(id => BossCatalog.Get(id)?.Count ?? 1)); phase++)
                     Openings($"{One("-label", "now")}-{phase + 1}", ids, int.Parse(One("-fights", "8")), phase, One("-keys", "S,PPKS,mixed").Split(','));
             }
             catch (System.Exception e) { Debug.LogException(e); UnityEditor.EditorApplication.Exit(1); return; }
             UnityEditor.EditorApplication.Exit(0);
         }
 
-        static float LevelOf(string id) => ActTwoSubBossLadder.Ladder.Any(t => t.id == id) || ActThreeSubBossLadder.Ladder.Any(t => t.id == id) || id == Akari.Id ? .8f : .7f;
+        static readonly string[] ActThreeRoad = { OrderMirror.Id, OrderStalker.Id, OrderHalberdier.Id, OrderLamp.Id, OrderPowder.Id, OrderDancer.Id, OrderBreaker.Id, OrderMute.Id, OrderGuard.Id };
+        static readonly Dictionary<string, float> Levels = new();
+        static string _weapon;
+        /// <summary>His mind at the level asked for. One of Act II's road foes has the style he has on its roads.</summary>
+        static AIInputSource Mind(string id) => new() { level = LevelOf(id), chapter = ActTwoRoadStyles.Makers.ContainsKey(id) && id.StartsWith("hollow_") ? ActTwoRoadStyles.Chapter : null };
+
+        static float LevelOf(string id) => Levels.TryGetValue(id, out float asked) ? asked : ActThreeRoad.Contains(id) ? .64f : ActTwoSubBossLadder.Ladder.Any(t => t.id == id) || ActThreeSubBossLadder.Ladder.Any(t => t.id == id) || id == Akari.Id ? .8f : .7f;
 
         const System.Reflection.BindingFlags Inner = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
         static readonly System.Reflection.MethodInfo StrikeBoxOf = typeof(Fighter).GetMethod("StrikeBox", Inner), LoggedBy = typeof(Fighter).GetMethod("Logged", Inner);
@@ -274,7 +284,8 @@ namespace Kage.Tests
                             var b = new FightBuilder(root.transform, 700 + fight, manualClock: true);
                             b.AddGround();
                             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, keys == "mixed" ? new Mixer(900 + fight) : new Spammer(keys));
-                            var foe = b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = LevelOf(id) });
+                            var foe = b.Spawn(CharacterCatalog.Get(id), 1, Mind(id));
+                            if (_weapon != null) kage.EquipWeapon(_weapon);
                             var ctx = b.Build();
                             ctx.Begin();
                             kage.ResetForRound(-1f, 1f); kage.BeginFight();

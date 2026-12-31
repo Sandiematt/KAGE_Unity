@@ -34,6 +34,11 @@ namespace Kage
         public int evadeLimit;
         /// <summary>How often it meets one button or one string pressed over and over with its guard (<see cref="CharacterDef.oneButtonGuard"/>); 0 = never.</summary>
         public float oneButtonGuard;
+        bool _mindsReach;
+        /// <summary>He minds the hole inside his weapon and answers a player he has read from up close: by his style (<see cref="FoeStyle.MindsItsReach"/>), or without one (<see cref="CharacterDef.mindsItsReach"/>).</summary>
+        bool MindsReach => _mindsReach || Style?.MindsItsReach == true;
+        /// <summary>Against a player he has read he begins nothing that would be cut into: likewise.</summary>
+        bool PicksMoment => _mindsReach || Style?.PicksItsMoment == true;
 
         // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
         public float Level => UsesRole ? Mathf.Max(0f, level + skill) : Mathf.Clamp01(level + skill);
@@ -57,6 +62,7 @@ namespace Kage
             runInBeyond = def.runInBeyond;
             fightRange = def.fightRange;
             evadeLimit = def.evadeLimit;
+            _mindsReach = def.mindsItsReach;
             oneButtonGuard = def.oneButtonGuard;
             ledgeWay = def.ledgeWay;
             ownThing = def.ownThing;
@@ -230,6 +236,13 @@ namespace Kage
                 DropChain();
                 _plan.Clear();
                 _curLeft = _comboLeft = 0;
+                if (_mindsReach && SpamStage > 0)
+                {
+                    // a player he has read: only with what reaches him from here, and never on foot into his string
+                    if (CloseAnswer(self, opp, dist, 0) is { } close) { PlayStyle(self, close); _answerAsked = SpamStage >= 2; }
+                    else HoldStance(T.holdGuardMin);
+                    return o;
+                }
                 if (QuickPress(self, dist, out var button, out int forward))
                 {
                     o.dx = (int)(forward * face);
@@ -306,9 +319,10 @@ namespace Kage
             if (_curLeft > 0)
             {
                 bool first = _curLeft == _cur.frames;
-                if (first && _cur.btn != Btn.None && SpamStage > 0 && !self.Busy && GoesOver(self, opp, dist, self.moves.Select(_cur.btn, _cur.fwd, _cur.dy, !self.Grounded, self)))
+                if (first && _cur.btn != Btn.None && SpamStage > 0 && !self.Busy && self.moves.Select(_cur.btn, _cur.fwd, _cur.dy, !self.Grounded, self) is var blow &&
+                    ((GoesOver(self, opp, dist, blow) && !(_mindsReach && _answerAsked)) || (_mindsReach && !_answerAsked && (WouldBeCut(self, opp, dist, blow) || TooSlow(self, opp, dist, blow)))))
                 {
-                    // whoever pressed it, it would pass over him (FoeStyle.MindsItsReach)
+                    // whoever pressed it, it would pass over him, or a foe of the road would be cut out of it (FoeStyle.MindsItsReach)
                     _plan.Clear();
                     _curLeft = _comboLeft = 0;
                     HoldStance(T.holdGuardMin);

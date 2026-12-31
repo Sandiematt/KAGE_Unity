@@ -190,8 +190,8 @@ namespace Kage
                 return HitResult.Countered;
             }
 
-            // Heavy melee and blows from behind sweep the mirror aside even if he holds guard.
-            if (CharacterId != OrderMirror.Id || !(IsBehind(info.attacker) || (info.origin == HitOrigin.Melee && w.heavy)))
+            // Heavy melee and blows from behind sweep the mirror aside even if he holds guard. A heavy blow that he has been shown over and over he takes with both arms behind the rim.
+            if (CharacterId != OrderMirror.Id || !(IsBehind(info.attacker) || (info.origin == HitOrigin.Melee && w.heavy && AIInputSource.Of(this) is not { SpamStage: >= 2 })))
             {
                 if (TryParry(info, out var parried)) return parried;      // step 5 (SAN-91)
                 if (TryGuard(info, out var guarded)) return guarded;      // step 6
