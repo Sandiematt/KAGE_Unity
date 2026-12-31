@@ -1,0 +1,1824 @@
+fileFormatVersion: 2
+guid: 16bfa64c9797c104683a784140299894
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: breaker.leap_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2228
+        width: 352
+        height: 260
+      alignment: 9
+      pivot: {x: 0.70028406, y: 0.0065384614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0df265106fb78448bf46ef057cec17c
+      internalID: 2100893359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_01
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 1688
+        width: 344
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6976744, y: 0.0064885495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f02ceb99075f1429bb967950cfe38e
+      internalID: 1583959657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1962
+        width: 328
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6996951, y: 0.0007633588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63c0b6cc17a04664d8bd67101297f9e5
+      internalID: 1961474071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_03
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1962
+        width: 322
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6925466, y: 0.0026717556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46e04988eed5495429179585c368f6a7
+      internalID: -1077001828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_04
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 2228
+        width: 308
+        height: 260
+      alignment: 9
+      pivot: {x: 0.71266234, y: 0.0026923076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b76a4c284689e984393fc1413379a3a9
+      internalID: 1394758063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_05
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 2228
+        width: 300
+        height: 258
+      alignment: 9
+      pivot: {x: 0.7216667, y: 0.0027131783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6437d9bfc7903be4bafc39db30006b2d
+      internalID: 2106809070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_06
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 1962
+        width: 298
+        height: 262
+      alignment: 9
+      pivot: {x: 0.7332215, y: 0.0122137405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56478edd7628a73489b1df7728bedeef
+      internalID: 218410268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1688
+        width: 296
+        height: 270
+      alignment: 9
+      pivot: {x: 0.7753378, y: 0.008148148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5ee4eeab554aae49a164359073223ab
+      internalID: -2009856182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_08
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 1316
+        width: 296
+        height: 296
+      alignment: 9
+      pivot: {x: 0.7939189, y: -0.019594595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0efbdeef0f23f4c4baa410220273680f
+      internalID: 352748831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_09
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1316
+        width: 282
+        height: 342
+      alignment: 9
+      pivot: {x: 0.7960993, y: -0.07251462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87190ccad80d9394c8d9d5e0d4698467
+      internalID: -43970508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_10
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 916
+        width: 266
+        height: 378
+      alignment: 9
+      pivot: {x: 0.7951128, y: -0.15158731}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27461f94fd3c3e745aeb67dee379fac0
+      internalID: -1863203174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 916
+        width: 266
+        height: 396
+      alignment: 9
+      pivot: {x: 0.80075186, y: -0.17752525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0936893b186695248bb2228d1b25ba2e
+      internalID: -23302064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_12
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 500
+        width: 266
+        height: 408
+      alignment: 9
+      pivot: {x: 0.80075186, y: -0.20906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0491b070efbdb64589ba50d232d075c
+      internalID: 41874625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 500
+        width: 266
+        height: 412
+      alignment: 9
+      pivot: {x: 0.80263156, y: -0.25315535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90754424d5e1bd840afc33a741141b36
+      internalID: -1126279652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_14
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 500
+        width: 270
+        height: 410
+      alignment: 9
+      pivot: {x: 0.8055556, y: -0.30804878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 453b5acf9c146c54ebdef4a680c8be0d
+      internalID: -1221141853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_15
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 500
+        width: 272
+        height: 402
+      alignment: 9
+      pivot: {x: 0.8106618, y: -0.3937811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa3c45b565f34a447a816cc454d4f618
+      internalID: -1908720606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_16
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 916
+        width: 274
+        height: 388
+      alignment: 9
+      pivot: {x: 0.810219, y: -0.5110825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3971aa8ae1b8617428d6959856dfbf6d
+      internalID: -405498610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_17
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 916
+        width: 274
+        height: 374
+      alignment: 9
+      pivot: {x: 0.81569344, y: -0.6224599}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9abc7433279202f4a9a3b88a13d28a00
+      internalID: -1751384804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1316
+        width: 274
+        height: 368
+      alignment: 9
+      pivot: {x: 0.8211679, y: -0.6815217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd5197f03d18a2946957cf7a6e9d04b9
+      internalID: 134063047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_19
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 916
+        width: 278
+        height: 376
+      alignment: 9
+      pivot: {x: 0.82733816, y: -0.65904254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b20b2b2bdb46d0409c6ba8c77898f7b
+      internalID: 1435255484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_20
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 916
+        width: 284
+        height: 388
+      alignment: 9
+      pivot: {x: 0.8309859, y: -0.603866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef4ced42f74b9444bb1ec470bc5f53d4
+      internalID: 1416004909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_21
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 500
+        width: 288
+        height: 398
+      alignment: 9
+      pivot: {x: 0.8385417, y: -0.54472363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c01ce174b305f34babf4f0cf238ee4d
+      internalID: -1721884620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_22
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 500
+        width: 290
+        height: 402
+      alignment: 9
+      pivot: {x: 0.8448276, y: -0.5044776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83a7417cad1360047aa46c9f2120d987
+      internalID: 863132939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_23
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 500
+        width: 290
+        height: 404
+      alignment: 9
+      pivot: {x: 0.84310347, y: -0.4648515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f1e86f82f18bf43af2bf2167475093
+      internalID: -1026799071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_24
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 2
+        width: 286
+        height: 422
+      alignment: 9
+      pivot: {x: 0.83566433, y: -0.3691943}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e494dbeed00acd24f8ec92fad0462c9c
+      internalID: 82154749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_25
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 2
+        width: 278
+        height: 444
+      alignment: 9
+      pivot: {x: 0.82733816, y: -0.28783783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a640d1fc4ec69645b7ac1db9b8fe025
+      internalID: 2019667275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_26
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 2
+        width: 266
+        height: 460
+      alignment: 9
+      pivot: {x: 0.81766915, y: -0.23}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2e08fabde8e4704eb969d1d4900439d
+      internalID: -1749008394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_27
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 2
+        width: 248
+        height: 474
+      alignment: 9
+      pivot: {x: 0.80846775, y: -0.18206751}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa9b9ad8801258f46bda35cf16c27ab3
+      internalID: 599164260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_28
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 2
+        width: 226
+        height: 484
+      alignment: 9
+      pivot: {x: 0.7876106, y: -0.14214876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0150a15d79ec404f8542964978be210
+      internalID: 1603213688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 180
+        height: 494
+      alignment: 9
+      pivot: {x: 0.73055553, y: -0.09979757}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a2af44f435cb70459b7941f298684cf
+      internalID: -2012120574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_30
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 2
+        width: 176
+        height: 482
+      alignment: 9
+      pivot: {x: 0.7073864, y: -0.06701245}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e71c2a2dc49a8341ae870e15e175a95
+      internalID: 1082804491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_31
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 2
+        width: 252
+        height: 444
+      alignment: 9
+      pivot: {x: 0.45833334, y: -0.027702702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42bd92fdbe6f39242824c77fa99dd687
+      internalID: -277025945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_32
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 916
+        width: 318
+        height: 392
+      alignment: 9
+      pivot: {x: 0.32232705, y: -0.02117347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d3e8f72d64db1d46bf1e52d9f0d3c11
+      internalID: -216358654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_33
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 1316
+        width: 352
+        height: 320
+      alignment: 9
+      pivot: {x: 0.24857955, y: -0.0103125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bfb91fd6f0854e449cabdf6a538f2b8
+      internalID: 2142155298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_34
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 2750
+        width: 360
+        height: 242
+      alignment: 9
+      pivot: {x: 0.19305556, y: 0.009090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c066e76b71be1824388f5f71ba4405d4
+      internalID: 763345975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_35
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 3000
+        width: 348
+        height: 220
+      alignment: 9
+      pivot: {x: 0.14511494, y: 0.007727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00b27b80dc519db47833635199d118a1
+      internalID: 1470663439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_36
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3452
+        width: 332
+        height: 202
+      alignment: 9
+      pivot: {x: 0.09939759, y: 0.0084158415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af7dd8db3cc77b849b9001894664fc8a
+      internalID: 1073732304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_37
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 3452
+        width: 328
+        height: 192
+      alignment: 9
+      pivot: {x: 0.09603658, y: 0.011458334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272c24072cef1e84d825fcc85edd3b06
+      internalID: 1105281220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_38
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 3452
+        width: 328
+        height: 190
+      alignment: 9
+      pivot: {x: 0.09603658, y: 0.008947369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a156da18dedc944b3119484ccda064
+      internalID: -1404647843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_39
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 3452
+        width: 322
+        height: 192
+      alignment: 9
+      pivot: {x: 0.097826086, y: 0.0140625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b822f2305f24abf49850942fda2c6ca9
+      internalID: 1784159314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_40
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 3452
+        width: 326
+        height: 194
+      alignment: 9
+      pivot: {x: 0.12116564, y: 0.008762887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0638a5193772f1749bfda20d2a0b3636
+      internalID: -1004210092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_41
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 3452
+        width: 334
+        height: 198
+      alignment: 9
+      pivot: {x: 0.14371258, y: 0.008585858}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea920b5fd9c3e174db356fe930703ac4
+      internalID: -587658423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_42
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 3234
+        width: 334
+        height: 208
+      alignment: 9
+      pivot: {x: 0.14221556, y: 0.010576923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd48b3aaf0164124c8fef087fa887a7e
+      internalID: 1938508453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_43
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3234
+        width: 330
+        height: 214
+      alignment: 9
+      pivot: {x: 0.13636364, y: 0.0126168225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eca629c8dfe26e34c85fc174d431ff80
+      internalID: -831507222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_44
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 3234
+        width: 330
+        height: 214
+      alignment: 9
+      pivot: {x: 0.13939394, y: 0.0126168225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeae9f62a216ec54b9034a927a094a8b
+      internalID: 1568639024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_45
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 3234
+        width: 328
+        height: 212
+      alignment: 9
+      pivot: {x: 0.13719513, y: 0.012735849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0721a5b44807bf2419d561ec519f546c
+      internalID: -851654364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_46
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 3234
+        width: 326
+        height: 214
+      alignment: 9
+      pivot: {x: 0.13496932, y: 0.0126168225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c161dde95a5bd7f4eb9ad792569231fa
+      internalID: 1199938154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_47
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 3000
+        width: 324
+        height: 216
+      alignment: 9
+      pivot: {x: 0.13734567, y: 0.0078703705}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c78c911de12624d87a55ef8085cf1d
+      internalID: 1341548454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_48
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 3000
+        width: 322
+        height: 220
+      alignment: 9
+      pivot: {x: 0.14285715, y: 0.014545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa74ce6238f9c164c922eb7002a9253a
+      internalID: 288567901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_49
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 3000
+        width: 324
+        height: 220
+      alignment: 9
+      pivot: {x: 0.14814815, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c92c97b997be248b9a7130a1d5334e
+      internalID: -1550569219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_50
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 3000
+        width: 322
+        height: 224
+      alignment: 9
+      pivot: {x: 0.1521739, y: 0.012053572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2caa4ad26889be40b211051e4e2a8cd
+      internalID: 1664755274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_51
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3000
+        width: 320
+        height: 230
+      alignment: 9
+      pivot: {x: 0.159375, y: 0.013913044}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 873dcf7ece00de1419b801acf9f6ce8b
+      internalID: -1553831826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_52
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 2750
+        width: 320
+        height: 234
+      alignment: 9
+      pivot: {x: 0.1640625, y: 0.0072649573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac4c5a43cc5320a438a0ed4ff53d7e27
+      internalID: -1278194194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_53
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 2750
+        width: 330
+        height: 240
+      alignment: 9
+      pivot: {x: 0.16515152, y: 0.0070833336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23b675432fa094642ae02f6d1fd4807a
+      internalID: -95005821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_54
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2750
+        width: 348
+        height: 244
+      alignment: 9
+      pivot: {x: 0.19396552, y: 0.006967213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aefce4c4543a6674cabcf1cee4606609
+      internalID: 62725029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_55
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 2492
+        width: 352
+        height: 246
+      alignment: 9
+      pivot: {x: 0.22585227, y: 0.008943089}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 902a6704b67bc1245996e07262448aee
+      internalID: -1735984175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_56
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2750
+        width: 338
+        height: 246
+      alignment: 9
+      pivot: {x: 0.26183432, y: 0.008943089}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a3e3fdfe224bd844b265310f7104d2a
+      internalID: -1464516431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_57
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 2228
+        width: 298
+        height: 260
+      alignment: 9
+      pivot: {x: 0.29865772, y: 0.008461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da0739bb781fb5640bab859ae3ad6686
+      internalID: -1962031312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_58
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 1316
+        width: 226
+        height: 304
+      alignment: 9
+      pivot: {x: 0.3761062, y: 0.008881579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62b7ff44253193f4487c09b3981b4993
+      internalID: -1607182367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_59
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1316
+        width: 194
+        height: 324
+      alignment: 9
+      pivot: {x: 0.42525774, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07326b9d18dbf804992e07a85d1add9d
+      internalID: 226833601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_60
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1316
+        width: 214
+        height: 302
+      alignment: 9
+      pivot: {x: 0.46728972, y: 0.0072847684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4244fa8c66424f44b069fb71dd8df40
+      internalID: 1088639750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_61
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1688
+        width: 250
+        height: 264
+      alignment: 9
+      pivot: {x: 0.538, y: 0.012121212}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c57a55662433cd240ac04280da8a2c43
+      internalID: 176035219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_62
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2492
+        width: 290
+        height: 250
+      alignment: 9
+      pivot: {x: 0.6103448, y: 0.0108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a41196eb3a1f85c438128db6fe9ca9de
+      internalID: 357639161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_63
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 2492
+        width: 320
+        height: 252
+      alignment: 9
+      pivot: {x: 0.6578125, y: 0.012698413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 342a40cff4713d04ba12b54254cb2c4a
+      internalID: 317128962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_64
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 2492
+        width: 342
+        height: 254
+      alignment: 9
+      pivot: {x: 0.6812866, y: 0.012598425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7d03b2e1f6fea45aa925a3400a5b8a
+      internalID: 1728264621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_65
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2492
+        width: 348
+        height: 254
+      alignment: 9
+      pivot: {x: 0.69109195, y: 0.0066929134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a5be7dc732a674fbf8073aedeb6d25
+      internalID: 1180747836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_66
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 2228
+        width: 354
+        height: 258
+      alignment: 9
+      pivot: {x: 0.69491524, y: 0.010465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2276a08ab924bf84f8daa0d94ca9f17b
+      internalID: 827753214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_67
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 1962
+        width: 356
+        height: 260
+      alignment: 9
+      pivot: {x: 0.6994382, y: 0.008461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6414fe61a47207440b0d12bfa727fa6a
+      internalID: 1751414798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_68
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 1688
+        width: 352
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6974432, y: 0.010305343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de281b934cf04cd45ade28ec313ca3c5
+      internalID: -1426028721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_69
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 1688
+        width: 348
+        height: 262
+      alignment: 9
+      pivot: {x: 0.69827586, y: 0.008396947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006e032d33e600a41a6eeeeda4cae70e
+      internalID: -619396236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_70
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1688
+        width: 350
+        height: 262
+      alignment: 9
+      pivot: {x: 0.69857144, y: 0.010305343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c576d82ce95cdc4f998c41f1faa61ae
+      internalID: 96747041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_71
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 2228
+        width: 352
+        height: 260
+      alignment: 9
+      pivot: {x: 0.70028406, y: 0.0065384614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a833c3867e5732240b3ff23bce5090ad
+      internalID: -1719423695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.leap_72
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 1962
+        width: 354
+        height: 260
+      alignment: 9
+      pivot: {x: 0.7019774, y: 0.008461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5484391439565e5478c70685667ca664
+      internalID: 211459311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9957d91188aa9644594695ede724dfee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      breaker.leap_00: 2100893359
+      breaker.leap_01: 1583959657
+      breaker.leap_02: 1961474071
+      breaker.leap_03: -1077001828
+      breaker.leap_04: 1394758063
+      breaker.leap_05: 2106809070
+      breaker.leap_06: 218410268
+      breaker.leap_07: -2009856182
+      breaker.leap_08: 352748831
+      breaker.leap_09: -43970508
+      breaker.leap_10: -1863203174
+      breaker.leap_11: -23302064
+      breaker.leap_12: 41874625
+      breaker.leap_13: -1126279652
+      breaker.leap_14: -1221141853
+      breaker.leap_15: -1908720606
+      breaker.leap_16: -405498610
+      breaker.leap_17: -1751384804
+      breaker.leap_18: 134063047
+      breaker.leap_19: 1435255484
+      breaker.leap_20: 1416004909
+      breaker.leap_21: -1721884620
+      breaker.leap_22: 863132939
+      breaker.leap_23: -1026799071
+      breaker.leap_24: 82154749
+      breaker.leap_25: 2019667275
+      breaker.leap_26: -1749008394
+      breaker.leap_27: 599164260
+      breaker.leap_28: 1603213688
+      breaker.leap_29: -2012120574
+      breaker.leap_30: 1082804491
+      breaker.leap_31: -277025945
+      breaker.leap_32: -216358654
+      breaker.leap_33: 2142155298
+      breaker.leap_34: 763345975
+      breaker.leap_35: 1470663439
+      breaker.leap_36: 1073732304
+      breaker.leap_37: 1105281220
+      breaker.leap_38: -1404647843
+      breaker.leap_39: 1784159314
+      breaker.leap_40: -1004210092
+      breaker.leap_41: -587658423
+      breaker.leap_42: 1938508453
+      breaker.leap_43: -831507222
+      breaker.leap_44: 1568639024
+      breaker.leap_45: -851654364
+      breaker.leap_46: 1199938154
+      breaker.leap_47: 1341548454
+      breaker.leap_48: 288567901
+      breaker.leap_49: -1550569219
+      breaker.leap_50: 1664755274
+      breaker.leap_51: -1553831826
+      breaker.leap_52: -1278194194
+      breaker.leap_53: -95005821
+      breaker.leap_54: 62725029
+      breaker.leap_55: -1735984175
+      breaker.leap_56: -1464516431
+      breaker.leap_57: -1962031312
+      breaker.leap_58: -1607182367
+      breaker.leap_59: 226833601
+      breaker.leap_60: 1088639750
+      breaker.leap_61: 176035219
+      breaker.leap_62: 357639161
+      breaker.leap_63: 317128962
+      breaker.leap_64: 1728264621
+      breaker.leap_65: 1180747836
+      breaker.leap_66: 827753214
+      breaker.leap_67: 1751414798
+      breaker.leap_68: -1426028721
+      breaker.leap_69: -619396236
+      breaker.leap_70: 96747041
+      breaker.leap_71: -1719423695
+      breaker.leap_72: 211459311
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 52a09c06279f09a499624da1ae784183
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: breaker.kick_00
+      rect:
+        serializedVersion: 2
+        x: 2082
+        y: 846
+        width: 352
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6974432, y: 0.0122137405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2060e789fbab9b1458dce2deea0d5b1c
+      internalID: -2043956550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_01
+      rect:
+        serializedVersion: 2
+        x: 2438
+        y: 846
+        width: 340
+        height: 260
+      alignment: 9
+      pivot: {x: 0.6867647, y: 0.0065384614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84cec10198e960d4b9ff435435daea91
+      internalID: -1997663123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_02
+      rect:
+        serializedVersion: 2
+        x: 2782
+        y: 846
+        width: 332
+        height: 260
+      alignment: 9
+      pivot: {x: 0.6762048, y: 0.0065384614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96ab40fdc4b609d4c9c203194977cf6c
+      internalID: -758654191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_03
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 846
+        width: 322
+        height: 264
+      alignment: 9
+      pivot: {x: 0.6801242, y: 0.010227272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 458361356740876408b1462c91774f56
+      internalID: -1624571749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_04
+      rect:
+        serializedVersion: 2
+        x: 2518
+        y: 570
+        width: 304
+        height: 270
+      alignment: 9
+      pivot: {x: 0.7072368, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 522f0c4bd2182384ca5bf9b2dc305270
+      internalID: 1163697277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_05
+      rect:
+        serializedVersion: 2
+        x: 2826
+        y: 570
+        width: 294
+        height: 270
+      alignment: 9
+      pivot: {x: 0.7346939, y: 0.006296296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaa4ce01fb26d7c44a9ea291efa3efe0
+      internalID: -899178297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_06
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 570
+        width: 288
+        height: 272
+      alignment: 9
+      pivot: {x: 0.7552083, y: 0.008088236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 233cd6e22ee44614a8334464802e388f
+      internalID: 1108012754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_07
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 290
+        width: 302
+        height: 274
+      alignment: 9
+      pivot: {x: 0.7268212, y: 0.008029197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40c5f864c190be04a9184af090c5c576
+      internalID: 315109987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_08
+      rect:
+        serializedVersion: 2
+        x: 2738
+        y: 2
+        width: 312
+        height: 276
+      alignment: 9
+      pivot: {x: 0.72115386, y: 0.011594203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf285be2ade6564dbbe2823fb958a0c
+      internalID: -485087274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_09
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 290
+        width: 354
+        height: 274
+      alignment: 9
+      pivot: {x: 0.6694915, y: 0.008029197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b61a2499d37bfa44bda54dd71573c13
+      internalID: -134014050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_10
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 570
+        width: 398
+        height: 272
+      alignment: 9
+      pivot: {x: 0.629397, y: 0.008088236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5159237ef67b74f41ba74439380f85ab
+      internalID: 1112391528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 570
+        width: 410
+        height: 272
+      alignment: 9
+      pivot: {x: 0.63780487, y: 0.011764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 578d05936e3891948be40e34820fc965
+      internalID: 491284959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_12
+      rect:
+        serializedVersion: 2
+        x: 2236
+        y: 290
+        width: 414
+        height: 272
+      alignment: 9
+      pivot: {x: 0.6413044, y: 0.00625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e9d19f87c5a5e7439bb615955d919ad
+      internalID: -75927333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_13
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 290
+        width: 416
+        height: 272
+      alignment: 9
+      pivot: {x: 0.6418269, y: 0.008088236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df6b145d5c53cd54abebed4c625ecbb4
+      internalID: -207460744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_14
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 290
+        width: 418
+        height: 272
+      alignment: 9
+      pivot: {x: 0.6399522, y: 0.011764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 709b1f1afdd8e0543b5e95cc219cd2fc
+      internalID: -109167799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_15
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 570
+        width: 418
+        height: 270
+      alignment: 9
+      pivot: {x: 0.638756, y: 0.006296296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31b83aefa13e42c4691509e1fb482366
+      internalID: 1571375916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_16
+      rect:
+        serializedVersion: 2
+        x: 2654
+        y: 290
+        width: 414
+        height: 272
+      alignment: 9
+      pivot: {x: 0.6352657, y: 0.008088236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e18f35275cb4c5a47bbcf3f096ed8517
+      internalID: -853686919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_17
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 290
+        width: 412
+        height: 274
+      alignment: 9
+      pivot: {x: 0.6213592, y: 0.009854015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2933f17581d37438994991b13b4eeb
+      internalID: -151296622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_18
+      rect:
+        serializedVersion: 2
+        x: 2332
+        y: 2
+        width: 402
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6243781, y: 0.009782609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14195866a99475f4b847162b367d188d
+      internalID: -1915047549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_19
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 2
+        width: 382
+        height: 278
+      alignment: 9
+      pivot: {x: 0.64659685, y: 0.00971223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08315b0cc0f248545875f736138264d3
+      internalID: 1756125556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_20
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 2
+        width: 358
+        height: 280
+      alignment: 9
+      pivot: {x: 0.674581, y: 0.009642857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8c3317a67c6a5247bea749c627fb308
+      internalID: 1912892561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_21
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 2
+        width: 326
+        height: 282
+      alignment: 9
+      pivot: {x: 0.7223926, y: 0.0078014187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21378afabde7fd0459026836b018c431
+      internalID: -1834304189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 312
+        height: 284
+      alignment: 9
+      pivot: {x: 0.73717946, y: 0.009507042}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a85453b665c083b4c8a7bce8f016af5a
+      internalID: 2028942375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_23
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 2
+        width: 310
+        height: 284
+      alignment: 9
+      pivot: {x: 0.7225807, y: 0.007746479}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c5eedac872ebda4c8d7703d0e28bdc0
+      internalID: 146899724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_24
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 2
+        width: 308
+        height: 282
+      alignment: 9
+      pivot: {x: 0.71753246, y: 0.0078014187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6414546a71420bf4599a8ef3b2b32d6e
+      internalID: 1464925883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_25
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 2
+        width: 306
+        height: 278
+      alignment: 9
+      pivot: {x: 0.71405226, y: 0.006115108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1238f5525a8f6fe469f46cdafc1c8963
+      internalID: 1931111337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 290
+        width: 308
+        height: 276
+      alignment: 9
+      pivot: {x: 0.71103895, y: 0.011594203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56ac1af922f2abd43bbdd9081f601b99
+      internalID: 554015349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_27
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 570
+        width: 316
+        height: 272
+      alignment: 9
+      pivot: {x: 0.7009494, y: 0.00625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ce09d21cbbff9f43bd4dd6a05c7351a
+      internalID: 1508690357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_28
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 570
+        width: 326
+        height: 272
+      alignment: 9
+      pivot: {x: 0.6855828, y: 0.009926471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16c88152591a9e5478058785e95b4d8d
+      internalID: -2102550899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_29
+      rect:
+        serializedVersion: 2
+        x: 2182
+        y: 570
+        width: 332
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6807229, y: 0.006296296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07ed50c949de58b4bb94c2ad73e7da72
+      internalID: -2003538412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 846
+        width: 340
+        height: 268
+      alignment: 9
+      pivot: {x: 0.675, y: 0.0063432837}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24bfe6b0b15310041824fa535fc77965
+      internalID: 2031390505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_31
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 846
+        width: 344
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6758721, y: 0.008270676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7937dcfc9b728741b23aa35339614a8
+      internalID: -1975581292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_32
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 846
+        width: 346
+        height: 264
+      alignment: 9
+      pivot: {x: 0.6820809, y: 0.006439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a635d77b852f534d95403a7a6688fe6
+      internalID: -351873511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_33
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 846
+        width: 350
+        height: 264
+      alignment: 9
+      pivot: {x: 0.69, y: 0.012121212}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daa24569e0a3d604081b882428833440
+      internalID: -1002541091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breaker.kick_34
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 846
+        width: 354
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6963277, y: 0.0122137405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e980bddfffc0331469e07bcb7a642736
+      internalID: 1754149936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7846693fd92c355499642fe9ca04663a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      breaker.kick_00: -2043956550
+      breaker.kick_01: -1997663123
+      breaker.kick_02: -758654191
+      breaker.kick_03: -1624571749
+      breaker.kick_04: 1163697277
+      breaker.kick_05: -899178297
+      breaker.kick_06: 1108012754
+      breaker.kick_07: 315109987
+      breaker.kick_08: -485087274
+      breaker.kick_09: -134014050
+      breaker.kick_10: 1112391528
+      breaker.kick_11: 491284959
+      breaker.kick_12: -75927333
+      breaker.kick_13: -207460744
+      breaker.kick_14: -109167799
+      breaker.kick_15: 1571375916
+      breaker.kick_16: -853686919
+      breaker.kick_17: -151296622
+      breaker.kick_18: -1915047549
+      breaker.kick_19: 1756125556
+      breaker.kick_20: 1912892561
+      breaker.kick_21: -1834304189
+      breaker.kick_22: 2028942375
+      breaker.kick_23: 146899724
+      breaker.kick_24: 1464925883
+      breaker.kick_25: 1931111337
+      breaker.kick_26: 554015349
+      breaker.kick_27: 1508690357
+      breaker.kick_28: -2102550899
+      breaker.kick_29: -2003538412
+      breaker.kick_30: 2031390505
+      breaker.kick_31: -1975581292
+      breaker.kick_32: -351873511
+      breaker.kick_33: -1002541091
+      breaker.kick_34: 1754149936
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

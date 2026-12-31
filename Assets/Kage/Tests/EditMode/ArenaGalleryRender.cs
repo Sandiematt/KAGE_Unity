@@ -27,6 +27,14 @@ namespace Kage.Tests
             public FrameInput Poll(Fighter self) => at(_frame++);
         }
 
+        /// <summary>What a road does for its ledges at the end of every frame (StretchSession.LateTick): a breaker's blow takes one out, and it comes back in its time.</summary>
+        sealed class Ledges : ILateTick
+        {
+            public FightContext ctx;
+            static readonly System.Reflection.MethodInfo Tick = typeof(ArenaFloors).GetMethod("Tick", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            public void LateTick() { if (ctx.Floors != null) Tick.Invoke(ctx.Floors, new object[] { ctx }); }
+        }
+
         public static void CommandLine()
         {
             int code = 0;
@@ -39,7 +47,7 @@ namespace Kage.Tests
             }
             foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
-            if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, folder));
+            if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, (One("-who") ?? OrderGuard.Id + "," + OrderGuard.Id).Split(','), folder));
             if (One("-melee") is { } melee) Try("melee " + melee, () => Melee(melee, One("-on") ?? "act3.stretch8", folder));
             if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, folder));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
@@ -63,6 +71,7 @@ namespace Kage.Tests
             stage.Scenery.SetGate(0, true);
             var floors = ArenaFloors.Build(stage.Hero.transform.parent, road);
             stage.Fight.Floors = floors;
+            if (floors != null) stage.Fight.LateTicks.Add(new Ledges { ctx = stage.Fight });
             float high = floors == null ? 0f : floors.Ledges.Max(l => l.Top) + 2.85f, width = right - left + 2f * StretchSession.CameraMargin;
             float size = .5f * Mathf.Max(floors == null ? 6.2f : width * H / W, high / .73f);
             stage.Look(new Vector2((left + right) / 2f, size * (floors == null ? .64f : .8f)), size);
@@ -156,10 +165,10 @@ namespace Kage.Tests
         }
 
         /// <summary>
-        /// Kage stands on the highest ledge and does nothing, and two Fortress Guards on the floor are after him with their own minds, for twenty seconds. The log says when
-        /// each first stands on his floor, when each first strikes him, and how long either stood idle below; twelve pictures show it.
+        /// Kage stands on the highest ledge and does nothing, and one or two foes on the floor (<c>-who</c>, else two Fortress Guards) are after him with their own minds, for twenty
+        /// seconds. The log says when each first stands on his floor, when each first strikes him, when his ledge is lost, and how long either stood idle below; twelve pictures show it.
         /// </summary>
-        static void Hunt(string id, string folder)
+        static void Hunt(string id, string[] who, string folder)
         {
             var (stage, floors) = Open(id);
             using (stage)
@@ -169,9 +178,10 @@ namespace Kage.Tests
                 var up = new System.Collections.Generic.Dictionary<Fighter, int>();
                 var hits = new System.Collections.Generic.Dictionary<Fighter, int>();
                 int now = 0;
-                foreach (float x in new[] { -4f, 4.5f })
+                for (int i = 0; i < Mathf.Min(2, who.Length); i++)
                 {
-                    var f = stage.Enter(OrderGuard.Id);
+                    float x = i == 0 ? -4f : 4.5f;
+                    var f = stage.Enter(who[i]);
                     var mind = new AIInputSource { level = .64f, chapter = "act3" };
                     mind.Configure(f.Character);
                     On(stage, f, stage.X + x, 0f, Mathf.Sign(high.Middle - stage.X - x), mind);
@@ -182,7 +192,10 @@ namespace Kage.Tests
                 int still = 0, shots = 0;
                 for (int frame = 0; frame < frames; now = ++frame)
                 {
+                    float stood = stage.Hero.Floor;
                     stage.Step();
+                    if (stage.Hero.Floor < stood - .5f)
+                        Debug.Log($"{Tag}hunt {id}, frame {frame}: Kage's floor goes from {stood:0.0} to {stage.Hero.Floor:0.0}; {string.Join(", ", stage.Foes.Select(f => (f.move?.id ?? f.state.ToString()) + " " + f.moveFrame))}");
                     foreach (var f in stage.Foes)
                     {
                         if (!up.ContainsKey(f) && f.Grounded && Mathf.Abs(f.Pos.y - stage.Hero.Pos.y) < .3f) { up[f] = frame; Debug.Log($"{Tag}hunt {id}: guard {stage.Foes.IndexOf(f)} is on his floor at frame {frame}"); }
@@ -197,7 +210,7 @@ namespace Kage.Tests
                     shots++;
                 }
                 Debug.Log($"{Tag}hunt {id}: struck him first at {string.Join(", ", stage.Foes.Select(f => hits.TryGetValue(f, out int at) ? at.ToString() : "never"))}; idle below for {still} of {frames * 2} frames");
-                Save(sheet, Path.Combine(folder, "hunt-" + id + ".png"));
+                Save(sheet, Path.Combine(folder, "hunt-" + id + (who[0] == OrderGuard.Id ? "" : "-" + who[0]) + ".png"));
             }
         }
 
