@@ -58,6 +58,7 @@ namespace Kage
             fightRange = def.fightRange;
             evadeLimit = def.evadeLimit;
             oneButtonGuard = def.oneButtonGuard;
+            ledgeWay = def.ledgeWay;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
@@ -97,6 +98,15 @@ namespace Kage
 
         public FrameInput Poll(Fighter self)
         {
+            if (self.ctx?.Floors == null) return Decides(self);
+            WatchLevels(self);                                      // an arena with ledges (AIInputSource.Ledges.cs)
+            var input = Decides(self);
+            MindsTheLevels(self, ref input);
+            return input;
+        }
+
+        FrameInput Decides(Fighter self)
+        {
             _rng ??= self.ctx != null ? self.ctx.Random.Stream("ai/" + self.FighterId) : new FightRandom(1234);
             var opp = self.opponent;
             var o = new FrameInput();
@@ -129,6 +139,9 @@ namespace Kage
 
             // Kage is still in the last beats of a rage art: nothing touches him, so nobody swings at him.
             if (opp.Art != null) { DropGuard(); DropPattern(); _plan.Clear(); _curLeft = 0; DropChain(); return o; }
+
+            // Kage is on another floor of an arena with ledges: the way to him, or what is done from here (AIInputSource.Ledges.cs). Never on a stage without them.
+            if (AcrossFloors(self, opp, waiting, ref o)) return o;
 
             if (!passive && waiting && group.Coordinated && opp.IsAttacking &&
                 NextBlow(self, opp, dist, out _, out var level) && level != HitLevel.Unblockable)
@@ -346,7 +359,7 @@ namespace Kage
         public static bool WallBehind(Fighter self, Fighter opp)
         {
             int wall = self.WallSide;
-            return wall != 0 && wall == -Mathf.Sign(opp.Pos.x - self.Pos.x);
+            return (wall != 0 && wall == -Mathf.Sign(opp.Pos.x - self.Pos.x)) || self.EdgeBehind(opp);      // the end of a foe's ledge is a wall to him
         }
 
         /// <summary>

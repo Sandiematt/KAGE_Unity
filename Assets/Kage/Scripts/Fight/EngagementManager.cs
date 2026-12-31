@@ -24,6 +24,7 @@ namespace Kage
     /// With one foe it is always engaged and nothing changes.
     /// <para>While Kage is in a chained execution (<see cref="ChainExecutions"/>) the foes it has not taken strike one at a time and early in a kill
     /// (<see cref="WaitsForTheKill"/>), and the one he holds gives up its place.</para>
+    /// <para>In an arena with ledges a foe who can't get at Kage from the floor he is on leaves his place to one who can (SAN-340, <see cref="AIInputSource.CutOff"/>).</para>
     /// </summary>
     public sealed class EngagementManager
     {
@@ -75,7 +76,7 @@ namespace Kage
         /// He could use his answer: on his feet, his own master and near enough. Until 2026-12-29 the others stood still for the whole of it (<see cref="EngagementTuning.answerFrames"/>)
         /// while he reeled, and a Kage who went on hitting him silenced all of them.
         /// </summary>
-        static bool CanAnswer(Fighter f) => f.Grounded && f.state is not (FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO) &&
+        static bool CanAnswer(Fighter f) => GetsAt(f) && f.Grounded && f.state is not (FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO) &&
             Distance(f) <= Tuning.Get<EngagementTuning>().turnReach;
 
         /// <summary>The rules for turns and places hold among foes who press on (AIInputSource.Pressure.cs), on the roads of both acts, and not for a foe driven some other way.</summary>
@@ -153,7 +154,7 @@ namespace Kage
             {
                 if (result != HitResult.Hit || Limits(source)) return;
                 if (_opener != null && (_opener == target || _answer == target)) ClearAnswer();
-                if (!InFight(target) || IsEngaged(target)) return;
+                if (!Placed(target) || IsEngaged(target)) return;
                 _answer = target;
                 _target = source;
                 _opener = null;
@@ -205,7 +206,7 @@ namespace Kage
 
         bool AnswerValid(List<Fighter> fighters)
         {
-            if (!fighters.Contains(_answer) || !InFight(_answer) || _answer.opponent != _target ||
+            if (!fighters.Contains(_answer) || !Placed(_answer) || _answer.opponent != _target ||
                 _target == null || _target.state == FState.KO) return false;
             return _opener == null || (IsEngaged(_opener) && IsEngaged(_answer) && _opener.opponent == _target &&
                                        Opposite(_opener, _answer, _target));
@@ -248,7 +249,7 @@ namespace Kage
         {
             if (_sinceBystander < 9999) _sinceBystander++;
             for (int i = _engaged.Count - 1; i >= 0; i--)
-                if (!InFight(_engaged[i]) || !fighters.Contains(_engaged[i])) _engaged.RemoveAt(i);
+                if (!Placed(_engaged[i]) || !fighters.Contains(_engaged[i])) _engaged.RemoveAt(i);
 
             int max = MaxAttackers;
             while (_engaged.Count > max) _engaged.RemoveAt(_engaged.Count - 1);
@@ -302,7 +303,7 @@ namespace Kage
             int longest = int.MinValue, most = t.placeFrames;
             foreach (var f in fighters)
             {
-                if (!Limits(f) || !InFight(f) || !Shares(f)) continue;
+                if (!Limits(f) || !Placed(f) || !Shares(f)) continue;
                 _here.TryGetValue(f, out int n);
                 n = IsEngaged(f) ? Mathf.Max(n, 0) + 1 : Mathf.Min(n, 0) - 1;
                 _here[f] = n;
@@ -321,7 +322,7 @@ namespace Kage
             float bestDist = float.MaxValue;
             foreach (var f in fighters)
             {
-                if (!Limits(f) || !InFight(f) || _engaged.Contains(f)) continue;
+                if (!Limits(f) || !Placed(f) || _engaged.Contains(f)) continue;
                 float d = Rank(f);
                 if (d < bestDist) { bestDist = d; best = f; }
             }
@@ -330,6 +331,15 @@ namespace Kage
 
         /// <summary>Taking part: built, active, not knocked out nor held by a chained execution, with a target.</summary>
         static bool InFight(Fighter f) => f != null && f.isActiveAndEnabled && f.rb != null && f.state != FState.KO && f.opponent != null && !f.HeldForChain;
+
+        /// <summary>
+        /// From the floor he is on he can get at his target. In an arena with ledges one who can't neither holds a place nor waits for one (SAN-340); what he has begun he
+        /// ends. Always true on a stage without ledges.
+        /// </summary>
+        static bool GetsAt(Fighter f) => f.input is not AIInputSource { CutOff: true } || f.CommittedToAttack;
+
+        /// <summary>In the fight, and a place would be of use to him.</summary>
+        static bool Placed(Fighter f) => InFight(f) && GetsAt(f);
 
         /// <summary>His distance as places are given out: a mini-boss counts nearer than he is (<see cref="EngagementTuning.miniBossLead"/>).</summary>
         static float Rank(Fighter f) => Distance(f) - (MiniBoss(f) ? Tuning.Get<EngagementTuning>().miniBossLead : 0f);

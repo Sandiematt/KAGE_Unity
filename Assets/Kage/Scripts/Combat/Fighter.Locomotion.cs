@@ -97,7 +97,7 @@ namespace Kage
         /// <summary>True when the walk-turn rule took over from <see cref="FaceOpponent"/> this frame.</summary>
         bool TurnToWalk(FrameInput inp)
         {
-            if (!turnToWalk || (opponent != null && opponent.state != FState.KO)) return false;
+            if (!walksHisWay && (!turnToWalk || (opponent != null && opponent.state != FState.KO))) return false;      // walksHisWay: a foe on his way to another floor
             if (inp.dx != 0 && Mathf.Sign(inp.dx) != facing) SetFacing(Mathf.Sign(inp.dx));
             return true;
         }

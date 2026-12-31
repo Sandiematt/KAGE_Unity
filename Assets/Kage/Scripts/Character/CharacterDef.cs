@@ -138,6 +138,8 @@ namespace Kage
         /// 0 (the default) = it doesn't notice. Every boss and sub-boss has it.
         /// </summary>
         public float oneButtonGuard;
+        /// <summary>What he does about a Kage on a ledge above him (<see cref="LedgeWay"/>, docs/foes-on-ledges.md). Only read in an arena with ledges.</summary>
+        public LedgeWay ledgeWay;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>
         public List<string> abilities = new();
         /// <summary>BossDef id when the character has phases (ADR-0008); else null.</summary>

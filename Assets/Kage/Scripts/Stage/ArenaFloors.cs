@@ -80,6 +80,10 @@ namespace Kage
         public IReadOnlyList<Ledge> Ledges => _ledges;
         public IReadOnlyList<Climb> Climbs => _climbs;
 
+        ArenaWays _ways;
+        /// <summary>The steps between its floors, for a foe's mind (SAN-340).</summary>
+        public ArenaWays Ways => _ways ??= new ArenaWays(this);
+
         /// <summary>The ledges and climbs of <paramref name="data"/>, their colliders under <paramref name="parent"/> (the fight's root). Null for a road without any.</summary>
         public static ArenaFloors Build(Transform parent, StretchData data) => data.HasLedges ? new ArenaFloors(parent, data) : null;
 
