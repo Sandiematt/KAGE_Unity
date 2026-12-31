@@ -234,6 +234,7 @@ namespace Kage.Tests
             void Stance(int phase, float face)
             {
                 _stage.Place(2.3f, face, phase, settle: 26);
+                for (int i = 0; i < 2; i++) _stage.Step();       // an aura stands where he was before until it is drawn again: Raikon's outline did
                 string name = phase == 0 ? "stance" : "second-stance";
                 Keep(name, phase == 0 ? "stance" : $"stance of phase {phase + 1}");
             }

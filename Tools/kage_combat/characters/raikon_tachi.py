@@ -30,7 +30,7 @@ THRUST = 'Thrust Slash'
 GRAB = 'Pro Magic Pack/Standing 2H Magic Attack 02'
 
 IDLE = tuple(CARRY[bone][0] for bone in ('RightArm','RightForeArm'))       # his sword arm in his Idle
-LOOSE = (-62,-48)                                                          # and the other one
+LOOSE = (-56,-62)                                                          # and the other one
 STAND = (44,foot(-26),foot(27))                                            # his feet in his Idle
 WIND = .3                                                                  # between the calm of his first phase and the gust of his second
 

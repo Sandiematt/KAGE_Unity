@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAGE — Weapons of the final acts</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none}
+body{margin:0;background:#100f13;color:#f4ecdb;font:16px/1.5 "Segoe UI",sans-serif}
+main{width:min(1170px,93%);margin:auto;padding:28px 0}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #746350;padding-bottom:15px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.name{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(23px,3.3vw,46px);line-height:1.15}
+small,.cap,.tier,.id,dt,.kind{font:bold 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.logo{font:bold 28px Georgia,serif;letter-spacing:.19em;border-left:7px solid #df4936;padding-left:14px}
+small,footer{color:#b8afa3}
+.tier{color:var(--t);font-size:14px}
+.r0{--t:#80cbef;--wash:#21303e}
+.r1{--t:#cfadff;--wash:#30243e}
+.r2{--t:#ffd17a;--wash:#463121}
+.row{margin:17px 0 10px}
+.row:before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--t)}
+.row:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--t),transparent);opacity:.45}
+.r2 .row:after{background:linear-gradient(90deg,#ffaa50,#f795bc,#af91ff,#7ae5ff,#8fd3aa,#fbc76b)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{background:transparent;border:0}
+.card{position:relative;isolation:isolate;padding:14px 6px 19px;background:radial-gradient(ellipse at 50% 42%,var(--wash),#1b191e 78%);border:1px solid #37343b;overflow:hidden}
+.card:before{content:"";position:absolute;aspect-ratio:1;width:50%;border-radius:50%;border:1px solid var(--t);opacity:.13;top:40%;left:50%;transform:translate(-50%,-50%);z-index:-1}
+.card:hover,.card:focus-visible{border-color:var(--t);outline:none;background-color:var(--wash)}
+.card img{display:block;width:100%;height:clamp(158px,19vw,237px);object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0px 7px 7px #0006)}
+.id{position:absolute;top:13px;left:15px;color:var(--t)}
+.name{display:block;font-size:clamp(24px,2.5vw,34px);line-height:1.2}
+.kind{display:block;color:var(--t);margin-top:5px;letter-spacing:.14em}
+footer{margin-top:20px;font-size:14px}
+a:hover,button:hover{color:var(--t,#fff)}
+dialog{width:min(1100px,96vw);padding:0;background:#19181c;color:inherit;max-height:94dvh;border:1px solid #726b62;overscroll-behavior:contain}
+dialog::backdrop{background:#07060adf}
+body:has(dialog[open]){overflow:hidden}
+nav{padding:10px 16px;border-bottom:1px solid #403c41;background:#19181c;position:sticky;top:0;z-index:1}
+nav button{padding:6px;font-weight:600}
+.layout{display:grid;grid-template-columns:40% 60%}
+aside{text-align:center;background:radial-gradient(circle at 50% 34%,var(--wash),#121116 75%);padding:36px 20px 24px}
+aside img{width:100%;height:min(42vh,400px);object-fit:contain;display:block;margin:30px auto}
+aside a{font-size:14px;color:var(--t)}
+h2{font-size:44px;line-height:1.2}
+h3{font-size:27px;color:var(--t);line-height:1.2}
+article{padding:26px 30px;color:#dfd9d1}
+p{margin:8px 0 16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:10px 0 20px}
+dt{color:var(--t);letter-spacing:.06em;align-self:center}
+dd{margin:0}
+.cap{color:var(--t)}
+details{padding-top:10px;border-top:1px solid #454249}
+summary{cursor:pointer}
+.spec{font-size:14px;color:#c0baba}
+@media(max-width:760px){
+main{padding:16px 0}.cards,.layout{grid-template-columns:1fr}
+header,footer{align-items:start;flex-direction:column}.logo{font-size:20px}
+.card img{height:220px}.row{gap:8px}.row small{font-size:10px;letter-spacing:.08em}
+article,aside{padding:20px}aside img{height:28vh;margin:14px auto}
+nav{gap:4px;padding:6px;font-size:14px}nav small{letter-spacing:.04em}h2{font-size:34px}}
+</style>
+<main>
+<header><div class="logo">KAGE</div><h1>Weapons of the final acts</h1><small>Player armory　/　01 – 09</small></header>
+<div id="grid"></div>
+<footer><span id="guide">Select a weapon to inspect its grip, moves and Rage Art.</span><a href="prompts.md">Art prompts</a></footer>
+</main>
+<dialog aria-labelledby="weapon">
+<nav><button id="prev">← Previous</button><small id="counter"></small><button id="next">Next →</button><button id="closeBtn">Close ×</button></nav>
+<div id="view"></div>
+</dialog>
+<script>
+const weapons = [
+["kannuki","Kannuki","Gatebolt tonfa","Dual","Punish after blocking","Hold each side handle with the long bar along the outside of the forearm. Keep the lead elbow high. Turn one bar out at a time and fold it back for guard.","A last-moment block lets you cancel the first baton hit into a kick. A missed spin leaves the lead side open.","Short end jab → rear elbow → long bar swing","Step in behind both bars","Cross guard, then elbow on contact","Low outside spin","Rising baton lift","Double downward strike","Gate Slam","Catch a high attack between both bars, drive a knee through the opening and finish with a crossed downward blow.","Start with Twin footwork and Fists elbows. Key a pivot around each side handle. Track only the extended bar on a spin and use the fist for the short jab.","0.36 m extended","7 / 3 / 12"],
+["hibari","Hibari","Jitte","OneHand","Catch and redirect","Right hand just behind the fork, thumb toward the tip. Angle the prong up and keep the left palm free to check a rushing opponent.","Catch a high weapon strike to turn the next thrust into a side switch. Low attacks, kicks and grabs beat the catch.","Wrist check → rib thrust → backhand","Long step thrust","Fork catch","Ankle tap","Scoop under guard","Descending butt strike","Broken Rhythm","Knock the weapon line aside, step past the target and drive the capped end back into their guard.","Use the Chain one-hand stance with a rigid short line. Remove all chain logic. Author a catch pose and a mirrored exit. At a wall, finish on the starting side.","0.50 m from fork","9 / 3 / 14"],
+["tetsugan","Tetsugan","Basalt kanabo","HeavyTwoHand","Check the rush","Right hand near the butt, left at the top of the wrap. Rest the club on the rear shoulder and bring it across the chest to block.","Stop after either of the first two swings to brace. A rush into the braced club earns a quick shove. Waiting it out exposes the recovery.","Butt check → rib sweep → overhead drop","Shoulder drive","Horizontal brace","Low barrel roll","Underhand heave","Two-hand drop","Last Watch","Plant the rear foot, stop a charge with the shaft and drive the studded barrel forward like a gate ram.","Start from Cleaver heavy footwork. Put contact along the thick barrel for sweeps and the flat cap for the ram. Keep the short grip inactive.","0.90 m from lead hand","14 / 4 / 21"],
+["yamaneko","Yamaneko","Wildcat claws","Dual","Chase a launch","Strap both guards to the forearms. Keep closed fists behind the claw roots, wrists straight, one hand at cheek height and the other low. Block on the bracers.","A clean rising rake permits one extra air strike before landing. A blocked lift leaves Kage close with no air cancel.","Lead rake → body cross → scissoring rip","Low pounce","Slip and rake","Crouching gut slash","Rising rake","Downward claw dive","Nine Lives","Lift the opponent, chase with alternating claw swipes and spike them to the ground. Against launch resistance, stay planted for the last hit.","Use Fists poses with Dual weapon contacts. Sample one short line per active glove. All three claws on a glove share a hit. Reset the air follow-up on landing.","0.24 m beyond fist","6 / 3 / 11"],
+["shiranui","Shiranui","Twinblade staff","Polearm","Reverse the spin","Space the hands on opposite sides of the midpoint. Hold the shaft diagonally outside the lead hip. Block with the central wrap and spin in front of the body.","A landed front cut opens a faster reverse-end attack. Stop after the first hit to keep distance, or commit to the reverse and risk a punish on block.","Front cut → reverse cut → full turn","Sliding lead thrust","Retreating reverse cut","Shin sweep","Rising wheel","Single aerial turn","Ghost Lantern","Turn the staff through three changing heights. Both ends draw green flames that meet as Kage drives the front tip down.","Adapt Spear grips. Author a second endpoint on the same shaft. Alternate the live end per window. Keep the rear tip clear of the ground and away from Kage during crouches.","0.80 m each side of center","10 / 4 / 15"],
+["kurokiba","Kurokiba","Bearded masakari","HeavyTwoHand","Break a retreat","Grip low with the right hand and guide the head with the left. Rest the poll near the shoulder. Brace across the haft on block.","Land the inside beard on a retreating target to pull them one short step into Punch range. The outer edge only chops. A missed hook recovers slowly.","Short chop → poll strike → diagonal hew","Overreaching hook","Haft check","Ankle reap","Rising edge","Falling wedge","Boar’s Charge","Hook the guard, drag it down and drive a shoulder into a rising axe cut. Kage steps in against immovable opponents.","Use Hammer stance and Cleaver arcs. Add a return window at the inside beard, distinct from the outward edge. Never pull across a wall or through Kage.","0.85 m from lead hand","15 / 4 / 23"],
+["nisshoku","Nisshoku","Eclipse crescents","Dual","Alternate sun and moon","Put one fist inside each crescent. Lead with the moon and keep the sun by the rear ribs. Guard with the outer arcs staggered so the horns pass beside each other.","A moon hit stores one charge. Spend it on the next sun hit for a bouncing launch, or use Back + Weapon to keep it and disengage. A clean hit taken clears it.","Moon hook → sun uppercut → crossing eclipse","Sun shoulder cut","Moon retreat","Moon ankle cut","Sun launcher","Overlapping dive","Totality","Cross both crescents into a black disc. On contact, alternate six gold and silver strikes and split the disc with a rising double cut. Miss the cross and the sequence ends.","Use Dual with short forward arcs on separate hands. Keep the sun and moon assigned to the same hands on facing changes. Gate the bounce to once per combo.","0.25 m beyond fist","8 / 3 / 12"],
+["ryujin","Ryūjin","Dragon trident","Polearm","Catch a landing","Anchor the butt with the right hand. Let the left hand slide along the central wrap. Guard with the shaft and keep the fork just outside the opponent’s lead shoulder.","Catch a falling opponent between the horns to link a grounded thrust. A flat thrust cannot trigger the catch. Fast pressure inside the fork beats it.","Shaft check → straight thrust → prong sweep","Sliding impale","Retract and butt strike","Low shaft sweep","Fork intercept","Angled plunge","Thunderhead","Scoop a target on the crown, carry them up through a spectral dragon and turn the trident into a vertical lightning strike. Against grounded heavy foes, the dragon rises alone.","Start from Spear slide and grip limits. Give the fork one shared contact across its width. Check airborne descent on the up attack. The lightning follows confirmed contact only.","1.40 m from rear hand","11 / 4 / 16"],
+["tenkai","Tenkai","Rift greatblade","HeavyTwoHand","Choose the second strike","Right hand tight behind the guard and left near the pommel. Carry the blade high past the rear shoulder. Turn the flat across the body for guard.","Landing the final overhead blow leaves a rift at the point of impact. Press Back + Weapon to cut that spot again, or Forward + Weapon to step into it with a thrust. Only one rift can exist. A jump or retreat can waste it.","Flat check → rising split → overhead breach","Rift step or long thrust","Close rift or retreating guard","Low draw across the floor","Vertical split","Falling cleave","End of the Witness","Catch the target in a rising cut. The two edges open around a black horizon, the stage goes silent, and Kage slams them together. One white seam closes across the impact before color returns.","Use Tachi leverage with a new straight profile. Both rails share one hit per swing. Store one world position for the rift and consume it within one second. Cap the step at the opponent and arena edge. Treat the horizon as a visual effect.","1.30 m from guard","16 / 5 / 24"]
+]
+const tiers = ['Rare','Epic','Legendary']
+const acts = ['Act III　/　The Fortress of Silence','Act III　/　The Fortress of Silence','Act IV　/　The Core']
+const pic = i => '0'+(i+1)+'-'+weapons[i][0]+'.png'
+const get = id => document.getElementById(id)
+const dialog = document.querySelector('dialog')
+let selected = 0
+for(let t=0;t<3;t++){
+  let cards=''
+  for(let i=3*t;i<3*t+3;i++){
+    const [,name,kind]=weapons[i]
+    cards += `<button class="card" data-i="${i}" aria-haspopup="dialog"><span class="id">0${i+1}</span><img src="${pic(i)}" alt=""><span class="name">${name}</span><span class="kind">${kind}</span></button>`
+  }
+  get('grid').insertAdjacentHTML('beforeend',`<section class="r${t}"><div class="row"><span class="tier">${tiers[t]}</span><small>${acts[t]}</small></div><div class="cards">${cards}</div></section>`)
+}
+function show(index){
+  selected=(index+9)%9
+  const i=selected,t=Math.floor(i/3)
+  const [,name,kind,grip,style,stance,trait,combo,forward,back,down,up,air,rage,art,notes,length,timing]=weapons[i]
+  get('counter').textContent='0'+(i+1)+' / 09'
+  dialog.className='r'+t
+  get('view').innerHTML=`<div class="layout"><aside>
+    <div class="tier">${tiers[t]}　·　${kind}</div><h2 id="weapon">${name}</h2>
+    <a href="${pic(i)}"><img src="${pic(i)}" alt="${kind}">Open full-size PNG ↗</a>
+    <p class="spec">${grip}　·　${length}</p>
+    <div class="cap">Grip &amp; guard</div><p>${stance}</p></aside>
+    <article><h3>${style}</h3><p>${trait}</p>
+    <div class="cap">Weapon × 3</div><p>${combo}</p>
+    <dl>${['Forward','Back','Down','Up','Air'].map((k,j)=>'<dt>'+k+' + Weapon</dt><dd>'+[forward,back,down,up,air][j]+'</dd>').join('')}</dl>
+    <div class="cap">Rage Art</div><h3>${rage}</h3><p>${art}</p>
+    <details open><summary>Animation and hit detection</summary><p class="spec">${notes}</p>
+    <p class="spec">Proposed opener at 60 Hz　·　${timing} frames<br>Startup / active / recovery. Length and timing are prototype targets.</p></details>
+    </article></div>`
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+}
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>show(Number(b.dataset.i)))
+get('prev').onclick=()=>show(selected-1)
+get('next').onclick=()=>show(selected+1)
+get('closeBtn').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(selected+1);if(e.key==='ArrowLeft')show(selected-1)}
+if(location.hash==='#sheet')document.querySelector('footer').hidden=true
+</script>
+</html>

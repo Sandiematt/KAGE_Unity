@@ -6,7 +6,7 @@ says how high his hips are and where each foot stands. aim() does the same for a
 """
 from math import cos, radians, sin
 
-from characters.raikon_states import ANKLE, FLAT, SOCKET, leg
+from characters.raikon_states import ANKLE, FLAT, SOCKET, leg, raised
 
 S = 'raikon:Great Sword Slash'
 S2 = 'raikon:Great Sword Slash(2)'
@@ -59,7 +59,7 @@ def footing(*keys):
         on = [int(bool(k)) for k in own]
         if not any(on):
             continue
-        found = [(*leg(k[which][0],k[which][1]-(k[0]-SOCKET)),FLAT+k[which][2]) for k in filled(own)]
+        found = [(*leg(k[which][0],k[which][1]-(raised(k[0],k[1],k[2])-SOCKET)),FLAT+k[which][2]) for k in filled(own)]
         for i,bone in enumerate(('UpLeg','Leg','Foot')):
             out[side+bone] = [round(f[i],1) for f in found],on
     return out

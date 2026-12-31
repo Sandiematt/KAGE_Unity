@@ -4,6 +4,8 @@ The contract between her fight, her drawings and her effects. It carries out [ak
 
 **Her body, head, hair, bodice, pauldron, obi, skirt and boots are final.** New are the ten rings, the mask she wears in III, the aura, and how she fights.
 
+Since 2026-12-31 her head, hair, bodice, collar and pauldron are the owner's newer painting (`output/akari/sprite-study/Akari-Ink-Black.png`): a woman's calm profile in ink black, hair swept back from a parting with a loose fringe ahead of her face, a crimson bodice wrapped right over left with gold lapels and a blossom, and a stand collar open at the throat. Her eye is plain white with a glow and has no iris, lashes or lids: the owner's order. From the obi down, and in the rings, nothing changed, and neither did a move, a frame or a hit.
+
 ## Who she is in each phase
 
 | | I, The Iron-Ring Duelist | II, The Crimson Orbit | III, Hannya, the Demon Unbound |

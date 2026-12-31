@@ -56,7 +56,7 @@ def worn(a, z):
     Its forehead and the horns stay out over her bangs."""
     ease = lambda t: max(0,min(1,t))**2*(3-2*max(0,min(1,t)))
     side = ease((abs(a)-.10)/.45)
-    return ease((6.2+1.5*side-z)/1.5)*(.95+.5*side)+1.1*ease((4-z)/3.6)
+    return ease((6.2+1.5*side-z)/1.5)*(.95+.5*side)+.45*ease((4-z)/3.6)
 
 
 def shell(a, z, lift=0):

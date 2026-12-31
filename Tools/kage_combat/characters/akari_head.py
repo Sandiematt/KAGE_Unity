@@ -1,31 +1,36 @@
-"""Akari's head: a black face, calm as a paper cut, and one steep white blade of an eye a side. Her hair is in akari_hair.py.
+"""Akari's head: a black face with a calm woman's profile, one plain white eye that glows, a brow and a closed mouth. Her hair is in akari_hair.py.
 
 Millimetres, upright: +X her left, -Y ahead, +Z up, the chin at 0. HEAD scales all of it: a small head makes her tall.
 
-The face is traced from the owner's title card, where she looks past us in profile: the small figure on it gives where everything stands, the big portrait the fine
-shape. Her head is bowed there, so the chin lies far behind the brow. The ink of her outline is on top of all this and is part of the traced shape.
+The face is traced from the owner's painting (output/akari/sprite-study/Akari-Ink-Black.png), where she stands in profile and looks level. In her stance her head is bowed
+by five and a half degrees, and that is taken out of every point here: standing, she looks as painted. The ink of her outline is on top of all this.
 """
 from math import cos, exp, hypot, radians, sin
 import numpy as np
 from mathutils import Vector as V
 from characters.akari_hair import HEAD, Hair, hair
 from characters.kuroe_parts import keyed
-from characters.raikon_parts import ANGLES, Shape, panel
+from characters.raikon_parts import ANGLES, Shape, panel, stroke
 
-# How far each height of her face stands out ahead of the middle of her head: a small round chin, a slope with no lips on it, a small pointed nose set low, a short
-# hollow bridge and the brow, which goes up under her bangs.
-PROFILE = [(.24,3.45),(.30,3.66),(.43,3.88),(.57,4.00),(.80,4.11),(1.20,4.26),(1.59,4.46),(1.92,4.72),(2.23,4.96),(2.45,5.08),(2.69,5.20),(3.09,5.43),(3.35,5.64),(3.55,5.92),(3.70,6.24),(3.82,6.55),
-           (3.95,6.37),(4.24,6.03),(4.68,5.69),(5.00,5.57),(5.26,5.54),(5.55,5.62),(5.82,5.75),(6.41,5.95),(7.0,6.20),(7.7,6.42),(8.6,6.62),(10.0,6.25),(11.6,4.7),(12.8,2.3)]
-# The plane of her cheeks behind it, half her breadth, and how far back the head goes: under the ear the jaw runs down to the chin in one line.
-CHEEK = [(.24,3.30,.45,3.12),(.30,3.42,.75,2.95),(.48,3.62,1.08,2.42),(.70,3.75,1.38,1.66),(.84,3.82,1.55,1.20),(1.25,4.00,1.95,.20),(2.0,4.42,2.52,-1.3),(3.1,4.88,3.22,-2.9),(4.0,5.12,3.86,-4.2),(5.2,5.30,4.30,-5.1),
-         (6.5,5.62,4.36,-5.6),(7.7,5.95,4.35,-5.8),(9.9,5.8,4.35,-5.6),(11.6,4.4,3.6,-4.4),(12.8,2.2,1.8,-2.2)]
-RIDGE = [(.24,.6),(1.25,.45),(2.2,.36),(3.1,.30),(3.5,.22),(3.85,.17),(4.6,.18),(5.3,.24),(6.4,.40),(7.1,.60),(7.9,.8),(12.9,.8)]     # how broad what stands out is, radians
+# How far each height of her face stands out ahead of the middle of her head: chin, lips, a straight nose with its tip a little up, a soft bridge and the brow, which goes
+# up under her fringe.
+PROFILE = [(.16,4.30),(.24,4.72),(.34,5.00),(.50,5.18),(.80,5.21),(1.10,5.17),(1.40,5.18),(1.62,5.25),(1.80,5.38),(1.98,5.50),(2.12,5.50),(2.24,5.42),(2.33,5.38),(2.43,5.50),(2.56,5.66),(2.70,5.74),
+           (2.86,5.73),(3.05,5.69),(3.24,5.70),(3.38,5.82),(3.52,6.02),(3.68,6.25),(3.85,6.43),(4.02,6.50),(4.18,6.44),(4.40,6.22),(4.70,5.95),(5.00,5.70),(5.40,5.36),(5.75,5.12),(6.10,5.02),(6.40,5.05),
+           (6.80,5.17),(7.20,5.28),(7.60,5.28),(8.00,5.20),(8.60,5.00),(9.30,4.70),(10.0,4.36),(11.0,3.7),(12.0,2.9),(12.8,1.8)]
+# The plane of her cheeks behind it, half her breadth, and how far back the head goes: the jaw runs from the chin up to the ear in one soft line.
+CHEEK = [(.16,3.95,.35,3.75),(.34,4.35,.80,3.10),(.50,4.46,1.10,2.72),(.85,4.55,1.58,2.00),(1.25,4.60,1.98,1.10),(2.0,4.75,2.55,-.40),(3.1,4.92,3.20,-2.2),(4.0,4.95,3.75,-3.4),(5.2,4.75,4.15,-4.4),
+         (6.5,4.62,4.25,-5.0),(7.7,4.72,4.25,-5.2),(9.9,4.05,4.15,-5.0),(11.6,2.9,3.4,-4.0),(12.8,1.4,1.7,-2.0)]
+RIDGE = [(.16,.6),(.9,.55),(1.4,.46),(2.0,.40),(2.7,.36),(3.2,.27),(3.5,.22),(4.0,.18),(4.6,.16),(5.3,.17),(6.2,.22),(7.2,.45),(8.0,.7),(12.9,.8)]     # how broad what stands out is, radians
 ROUND = sorted({a+(b-a)*k/3 for a,b in zip(ANGLES,ANGLES[1:]) if b>a for k in range(4)})        # the seams of the shell, right round
 
-# Her eye as it is seen from the side: (ahead, up) from its inner corner, low toward the nose, over the brow side to the outer one, high under the bangs, and back.
-EYE = [(4.99,4.63),(4.82,5.13),(4.52,5.65),(4.08,6.14),(3.50,6.58),(2.62,6.97),(1.81,7.23),(1.19,7.48),(1.49,7.05),(1.91,6.55),(2.42,6.12),(3.05,5.73),(3.72,5.35),(4.38,4.98)]
-EDGE, GLOW = .11, .36           # how far the thin pink edge and its dim glow reach past the white
-MOUTH = [(-.36,1.90),(-.20,2.03),(0,1.98),(.20,2.03),(.36,1.90),(.20,1.80),(0,1.85),(-.20,1.80)]         # the glint on her lip, all there is of a mouth: (radians round, up)
+# Her eye as it is seen from the side: (ahead, up) from the corner by her nose along the upper lid to the outer corner, which rises, and back along the lower one. It is
+# white and nothing else, and its glow lies round it in three steps.
+EYE = [(4.50,5.66),(4.42,6.12),(4.16,6.56),(3.72,6.86),(3.16,7.02),(2.60,7.13),(2.06,7.36),(2.34,6.98),(2.72,6.54),(3.16,6.16),(3.62,5.88),(4.08,5.70)]
+GLOW = (('glowdim',.52),('glow',.30),('glowlit',.13))        # how far each step of it reaches past the white
+BROW = [(2.62,8.22),(3.14,8.42),(3.74,8.34),(4.32,8.06),(4.82,7.74),(5.02,7.54),(4.94,7.40),(4.56,7.60),(4.06,7.88),(3.54,8.14),(3.04,8.26)]
+LIPS = [(4.02,2.74),(4.52,2.62),(5.10,2.62),(5.36,2.60),(5.52,2.46),(5.40,2.34),(5.44,2.20),(5.10,2.20),(4.72,2.34),(4.34,2.54)]
+# The lower edge of her ear and the jaw under it, all of it that her hair leaves free.
+EAR = ([(-2.05,4.15),(-1.80,3.80),(-1.45,3.40),(-1.10,3.12),(-.86,3.10),(-.60,3.18),(-.46,2.90),(-.30,2.50),(-.02,2.12),(.30,1.82)],[(-1.12,4.42),(-.86,4.18),(-.78,3.84),(-1.02,4.02),(-1.30,4.08)])
 
 
 def skin(a, z, lift=0):
@@ -66,9 +71,12 @@ def face():
     model = Shape()
     levels = np.unique(np.concatenate([np.linspace(a,b,max(2,round((b-a)/.16)+1)) for (a,_),(b,_) in zip(PROFILE,PROFILE[1:])]))
     model.loft([[skin(a,z) for a in ROUND] for z in levels],lambda i,j: 'face')
-    eyes, flat, lips = Shape(), Shape(), Shape()
-    panel(flat,grown(EYE,GLOW),'rose',[('lash',grown(EYE,EDGE)),('white',EYE)],cell=.34,lift=(-.12,.17))
-    panel(lips,MOUTH,'sakuradeep',cell=.12,lift=(-.10,.10))
+    eyes, flat = Shape(), Shape()
+    panel(flat,grown(EYE,GLOW[0][1]),GLOW[0][0],[*((paint,grown(EYE,far)) for paint,far in GLOW[1:]),('white',EYE)],cell=.34,lift=(-.12,.17))
+    panel(flat,BROW,'brow',cell=.3,lift=(-.10,.12))
+    panel(flat,LIPS,'lips',cell=.3,lift=(-.10,.12))
+    for path in EAR:
+        stroke(flat,path,.055,'rose',lift=.02,thick=.08)
     def lay(part, at, turned=False):
         start = len(eyes.vertices)
         eyes.vertices += [at(p) for p in part.vertices]
@@ -76,7 +84,6 @@ def face():
         eyes.colors += part.colors
     lay(flat,lambda p: skin(-cheek(p.x,p.z,-p.y),p.z,-p.y))
     lay(flat,lambda p: skin(cheek(p.x,p.z,-p.y),p.z,-p.y),True)
-    lay(lips,lambda p: skin(p.x,p.z,-p.y))
     return model, eyes
 
 

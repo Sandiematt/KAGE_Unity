@@ -7,6 +7,7 @@ import bpy
 import numpy as np
 from costume import X, Y, srgb
 from wardrobe import SIDES, ArmorCostume
+from characters import raikon_parts
 from characters.akari import LEGS, PAINT, PHASES
 from characters.sayo_parts import SayoCostume
 # parts.find looks for her models here.
@@ -15,13 +16,14 @@ from characters.akari_rings import Rings
 from characters.akari_head import Head, eye_point, face, hair
 from characters.akari_skirt import Skirt
 
-UNLIT = ('silk','silkdark','rose','lash','knuckle','sakuralit','pollen')       # one flat tone, whichever way they face
+HIS_HAND = getattr(raikon_parts,'HAND',1.)      # how much larger Raikon's fists are drawn: hers are his, brought back to her size
+UNLIT = ('silk','silkdark','rose','lash','glowdim','glow','glowlit','brow','lips','petal','trim','trimdark','robe','robelit','robehot','robedark','robeback','knuckle','sakuralit','pollen')       # one flat tone, whichever way they face
 # Where the light ends on a paint, and how dark its shaded band is. The painting's sumi is nearly black but for a few lit planes.
 BANDS = [(('sumi','leg','boot','glove'),.56,(.24,.24,.26)), (('bone',),.20,(.84,.76,.76)), (('hair',),.34,(.40,.36,.40)), (('gold',),.30,(.70,.58,.52)), (('ringgold','ringlit'),.28,(.66,.49,.38)), (('sakura','pink'),.26,(.66,.50,.60)), (('',),.30,(.54,.48,.54))]
 
 
 class AkariCostume(Head, Body, Skirt, Rings, SayoCostume):
-    legs = LEGS
+    legs, shins, torso = LEGS, 1., 1.       # her own: Raikon's, whose code she shares, are longer
 
     def __init__(self, rig, body, emission, who):
         self.outer, self.hand_axes, self.slim, self.back_of, self.waits = {}, {}, None, None, False
@@ -61,7 +63,7 @@ class AkariCostume(Head, Body, Skirt, Rings, SayoCostume):
     def articulated(self, name, parent, solid, line=.30):
         points = np.array([tuple(v) for v in solid.vertices])
         if self.slim is not None and name.endswith((' fist',' palm')):
-            points = self.slim+(points-self.slim)*self.SLIM
+            points = self.slim+(points-self.slim)*(self.SLIM/HIS_HAND)
         return self.lay(name,parent,points,solid,line)
 
     # ---- a drawing ----

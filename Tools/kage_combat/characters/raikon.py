@@ -23,24 +23,34 @@ GUARD = .08*METRE       # 3.94
 
 # Sampled from the owner's sheet (sRGB), the blacks a step lighter so that the ink still reads on them.
 PAINT = dict(
-    seam=(4,3,4), face=(9,7,10), rose=(214,140,152), black=(9,7,10), white=(255,246,244), ember=(255,34,40), core=(255,150,140),
-    red=(231,14,31), redlit=(248,54,62), reddark=(150,18,32), wine=(98,10,22), flame=(228,14,30),
-    cloth=(43,34,43), clothlit=(60,49,60), clothdark=(27,20,27), plate=(38,30,38), platelit=(66,54,66), glove=(58,49,63), glovelit=(96,82,100), knuckle=(172,146,162), hat=(33,26,33), under=(16,10,14),
-    cape=(43,29,40), capedark=(29,19,27), capelow=(76,17,32), lining=(38,20,30),
-    hair=(222,206,212), hairlit=(238,226,230), hairshade=(176,152,164), fur=(222,205,210), furlit=(238,226,229), furshade=(180,156,167),
+    seam=(4,3,4), face=(26,20,25), mask=(29,22,28), eye=(255,250,248), facelit=(55,46,57), facedark=(19,14,19), rose=(64,49,61), black=(9,7,10), white=(255,250,248), ember=(255,24,34), core=(255,150,140),
+    skin=(29,22,28), skinlit=(64,53,65), skindark=(20,15,20),
+    red=(244,8,28), redlit=(255,58,70), reddark=(160,6,24), wine=(98,10,22), flame=(247,12,34), flamedark=(184,8,30),
+    cloth=(33,24,31), shin=(36,27,35), clothlit=(52,40,50), clothdark=(18,12,16), plate=(42,31,40), platelit=(66,50,63), glove=(38,28,36), glovelit=(66,50,62), knuckle=(74,57,70), hat=(44,32,41), under=(9,5,8),
+    cape=(66,17,38), capedark=(44,13,28), capelow=(94,19,48), capelit=(104,23,56), lining=(58,14,34),
+    hair=(212,195,208), hairlit=(236,224,233), hairshade=(170,147,165), fur=(212,196,208), furlit=(236,225,233), furshade=(180,158,174),
     rope=(222,206,210), ropeshade=(172,150,160), wrap=(222,208,211), wrapshade=(170,150,158),
-    iron=(98,86,99), ironlit=(150,130,143), cloud=(150,116,132), sole=(222,14,30),
-    gold=(226,176,104), goldlit=(250,216,150), golddark=(164,112,58),
+    iron=(152,138,154), ironlit=(218,209,221), irondark=(96,82,98), cloud=(162,142,160), sole=(222,14,30),
+    gold=(246,182,112), goldlit=(255,220,166), golddark=(192,124,70),
     lacquer=(22,16,22), lacquerlit=(58,46,58), cord=(198,16,32),
-    blade=(168,12,28), bladedark=(74,6,16), edge=(255,226,220), vein=(255,132,120))
+    blade=(196,16,36), bladedark=(136,4,20), bladelit=(246,86,100), edge=(255,238,230), vein=(255,176,176))
+
+# How deep and how bright each paint goes: he is painted in soft gradients (RaikonCostume.brush), dark in the creases and light on what stands out.
+DEPTH = {'face':((7,4,6),(66,50,62)), 'skin':((2,1,2),(98,75,93)), **dict.fromkeys(('cloth','clothdark'),((4,1,3),(82,63,78))), 'shin':((5,2,4),(112,90,108)),      # the blacks as they are measured in the painting
+         'plate':((4,1,3),(76,58,72)), 'glove':((4,1,3),(86,65,80)), 'hat':((8,4,7),(74,56,70)),
+         **dict.fromkeys(('red','redlit','reddark'),((138,3,20),(255,84,92))), **dict.fromkeys(('flame','flamedark'),((168,4,24),(255,40,56))),
+         **dict.fromkeys(('hair','hairlit','fur','furlit'),((132,108,128),(255,252,255))), **dict.fromkeys(('hairshade','furshade'),((98,76,94),(236,222,234))),
+         **dict.fromkeys(('iron','ironlit','irondark'),((74,62,78),(244,240,248))), **dict.fromkeys(('gold','goldlit','golddark'),((150,86,44),(255,236,196))),
+         'cape':((26,7,17),(124,30,70)), 'capedark':((16,5,11),(84,22,50)), 'capelow':((44,9,24),(148,34,82)), 'capelit':((66,13,36),(176,44,100)),
+         'cloud':((104,88,104),(224,212,226)), 'under':((3,2,3),(26,18,24))}
 
 IDLE = 'Pro Melee Axe Pack/standing idle'
 CLIPS = {
     # Kage's stance at his own height: hips and chest open to the camera, feet far apart, weight low, the tachi a rising diagonal in front of him. The far
     # hand hangs ready ahead of him.
     'Idle': dict(source=IDLE, frames=breath(1,28), blade=[40]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0, hands='right', left='loose',
-                 weapon_yaw=8, stand=dict(front=27, back=26, reach=.965, flat=True), bend=dict(Spine=-6),
-                 point=dict(LeftShoulder=(-55,.6),RightArm=(-124,.9),RightForeArm=(-52,.9),LeftArm=(-62,.95),LeftForeArm=(-48,.95))),
+                 weapon_yaw=8, stand=dict(front=17.5, back=35, reach=.99, flat=True, splay=(66,80)), nod=0, bend=dict(Spine=-14),
+                 point=dict(LeftShoulder=(-55,.6),RightArm=(-124,.9),RightForeArm=(-52,.9),LeftArm=(-56,.95),LeftForeArm=(-62,.95))),
 }
 for name in TABLES:
     if Path(__file__).with_name(name+'.py').exists():
@@ -62,8 +72,8 @@ CHARACTER = dict(
     weapon=dict(model='tachi', hilt=(GUARD,0), tip=TIP, hold=(-7.5,-5.4), sling=dict(bone='Hips')),
     portrait=(.075,-.004,.002),
     paint=PAINT,
-    head=dict(face='face', offset=(0,-.3,.15)),
-    limbs=dict(boot='boot', thigh=4.7, shin=2.9, hand='fist'),
+    head=dict(face='face', offset=(0,-.1,.3)),
+    limbs=dict(boot='boot', thigh=5.7, shin=3.6, hand='fist'),
     pads=dict(Hips=8.5, Spine1=8, Spine2=9.5, Head=6.5, HeadTop_End=5, RightLeg=5, LeftLeg=5),
     lying=dict(Spine1=9.5, Spine2=11, Head=9),     # flat on his back he lies on the fur mantle and the hat
 )

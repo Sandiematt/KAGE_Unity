@@ -156,20 +156,20 @@ namespace Kage
             _middle = chest;
             _gust.w = at.y;
 
-            // Numbers are metres on him as he fights, 0.617 metres to a unit of his sheet.
+            // Numbers are metres on him as he fights, 0.617 metres to a unit of his sheet. They are those of the broad body he has since 2026-12-31.
             float k = Mathf.Abs(size.y) / 0.617f, way = Mathf.Sign(size.x);
             (_pieces, _size) = (0, k);
-            Vector2 hat = eyes + new Vector2(-0.06f * way, 0.13f) * k, brim = new Vector2(0.25f * k, 0f);
-            Piece(hips, chest, 0.15f, 0.3f);
-            Piece(chest, eyes, 0.13f, 0.26f);
+            Vector2 hat = eyes + new Vector2(-0.095f * way, 0.09f) * k, brim = new Vector2(0.27f * k, 0f);
+            Piece(hips, chest, 0.18f, 0.3f);
+            Piece(chest, eyes, 0.17f, 0.26f);
             Piece(hat - brim, hat + brim, 0.1f, 0.2f);
             Arm(s, chest, SpritePoint.ElbowR, SpritePoint.HandR);
             Arm(s, chest, SpritePoint.ElbowL, SpritePoint.HandL);
             Leg(s, hips, SpritePoint.KneeR, SpritePoint.FootR);
             Leg(s, hips, SpritePoint.KneeL, SpritePoint.FootL);
             Piece(s.Weapon(0f), s.Weapon(1f), 0.045f, 0.2f);
-            // the scabbard sticks out behind him; without a point for it, his hips once more
-            if (s.Point(SpritePoint.Scabbard, out var mouth, out _)) Piece(mouth, mouth + new Vector2(-0.62f * way, -0.16f) * k, 0.05f, 0.24f);
+            // the scabbard sticks out behind him in the moves that need it; he stands and walks without one, and that piece is his hips once more
+            if (!s.Clip.loop && s.Point(SpritePoint.Scabbard, out var mouth, out _)) Piece(mouth, mouth + new Vector2(-0.62f * way, -0.16f) * k, 0.05f, 0.24f);
             else Piece(hips, hips, 0.05f, 0.24f);
             return true;
         }
@@ -186,15 +186,15 @@ namespace Kage
         void Arm(SpriteBridge s, Vector2 chest, SpritePoint elbow, SpritePoint hand)
         {
             Joints(s, chest, elbow, hand, out var a, out var b);
-            Piece(chest, a, 0.08f, 0.2f);
-            Piece(a, b, 0.07f, 0.18f);
+            Piece(chest, a, 0.12f, 0.2f);
+            Piece(a, b, 0.1f, 0.18f);
         }
 
         void Leg(SpriteBridge s, Vector2 hips, SpritePoint knee, SpritePoint foot)
         {
             Joints(s, hips, knee, foot, out var a, out var b);
-            Piece(hips, a, 0.1f, 0.26f);
-            Piece(a, b, 0.08f, 0.2f);
+            Piece(hips, a, 0.15f, 0.26f);
+            Piece(a, b, 0.11f, 0.2f);
         }
 
         static void Joints(SpriteBridge s, Vector2 root, SpritePoint middle, SpritePoint end, out Vector2 a, out Vector2 b)

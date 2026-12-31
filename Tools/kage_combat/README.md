@@ -78,7 +78,7 @@ A clip `<clip>@<stance>` without a line follows the plain clip's, and the plain 
 | Source | File |
 | --- | --- |
 | `'Great Sword Pack/great sword slash'` | that path under `D:/GAME DEV/Combat Library`, without `.fbx` (`KAGE_TAKES` names another folder) |
-| `'raikon:Great Sword Slash(1)'` | the file of that name in any subfolder of `E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves` |
+| `'raikon:Great Sword Slash(1)'` | the file of that name in any subfolder of `E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves`. That folder is gone: its takes are found in the Combat Library, nine of them under another number (`TWINS` in `render.py`) |
 | `'akari:Female Walk'` | the file of that name in `D:/GAME DEV/Combat Library/Akari`. They sit on a female skeleton of their own, so always name them this way: as `'Akari/Female Walk'` her chest comes out back to front |
 
 - **A frame is always a thirtieth of a second, and a take starts at frame 1.** Raikon's 37 takes are recorded at 60 a second. The renderer converts them as it loads them, so for all of them `frames`, splice times, `period`, the warm-up and `FAR` mean what they mean for the old pack. `Great Sword Slash` has 212 recorded frames and runs from 1 to 106 here. For a frame number read in Blender or a player at 60, take `1 + (n - 1) / 2`. Use whole numbers in `frames` where you can; the last source frame of a clip may be a fraction (2026-12-25).
@@ -96,7 +96,8 @@ The old folder `D:/SETUP's/kage_2` was lost in December 2026, with the FBX every
 - **The boots are modelled after the outline of the approved ones.** Nothing else of the old mesh was ever drawn.
 - **The takes come from the Combat Library**, the same packs exported with another model: the one Raikon's takes have, so they go through the same `ROLLS` and `fit_legs`. Clips whose feet are planted (`stand`: Idle, Block, Parry, Kunai) come out as approved, within half a millimetre. In the others a foot can lie 6 to 9 mm (of his 80) from the old drawing, because the library's own legs are cut differently. So **don't redraw single exposures of an approved clip and mix them with old ones**: draw a whole clip.
 - The takes the clip tables call `'Finishers/...'` lie in Capoeira and Unarmed now, at 30 frames a second. The tables count them at 60, as the old files were recorded, and the renderer still reads them so. Name them by their new folder in a new clip, and count at 30.
-- Not in the library: Raikon's own takes (`raikon:`), the Rokoko takes (`Finishers/..._mixamo`) and `Front Facing`. A single that lies in another folder now is found by its name.
+- Raikon's own takes (`raikon:`) are all there too (2026-12-31): the 29 his clips use were found by posing all 70 clips again and comparing his joints with the approved manifest.
+- Not in the library: the Rokoko takes (`Finishers/..._mixamo`) and `Front Facing`. A single that lies in another folder now is found by its name.
 - If the old folder is ever back at its place, `render.py` uses it as before.
 
 ## Drawing rules
@@ -125,12 +126,12 @@ Several people can work on one fighter as well. `raikon.py` and Act II's sub-bos
    | `hisame.py` | A fan in each hand that folds and opens (`open`, `off_open`), a hood, and a short jacket that drapes over raised thighs |
    | `garan.py` | A brute: bare arms, a fur mantle, blows with different limbs in one clip, a weapon that hangs on his back until one clip draws it, and a second stance with it in his hands (`Idle@storm`) |
    | `shiden.py` | Laced plates over silk with a haori that trails in two tails, a long spear that slides through both hands, and fields written as {source time: value} (`clip`) |
-   | `raikon.py` | Clip tables in modules of their own (`TABLES`), points for effects, three phases, flat patterns that are warped onto simulated cloth |
+   | `raikon.py` | Clip tables in modules of their own (`TABLES`), points for effects, three phases, flat patterns that are warped onto simulated cloth, and since 2026-12-31 a painted body ([below](#raikon-after-the-painting)) |
    | `tsugumi.py` | A mantle of feathers that opens as a pair of wings (`wing`), a knife in each hand that turns over in it (`roll`, `off_roll`), and two stances with every clip between the blows drawn twice |
    | `sayo.py` | A sword that lives in its scabbard (`bared` pushes it out a little), and the scabbard as the left hand's weapon (`off_carry`) |
    | `utsushi.py` | Two faces under one hood that go round (`face`), and a second stance with its back to the camera |
    | `kasane.py` | A chain that is wound on an arm, whirled and cast (`cast`, `swing`, `coil`, `taut`, `whip`). `land` puts its weight on a hit point of the reach file |
-   | `akari.py` | A costume in one file per part, each a mixin (`akari_head`, `akari_body`, `akari_skirt`, `akari_fans`), a palette for each phase (`phase`, `PHASES`), hands that come out in front of a wide skirt (`room`), a skirt traced from the painting (`akari_trace/`), design sheets of her own (`akari_proof.py`), and three phases on one set of drawings: every clip is in the paints of phase I and the game repaints it (`akari_paint.py`). `akari_takes.py` checks that every take of her folder is in a clip |
+   | `akari.py` | A costume in one file per part, each a mixin (`akari_head`, `akari_body`, `akari_skirt`, `akari_fans`), a palette for each phase (`phase`, `PHASES`), hands that come out in front of a wide skirt (`room`), a skirt traced from the painting (`akari_trace/`), hair and a bodice traced from another and laid over the round of her head and trunk (`drawn_on`, `on_trunk`), design sheets of her own (`akari_proof.py`), and three phases on one set of drawings: every clip is in the paints of phase I and the game repaints it (`akari_paint.py`). `akari_takes.py` checks that every take of her folder is in a clip |
    | `hollow_ward.py` | A gate for a costume: stiff boards on hinges that clear the arms, and a staff that slides (`slide`) |
    | `hollow_mimic.py` | Kage's own shape gone wrong, quills for hair, and hands that throw and catch what they hold (`kunai`, `open_hand`, `carry`) |
    | `young_kage.py`, `young_rem.py` | Two fighters on one costume module (`young_parts.py`) and one table (`young_school.py`), two stances, hips that sway over planted feet (`stand` with `sway`), a leap drawn at its height (`ground` as a number), open hands (`palm`) |
@@ -571,6 +572,21 @@ $env:KAGE_OUT = '<a folder outside the project>'
 python Tools/kage_combat/pack.py --character YoungKage --export
 & $unity -batchmode -projectPath . -logFile Logs/build.log -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets YoungKage,YoungRem | Out-Null
 ```
+
+## Raikon after the painting
+
+The owner's order (2026-12-31): Raikon exactly as in the painting `output/raikon/sprite-study/Raikon-Storm-Guard-v2.png`, taller and muscular, with his moves, timing and effects as they are. One millimetre here is 14.6 px of the painting, his hips are at x 612 and his soles at y 1501 in it.
+
+- **Taller.** `legs`, `shins` and `torso` of his costume make thighs, shins and trunk longer than the rig's, and `raised()` in `raikon_states.py` carries the hip heights of all his tables over to the longer legs. The feet stay where the tables put them. Every strike lies within .25 m of where it was.
+- **Muscle first, dress over it.** `TORSO`, `ARM` and `FOLDED` list the forms under his skin and trousers. `domes` turns them into height on the mesh, and `modelled` paints them from that height: light on what stands out, black in the creases. A pose cannot lose them.
+- **Paint.** `DEPTH` in `raikon.py` gives each paint its shade and its light, measured in the painting. A model says how light each part of it is with `toned` (the mesh attribute `tone`), and `brush` builds the material.
+- **His face is the painting's own**, laid on the head from the side: `raikon_face.png` and, for the eye, `raikon_eyes.png`.
+- **Straps and cape are traced.** `CHEST` straps and the cape's `TRAIL`, `HEM` and `FOLDS` are in the painting's millimetres. After a change of his `Idle`, of his trunk or of the way the cape hangs, call `costume.trace()` on the first drawing of `Idle` and render again: it writes `raikon_trace.json`, where on the cloth each point lies.
+- `nod` (degrees) in a clip holds his head level, `splay` in `stand` turns the knees out.
+- `KAGE_SAMPLES=8` renders twice as fast and looks the same in a set that is packed at half scale.
+- He wears the scabbard only in the moves that put the sword away or draw it.
+- **Keep `travel` and `stride` of his manifest when a clip is packed again.** The library's takes carry the hips up to 9 % further than his own did, and his feet would slide. Copy both from the manifest that is in the project, slot by slot.
+- **Kicks land where they did.** `kicks` of his costume holds the leg they were made with, and `kicked` in `render.py` keeps the foot in the air that far from his hips.
 
 ## Order Ironclad
 

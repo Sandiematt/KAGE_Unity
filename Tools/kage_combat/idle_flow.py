@@ -1,6 +1,6 @@
 """How the picture moves between Raikon's standing drawings, so that the game can show him in between two of them.
 
-His 3D takes are lost, so no drawing can be added. This measures where each piece of one drawing has gone in the next, and writes it as a
+No drawing has to be added for it. This measures where each piece of one drawing has gone in the next, and writes it as a
 small map beside his other effects. RaikonCloth.shader draws both drawings, each carried its share of the way, and mixes them: he moves at
 the screen's own rate, however slowly the drawings go by, and no line of ink shows twice.
 
@@ -44,7 +44,9 @@ def drawings(folder, clip):
         left = round(clip["pivotNormalized"][0]*size - im["anchor"][0]*w)
         low = round(size - clip["pivotNormalized"][1]*size + im["anchor"][1]*h + 1e-3)
         page = np.zeros((size, size, 4), np.float32)
-        page[low-h:low, left:left+w] = a
+        # In the storm his hair and cape reach over the edge of the cell. The map ends there, and the shader carries its rim on.
+        x0, x1, y0, y1 = max(0, left), min(size, left+w), max(0, low-h), min(size, low)
+        page[y0:y1, x0:x1] = a[y0-(low-h):y1-(low-h), x0-left:x1-left]
         yield page.reshape(CELL, 2, CELL, 2, 4).mean((1, 3))
 
 

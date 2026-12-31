@@ -45,14 +45,14 @@ namespace Kage.Tests
         const string Tag = "[Act2 gallery] ";
         static readonly string[] Kinds = { "lineup", "sheet", "blows", "fight", "phases", "strips", "shots", "roads", "wave", "index" };
 
-        /// <summary>Act II's ten and Act I's four sub-bosses, with the stage each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
+        /// <summary>Act II's ten, Act I's four sub-bosses and Raikon, with the stage each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
         static readonly (string id, string stage)[] Cast =
         {
             (Akari.Id, "act2.boss"),
             (Tsugumi.Id, "act2.sub1"), (Sayo.Id, "act2.sub2"), (Utsushi.Id, "act2.sub3"), (Kasane.Id, "act2.sub4"),
             (HollowWard.Id, "act2.stretch2"), (HollowMimic.Id, "act2.stretch2"),
             (HollowShade.Id, "act2.stretch1"), (HollowFlicker.Id, "act2.stretch1"), (HollowHusk.Id, "act2.stretch3"),
-            (Kuroe.Id, "act1.sub1"), (Garan.Id, "act1.sub2"), (Hisame.Id, "act1.sub3"), (Shiden.Id, "act1.sub4"),
+            (Kuroe.Id, "act1.sub1"), (Garan.Id, "act1.sub2"), (Hisame.Id, "act1.sub3"), (Shiden.Id, "act1.sub4"), (Raikon.Id, "act1.boss"),
         };
 
         static bool IsActOne(string stage) => stage.StartsWith("act1.", StringComparison.Ordinal);

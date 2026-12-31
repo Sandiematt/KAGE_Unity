@@ -41,6 +41,11 @@ source = Path(os.environ.get('KAGE_TAKES') or (OLD if OLD.exists() else LIBRARY)
 AGAIN = 'raikon'    # whose bone turns the takes of the Combat Library need: they were exported with the same model
 # More folders of takes. 'raikon:Great Sword Slash(1)' is the file of that name in any subfolder of his.
 FOLDERS = {'raikon': Path('E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves'), 'akari': LIBRARY/'Akari'}
+# Raikon's own folder is gone (December 2026). The Combat Library has all 29 takes his clips use, these nine under other numbers. Found and checked by posing
+# all 70 clips again and comparing hands, feet, knees and elbows with the approved manifest: the right take is within a centimetre, a wrong one 20 to 40 off.
+TWINS = {'Great Sword Slash': 'great sword slash (2)', 'Great Sword Slash(1)': 'great sword slash (3)', 'Great Sword Slash(2)': 'great sword slash (4)',
+         'Great Sword Slash(3)': 'great sword slash', 'Great Sword Slash(4)': 'great sword slash (5)', 'Great Sword Kick(1)': 'great sword kick (2)',
+         'Punching(1)': 'Punching', 'Kicking': 'Kicking(2)', 'Kicking(1)': 'Kicking(3)'}
 # How each bone of a folder's skeleton is turned about itself against the master's: a source turn times this is the master's. Bones not named are the
 # same. Measured from takes that are in both folders ('Great Sword Power Up' and others), where it is constant to a tenth of a degree. Without it
 # Raikon's chest would sit back to front and his sword hand turned over.
@@ -139,6 +144,8 @@ def take(name):
         assert len({p.stat().st_size for p in found})==1, (name,'could be any of',found)
         return found[0]
     assert folder in FOLDERS, f'No folder of takes is called {folder}: {name}'
+    if folder=='raikon' and not FOLDERS[folder].exists():
+        return take(TWINS.get(file,file))
     found = [p for p in FOLDERS[folder].rglob('*.fbx') if p.stem==file]
     assert len(found)==1, (name, 'is in no subfolder' if not found else 'is in more than one subfolder', FOLDERS[folder])
     return found[0]
@@ -199,14 +206,18 @@ if layered:
     costume.layers = True
 if deep:
     layers.add_switch(bpy)
-# A costume may draw longer thighs than the rig's. The knee and everything below it move down the bone.
-LEGS = getattr(costume, 'legs', 1.)
+# A costume may draw longer thighs than the rig's (legs), and longer shins (shins). The knee or ankle and everything below it move down the bone.
+LEGS, SHINS = getattr(costume, 'legs', 1.), getattr(costume, 'shins', 1.)
+# Its trunk may be longer as well (torso): the chest, the neck and all that hangs from them move up the spine.
+TORSO = getattr(costume, 'torso', 1.)
+TRUNK = ('mixamorig:Spine1','mixamorig:Spine2','mixamorig:Neck') if TORSO!=1 else ()
 KNEES = ('mixamorig:LeftLeg','mixamorig:RightLeg')
-if LEGS!=1 or any(c.get(k) is not None for c in CLIPS.values() for k in ('stance_yaw','chest_yaw')):
+ANKLES = ('mixamorig:LeftFoot','mixamorig:RightFoot') if SHINS!=1 else ()
+if LEGS!=1 or SHINS!=1 or TORSO!=1 or any(c.get(k) is not None for c in CLIPS.values() for k in ('stance_yaw','chest_yaw')):
     # A connected bone ignores where the pose puts it, so free the knees from their thighs.
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode='EDIT')
-    for name in KNEES+('mixamorig:LeftUpLeg','mixamorig:RightUpLeg'):
+    for name in KNEES+ANKLES+TRUNK+('mixamorig:LeftUpLeg','mixamorig:RightUpLeg'):
         rig.data.edit_bones[name].use_connect = False
     bpy.ops.object.mode_set(mode='OBJECT')
 
@@ -221,7 +232,7 @@ sun.rotation_euler = (-sun.location).to_track_quat('-Z','Y').to_euler()
 sun.data.energy = 3.5
 sun.data.use_shadow = False
 s.render.engine = 'BLENDER_EEVEE'
-s.eevee.taa_render_samples = 8 if half else 20
+s.eevee.taa_render_samples = 8 if half else int(os.environ.get('KAGE_SAMPLES') or 20)      # 8 do for a set that is packed at half scale
 s.render.resolution_x = s.render.resolution_y = round(CELL*CANVAS)
 s.render.resolution_percentage = 50 if half else 100
 s.render.film_transparent = True
@@ -453,6 +464,9 @@ def shaped(spec, grabbed, frame):
         bind = bind_turn('Head')
         forward = grabbed[0][bone('Head')] @ bind.inverted() @ Vector((0,-1,0))
         pitch = max(-.18,min(.22,-forward.z*.55))
+        # nod: degrees his head is bowed, for a clip that does not leave it to its source
+        nod = eased(spec,spec.get('nod'),frame)
+        pitch = pitch if nod is None else math.radians(nod)
         target = Quaternion((0,0,1),-math.radians(gaze)) @ Quaternion((1,0,0),pitch)
         rotate_chain(turns,'Head',target @ bind @ turns[bone('Head')].inverted())
     for name, aimed in spec.get('point',{}).items():
@@ -479,7 +493,7 @@ def shaped(spec, grabbed, frame):
     legs = []
     for side in ('Left','Right'):
         up, low, foot = (bone(side+n) for n in ('UpLeg','Leg','Foot'))
-        socket, thigh, shin = offset(hips,up), offset(up,low)*LEGS, offset(low,foot)
+        socket, thigh, shin = offset(hips,up), offset(up,low)*LEGS, offset(low,foot)*SHINS
         socket += shift.get(up,Vector())
         legs.append([up,low,socket,thigh,shin,root+socket+thigh+shin])
         if stand.get('flat'):
@@ -516,13 +530,16 @@ def shaped(spec, grabbed, frame):
             lift.append(ankle.z+math.sqrt(reach**2-gap.x**2-gap.y**2)-(root+leg[2]).z)
         breathing = root.z-stand.setdefault('level',root.z)
         root.z += min(lift)+breathing*.5
+    splay, legs_at = stand.get('splay'), [leg[0] for leg in legs]
     for up, low, socket, thigh, shin, ankle in legs:
         hip = root+socket
         axis = ankle-hip
         a, b = thigh.length, shin.length
         d = min(axis.length,(a+b)*.9995)
         axis.normalize()
-        fore = thigh if drop else Vector((0,-1,0))
+        # splay: how far each knee turns out from straight ahead, the front one's degrees first
+        out = math.radians(splay[legs_at.index(up)]) if splay else 0
+        fore = thigh if drop else Vector((math.sin(out)*(1 if 'Left' in up else -1),-math.cos(out),0))
         fore = (fore-axis*fore.dot(axis)).normalized()
         along = (a*a+d*d-b*b)/(2*d)
         knee = axis*along+fore*math.sqrt(max(0,a*a-along*along))
@@ -536,13 +553,44 @@ def blend(a, b, t):
     return {n: q.slerp(b[0][n],t) for n,q in a[0].items()}, a[1].lerp(b[1],t), shift
 
 
-def copy_pose(pose, yaw):
+def kicked(spec, turns, shift):
+    """A kick of a fighter whose legs were made longer still lands where it did: the foot in the air stays as far from his hips as the shorter leg had it
+    (kicks of his costume: the lengths of thigh and shin it was made with), and his knee takes up the rest."""
+    old = getattr(costume,'kicks',None)
+    if not old or not (spec.get('limb')=='foot' or 'foot' in (spec.get('limbs') or ())):
+        return turns
+    unit, legs = rig.matrix_world.to_scale().x, {}
+    for side in ('Left','Right'):
+        up, low, foot = ('mixamorig:'+side+n for n in ('UpLeg','Leg','Foot'))
+        socket = turns[hips] @ (rest[up].translation*unit)+shift.get(up,Vector())
+        thigh, shin = turns[up] @ (rest[low].translation*unit), turns[low] @ (rest[foot].translation*unit)
+        legs[side] = up, low, thigh, shin, socket.z+thigh.z*LEGS+shin.z*SHINS
+    turns = dict(turns)
+    for side, other in (('Left','Right'),('Right','Left')):
+        up, low, thigh, shin, height = legs[side]
+        t = min(1,max(0,((height-legs[other][4])*1000-5)/9))
+        if not t:
+            continue
+        want = (thigh*LEGS+shin*SHINS).lerp(thigh*old[0]+shin*old[1],t*t*(3-2*t))
+        a, b = thigh.length*LEGS, shin.length*SHINS
+        axis, d = want.normalized(), max(abs(a-b)*1.001,min((a+b)*.9995,want.length))
+        fore = thigh+Vector((0,-.2,1))*thigh.length*.15
+        fore = (fore-axis*fore.dot(axis)).normalized()
+        along = (a*a+d*d-b*b)/(2*d)
+        knee = axis*along+fore*math.sqrt(max(0,a*a-along*along))
+        turns[up] = thigh.rotation_difference(knee) @ turns[up]
+        turns[low] = shin.rotation_difference(axis*d-knee) @ turns[low]
+    return turns
+
+
+def copy_pose(pose, yaw, spec):
     """Put a grabbed world pose on the master.
 
     The pack clips ship without a skin, so their rest pose differs from the
     master's. Posed bone axes are the same skeleton, which makes a world-space copy exact.
     """
     turns, root, shift = pose
+    turns = kicked(spec,turns,shift)
     space = rig.matrix_world.inverted() @ Matrix.Rotation(math.radians(yaw),4,'Z')
     spin = space.to_quaternion()
     posed = {}
@@ -554,6 +602,12 @@ def copy_pose(pose, yaw):
         if p.name in KNEES:
             top = posed[p.parent.name]
             at = top.translation+(at-top.translation)*LEGS
+        if p.name in ANKLES:
+            shin = posed[p.parent.name]
+            at = shin.translation+(at-shin.translation)*SHINS
+        if p.name in TRUNK:
+            low = posed[p.parent.name]
+            at = low.translation+(at-low.translation)*TORSO
         m = posed[p.name] = Matrix.LocRotScale(at, spin @ turns[p.name], Vector((1,1,1)))
         p.matrix_basis = (base if p.parent else rest[p.name]).inverted() @ m
 
@@ -795,11 +849,11 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     update()
     if spec.get('calm') is not None and 'stands' not in spec:
         # A quiet idle breathes over feet that stand still: it is centred on the hips of its first pose, and the hips move.
-        copy_pose(shaped(spec,spec['still'],min(spec['frames'])), yaw)
+        copy_pose(shaped(spec,spec['still'],min(spec['frames'])), yaw, spec)
         update()
         root = rig.matrix_world @ rig.pose.bones[hips].head
         spec['stands'] = Vector((root.x,root.y,0))
-    copy_pose(body_pose, yaw)
+    copy_pose(body_pose, yaw, spec)
     update()
     root = rig.matrix_world @ rig.pose.bones[hips].head
     travel = spec.get('stands',Vector((root.x,root.y,0)))
