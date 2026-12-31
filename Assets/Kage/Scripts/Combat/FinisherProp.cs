@@ -178,12 +178,12 @@ namespace Kage
 
         /// <summary>
         /// Blood bursts from the foe where the shaft goes in, <paramref name="height"/> up, away from Kage (<paramref name="away"/>, -1 or 1 along x):
-        /// on the deck under the foe drawn at <paramref name="body"/>, in the air in front of the weapon drawn at <paramref name="order"/>.
+        /// on the deck (at the height <paramref name="deck"/>) under the foe drawn at <paramref name="body"/>, in the air in front of the weapon drawn at <paramref name="order"/>.
         /// </summary>
-        internal void Bleed(float height, float away, int body, int order)
+        internal void Bleed(float height, float away, int body, int order, float deck = 0f)
         {
             var wound = new Vector2(Mathf.LerpUnclamped(Point.x, Butt.x, Mathf.InverseLerp(Point.y, Butt.y, height)), height);
-            Blood ??= new FinisherBlood(Root.transform.parent, wound, away, body - 60, order + 60);
+            Blood ??= new FinisherBlood(Root.transform.parent, wound, away, body - 60, order + 60, deck);
         }
 
         /// <summary>Takes it out of the scene and frees its meshes.</summary>

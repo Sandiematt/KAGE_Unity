@@ -25,6 +25,7 @@ namespace Kage
         {
             var t = MotionT;
             if (rb.bodyType != RigidbodyType2D.Dynamic || !rb.simulated) return;
+            if (state == FState.Climb) { rb.gravityScale = 0f; return; }        // Fighter.Floors.cs
             Vector2 v = rb.linearVelocity;
             if (state == FState.Attack && move != null && move.Hanging(moveFrame))
             {
@@ -133,7 +134,7 @@ namespace Kage
             {
                 _walkHeld += dt;
                 float ahead = opponent != null ? (opponent.Pos.x - Pos.x) * facing : 0f;
-                bool crowded = ahead > 0f && ahead < t.crowdRange && !opponent.IsDown;
+                bool crowded = ahead > 0f && ahead < t.crowdRange && !opponent.IsDown && SameFloor(opponent);
                 bool run = !crowded && (state == FState.Run || _walkHeld >= t.runAfter || inp.dashHeld);
                 if (run)
                 {

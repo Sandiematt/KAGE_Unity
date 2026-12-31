@@ -95,6 +95,13 @@ throw's impulse, so a heavy victim lands closer.
 
 The KO ragdoll is unchanged.
 
+## Ledges (SAN-315, ADR-0018)
+
+An arena may have ledges: box colliders on the `Ground` layer (`ArenaFloors`). A ledge stops only what is told to stand on it.
+Each fighter settles that for each ledge at the start of his frame (`Fighter.Floors.cs`), with `Physics2D.IgnoreCollision`,
+and the parts of his ragdoll follow. A new kind of body has to be let through (`ArenaFloors.LetThrough`) and held
+(`ArenaFloors.Hold`) the same way. On a stage without ledges none of this exists.
+
 ## Legacy switch
 
 `legacyHitResolution` in `Assets/Kage/Resources/Tuning/combat.json` restores the old behaviour, read once

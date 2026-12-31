@@ -51,6 +51,7 @@ namespace Kage
                 float dx = o.Pos.x - p.x;
                 float score = Mathf.Abs(dx);
                 if (dx * facing < 0f) score += t.behindPenalty;
+                if (ctx.Floors != null) score += Mathf.Abs(o.Floor - Floor) * LevelPenalty;       // somebody on another floor is further off (Fighter.Floors.cs)
                 if (o == opponent) score -= t.stickiness;
                 if (score < bestScore) { bestScore = score; best = o; }
             }

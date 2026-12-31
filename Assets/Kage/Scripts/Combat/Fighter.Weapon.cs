@@ -633,7 +633,7 @@ namespace Kage
                     if (blow.y < Pos.y + .7f) at.x = blow.x;        // it is down there in the picture
                 }
             }
-            return _fxQuake = fx.TryTrait("quake", new Vector2(at.x, 0f), Vector2.up, radius);
+            return _fxQuake = fx.TryTrait("quake", new Vector2(at.x, Floor), Vector2.up, radius);
         }
     }
 }

@@ -43,6 +43,8 @@ namespace Kage.Rules
         public double Gate;
         /// <summary>Foe ids, one list per wave, in the order the waves arrive.</summary>
         public string[][] Waves = new string[0][];
+        /// <summary>The ledges and climbs it is fought on (RoadArena.cs, ADR-0018). Empty: a flat floor.</summary>
+        public RoadArena Arena = new RoadArena();
     }
 
     /// <summary>A tutorial prompt on a road (GLOSSARY: tutorial prompt). <see cref="Step"/> is a <see cref="PromptStep"/> id.</summary>

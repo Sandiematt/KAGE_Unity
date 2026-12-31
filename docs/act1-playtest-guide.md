@@ -126,7 +126,7 @@ No campaign fight can show this today, because nothing breaks his sword there. T
 | --- | --- |
 | F7 | breaks his sword, or gives it back |
 | F8 | next weapon; keep pressing until the fists |
-| F10 | the test road and back (Shift + F10: the next road) |
+| F10 | the test road and back (Shift + F10: the next road; Ctrl + F10: the arena with ledges and a climb) |
 | F5 | in the duel: the next foe |
 
 F7 and F8 also work on these test roads, not in the campaign.

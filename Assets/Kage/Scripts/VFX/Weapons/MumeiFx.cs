@@ -274,7 +274,7 @@ namespace Kage
         {
             const FinisherCue own = FinisherCue.Land | FinisherCue.WindTrail | FinisherCue.Severed | FinisherCue.SlashLine | FinisherCue.InkSmear | FinisherCue.Sparks | FinisherCue.ImpactBurst;
             if (V == null || (cues & own) == 0) return false;
-            if ((cues & FinisherCue.Land) != 0) V.MumeiStep(new Vector2(Kage.Pos.x, 0f), 1f, Facing, Under, Seed, 1.3f);
+            if ((cues & FinisherCue.Land) != 0) V.MumeiStep(new Vector2(Kage.Pos.x, Kage.Floor), 1f, Facing, Under, Seed, 1.3f);
             return true;
         }
     }

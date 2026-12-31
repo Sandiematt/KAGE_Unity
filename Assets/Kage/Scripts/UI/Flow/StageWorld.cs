@@ -914,8 +914,8 @@ namespace Kage
             if (f == null || !f.gameObject.activeInHierarchy || (f.Sprites != null && (f.Vanished || f.Sprites.Body.forceRenderingOff))) { if (s != null) s.gameObject.SetActive(false); return; }
             s.gameObject.SetActive(true);
             Vector2 hips = f.SeenHips;
-            float h = Mathf.Max(0f, hips.y - 0.6f);
-            s.position = new Vector3(hips.x, 0.01f, 0f);
+            float h = Mathf.Max(0f, hips.y - f.Floor - 0.6f);
+            s.position = new Vector3(hips.x, f.Floor + 0.01f, 0f);
             float k = Mathf.Clamp(1f - h * 0.35f, 0.35f, 1f);
             if (f.Sprites != null && SpriteRoster.IsActTwos(f.CharacterId)) k *= f.rig.VisibleAlpha;     // it goes with a body that turns to ash
             s.localScale = new Vector3(k, k, 1f);

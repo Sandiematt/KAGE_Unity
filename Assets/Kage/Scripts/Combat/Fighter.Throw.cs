@@ -40,7 +40,7 @@ namespace Kage
             if (m.grabTo > m.grabFrame) { if (!ReachUpdate(m)) return; }     // a grab window (the clinch, SAN-104)
             else if (Passed(m.grabFrame))
             {
-                bool inReach = opponent != null && Mathf.Abs(opponent.Pos.x - Pos.x) < m.grabRange && opponent.CanBeThrown;
+                bool inReach = opponent != null && Mathf.Abs(opponent.Pos.x - Pos.x) < m.grabRange && opponent.CanBeThrown && SameFloor(opponent);
                 bool noGrab = inReach && opponent.Has(CharacterFlags.NoGrab);     // every throw fails on a no-grab character, the heavy grapple too (SAN-102)
                 if (!inReach || noGrab)
                 {
@@ -79,7 +79,7 @@ namespace Kage
         bool ReachUpdate(MoveDef m)
         {
             if (_victim != null || !Touches(m.grabFrame, m.grabTo)) return true;
-            bool inReach = opponent != null && Mathf.Abs(opponent.Pos.x - Pos.x) < m.grabRange && opponent.CanBeThrown;
+            bool inReach = opponent != null && Mathf.Abs(opponent.Pos.x - Pos.x) < m.grabRange && opponent.CanBeThrown && SameFloor(opponent);
             bool noGrab = inReach && opponent.Has(CharacterFlags.NoGrab);
             if (inReach && !noGrab)
             {

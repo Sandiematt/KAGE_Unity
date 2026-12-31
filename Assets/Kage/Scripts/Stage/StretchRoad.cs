@@ -154,6 +154,10 @@ namespace Kage
                 beam.SetActive(false);
             }
 
+            // the ledges and climbs of the arenas (SAN-315): plain boards and chains, until SAN-341 draws them in their place
+            for (int i = 0; i < Data.Encounters.Length; i++)
+                if (Data.Encounters[i].Arena is { Empty: false } arena) DrawArena(Group(scenery, "Arena" + (i + 1)), arena);
+
             // the road's clues lie where the stage table puts them, each with a small glow (SAN-143)
             var props = Group(scenery, "Clues");
             foreach (var c in Data.Clues) _clues.Add(ClueProp.Build(props, c));
@@ -166,6 +170,33 @@ namespace Kage
             var t = new GameObject(name).transform;
             t.SetParent(parent, false);
             return t;
+        }
+
+        /// <summary>A look to try an arena by, no more: each ledge a beam on two posts, each climb a hanging chain. The colliders are <see cref="ArenaFloors"/>'s.</summary>
+        static void DrawArena(Transform parent, StretchArena arena)
+        {
+            Color wood = KMath.Hex("#604F58"), top = KMath.Hex("#877577"), post = KMath.Hex("#3B333B"), iron = KMath.Hex("#8C8A96");
+            foreach (var l in arena.Ledges)
+            {
+                float a = (float)l.From, b = (float)l.To, y = (float)l.Top;
+                var posts = new List<(Vector2[], Color)>();
+                foreach (float x in new[] { a + 0.18f, b - 0.18f }) posts.Add((Silhouettes.Rect(x - 0.08f, 0f, x + 0.08f, y - 0.1f), post));
+                MeshKit.MakeRenderer("Posts " + l.Id, parent, MeshKit.PolyMulti(SceneryInk.Draw(posts, 0.018f), Vector2.zero, "Posts"), MeshKit.Alpha, -1060);
+                var beam = new List<(Vector2[], Color)> { (Silhouettes.Rect(a, y - 0.26f, b, y + 0.02f), wood), (Silhouettes.Rect(a, y - 0.05f, b, y + 0.05f), top) };
+                MeshKit.MakeRenderer("Ledge " + l.Id, parent, MeshKit.PolyMulti(SceneryInk.Draw(beam, 0.018f), Vector2.zero, "Ledge"), MeshKit.Alpha, -940);
+            }
+            foreach (var c in arena.Climbs)
+            {
+                float x = (float)c.X, foot = (float)c.Foot, head = (float)c.Onto.Top;
+                var links = new List<(Vector2[], Color)>();
+                bool flat = false;
+                for (float y = foot + 0.1f; y < head; y += 0.13f, flat = !flat)
+                {
+                    float half = flat ? 0.022f : 0.05f;
+                    links.Add((Silhouettes.Rect(x - half, y, x + half, Mathf.Min(head, y + 0.16f)), iron));
+                }
+                if (links.Count > 0) MeshKit.MakeRenderer("Climb " + c.Look, parent, MeshKit.PolyMulti(SceneryInk.Draw(links, 0.012f), Vector2.zero, "Climb"), MeshKit.Alpha, -930);
+            }
         }
 
         static void DrawGateFrame(Transform parent)

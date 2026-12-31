@@ -25,7 +25,7 @@ namespace Kage
             if (ctx == null) return;
             float x = Pos.x + facing * m.hazardAhead;
             if (m.hazardOnTarget && opponent != null) x = Mathf.Clamp(opponent.Pos.x, StageMin, StageMax);       // Skyfall's mark opens under Kage (SAN-107)
-            Hazard.Spawn(ctx, this, m.hazard, new Vector2(x, Pos.y), TelegraphNow(m.hazard, m.hazardFrame));
+            Hazard.Spawn(ctx, this, m.hazard, new Vector2(x, HazardFloor(x, m.hazardOnTarget)), TelegraphNow(m.hazard, m.hazardFrame));
         }
 
         /// <summary>The fight frames from now to the move frame <paramref name="def"/> strikes on, laid on <paramref name="laid"/> (<see cref="HazardDef.withMove"/>); else its own telegraph.</summary>
@@ -112,7 +112,7 @@ namespace Kage
             if (tgt == null) return;
             float toward = Mathf.Sign(tgt.Pos.x - Pos.x);
             if (toward == 0f) toward = facing;
-            float lo = StageMin + m.vaultMargin, hi = StageMax - m.vaultMargin;
+            float lo = StandMin + m.vaultMargin, hi = StandMax - m.vaultMargin;
             float dest = Mathf.Clamp(tgt.Pos.x + toward * m.vaultPast, lo, hi);
             // no room at his back (a wall): come down beside him, on her own side
             if (Mathf.Abs(dest - tgt.Pos.x) < m.vaultRoom) dest = Mathf.Clamp(tgt.Pos.x - toward * m.vaultPast, lo, hi);

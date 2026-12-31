@@ -37,7 +37,8 @@ namespace Kage
             float left = _tumbleTo - _tumbleAng;
             float spin = facing * Mathf.Sign(left) * Mathf.Min(Mathf.Abs(_tumbleVel), Mathf.Abs(left) * 4f);
             if (_ragdoll == null) _ragdoll = Ragdoll2D.ActivateFall(rig, v, spin, MotionT.gravity);
-            else if (_ragdoll.Tethered) _ragdoll.AddMotion(v - _ragdoll.bodies[B.Hips].linearVelocity, spin * 0.5f);
+            else if (_ragdoll.Tethered) { _ragdoll.AddMotion(v - _ragdoll.bodies[B.Hips].linearVelocity, spin * 0.5f); return; }
+            TendBody(true);
         }
 
         /// <summary>Each fall frame, before the physics step: pulls the ragdoll after the gameplay body.</summary>
@@ -62,11 +63,11 @@ namespace Kage
             else
             {
                 // the hips come down to lying height as the body nears the floor, so it lands on its back or front
-                float h = Mathf.Lerp(LieHipsHeight, pivot.y, Mathf.Clamp01(rb.position.y / 0.7f));
+                float h = Mathf.Lerp(LieHipsHeight, pivot.y, Mathf.Clamp01((rb.position.y - Floor) / 0.7f));
                 local = new Vector2(pivot.x, h);
                 // coming down near the floor, the trunk turns ahead of the tumble to the side it will lie on, so a low fall (a sweep)
                 // lands on its back or front instead of sitting up with its legs out
-                float near = rb.linearVelocity.y < 0f ? 1f - Mathf.Clamp01(rb.position.y / 0.8f) : 0f;
+                float near = rb.linearVelocity.y < 0f ? 1f - Mathf.Clamp01((rb.position.y - Floor) / 0.8f) : 0f;
                 angle = Mathf.Lerp(_tumbleAng, _tumbleTo, near);
                 turn = 1f + near;
                 // loose: the limbs trail and flail round a soft, curved tumble shape (onto the back, or the front)

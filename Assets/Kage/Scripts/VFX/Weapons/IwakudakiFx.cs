@@ -90,20 +90,23 @@ namespace Kage
             switch (s.window.strikeVector)
             {
                 case StrikeVector.Upward:
-                    if (!ByName(s.move) && s.heavy) V.IwakudakiRise(new Vector2(Ahead(s, 1.15f), 0f), Facing, 1.15f, _air);
+                    if (!ByName(s.move) && s.heavy) V.IwakudakiRise(new Vector2(Ahead(s, 1.15f), Deck), Facing, 1.15f, _air);
                     V.IwakudakiFront(s.tip, new Vector2(Facing * 0.35f, 1f), size, 3, _air);
                     break;
                 case StrikeVector.Low:
-                    V.IwakudakiRake(new Vector2(Kage.Pos.x + Facing * 0.25f, 0f), new Vector2(Ahead(s, 1.45f), 0f), _air);
+                    V.IwakudakiRake(new Vector2(Kage.Pos.x + Facing * 0.25f, Deck), new Vector2(Ahead(s, 1.45f), Deck), _air);
                     break;
                 case StrikeVector.HighOverhead:
                     break;                              // the deck answers this one
                 default:
                     V.IwakudakiFront(s.tip, new Vector2(Facing, 0.05f), size, s.heavy ? 3 : 2, _air);
-                    if (s.heavy) V.IwaDustDome(new Vector2(Kage.Pos.x + Facing * 0.5f, -0.05f), 0.8f, 0.17f, 0.42f, 0.8f * Facing, _air);
+                    if (s.heavy) V.IwaDustDome(new Vector2(Kage.Pos.x + Facing * 0.5f, Deck - 0.05f), 0.8f, 0.17f, 0.42f, 0.8f * Facing, _air);
                     break;
             }
         }
+
+        // The floor he stands on.
+        float Deck => Kage.Floor;
 
         // The furthest the blow is drawn ahead of him, at the least so many metres.
         float Ahead(in SwingFx s, float least) => Kage.Pos.x + Facing * Mathf.Max(least, (s.tip.x - Kage.Pos.x) * Facing);
@@ -113,9 +116,9 @@ namespace Kage
             if (s.Body) return;
             _head = Vector2.Lerp(s.grip, s.tip, 0.9f);
             // the head comes down on the deck in a move that has no quake of its own: a shorter slam
-            if (_slammed || s.window.strikeVector != StrikeVector.HighOverhead || s.tip.y > 0.36f || !Kage.Grounded || ByName(s.move) || Quakes(s.move)) return;
+            if (_slammed || s.window.strikeVector != StrikeVector.HighOverhead || s.tip.y - Deck > 0.36f || !Kage.Grounded || ByName(s.move) || Quakes(s.move)) return;
             _slammed = true;
-            V.IwakudakiSlam(new Vector2(s.tip.x, 0f), Facing, s.heavy ? 0.85f : 0.6f, _air);
+            V.IwakudakiSlam(new Vector2(s.tip.x, Deck), Facing, s.heavy ? 0.85f : 0.6f, _air);
         }
 
         public override void SwingEnd(in SwingFx s, bool landed) => _swinging = false;
@@ -152,7 +155,7 @@ namespace Kage
             if (_slammed) return true;
             _slammed = true;
             // a wide tremor is the meteor, a middling one the smash, a short one a stamp
-            V.IwakudakiSlam(new Vector2(at.x, 0f), Facing, Kage.move != null && Kage.move.id == HammerMoves.MeteorSunderId ? 1.3f : amount >= 2f ? 1f : 0.7f, _air);
+            V.IwakudakiSlam(new Vector2(at.x, Deck), Facing, Kage.move != null && Kage.move.id == HammerMoves.MeteorSunderId ? 1.3f : amount >= 2f ? 1f : 0.7f, _air);
             return true;
         }
 
@@ -176,7 +179,7 @@ namespace Kage
                 return true;
             }
             if (id != HammerMoves.FissureHitCue) return false;
-            V.IwakudakiRise(new Vector2(at.x, 0f), args.dir.x < 0f ? -1f : 1f, 0.6f);
+            V.IwakudakiRise(new Vector2(at.x, Deck), args.dir.x < 0f ? -1f : 1f, 0.6f);
             return true;
         }
 
@@ -202,7 +205,7 @@ namespace Kage
         public override bool Finisher(string finisherId, int blow, bool last, Vector2 at, Vector2 dir)
         {
             if (!Mine(finisherId)) return false;
-            Vector2 under = new(at.x, 0f);
+            Vector2 under = new(at.x, Deck);
             if (last)
             {
                 V.IwakudakiCrown(under, Facing, 3.6f, null);
@@ -213,7 +216,7 @@ namespace Kage
             switch (blow)
             {
                 case 0:                                                                 // the haft's butt, with the stamp of his foot
-                    V.IwakudakiSlam(new Vector2(Mathf.Lerp(Kage.Pos.x, at.x, 0.5f), 0f), Facing, 0.7f);
+                    V.IwakudakiSlam(new Vector2(Mathf.Lerp(Kage.Pos.x, at.x, 0.5f), Deck), Facing, 0.7f);
                     V.IwakudakiImpact(at, dir, 0.6f, false, true);
                     break;
                 case 1:                                                                 // the golf swing
@@ -222,7 +225,7 @@ namespace Kage
                     break;
                 case 2:                                                                 // the home run
                     V.IwakudakiImpact(at, dir, 1.25f, true, true);
-                    V.IwaDustDome(new Vector2(Kage.Pos.x, -0.05f), 1f, 0.2f, 0.46f, 0.8f * Facing, null);
+                    V.IwaDustDome(new Vector2(Kage.Pos.x, Deck - 0.05f), 1f, 0.2f, 0.46f, 0.8f * Facing, null);
                     break;
                 default:                                                                // the skull-crusher
                     V.IwakudakiImpact(at, Vector2.down, 0.95f, false, true);

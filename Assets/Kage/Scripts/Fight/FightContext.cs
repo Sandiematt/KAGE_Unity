@@ -25,6 +25,11 @@ namespace Kage
         public readonly EngagementManager Engagement = new();
         /// <summary>The floor's left and right limit: ±7.6 m unless a stretch session moves it (SAN-89).</summary>
         public readonly StageBounds Bounds = new();
+        /// <summary>
+        /// The ledges and climbs of the road (SAN-315, ADR-0018), set by <see cref="StretchSession"/>. Null on every stage without a ledge: the one floor is at height 0
+        /// there, and none of the code for ledges runs.
+        /// </summary>
+        public ArenaFloors Floors;
         /// <summary>Things that react to the frame in the late tick (ADR-0002): a stretch's waves, gates and events (SAN-89).</summary>
         public readonly List<ILateTick> LateTicks = new();
         /// <summary>

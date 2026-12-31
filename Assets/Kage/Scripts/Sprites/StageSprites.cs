@@ -193,9 +193,9 @@ namespace Kage
             string weapon = save == null ? null : GameRules.HeldWeapon(save, stageId);
             if ((weapon == null ? KageCharacter.Id : SpriteRoster.KageSet(weapon)) is string his) ids.Add(his);
             if (AnyHands || stageId == GameRules.PreludeStageId || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon)) ids.Add(SpriteRoster.KageBare);
-            if (stageId == StretchData.DevFootmenId)
+            if (StretchData.Dev(stageId) is { } dev)
             {
-                foreach (var encounter in StretchData.DevFootmen().Encounters)
+                foreach (var encounter in dev.Encounters)
                     foreach (var wave in encounter.Waves)
                         foreach (string foe in wave) Add(foe);
             }

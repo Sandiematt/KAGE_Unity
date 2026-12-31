@@ -74,6 +74,7 @@ namespace Kage
             _kage = kage;
             _foeInput = foeInput ?? (_ => new AIInputSource { level = foeLevel, chapter = data.Chapter });
             kage.turnToWalk = true;
+            ctx.Floors = ArenaFloors.Build(kage.transform.parent, data);        // null for a road without ledges
             ctx.LateTicks.Add(this);
             ApplyBounds();
         }
@@ -91,6 +92,8 @@ namespace Kage
         public void Dispose()
         {
             _ctx.LateTicks.Remove(this);
+            _ctx.Floors?.Dispose();
+            _ctx.Floors = null;
             if (_kage != null) _kage.turnToWalk = false;
             _ctx.Bounds.Reset();
         }

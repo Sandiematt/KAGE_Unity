@@ -254,7 +254,7 @@ namespace Kage
         void DrawnToTheBlow(float x, float from)
         {
             if (_shoveFrame >= 0) return;
-            x = Mathf.Clamp(x, StageMin, StageMax);
+            x = Mathf.Clamp(x, StandMin, StandMax);
             if (Mathf.Abs(x - Pos.x) < .005f) return;
             float to = Mathf.MoveTowards(Pos.x, x, ChainT.magnetSpeed * Time.fixedDeltaTime);
             rb.position = new Vector2(to, rb.position.y);

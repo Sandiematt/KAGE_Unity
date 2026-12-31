@@ -51,7 +51,7 @@ namespace Kage
             if (_forced == null) return false;
             switch (state)
             {
-                case FState.KO: case FState.Thrown: case FState.Launched: case FState.Down: case FState.Ultimate: case FState.Intro: case FState.Victory: case FState.Air:
+                case FState.KO: case FState.Thrown: case FState.Launched: case FState.Down: case FState.Ultimate: case FState.Intro: case FState.Victory: case FState.Air: case FState.Climb:
                     return false;
             }
             if (_victim != null) ReleaseVictim(false);
@@ -107,7 +107,7 @@ namespace Kage
         public Hazard LayHazard(HazardDef def, float x)
         {
             if (ctx == null || def == null) return null;
-            return Hazard.Spawn(ctx, this, def, new Vector2(Mathf.Clamp(x, StageMin, StageMax), Pos.y));
+            return Hazard.Spawn(ctx, this, def, new Vector2(Mathf.Clamp(x, StageMin, StageMax), HazardFloor(Mathf.Clamp(x, StageMin, StageMax), false)));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Kage
             if (ctx == null || def == null) return;
             float x = Mathf.Clamp(Pos.x + facing * ahead, StageMin, StageMax);
             if (onTarget && opponent != null) x = Mathf.Clamp(opponent.Pos.x, StageMin, StageMax);
-            Hazard.Spawn(ctx, this, def, new Vector2(x, Pos.y), TelegraphNow(def, laid));
+            Hazard.Spawn(ctx, this, def, new Vector2(x, HazardFloor(x, onTarget)), TelegraphNow(def, laid));
         }
 
         void SpawnMoveProjectile(ProjectileDef d, Vector2 from, bool back)

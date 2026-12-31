@@ -35,7 +35,9 @@ namespace Kage
         Vector2 _gap, _hips;            // from the ragdoll's hips to where they were drawn as it took over; where they were drawn last
         float _feet;                    // height of the drawing's deck line when it was drawn last
         bool _landed, _turned, _dropping, _felled;
-        float _stoodAt;                 // world x of his feet as he was felled
+        float _stoodAt, _deck;          // world x of his feet as he was felled, and the floor he stood on
+        float _floorWas;                // the height of the floor under him at the last picture (always 0 on a stage without ledges)
+        bool _slid;                     // he lies, and the floor has gone from under him: he slid off the edge of a ledge, and falls as he lies
         FState _was;
 
         internal SpriteFall(Fighter f) => _f = f;
@@ -55,33 +57,47 @@ namespace Kage
             if (entered) Enter();
             _clock += dt;
             var state = _f.state;
+            float floor = _f.Floor;
             switch (state)
             {
                 case FState.Thrown:
-                    if (!On && _f.Pos.y > LiftedAt) { On = true; _hipsFrom = _hips.y - _f.Pos.y; _tipFrom = _f.ThrownTip; }
+                    if (!On && _f.Pos.y - floor > LiftedAt) { On = true; _hipsFrom = _hips.y - _f.Pos.y; _tipFrom = _f.ThrownTip; }
                     if (!On) break;
                     _tip = Mathf.Max(_tip, _f.ThrownTip);
                     _along = Mathf.InverseLerp(_tipFrom, 1f, _tip);
                     break;
                 case FState.Launched:
                     // his back meets the deck with the first touch of it, though the body may skid a few frames before it counts as down
-                    if (_f.Bounced || (_clock > .05f && _f.Pos.y < .03f && _f.rb.linearVelocity.y < .1f)) _landed = true;
-                    if (!_landed) Fly(Left(_f.Pos.y, _f.rb.linearVelocity.y, _f.rb.gravityScale) - Time.fixedDeltaTime);
+                    if (_f.Bounced || (_clock > .05f && _f.Pos.y - floor < .03f && _f.rb.linearVelocity.y < .1f)) _landed = true;
+                    if (!_landed) Fly(Left(_f.Pos.y - floor, _f.rb.linearVelocity.y, _f.rb.gravityScale) - Time.fixedDeltaTime);
                     break;
                 case FState.KO when _felled: break;
                 case FState.KO when Body is { } hips:
-                    float high = hips.position.y - Lying, rise = hips.linearVelocity.y;
+                    float high = hips.position.y - floor - Lying, rise = hips.linearVelocity.y;
                     if (rise < -1.5f) _dropping = true;
                     // down is where its fall stops: on the deck, or crumpled against the end of the stage with its hips off it
                     if (!_landed && _clock > 0f && ((high < .1f && rise < .5f) || (_dropping && rise > -.3f)))
                     {
                         _landed = true;
-                        _gap = new Vector2(_hips.x - hips.position.x, _feet);
+                        _gap = new Vector2(_hips.x - hips.position.x, _feet - floor);
+                        _clock = 0f;
+                    }
+                    if (_slid && high < .1f && rise < .5f)
+                    {
+                        _slid = false;
+                        _gap = new Vector2(_hips.x - hips.position.x, _feet - floor);
                         _clock = 0f;
                     }
                     if (!_landed) Fly(Left(high, hips.linearVelocity.y, hips.gravityScale));
                     break;
             }
+            if (On && _landed && floor < _floorWas - .1f)
+            {
+                _slid = true;
+                if (state == FState.KO && Body is { } falls) (_gap, _clock) = (Vector2.ClampMagnitude(_hips - falls.position, .7f), 0f);
+            }
+            else if (_slid && state != FState.KO && _f.Pos.y - floor < .03f) _slid = false;
+            _floorWas = floor;
             if (On && _landed) _landing = Mathf.Min(1f, _landing + dt * 60f / Tuning.Get<CombatTuning>().quickWakeFrames);
             if (!_turned) return;
             bool rising = _f.move != null && (_f.move == _f.moves.getUp || _f.move == _f.moves.getUpFront);
@@ -95,14 +111,14 @@ namespace Kage
             bool falling = On;
             _clock = _along = 0f;
             _gap = Vector2.zero;
-            _dropping = _felled = false;
+            _dropping = _felled = _slid = false;
             switch (_f.state)
             {
                 case FState.Launched:
                     bool tossed = falling && _was == FState.Thrown;
                     if (!falling) Begin(_f.FallsForward);
                     _tipFrom = _tip = tossed ? _tip : Mathf.Min(_tip, Juggled);
-                    _landed = tossed && _f.Pos.y < OnDeck;
+                    _landed = tossed && _f.Pos.y - _f.Floor < OnDeck;
                     _landing = 0f;
                     _hipsFrom = _hips.y - _f.Pos.y;
                     break;
@@ -113,14 +129,14 @@ namespace Kage
                 case FState.KO when !falling && _f.Topples && HasTopple:
                     Begin(false);
                     _felled = true;
-                    _stoodAt = _f.transform.position.x;
+                    (_stoodAt, _deck) = (_f.transform.position.x, _f.Floor);
                     break;
                 case FState.KO:
                     var hips = Body;
                     if (!falling) Begin(hips != null && hips.linearVelocity.x * _f.rig.facing > .5f);
                     _tipFrom = _tip;
                     // no further off than the drawing can have been: a body put elsewhere and struck down there is not drawn where it was before
-                    if (hips != null) _gap = Vector2.ClampMagnitude(_landed ? new Vector2(_hips.x - hips.position.x, _feet) : _hips - hips.position, .7f);
+                    if (hips != null) _gap = Vector2.ClampMagnitude(_landed ? new Vector2(_hips.x - hips.position.x, _feet - _f.Floor) : _hips - hips.position, .7f);
                     else _landed = true;
                     break;
                 default:
@@ -181,6 +197,7 @@ namespace Kage
             Lying = Hips(death, Lands * (death.frameCount - .01f), size);
 
             Vector2 at = _f.transform.position;
+            float floor = _f.Floor;
             if (!_landed && clip != death && _f.state != FState.KO)
             {
                 // Low over the deck his hips come down before he is over, and a leg still under him would hold them up: he is further over by then.
@@ -202,12 +219,12 @@ namespace Kage
             {
                 // the drawing comes over to the ragdoll in a moment, not at once; on the deck it lies on it, whatever the ragdoll's hips rest on
                 Vector2 gap = _gap * (1f - KMath.Smooth01(Mathf.Clamp01(_clock / Settle)));
-                at = new Vector2(loose.position.x + gap.x, _landed ? gap.y : loose.position.y + gap.y - hips);
+                at = new Vector2(loose.position.x + gap.x, _landed && !_slid ? floor + gap.y : loose.position.y + gap.y - hips);
             }
             else if (!_landed) at.y += Mathf.Lerp(_hipsFrom, Lying, _along) - hips;
             // his body may spring off the deck once more, but by the time his legs lie still he lies on it
-            else at.y *= 1f - _landing;
-            at.y = Mathf.Max(0f, at.y);
+            else if (!_slid) at.y = floor + (at.y - floor) * (1f - _landing);
+            at.y = Mathf.Max(floor, at.y);
             return (clip, exposure, at);
         }
 
@@ -221,8 +238,9 @@ namespace Kage
             float over = Mathf.Sin(Mathf.Clamp(Leans(clip, exposure) - Leans(clip, 0f), 0f, 90f) * Mathf.Deg2Rad);
             float x = _stoodAt - _f.rig.facing * Hips(clip, 0f, size) * over;
             if (_f.ctx?.Bounds is { } stage) x = Mathf.Clamp(x, Mathf.Min(_stoodAt, stage.Left + .5f), Mathf.Max(_stoodAt, stage.Right - .5f));
+            if (_f.FloorLedge is { } ledge) x = Mathf.Clamp(x, Mathf.Min(_stoodAt, ledge.Left + .3f), Mathf.Max(_stoodAt, ledge.Right - .3f));
             _landed = exposure >= clip.frameCount - 7;       // the last seven exposures are the landing, as in Death
-            return (clip, exposure, new Vector2(x, 0f));
+            return (clip, exposure, new Vector2(x, _deck));
         }
 
         /// <summary>Degrees he leans over backwards in a picture, from his hips to his neck; 0 for a clip whose manifest has no neck.</summary>

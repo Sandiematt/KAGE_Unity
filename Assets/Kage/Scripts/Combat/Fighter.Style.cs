@@ -117,8 +117,8 @@ namespace Kage
             foreach (var q in Style.quakes)
             {
                 if (q.moveId != move.id || !Passed(q.frame)) continue;
-                Vector2 at = new(Pos.x + facing * q.ahead, 0f);
-                if (!OwnsQuake(at, Style.quakeRadius)) Vfx.I?.QuakeStomp(at, Style.quakeRadius);
+                Vector2 at = new(Pos.x + facing * q.ahead, Floor);
+                if (!OwnsQuake(at, Style.quakeRadius)) Vfx.I?.QuakeStomp(at, Style.quakeRadius, Floor);
                 GameFeel.Shake(0.28f);
                 CombatAudio?.Play("wpn_iwakudaki_ground_slam", SfxKind.Thud);
                 if (ctx == null) continue;
@@ -128,7 +128,7 @@ namespace Kage
                     var f = list[i];
                     if (f == null || f == this || f.team == team || !f.isActiveAndEnabled || f.health <= 0f) continue;
                     if (!f.Grounded || f.state is FState.KO or FState.Down or FState.Launched or FState.Thrown or FState.Ultimate) continue;
-                    if (Mathf.Abs(f.Pos.x - at.x) > Style.quakeRadius) continue;
+                    if (Mathf.Abs(f.Pos.x - at.x) > Style.quakeRadius || !SameFloor(f)) continue;
                     if (f.state == FState.Attack && f.move != null && f.MoveInvulnerable()) continue;      // a roll or a dodge's own frames still clear it
                     f.Stagger(f.ScaleStun(Style.quakeStun, HardStunResist));
                     f.rig?.Flash(new Color(1f, 0.85f, 0.4f), 0.4f, 12f);

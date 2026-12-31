@@ -354,6 +354,7 @@ namespace Kage
             if (pinned) { if (_ragdoll != null) { _ragdoll.Restore(); _ragdoll = null; } }
             else if (FallingPhysically) _ragdoll.Release(impulse, info.contact);     // a fall becomes the free KO ragdoll
             else _ragdoll = Ragdoll2D.Activate(rig, impulse, info.contact);
+            TendBody(true);                 // the ledge that held him holds the body (Fighter.Floors.cs)
             if (!info.chained) GameFeel.SlowMo(0.25f, 0.9f);
             if (PresentsCombat && info.chained)
             {

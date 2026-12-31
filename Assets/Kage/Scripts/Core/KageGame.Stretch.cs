@@ -10,7 +10,8 @@ namespace Kage
     /// (<see cref="StretchData.DevFootmenId"/>) and F10 again goes back to the duel; <b>Shift+F10</b> reloads it on the next road
     /// (the test stretch, then the Prologue walk and every Act I and Act II stretch, <see cref="DevStretchIds"/>). Kage walks right along the road; a gate closes at each encounter and its waves
     /// arrive one after another (two foes attack at a time, the rest wait). R starts the road again. The HUD's mode line shows the road
-    /// progress, the gate and the wave (<see cref="StretchSession.HudText"/>).
+    /// progress, the gate and the wave (<see cref="StretchSession.HudText"/>). <b>Ctrl+F10</b> reloads it on the sample arena of SAN-315
+    /// (<see cref="StretchData.DevArenaId"/>): one gate, two ledges and a climb, a Footman and then two.
     /// <para>Stretch mode builds the road instead of the arena and spawns no foe of its own: <see cref="StretchSession"/> brings them. The
     /// duel's round logic is not used, and the training dojo (F2) is not available here.</para>
     /// </summary>
@@ -161,8 +162,8 @@ namespace Kage
                 if (f == null || !f.gameObject.activeInHierarchy) { t.gameObject.SetActive(false); return; }
                 t.gameObject.SetActive(true);
                 Vector2 hips = f.SeenHips;
-                float h = Mathf.Max(0f, hips.y - 0.6f);
-                t.position = new Vector3(hips.x, 0.01f, 0f);
+                float h = Mathf.Max(0f, hips.y - f.Floor - 0.6f);
+                t.position = new Vector3(hips.x, f.Floor + 0.01f, 0f);
                 float k = Mathf.Clamp(1f - h * 0.35f, 0.35f, 1f);
                 t.localScale = new Vector3(k, k, 1f);
             }
@@ -185,7 +186,8 @@ namespace Kage
         {
             if (kb.f10Key.wasPressedThisFrame)
             {
-                string next = kb.shiftKey.isPressed ? NextStretch(string.IsNullOrEmpty(stretchId) ? StretchData.DevFootmenId : stretchId)
+                string next = kb.ctrlKey.isPressed ? StretchData.DevArenaId
+                            : kb.shiftKey.isPressed ? NextStretch(string.IsNullOrEmpty(stretchId) ? StretchData.DevFootmenId : stretchId)
                             : mode == Mode.Stretch ? "" : StretchData.DevFootmenId;
                 ReloadWithStretch(next);
                 return true;

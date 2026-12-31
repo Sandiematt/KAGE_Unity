@@ -13,6 +13,10 @@ namespace Kage
         public bool tapLeft2, tapRight2;
         /// <summary>Jump pressed this step (edge). Fighters also derive an edge from dy, so AI needs no change.</summary>
         public bool jump;
+        /// <summary>
+        /// The key that is only a jump (Space) was pressed this step. W and ↑ jump too, but on a climb they climb, so there this one alone lets go (Fighter.Floors.cs).
+        /// </summary>
+        public bool leap;
         /// <summary>Dash pressed this step / dash button held (held = keep sprinting after the dash).</summary>
         public bool dash, dashHeld;
         /// <summary>
@@ -48,7 +52,7 @@ namespace Kage
     /// </summary>
     public class PlayerInputSource : IInputSource
     {
-        bool _p, _k, _s, _x, _rage, _tapL, _tapR, _jump, _dash, _guard;
+        bool _p, _k, _s, _x, _rage, _tapL, _tapR, _jump, _leap, _dash, _guard;
         int _prevDx, _inputFrame;
         TapHistory _left, _right;
 
@@ -93,6 +97,7 @@ namespace Kage
             _rage |= KeyBindings.Pressed(GameAction.RageArt, kb, gp);
             _guard |= KeyBindings.Pressed(GameAction.Guard, kb, gp);
             _jump |= KeyBindings.Pressed(GameAction.Jump, kb, null);
+            _leap |= kb != null && kb[Key.Space].wasPressedThisFrame;
             _dash |= KeyBindings.Pressed(GameAction.Dash, kb, gp);
             int dx = ReadDx();
             if (dx != _prevDx && dx != 0)
@@ -142,10 +147,10 @@ namespace Kage
             var f = new FrameInput
             {
                 dx = ReadDx(), dy = ReadDy(), p = _p, k = _k, s = _s, x = _x, rage = _rage, tapLeft2 = _tapL, tapRight2 = _tapR,
-                jump = _jump, dash = _dash, dashHeld = KeyBindings.Held(GameAction.Dash, kb, gp),
+                jump = _jump, leap = _leap, dash = _dash, dashHeld = KeyBindings.Held(GameAction.Dash, kb, gp),
                 guard = _guard || KeyBindings.Held(GameAction.Guard, kb, gp), guardPressed = _guard,
             };
-            _p = _k = _s = _x = _rage = _tapL = _tapR = _jump = _dash = _guard = false;
+            _p = _k = _s = _x = _rage = _tapL = _tapR = _jump = _leap = _dash = _guard = false;
             return f;
         }
     }

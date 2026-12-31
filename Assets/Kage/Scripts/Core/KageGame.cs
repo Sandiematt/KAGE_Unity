@@ -11,7 +11,7 @@ namespace Kage
     /// VFX, audio, HUD, Kage and the Ronin — then runs rounds (best of 3, 60 s) or the
     /// training dojo with the physics bag.
     /// Hotkeys: Tab move list · F2 duel/training · F3 AI level · F4 AI passive · F5 next opponent · F6 group fight (Kage vs 4 Footmen) and back
-    /// · F7 break/restore sword · F8 next weapon (Shift: level) · F10 stretch: Kage on a road with gates and waves, and back (Shift: next road; KageGame.Stretch.cs) · R restart · P pause.
+    /// · F7 break/restore sword · F8 next weapon (Shift: level) · F10 stretch: Kage on a road with gates and waves, and back (Shift: next road; Ctrl: the arena with ledges and a climb; KageGame.Stretch.cs) · R restart · P pause.
     /// The group fight (SAN-83) plays like the duel's rounds: Kage wins a round when every foe is down. Two foes at most are
     /// engaged (<see cref="EngagementManager"/>); the camera frames Kage and the engaged foes (<see cref="CameraRig.Frame"/>).
     /// The rounds and the clock are <see cref="FightSession"/>'s (SAN-102): a duel is best of three on a 60 s clock; a foe with phases
@@ -382,8 +382,8 @@ namespace Kage
             {
                 if (f == null || !f.gameObject.activeInHierarchy) return;
                 Vector2 hips = f.SeenHips;
-                float h = Mathf.Max(0f, hips.y - 0.6f);
-                s.position = new Vector3(hips.x, 0.01f, 0f);
+                float h = Mathf.Max(0f, hips.y - f.Floor - 0.6f);
+                s.position = new Vector3(hips.x, f.Floor + 0.01f, 0f);
                 float k = Mathf.Clamp(1f - h * 0.35f, 0.35f, 1f);
                 s.localScale = new Vector3(k, k, 1f);
             }

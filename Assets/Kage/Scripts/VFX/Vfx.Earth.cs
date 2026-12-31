@@ -13,12 +13,12 @@ namespace Kage
         static readonly Color Gold = new(1f, 0.71f, 0.12f, 1f), GoldHot = new(1f, 0.945f, 0.75f, 1f), RockLit = new(0.42f, 0.34f, 0.24f, 1f);
 
         /// <summary>A hammer meeting the floor: a gold contact star at the head, a flattened shock ring as wide as the tremor, cracks, dust and thrown rock.</summary>
-        public void QuakeStomp(Vector2 at, float radius)
+        public void QuakeStomp(Vector2 at, float radius, float floor = 0f)
         {
             Star(at + Vector2.up * 0.15f, 0.7f, GoldHot, Gold, 0.1f, 6, true, Order + 60);
-            Ring(new Vector2(at.x, 0.03f), 0.1f, radius, 0.09f, Gold, 0.4f, true, 0.16f, 2f);
-            Ring(new Vector2(at.x, 0.03f), 0.05f, radius * 0.55f, 0.05f, GoldHot, 0.28f, true, 0.16f, 1.6f);
-            GroundCracks(at.x, 6, 0.4f, radius * 0.6f, Gold, GoldHot, 0.9f);
+            Ring(new Vector2(at.x, floor + 0.03f), 0.1f, radius, 0.09f, Gold, 0.4f, true, 0.16f, 2f);
+            Ring(new Vector2(at.x, floor + 0.03f), 0.05f, radius * 0.55f, 0.05f, GoldHot, 0.28f, true, 0.16f, 1.6f);
+            GroundCracks(at.x, 6, 0.4f, radius * 0.6f, Gold, GoldHot, 0.9f, floor);
             for (int i = 0; i < 10; i++)
                 Emit(_sparks, at + new Vector2(Random.Range(-0.3f, 0.3f), 0.04f), new Vector2(Random.Range(-3f, 3f), Random.Range(2f, 6f)), Random.Range(0.04f, 0.07f), Random.Range(0.4f, 0.8f), i % 3 == 0 ? GoldHot : RockLit);
             Dust(at, 1.4f, 0f);

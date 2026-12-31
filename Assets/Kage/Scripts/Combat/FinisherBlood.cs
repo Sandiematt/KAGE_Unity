@@ -36,10 +36,12 @@ namespace Kage
         readonly List<Vector3> _v = new();
         readonly List<Color> _c = new();
         readonly List<int> _t = new();
-        readonly float _away;
+        readonly float _away, _floor;
+        /// <summary>The wound over the deck: everything below is drawn from there.</summary>
+        readonly Vector2 _wound;
 
         /// <summary>Where the weapon went in, and seconds since.</summary>
-        public Vector2 Wound { get; }
+        public Vector2 Wound => _wound + Vector2.up * _floor;
         public float Age { get; private set; } = Head;
         public bool Shown => _root != null && _root.activeInHierarchy;
         /// <summary>How many drops are in the air, and how many have splashed on the deck.</summary>
@@ -48,9 +50,11 @@ namespace Kage
         /// <summary>The drops' mean sideways throw, metres a second, along <c>away</c>.</summary>
         public float Throw { get; }
 
-        internal FinisherBlood(Transform parent, Vector2 wound, float away, int deckOrder, int airOrder)
+        internal FinisherBlood(Transform parent, Vector2 wound, float away, int deckOrder, int airOrder, float deck = 0f)
         {
-            Wound = wound;
+            _floor = deck;
+            wound.y -= deck;
+            _wound = wound;
             _away = away < 0f ? -1f : 1f;
             var random = new System.Random(20261224);
             float Range(float a, float b) => a + (float)random.NextDouble() * (b - a);
@@ -82,7 +86,7 @@ namespace Kage
 
             _root = new GameObject("FinisherBlood");
             _root.transform.SetParent(parent, false);
-            _root.transform.position = Vector3.zero;
+            _root.transform.position = new Vector3(0f, deck, 0f);
             _deck = new Mesh { name = "BloodDeck" };
             _air = new Mesh { name = "BloodAir" };
             MeshKit.MakeRenderer("BloodDeck", _root.transform, _deck, MeshKit.Alpha, deckOrder);
@@ -121,7 +125,7 @@ namespace Kage
             float grown = KMath.Apply(Ease.OutCubic, Mathf.Clamp01((Age - .18f) / PoolSeconds)), r = PoolRadius * grown;
             if (r > .01f)
             {
-                Vector2 middle = new(Wound.x + _away * .08f, -.012f);
+                Vector2 middle = new(_wound.x + _away * .08f, -.012f);
                 Pool(middle, r * 1.07f, Deep);
                 Pool(middle, r, Body);
                 Pool(middle + new Vector2(-_away * r * .2f, .008f), r * .42f, Wet);
@@ -145,7 +149,7 @@ namespace Kage
             float u = Age / BurstLife;
             if (u >= 1f) return;
             float reach = .52f * KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / .35f)), left = 1f - KMath.Apply(Ease.InQuad, u);
-            Vector2 middle = Wound + new Vector2(_away * .1f, .05f) * (1f + u);
+            Vector2 middle = _wound + new Vector2(_away * .1f, .05f) * (1f + u);
             Splat(middle, reach * left * 1.13f, Deep);
             Splat(middle, reach * left, Body);
             Oval(middle, reach * left * .2f, reach * left * .16f, Wet);
@@ -172,12 +176,12 @@ namespace Kage
         {
             float down = KMath.Apply(Ease.InQuad, Mathf.Clamp01((Age - .08f) / .4f)), thin = 1f - Mathf.Clamp01((Age - 1.5f) / 1f);
             if (down <= 0f || thin <= 0f) return;
-            float end = Mathf.Lerp(Wound.y, 0f, down);
+            float end = Mathf.Lerp(_wound.y, 0f, down);
             for (int side = -1; side <= 1; side++)
             {
-                float x = Wound.x + side * .035f, w = (side == 0 ? .017f : .009f) * thin, to = side == 0 ? end : Mathf.Lerp(Wound.y, end, side < 0 ? .72f : .5f);
+                float x = _wound.x + side * .035f, w = (side == 0 ? .017f : .009f) * thin, to = side == 0 ? end : Mathf.Lerp(_wound.y, end, side < 0 ? .72f : .5f);
                 int first = _v.Count;
-                Add(new Vector2(x - w, Wound.y), Body); Add(new Vector2(x + w, Wound.y), Body);
+                Add(new Vector2(x - w, _wound.y), Body); Add(new Vector2(x + w, _wound.y), Body);
                 Add(new Vector2(x + w * .8f, to), Body); Add(new Vector2(x - w * .8f, to), Body);
                 Face(first, first + 1, first + 2); Face(first, first + 2, first + 3);
                 Oval(new Vector2(x, to), w * 1.5f, w * 2f, Body);

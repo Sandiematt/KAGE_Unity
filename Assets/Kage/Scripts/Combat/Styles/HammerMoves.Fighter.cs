@@ -91,7 +91,7 @@ namespace Kage
         internal void VaultFlight()
         {
             Vector2 at = HammerMoves.VaultAt(_moveTime, _flies);
-            FlyTo(new Vector2(Mathf.Clamp(_tookOff.x + facing * at.x, StageMin, StageMax), _tookOff.y + at.y));
+            FlyTo(new Vector2(Mathf.Clamp(_tookOff.x + facing * at.x, StandMin, StandMax), _tookOff.y + at.y));
         }
 
         /// <summary>The head is in the deck: he stops dead behind it, and whoever stands near staggers.</summary>
@@ -151,23 +151,24 @@ namespace Kage
             const float under = 0.25f, upright = 0.95f, lying = 0.2f, sinks = 0.7f;
             float hips = HammerMoves.PileUp(_moveTime) - under;
             float feet = hips > upright + sinks ? hips - upright : (hips - lying) / (1f + (upright - lying) / sinks);
-            var want = new Vector2(Pos.x + facing * HammerMoves.PileReach, Mathf.Max(0.08f, feet));
+            var want = new Vector2(Pos.x + facing * HammerMoves.PileReach, Floor + Mathf.Max(0.08f, feet));
             float u = Mathf.InverseLerp(HammerMoves.PileCatch, HammerMoves.PileTop - 4, _moveTime);
             var at = Vector2.Lerp(_piledFrom, want, KMath.Smooth01(u));
             at.y += 0.5f * 4f * u * (1f - u);
-            _piled.FlyTo(new Vector2(Mathf.Clamp(at.x, StageMin, StageMax), at.y));
+            if (ctx?.Floors != null) _piled.CarriedOver(Floor);
+            _piled.FlyTo(new Vector2(Mathf.Clamp(at.x, StandMin, StandMax), at.y));
         }
 
         internal void PileFlight()
         {
             float u = KMath.Smooth01(Mathf.InverseLerp(HammerMoves.PileOff, HammerMoves.PileTop, _moveTime));
-            FlyTo(new Vector2(Mathf.Clamp(_tookOff.x + facing * 0.25f * u, StageMin, StageMax), _tookOff.y + HammerMoves.PileUp(_moveTime)));
+            FlyTo(new Vector2(Mathf.Clamp(_tookOff.x + facing * 0.25f * u, StandMin, StandMax), _tookOff.y + HammerMoves.PileUp(_moveTime)));
         }
 
         // =====================================================================================
         //  THE DECK
         // =====================================================================================
-        static Vector2 OnDeck(float x) => new(x, 0f);
+        Vector2 OnDeck(float x) => new(x, Floor);
 
         /// <summary>The deck under the hammer's head in the drawing of the frame the move has reached (<see cref="AheadOf"/>).</summary>
         Vector2 HeadOnDeck => OnDeck(Pos.x + facing * AheadOf(move, 1f));
@@ -196,7 +197,7 @@ namespace Kage
             {
                 var f = all[i];
                 if (f == null || f == this || f.team == team || !f.isActiveAndEnabled || f.health <= 0f || !f.Grounded || f.Pinned) continue;
-                if (f.state is FState.KO or FState.Down or FState.Launched or FState.Thrown or FState.Ultimate || Mathf.Abs(f.Pos.x - x) > radius) continue;
+                if (f.state is FState.KO or FState.Down or FState.Launched or FState.Thrown or FState.Ultimate || Mathf.Abs(f.Pos.x - x) > radius || !SameFloor(f)) continue;
                 if (f.state == FState.Attack && f.move != null && f.MoveInvulnerable()) continue;
                 f.Stagger(f.ScaleStun(stun, HardStunResist));
                 f.rig?.Flash(new Color(1f, 0.85f, 0.4f), 0.4f, 12f);

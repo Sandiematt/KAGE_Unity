@@ -133,7 +133,7 @@ namespace Kage
             var kage = info.attacker;
             if (WaitsForTheChain(kage)) return true;
             if (kage == null || kage == this || isPlayer || yields || !kage.FinishersOn || !kage.CanFinish || Pinned) return false;
-            if (state is FState.Thrown || Mathf.Abs(kage.Pos.x - Pos.x) > Finishers.MaxDistance) return false;
+            if (state is FState.Thrown || Mathf.Abs(kage.Pos.x - Pos.x) > Finishers.MaxDistance || !SameFloor(kage)) return false;
             var def = Finishers.For(kage, this);
             if (def == null) return false;
             health = Mathf.Max(health, maxHealth * Finishers.Sliver);      // a sliver on the bar until the knock-out takes it
@@ -195,7 +195,7 @@ namespace Kage
         /// <summary>Where Kage's feet go for the first blow to land on <paramref name="foe"/>: the finisher's reach short of it, inside the stage.</summary>
         float FinisherSpot(Fighter foe) => foe == null ? Pos.x : FinisherClamp(foe.Pos.x - facing * _finisher.reach);
 
-        float FinisherClamp(float x) => Mathf.Clamp(x, StageMin + .3f, StageMax - .3f);
+        float FinisherClamp(float x) => Mathf.Clamp(x, StandMin + .3f, StandMax - .3f);
 
         void Place(float x)
         {
@@ -266,7 +266,7 @@ namespace Kage
                 _yariX = Pos.x + facing * AheadOf(m, 1f);
             }
             bool off = _moveTime >= p.letGo && _moveTime < p.grab;
-            if (off && _standing == null) _standing = FinisherProp.Stand(WeaponId, transform.parent, new Vector2(_yariX, 0f), facing, Sprites != null, rig.baseOrder - 40);
+            if (off && _standing == null) _standing = FinisherProp.Stand(WeaponId, transform.parent, new Vector2(_yariX, Floor), facing, Sprites != null, rig.baseOrder - 40);
             else if (!off && _standing != null) { _standing.Remove(); _standing = null; }
 
             float dt = Time.fixedDeltaTime;
@@ -279,7 +279,7 @@ namespace Kage
             }
             var at = FinisherDef.At(p.flight, _moveTime);
             x = Mathf.Lerp(x, _yariX - facing * at.gap, KMath.Smooth01(Mathf.InverseLerp(p.hold, p.hold + LetGoFrames, _moveTime)));
-            if (!_finisherFlying) _finisherDeck = Mathf.Clamp(Pos.y, 0f, .02f);
+            if (!_finisherFlying) _finisherDeck = Mathf.Clamp(Pos.y, Floor, Floor + .02f);
             _finisherFlying = true;
             FlyTo(new Vector2(FinisherClamp(x), _finisherDeck + at.up));
             if (PresentsCombat && ctx?.Camera != null) ctx.Camera.FrameAttack(this, 5f, 0f);
@@ -351,7 +351,7 @@ namespace Kage
                     Mathf.InverseLerp(shown.knockOut - AimsFrom, shown.knockOut - AimsBy, _moveTime)) : 0f));
                 if (!_finisherFlying)
                 {
-                    _finisherDeck = Mathf.Clamp(Pos.y, 0f, .02f);
+                    _finisherDeck = Mathf.Clamp(Pos.y, Floor, Floor + .02f);
                     _finisherArcFrom = Pos.x - x;        // he takes off from where he is, and comes onto the arc over its first stretch
                 }
                 _finisherFlying = true;
@@ -387,6 +387,13 @@ namespace Kage
             WeaponLeftWatch();
             if (_yariStands && !(state == FState.Attack && move == _finisherMove)) LeaveYari();
             if (_finisher == null) { ExecutionWatch(); return; }
+            // on a stage with ledges one of the two may have come down on another floor: there is no finisher between them (Fighter.Floors.cs)
+            if (ctx?.Floors != null && _finishing != null && Grounded && _finishing.Grounded && !SameFloor(_finishing))
+            {
+                if (ForcedMove == _finisher.move) ClearForcedMove();
+                EndFinisher(false);
+                return;
+            }
             if (ForcedMove == _finisher.move) return;
             if (state == FState.Attack && move == _finisher.move) return;
             EndFinisher(false);
@@ -547,14 +554,14 @@ namespace Kage
             // the yari straight down, as the drawing drives it (his drawing has let go of it by now: his fists are still where the shaft is); a spear
             // leaning back to where he came from
             _prop = by != null && by._finisherShown?.pillar != null
-                ? FinisherProp.Stand(by.WeaponId, transform.parent, new Vector2(over, 0f), by.facing, by.Sprites != null, order, FinisherProp.SlamDepth)
-                : FinisherProp.Plant(by?.WeaponId, transform.parent, new Vector2(over + side * LeansOver(head.y), 0f), -side, order);
+                ? FinisherProp.Stand(by.WeaponId, transform.parent, new Vector2(over, Floor), by.facing, by.Sprites != null, order, FinisherProp.SlamDepth)
+                : FinisherProp.Plant(by?.WeaponId, transform.parent, new Vector2(over + side * LeansOver(head.y), Floor), -side, order);
             // through it from the first picture on: the hit-stop holds that one
             Vector2 half = Sprites?.ImpaledSkull is { } skull ? (skull.crown - skull.skull) / 2f : new Vector2(0f, .12f);
             Vector2 middle = new(over, Pos.y + head.y);
             half.x *= facing;
             _prop.Through(middle - half, middle + half);
-            _prop.Bleed(Pos.y + head.y - .12f, side, body, order);
+            _prop.Bleed(Pos.y + head.y - .12f, side, body, order, Floor);
             by?.LeaveWeaponIn(this);
             _impaled = true;
             _impaleT = 0f;
@@ -562,7 +569,7 @@ namespace Kage
             _impaleFrom = _display.Clone();
             _impaleTo = ImpaledPoseOf();
             rb.linearVelocity = Vector2.zero;
-            rb.position = new Vector2(rb.position.x, Mathf.Clamp(rb.position.y, 0f, .02f));
+            rb.position = new Vector2(rb.position.x, Mathf.Clamp(rb.position.y, Floor, Floor + .02f));
             KnockOutAs(info, pinned: true);
         }
 
@@ -614,7 +621,7 @@ namespace Kage
         void Shove(float dx)
         {
             _shoveFrom = Pos.x;
-            _shoveTo = Mathf.Clamp(Pos.x + dx, StageMin + .3f, StageMax - .3f);
+            _shoveTo = Mathf.Clamp(Pos.x + dx, StandMin + .3f, StandMax - .3f);
             _shoveFrame = 0;
         }
 
@@ -661,22 +668,23 @@ namespace Kage
             var vfx = drawn ? null : Vfx.I;
             var audio = CombatAudio;
             Vector2 toward = new(facing, 0f);
-            Vector2 lead = new(Pos.x + facing * .42f, .03f);
-            Vector2 under = new(foe != null ? foe.Pos.x : at.x, .03f);
+            float deck = Floor + .03f, deckUnder = (foe != null ? foe.Floor : Floor) + .03f;
+            Vector2 lead = new(Pos.x + facing * .42f, deck);
+            Vector2 under = new(foe != null ? foe.Pos.x : at.x, deckUnder);
             bool has(FinisherCue c) => (cues & c) != 0;
 
             if (has(FinisherCue.Stomp))
             {
                 vfx?.Dust(lead, 1.7f, 0f);
                 vfx?.Shockwave(lead, 1.7f, DustColour);
-                vfx?.GroundCracks(lead.x, 6, .3f, .95f, DustColour, SparkHot, .8f);
+                vfx?.GroundCracks(lead.x, 6, .3f, .95f, DustColour, SparkHot, .8f, Floor);
                 vfx?.Ring(under, .1f, 1.25f, .07f, DustColour, .38f, true, .2f);
                 GameFeel.Shake(.3f);
                 audio?.PlayAt(lead, "ultimate_stomp", SfxKind.HitHeavy);
             }
             if (has(FinisherCue.GroundSparks))
                 for (int i = 0; i < 12; i++)
-                    vfx?.Spark(new Vector2(at.x + Random.Range(-.35f, .35f), .05f), new Vector2(facing * Random.Range(1.5f, 6f), Random.Range(.8f, 4.5f)),
+                    vfx?.Spark(new Vector2(at.x + Random.Range(-.35f, .35f), Floor + .05f), new Vector2(facing * Random.Range(1.5f, 6f), Random.Range(.8f, 4.5f)),
                         i % 3 == 0 ? SparkHot : SparkGold, Random.Range(.03f, .06f), Random.Range(.25f, .5f));
             if (has(FinisherCue.InkSmear))
             {
@@ -695,15 +703,15 @@ namespace Kage
             }
             if (has(FinisherCue.EarthShatter))
             {
-                vfx?.QuakeStomp(under, 1.6f);
+                vfx?.QuakeStomp(under, 1.6f, deckUnder - .03f);
                 GameFeel.Shake(.3f);
                 if (!has(FinisherCue.Stomp)) audio?.PlayAt(under, "wpn_iwakudaki_ground_slam", SfxKind.HitHeavy);
             }
             if (has(FinisherCue.Crater))
             {
-                vfx?.QuakeStomp(under, 2.8f);
+                vfx?.QuakeStomp(under, 2.8f, deckUnder - .03f);
                 vfx?.Ring(under, .15f, 3.4f, .12f, DustColour, .55f, true, .18f);
-                vfx?.GroundCracks(under.x, 10, .6f, 1.9f, SparkGold, SparkHot, 1.2f);
+                vfx?.GroundCracks(under.x, 10, .6f, 1.9f, SparkGold, SparkHot, 1.2f, deckUnder - .03f);
                 vfx?.Dust(under, 2.2f, 0f);
                 for (int i = 0; i < 14; i++)
                     vfx?.Puff(under + new Vector2(Random.Range(-.6f, .6f), .1f), new Vector2(Random.Range(-4f, 4f), Random.Range(2f, 7f)), DustColour, Random.Range(.06f, .12f), Random.Range(.5f, .9f));
@@ -712,8 +720,8 @@ namespace Kage
             }
             if (has(FinisherCue.Debris))
             {
-                Vector2 hole = new(_yariStands ? _yariX : lead.x, .03f);
-                vfx?.GroundCracks(hole.x, 7, .35f, 1.1f, DustColour, SparkHot, .9f);
+                Vector2 hole = new(_yariStands ? _yariX : lead.x, deck);
+                vfx?.GroundCracks(hole.x, 7, .35f, 1.1f, DustColour, SparkHot, .9f, Floor);
                 vfx?.Ring(hole, .1f, 1.3f, .08f, DustColour, .38f, true, .2f);
                 for (int i = 0; i < 12; i++)
                     vfx?.Puff(hole + new Vector2(Random.Range(-.2f, .2f), .08f), new Vector2(facing * Random.Range(-1f, 3.5f), Random.Range(2.5f, 7f)), DustColour,
@@ -746,18 +754,18 @@ namespace Kage
                     vfx?.Puff(c + new Vector2(d.x * facing, d.y) * 1.1f, new Vector2(d.y * facing, -d.x) * 1.8f, DustColour, Random.Range(.08f, .14f), .55f);
                 }
             }
-            if (has(FinisherCue.Dust)) vfx?.Dust(new Vector2(Pos.x, .03f), 1.1f, -facing);
+            if (has(FinisherCue.Dust)) vfx?.Dust(new Vector2(Pos.x, deck), 1.1f, -facing);
             if (has(FinisherCue.SlowMo)) GameFeel.SlowMo(.3f, .3f);
             if (has(FinisherCue.Whoosh)) audio?.Play("kind_swordwhoosh", SfxKind.SwordWhoosh);
             if (has(FinisherCue.Leap))
             {
-                vfx?.Dust(new Vector2(Pos.x, .03f), 1.3f, 0f);
+                vfx?.Dust(new Vector2(Pos.x, deck), 1.3f, 0f);
                 audio?.Play("move_jump", SfxKind.Whoosh);
             }
             if (has(FinisherCue.Land))
             {
-                vfx?.Dust(new Vector2(Pos.x, .03f), 1.5f, 0f);
-                vfx?.Ring(new Vector2(Pos.x, .03f), .1f, 1.15f, .06f, DustColour, .32f, true, .18f);
+                vfx?.Dust(new Vector2(Pos.x, deck), 1.5f, 0f);
+                vfx?.Ring(new Vector2(Pos.x, deck), .1f, 1.15f, .06f, DustColour, .32f, true, .18f);
                 GameFeel.Shake(.12f);
                 audio?.Play("move_land_heavy", SfxKind.Land);
             }

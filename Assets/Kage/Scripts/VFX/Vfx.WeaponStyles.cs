@@ -143,7 +143,7 @@ namespace Kage
         /// Cracks racing out along the floor from <paramref name="x"/>: jagged glowing lines that grow out fast, then cool from white-hot to
         /// the body colour to a dark scar (ground feedback, craft §5.8).
         /// </summary>
-        public void GroundCracks(float x, int n, float minLen, float maxLen, Color col, Color hot, float life)
+        public void GroundCracks(float x, int n, float minLen, float maxLen, Color col, Color hot, float life, float floor = 0f)
         {
             var dirs = new float[n]; var lens = new float[n]; var lift = new float[n];
             var jag = new float[n * 6];
@@ -164,7 +164,7 @@ namespace Kage
                     for (int k = 0; k <= 5; k++)
                     {
                         float s = k / 5f * grow;
-                        Vector2 c = new(x + dirs[i] * lens[i] * s, 0.015f + lift[i] * s + jag[i * 6 + k]);
+                        Vector2 c = new(x + dirs[i] * lens[i] * s, floor + 0.015f + lift[i] * s + jag[i * 6 + k]);
                         float a = (1f - s * 0.5f) * (1f - u);
                         Color cc = core ? Color.Lerp(hot, col, Mathf.Clamp01(u * 2.5f)).WithA(a) : col.WithA(a * 0.6f);
                         rib.Add(c + Vector2.up * w, c - Vector2.up * w, cc, cc);

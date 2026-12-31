@@ -147,7 +147,7 @@ namespace Kage
                     var idle = Set.Clips[SpriteClips.Idle];
                     float hips = SpriteFighterView.Anchor(idle, idle.images[idle.At(0)].pivot, default, 1, size).y;
                     float tuck = SpriteFighterView.Anchor(_clip, _clip.images[_clip.At(Exposure)].pivot, default, 1, size).y;
-                    at.y += (hips - tuck) * KMath.Smooth01(Mathf.Clamp01(at.y / .35f));
+                    at.y += (hips - tuck) * KMath.Smooth01(Mathf.Clamp01((at.y - _f.Floor) / .35f));
                 }
                 if (_f.Impaled && HeadIn(_clip, Exposure) is { } head && _f.PlantedWeapon is { } shaft)
                     at.x = shaft.AlongX(at.y + head.y) - rig.facing * head.x;       // his head stays on the shaft, and the rest of him hangs from it
@@ -447,7 +447,9 @@ namespace Kage
                 case FState.Dash when !_f.Grounded: return Airborne();
                 case FState.Dash when !_f.IsForwardDash: return Guard(_clock);
                 case FState.Run or FState.Dash or FState.Skid: return Steps(Set.Clips[SpriteClips.Run], moved);
+                case FState.Air when _f.DroppingThrough && Has(DropThrough, out var drops): return Once(drops, _clock);
                 case FState.Air: return Airborne();
+                case FState.Climb: return Climbs();
                 // the jump's last two drawings are the landing
                 case FState.Land when Has("Jump", out var jump):
                     float landing = Mathf.Clamp01(_clock * 60f / _f.LandingFrames);
@@ -550,6 +552,23 @@ namespace Kage
             return any;
         }
 
+        /// <summary>The clips of an arena with ledges (SAN-317): up and down a climb, over the top of it, and through a ledge. A set without them has a stand-in.</summary>
+        internal const string Climb = "Climb", ClimbTop = "ClimbTop", DropThrough = "DropThrough";
+
+        /// <summary>
+        /// On a climb. His drawings go by the metres he has climbed, up and down again, so he hangs still when he does not move; and over the top by the way he has made.
+        /// Until a set has the clips it is his jump: the gathered pictures of it, one after the other.
+        /// </summary>
+        (SpriteClip, float) Climbs()
+        {
+            float top = _f.ClimbTopPart;
+            if (top > 0f && Has(ClimbTop, out var over)) return Part(over, top);
+            if (Has(Climb, out var climb))
+                return (climb, Mathf.Min(Mathf.Repeat(_f.Climbed / (climb.stride > 0f ? climb.stride * Scale : Fighter.ClimbCycle), 1f) * climb.frameCount, climb.frameCount - .001f));
+            if (!Has("Jump", out var jump)) return (Set.Clips[SpriteClips.Run], 0f);
+            return (jump, Mathf.Min(jump.frameCount - 2.01f, 1f + Mathf.PingPong(_f.Climbed * 4f, 2f)));
+        }
+
         // The jump's first drawing takes off and its last two land. The ones between follow him from rising to falling.
         (SpriteClip, float) Airborne()
         {
@@ -560,7 +579,7 @@ namespace Kage
             {
                 // A tap, a full jump and a second jump all open into the same pre-landing pose.
                 // Velocity alone misses the last poses on a short jump and can spring back on ground contact.
-                float y = Mathf.Max(0, _f.Pos.y);
+                float y = Mathf.Max(0, _f.Pos.y - _f.Floor);
                 _highest = speed > 0 ? y : Mathf.Max(y, _highest);
                 if (speed <= 0 && _highest > 0)
                 {

@@ -11,6 +11,8 @@ namespace Kage.Rules
         public double Gate;
         /// <summary>Foe ids, one list per wave, in the order the waves arrive.</summary>
         public string[][] Waves = new string[0][];
+        /// <summary>Its ledges and climbs (RoadArena.cs, ADR-0018). Empty: a flat floor. They stand on the road all the time, not only while the encounter is on.</summary>
+        public StretchArena Arena = new StretchArena();
     }
 
     /// <summary>
@@ -69,6 +71,8 @@ namespace Kage.Rules
     {
         /// <summary>The id of the test stretch of Footmen (not a campaign stage).</summary>
         public const string DevFootmenId = "dev.footmen";
+        /// <summary>The id of the sample arena with two ledges and a climb (not a campaign stage, SAN-315).</summary>
+        public const string DevArenaId = "dev.arena";
 
         /// <summary>JS STRETCH.arena: the width of a locked encounter arena, ending at its gate (1500 px).</summary>
         public static readonly double ArenaWidth = JsUnits.PxToMetres(1500);
@@ -117,7 +121,7 @@ namespace Kage.Rules
                 var e = r.Encounters[i];
                 var waves = new string[e.Waves.Length][];
                 for (int w = 0; w < waves.Length; w++) waves[w] = (string[])e.Waves[w].Clone();
-                d.Encounters[i] = new StretchEncounter { X = JsUnits.PxToMetres(e.X), Gate = JsUnits.PxToMetres(e.Gate), Waves = waves };
+                d.Encounters[i] = new StretchEncounter { X = JsUnits.PxToMetres(e.X), Gate = JsUnits.PxToMetres(e.Gate), Waves = waves, Arena = StretchArena.From(e.Arena, st.Id + ".e" + (i + 1)) };
             }
             for (int i = 0; i < r.Prompts.Length; i++)
             {
@@ -137,8 +141,11 @@ namespace Kage.Rules
             return d;
         }
 
-        /// <summary>The road to play: a campaign stretch stage (<see cref="FromStage"/>) or the dev test stretch (<see cref="DevFootmenId"/>); null for anything else.</summary>
-        public static StretchData FromId(string id) => id == DevFootmenId ? DevFootmen() : FromStage(id);
+        /// <summary>The road to play: a campaign stretch stage (<see cref="FromStage"/>), the dev test stretch (<see cref="DevFootmenId"/>) or the sample arena (<see cref="DevArenaId"/>); null for anything else.</summary>
+        public static StretchData FromId(string id) => Dev(id) ?? FromStage(id);
+
+        /// <summary>A road that is no campaign stage, or null.</summary>
+        public static StretchData Dev(string id) => id == DevFootmenId ? DevFootmen() : id == DevArenaId ? DevArena() : null;
 
         /// <summary>
         /// The test stretch of Footmen: a 3000 px road with two encounters (a pair, then three; a pair, then four), for the dev arena
@@ -163,6 +170,38 @@ namespace Kage.Rules
             };
         }
 
+        /// <summary>
+        /// The sample arena (SAN-315): a short road whose one encounter has a ledge that a second jump reaches, a higher one that only its chain leads to, one
+        /// foe and then two. To try ledges and climbing by hand; not JS data.
+        /// </summary>
+        public static StretchData DevArena()
+        {
+            var arena = new RoadArena
+            {
+                Ledges = new[]
+                {
+                    new RoadLedge { Id = "low", From = 620, To = 1040, Top = 195 },
+                    new RoadLedge { Id = "high", From = 1130, To = 1480, Top = 450 },
+                },
+                Climbs = new[] { new RoadClimb { X = 1300, Onto = "high" } },
+            };
+            return new StretchData
+            {
+                Id = DevArenaId,
+                Name = "Sample Arena",
+                Length = JsUnits.PxToMetres(2100),
+                Start = JsUnits.PxToMetres(300),
+                Encounters = new[]
+                {
+                    new StretchEncounter
+                    {
+                        X = JsUnits.PxToMetres(520), Gate = JsUnits.PxToMetres(1700), Arena = StretchArena.From(arena, DevArenaId),
+                        Waves = new[] { new[] { "order_footman" }, new[] { "order_footman", "order_footman" } },
+                    },
+                },
+            };
+        }
+
         /// <summary>The furthest Kage may walk: the gate of the first uncleared encounter, else the end of the road (JS stretchLimit).</summary>
         public double Limit(int cleared) => cleared >= 0 && cleared < Encounters.Length ? Math.Min(Encounters[cleared].Gate, Length) : Length;
 
@@ -174,6 +213,9 @@ namespace Kage.Rules
 
         /// <summary>Left edge of the arena that locks when encounter <paramref name="encounter"/> starts: its gate less <see cref="ArenaWidth"/>, never before the road's left end.</summary>
         public double ArenaLeft(int encounter) => Math.Max(0, Encounters[encounter].Gate - ArenaWidth);
+
+        /// <summary>Some encounter of the road has a ledge. Without one the fight has a single floor, at height 0 (ADR-0018).</summary>
+        public bool HasLedges => Array.Exists(Encounters, e => e.Arena != null && !e.Arena.Empty);
 
         /// <summary>Waves in the whole road.</summary>
         public int TotalWaves

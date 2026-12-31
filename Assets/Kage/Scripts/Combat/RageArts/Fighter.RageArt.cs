@@ -53,7 +53,13 @@ namespace Kage
         public bool HasRageArt => isPlayer && CharacterId == KageCharacter.Id && !SwordBroken && !WeaponLeft && RageArt.Has(WeaponId);
 
         /// <summary>The Rage Art button would start his rage art now, or have it turned aside.</summary>
-        public bool RageArtReady => HasRageArt && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch && ArtTarget(opponent);
+        public bool RageArtReady => HasRageArt && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch && ArtTarget(opponent) && ArtHasTheFloor(opponent);
+
+        /// <summary>
+        /// The arts are staged on the stage's own floor, with him and his foe on it. On a stage with ledges neither may be on one: the bar stays full until both are down
+        /// (ADR-0018). Always true on a stage without.
+        /// </summary>
+        bool ArtHasTheFloor(Fighter foe) => FloorLedge == null && SameFloor(foe);
 
         static bool ArtTarget(Fighter foe) => ArtLive(foe) && !foe.Pinned && foe.state is not (FState.Thrown or FState.Intro or FState.Victory);
 
@@ -74,7 +80,7 @@ namespace Kage
         /// <summary>Starts the art of the weapon in his hands if he may. True when the press is spent.</summary>
         bool TryRageArt()
         {
-            if (_art != null || ctx == null || !Grounded || IsBound || !HasRageArt || meter < 100f || !ArtTarget(opponent)) return false;
+            if (_art != null || ctx == null || !Grounded || IsBound || !HasRageArt || meter < 100f || !ArtTarget(opponent) || !ArtHasTheFloor(opponent)) return false;
             var art = RageArt.For(WeaponId);
             if (art == null) return false;
             if (opponent.WouldTurnAside(this)) RageArtTurnedAside(opponent, art.Id);
@@ -125,7 +131,7 @@ namespace Kage
         void LeaveArt(bool cut)
         {
             EndArt(cut, true);
-            bool deck = rb.position.y < .1f;
+            bool deck = rb.position.y - Floor < .1f;
             rb.gravityScale = MotionT.gravity;
             rb.linearVelocity = Vector2.zero;
             if (state == FState.Ultimate) SetState(deck ? FState.Idle : FState.Air);
@@ -282,7 +288,7 @@ namespace Kage
             ArtTell(foe, info, result);
             if (killed) { ArtKnockOut(foe, info); return true; }
             info.w.knockdown = true;
-            foe.Grounded = foe.Pos.y < .1f;
+            foe.Grounded = foe.Pos.y - foe.Floor < .1f;
             foe.Launch(info);
             return false;
         }
@@ -303,7 +309,7 @@ namespace Kage
         void ArtKnockOut(Fighter foe, HitInfo info)
         {
             info.kb = new Vector2((foe.Pos.x >= Pos.x ? 1f : -1f) * .01f, 0f);
-            foe.Topples = foe.Pos.y < .3f;
+            foe.Topples = foe.Pos.y - foe.Floor < .3f;
             foe.KnockOutAs(info, false);
             foe.FinisherKO = true;
         }

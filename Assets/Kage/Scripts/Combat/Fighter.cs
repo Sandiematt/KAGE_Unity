@@ -8,7 +8,9 @@ namespace Kage
         Intro, Idle, Walk, Crouch, Air, Land, Attack, Hitstun, Blockstun, Launched, Down, Thrown, KO, Victory,
         /// <summary>Kage in the rage art of his weapon (RageArts/Fighter.RageArt.cs): nothing touches him, and there is no gravity.</summary>
         Ultimate,
-        Run, Dash, Skid
+        Run, Dash, Skid,
+        /// <summary>On a climb of an arena with ledges (Fighter.Floors.cs, SAN-315). No stage without one ever comes to it.</summary>
+        Climb
     }
     /// <summary>What one hit did. <c>Parried</c> (SAN-91) and <c>Dodged</c> (a perfect dodge, SAN-92) are declared by SAN-86 (ADR-0004).</summary>
     public enum HitResult { Whiff, Hit, Blocked, Countered, Parried, Dodged }
@@ -304,6 +306,7 @@ namespace Kage
             ResetFlow();
             _sinceTurn = 9999;
             SetState(FState.Intro);
+            FloorReset();
         }
 
         /// <summary>Faces left (-1) or right (+1): a crisp flip on this frame (Fighter.Facing.cs). <paramref name="instant"/> is kept for the callers; every turn is instant.</summary>
@@ -388,6 +391,7 @@ namespace Kage
         public void Tick()
         {
             if (!Ready) return;
+            if (ctx?.Floors != null) FloorTick();       // which floor is under him, on a stage with ledges (Fighter.Floors.cs)
             if (state == FState.KO) return;
             TickHelmet();
             if (state == FState.KO) return;
@@ -415,7 +419,7 @@ namespace Kage
             if (_dashCool > 0) _dashCool--;
 
             Vector2 v = rb.linearVelocity;
-            Grounded = rb.position.y < MotionT.groundHeight && v.y <= MotionT.groundRiseLimit && rb.bodyType == RigidbodyType2D.Dynamic;
+            Grounded = rb.position.y - Floor < MotionT.groundHeight && v.y <= MotionT.groundRiseLimit && rb.bodyType == RigidbodyType2D.Dynamic && state != FState.Climb;
             int fwd = Mathf.RoundToInt(Mathf.Sign(inp.dx) * (inp.dx != 0 ? 1 : 0) * facing);
             ReadGuard(inp);
             _crouchHeld = inp.dy < 0;
@@ -425,6 +429,7 @@ namespace Kage
             if (state == FState.KO) return;
             TryForcedMove();         // a boss phase's entry move, an escape (Fighter.Ascendant.cs)
             FinisherWatch();         // a finisher cut short knocks its foe out (Fighter.Finisher.cs)
+            if (ctx?.Floors != null) LedgeStep(ref inp);    // takes hold of a climb, drops through a ledge, is off its edge (Fighter.Floors.cs)
 
             switch (state)
             {
@@ -460,6 +465,7 @@ namespace Kage
                 case FState.Thrown: break;
                 case FState.Victory: rb.linearVelocity = new Vector2(0f, v.y); break;
                 case FState.Ultimate: ArtUpdate(); break;
+                case FState.Climb: ClimbUpdate(inp); break;
             }
 
             StyleTick();             // the weapon style's clocks: momentum, riposte, hook marks, silent cuts, the scabbard (Fighter.Style.cs)

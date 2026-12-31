@@ -102,6 +102,7 @@ namespace Kage
 
         Vector2 _pos, _vel;
         bool _done;
+        float _waveFloor;       // the floor a ground wave runs on
         readonly List<IHittable> _log = new();
         readonly List<(Vector2 from, Vector2 to)> _samples = new();
         static readonly List<Hurtbox> BoxTmp = new();
@@ -152,6 +153,7 @@ namespace Kage
             Ctx = ctx; Owner = owner; Def = def; Dir = dir;
             _pos = pos;
             _vel = new Vector2(dir * speed, def.launchVy);
+            _waveFloor = owner != null ? owner.Floor : 0f;
             ctx.Projectiles.Add(this);
             if (def.bodyMesh != null)
             {
@@ -190,6 +192,7 @@ namespace Kage
             Vector2 to = from + _vel * dt;
 
             if (falls && HitsGround(from, to, out var landed)) { End(landed); return; }
+            if (Def.groundWave && Ctx.Floors != null && Ctx.Floors.FloorUnder(to) < _waveFloor - 0.1f) { End(from); return; }     // off the end of its ledge
 
             _pos = to;
             transform.position = to;
@@ -217,10 +220,30 @@ namespace Kage
             Vector2 d = to - from;
             float len = d.magnitude;
             if (len < 1e-6f) return false;
+            if (Ctx.Floors != null) return HitsAFloor(from, d / len, len, out at);
             var hit = ExternalHit.PhysicsOf(Ctx).CircleCast(from, Def.radius, d / len, len, 1 << PhysicsLayers.Ground);
             if (hit.collider == null) return false;
             at = hit.centroid;
             return true;
+        }
+
+        static readonly RaycastHit2D[] FloorTmp = new RaycastHit2D[16];
+
+        /// <summary>The same on a stage with ledges: one of them stops what comes down on it from above, and lets everything through that comes from below or the side.</summary>
+        bool HitsAFloor(Vector2 from, Vector2 way, float len, out Vector2 at)
+        {
+            at = from + way * len;
+            var filter = new ContactFilter2D { useTriggers = false };
+            filter.SetLayerMask(1 << PhysicsLayers.Ground);
+            int n = ExternalHit.PhysicsOf(Ctx).CircleCast(from, Def.radius, way, len, filter, FloorTmp);
+            for (int i = 0; i < n; i++)         // nearest first
+            {
+                var hit = FloorTmp[i];
+                if (Ctx.Floors.LedgeOf(hit.collider) is { } ledge && (way.y >= 0f || from.y < ledge.Top)) continue;
+                at = hit.centroid;
+                return true;
+            }
+            return false;
         }
 
         void CastSamples(Vector2 from, Vector2 to)

@@ -142,8 +142,10 @@ namespace Kage
 
         void MoveTo(float x)
         {
-            transform.position = new Vector3(x, transform.position.y, transform.position.z);
-            Centre = new Vector2(x, Centre.y);
+            float y = transform.position.y;
+            if (Ctx.Floors != null) y = Owner.HazardFloor(x, true);          // it follows him from floor to floor
+            transform.position = new Vector3(x, y, transform.position.z);
+            Centre = new Vector2(x, Ctx.Floors != null ? y + Def.size.y * 0.5f : Centre.y);
         }
 
         void Strike()

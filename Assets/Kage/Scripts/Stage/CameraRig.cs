@@ -45,6 +45,7 @@ namespace Kage
         }
         float _size = 2.3f;
         float _look;
+        float _low;             // the lowest floor in the picture: 0 but in an arena with ledges (SAN-315)
 
         // ---- a rage art's camera (RageArts/Fighter.RageArt.cs) ----
         object _taker;
@@ -128,6 +129,7 @@ namespace Kage
         void Compute(out Vector2 center, out float size)
         {
             if (_taker is Object gone && gone == null) Give(_taker);        // whoever held it was destroyed
+            _low = 0f;
             if (useOverride) { center = overrideCenter; size = overrideSize; return; }
             float minX = float.MaxValue, maxX = float.MinValue, maxY = 0f;
             int n = 0;
@@ -149,9 +151,15 @@ namespace Kage
             float spread = maxX - minX;
             float aspect = Mathf.Max(0.5f, cam.aspect);
             size = Mathf.Clamp((spread + 2.8f) / (2f * aspect), minSize, group ? Mathf.Max(maxSize, groupMaxSize) : maxSize);
+            if (group && _fight.Floors != null)
+            {
+                // an arena with ledges: from a little under the lowest of them to over the head of the highest
+                _low = LowestFloor();
+                size = Mathf.Max(size, Mathf.Min((maxY - _low + 1.7f) * 0.5f, Mathf.Max(maxSize, groupMaxSize)));
+            }
             float cx = (minX + maxX) * 0.5f;
             if (group && n == 1) cx += _look;          // nobody to fight: look down the road
-            float cy = size * 0.64f + Mathf.Max(0f, maxY - 1.6f) * 0.35f;
+            float cy = size * 0.64f + Mathf.Max(0f, maxY - _low - 1.6f) * 0.35f;        // over the floor
             if (_crossing != null && _crossing.IsAttacking && _crossing.move == _crossingMove &&
                 _crossing.moveFrame <= _crossingEnd && _crossing.opponent != null)
             {
@@ -162,7 +170,16 @@ namespace Kage
             }
             else { _crossing = null; _crossingMove = null; }
             (center, size) = Back(new Vector2(cx, cy), size);
+            center.y += _low;
             center.x = ClampX(cx, size * aspect);
+        }
+
+        /// <summary>The lowest floor that Kage or a foe engaged on him has under him, and somewhat below it, so that whoever stands on a ledge sees where it ends.</summary>
+        float LowestFloor()
+        {
+            float low = _focus.Floor;
+            foreach (var e in _fight.Engagement.Engaged) if (e.opponent == _focus) low = Mathf.Min(low, e.Floor);
+            return Mathf.Max(0f, low - 0.8f);
         }
 
         // ---- bounds (SAN-89) ----
@@ -215,7 +232,7 @@ namespace Kage
             {
                 // Ease out in anticipation of the vault or dash, keeping the floor visible.
                 s = Mathf.Max(s, Mathf.Max(_attackHeight * .5f, _attackWidth / (2f * cam.aspect)));
-                c.y = Mathf.Max(c.y, s - .55f);
+                c.y = Mathf.Max(c.y, _low + s - .55f);
                 if (_attackWidth > 0f) c.x = ClampX(c.x, s * cam.aspect);
             }
             _pos = KMath.Damp(_pos, c, 6f * _pace, dt);
@@ -240,9 +257,9 @@ namespace Kage
                 right = Mathf.Max(right, actor.opponent.Pos.x + .65f);
             }
             float zoom = 1f - GameFeel.punch * .6f;
-            float half = Mathf.Max(_size * zoom, Mathf.Max((high + .35f) * .5f, (right - left) / (2f * cam.aspect)));
+            float half = Mathf.Max(_size * zoom, Mathf.Max((high - _low + .35f) * .5f, (right - left) / (2f * cam.aspect)));
             _size = half / zoom;
-            _pos.y = Mathf.Clamp(_pos.y, high - half, half - .35f);
+            _pos.y = Mathf.Clamp(_pos.y, high - half, _low + half - .35f);
             float width = half * cam.aspect;
             _pos.x = ClampX(Mathf.Clamp(_pos.x, right - width, left + width), width);
         }

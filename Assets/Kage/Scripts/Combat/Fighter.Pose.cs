@@ -175,6 +175,7 @@ namespace Kage
                     }
                     break;
                 case FState.Air: AirPose(sf, time); break;
+                case FState.Climb: ClimbPose(); BlendTo(_target, sf, 4f); break;        // Fighter.Floors.cs
                 case FState.Launched:
                 {
                     _target.CopyFrom(_tumbleTo < 0f ? _tumbleFront : _tumble);
@@ -451,7 +452,7 @@ namespace Kage
             }
 
             // anticipate the floor: time to impact from height and fall speed
-            float tGround = vy < -0.5f ? Mathf.Max(0f, rb.position.y) / -vy : 9f;
+            float tGround = vy < -0.5f ? Mathf.Max(0f, rb.position.y - Floor) / -vy : 9f;
             float kLand = KMath.Smooth01(Mathf.InverseLerp(0.16f, 0.04f, tGround));
             Pose.Blend(def, _airA, _preLand, kLand, _target);
 

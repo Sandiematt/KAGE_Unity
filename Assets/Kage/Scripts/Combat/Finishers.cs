@@ -347,7 +347,7 @@ namespace Kage
             float nearest = float.MaxValue;
             foreach (var foe in kage.Targets)
             {
-                if (!NearlyBeaten(foe)) continue;
+                if (!NearlyBeaten(foe) || !kage.SameFloor(foe)) continue;
                 float d = Mathf.Abs(foe.Pos.x - kage.Pos.x);
                 if (d > Reach) continue;
                 if (foe == kage.opponent) return foe;

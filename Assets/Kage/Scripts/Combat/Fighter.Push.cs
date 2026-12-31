@@ -47,7 +47,7 @@ namespace Kage
 
         /// <summary>True when this fighter's push collider lets others through this frame (its own state).</summary>
         public bool PassesThrough =>
-            state is FState.KO or FState.Thrown or FState.Ultimate || IsDown || MovePasses || HeldForChain;        // nobody shoulders the victim of an execution away from the blow
+            state is FState.KO or FState.Thrown or FState.Ultimate or FState.Climb || IsDown || MovePasses || HeldForChain;        // nobody shoulders the victim of an execution away from the blow
 
         /// <summary>The running move lets others through on this frame (<see cref="MoveDef.NoPush"/>).</summary>
         internal bool MovePasses => IsAttacking && move.PassThrough(moveFrame);

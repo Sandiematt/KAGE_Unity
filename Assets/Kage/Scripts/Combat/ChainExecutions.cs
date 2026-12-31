@@ -71,7 +71,7 @@ namespace Kage
         /// <param name="beaten">Its last health has just been taken, by the blow that opened the chain.</param>
         public static bool Follows(Fighter kage, Fighter foe, Fighter other, bool beaten = false)
         {
-            if (!Takes(other) || other.yields || (other.health <= 0f && !beaten) || other.state is FState.KO or FState.Intro) return false;
+            if (!Takes(other) || other.yields || (other.health <= 0f && !beaten) || other.state is FState.KO or FState.Intro || !kage.SameFloor(other)) return false;
             float x = other.Pos.x, far = Mathf.Abs(x - kage.Pos.x);
             if (foe != null) far = Mathf.Min(far, Mathf.Abs(x - foe.Pos.x));
             if (far > T.chainAcquireRange) return false;
@@ -94,7 +94,7 @@ namespace Kage
             if (kage == null || foe == null || foe == kage || !Takes(foe)) return false;
             if (foe.yields || foe.Pinned || foe.Vanished || foe.IsBound || !foe.Grounded || foe.health <= 0f || foe.maxHealth <= 0f) return false;
             if (foe.state is FState.KO or FState.Down or FState.Thrown or FState.Launched or FState.Ultimate or FState.Intro or FState.Victory) return false;
-            if (Mathf.Abs(foe.Pos.x - kage.Pos.x) > T.chainAcquireRange) return false;
+            if (Mathf.Abs(foe.Pos.x - kage.Pos.x) > T.chainAcquireRange || !kage.SameFloor(foe)) return false;
             return foe.health <= foe.maxHealth * T.chainHealthThreshold || (T.chainGuardBroken && foe.GuardBroken);
         }
 

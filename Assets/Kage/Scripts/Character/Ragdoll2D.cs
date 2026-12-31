@@ -81,6 +81,8 @@ namespace Kage
         GameObject _container;
         FighterRig _rig;
         public readonly Dictionary<B, Rigidbody2D> bodies = new();
+        /// <summary>The collider of every body: a ledge holds them or lets them through (Fighter.Floors.cs).</summary>
+        internal readonly List<Collider2D> Colliders = new();
 
         /// <summary>True during a physical fall: the ragdoll follows the gameplay body (no randomness, no interpolation).</summary>
         public bool Tethered { get; private set; }
@@ -311,6 +313,7 @@ namespace Kage
                 }
                 col.sharedMaterial = mat;
                 _added.Add(col);
+                Colliders.Add(col);
             }
 
             foreach (var b in Bodies)
@@ -356,6 +359,7 @@ namespace Kage
                 if (_added[i] != null) DestroyImmediate(_added[i]);
             _added.Clear();
             bodies.Clear();
+            Colliders.Clear();
             foreach (var s in _saved)
             {
                 s.t.SetParent(s.parent, false);

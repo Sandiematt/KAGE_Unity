@@ -60,14 +60,23 @@ namespace Kage
                 x = kage.Pos.x + side * (KneelDistance + (CharacterId == Raikon.Id ? 0.6f : 0f));
             }
             if (ctx != null) x = Mathf.Clamp(x, ctx.Bounds.Left + 0.4f, ctx.Bounds.Right - 0.4f);
+            float y = 0.02f;
+            if (ctx?.Floors != null && kage != null)
+            {
+                // on the floor Kage stands on, whichever it is (Fighter.Floors.cs)
+                _ledge = kage._ledge;
+                x = Mathf.Clamp(x, StandMin + 0.4f, StandMax - 0.4f);
+                y += Floor;
+                rig.groundY = Floor;
+            }
             float oldX = transform.position.x;
             if (rb != null)
             {
                 rb.linearVelocity = Vector2.zero;
                 rb.simulated = false;
-                rb.position = new Vector2(x, 0.02f);
+                rb.position = new Vector2(x, y);
             }
-            transform.position = new Vector3(x, 0.02f, 0f);
+            transform.position = new Vector3(x, y, 0f);
             // the pose it lay in, moved with the body to where it kneels
             _display.hip.x += (oldX - x) * facing;
             _display.MarkDirty();

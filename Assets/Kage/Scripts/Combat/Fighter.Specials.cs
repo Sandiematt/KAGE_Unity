@@ -17,9 +17,10 @@ namespace Kage
             GameFeel.Hitstop(10);
             GameFeel.Flash(new Color(1f, 1f, 1f, 0.5f), 0.12f);
             float side = -attacker.facing;
-            float x = Mathf.Clamp(attacker.Pos.x + side * 0.75f, StageMin, StageMax);
-            rb.position = new Vector2(x, 0.02f);
-            transform.position = new Vector3(x, 0.02f, 0f);
+            float x = Mathf.Clamp(attacker.Pos.x + side * 0.75f, StageMin, StageMax), y = attacker.Floor + 0.02f;
+            if (attacker.FloorLedge is { } ledge) x = Mathf.Clamp(x, ledge.Left, ledge.Right);        // behind him on his ledge, not past the end of it
+            rb.position = new Vector2(x, y);
+            transform.position = new Vector3(x, y, 0f);
             SetFacing(Mathf.Sign(attacker.Pos.x - x), true);
             attacker.Stagger(24);
             StartMove(moves.counterSlash);
