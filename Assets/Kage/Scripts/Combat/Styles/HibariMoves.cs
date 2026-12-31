@@ -194,10 +194,16 @@ namespace Kage
         // =====================================================================================
         //  THE CATCH AND THE SWITCH
         // =====================================================================================
-        /// <summary>What the fork takes: a high or an overhead blow with a weapon in it. Everything else gets through: a level or a low cut, a kick, a fist, a thing thrown. A grab
-        /// never asks.</summary>
-        public static bool High(in HitInfo info) =>
-            info.origin == HitOrigin.Melee && info.w is { sword: true, level: HitLevel.High or HitLevel.Overhead };
+        /// <summary>Metres above the attacker's floor from which a blade comes in high enough for the fork: the ribs.</summary>
+        public const float ForkHeight = .95f;
+
+        /// <summary>
+        /// What the fork takes: a blow with a weapon in it that is High or Overhead, or a Mid one that comes in at the ribs or above. Two sword cuts in three are Mid, and Act III's guards
+        /// have no other, so by its level alone the fork would hardly ever have caught one of theirs. Everything else gets through: a cut at the hip or the legs, a kick, a fist, a
+        /// thing thrown. A grab never asks.
+        /// </summary>
+        public static bool High(in HitInfo info) => info.origin == HitOrigin.Melee && info.w is { sword: true } w &&
+            (w.level is HitLevel.High or HitLevel.Overhead || (w.level == HitLevel.Mid && info.attacker != null && info.contact.y - info.attacker.Floor >= ForkHeight));
 
         bool Catches(HitInfo info)
         {

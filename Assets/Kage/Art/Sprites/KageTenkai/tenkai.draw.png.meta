@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: f67b1bb9e7a8ebb4394b757e0e0bdab2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.draw_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 208
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5673077, y: 0.011073826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12f01361efb6afc4597259e4f761ae95
+      internalID: -128475067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_01
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 304
+        width: 216
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6064815, y: 0.0106870225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4787eb4622d464e82180a7a488d51d
+      internalID: 1142947659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_02
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 598
+        width: 240
+        height: 224
+      alignment: 9
+      pivot: {x: 0.64375, y: 0.008035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dfdda341874a9c479bd9b99eb7f3856
+      internalID: -1804374833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_03
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 598
+        width: 254
+        height: 190
+      alignment: 9
+      pivot: {x: 0.6692913, y: 0.009473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4a93b0bd6e5b84bb56ed8b6358ab1c
+      internalID: 1115317335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_04
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 598
+        width: 256
+        height: 188
+      alignment: 9
+      pivot: {x: 0.6660156, y: 0.017553192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4981edea1b243046a549b2a5bed25dc
+      internalID: -177066434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 832
+        width: 254
+        height: 184
+      alignment: 9
+      pivot: {x: 0.6633858, y: 0.015217391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52d4813e6559ffb40936fa9f0d9285d1
+      internalID: -1389784241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_06
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 832
+        width: 250
+        height: 184
+      alignment: 9
+      pivot: {x: 0.658, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10b3791b35d8d644ab55f028eba6ebcd
+      internalID: 157753458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_07
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 832
+        width: 246
+        height: 184
+      alignment: 9
+      pivot: {x: 0.652439, y: 0.017934782}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d31040f3ebb7fb84fb234f8f53ef712a
+      internalID: -1297142847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_08
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 832
+        width: 240
+        height: 178
+      alignment: 9
+      pivot: {x: 0.6354167, y: 0.015730336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d85d7d2d991c2e840a85d1b4dfe87096
+      internalID: -2051495827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_09
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 832
+        width: 212
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5896226, y: 0.012921348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ec81455cf1dd0d428e690f5b6a4f647
+      internalID: -1918947922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1020
+        width: 202
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5767327, y: 0.012921348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa1cc74b24cdc94d8f0227be69665e2
+      internalID: -159139248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_11
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1020
+        width: 308
+        height: 174
+      alignment: 9
+      pivot: {x: 0.38636363, y: 0.016091954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 329c13c18ac0a6b4bb216a1d45941a82
+      internalID: 1544950124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1202
+        width: 328
+        height: 168
+      alignment: 9
+      pivot: {x: 0.3567073, y: 0.010714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce2e2d03795836a4da21a2464f73cf88
+      internalID: 9910446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_13
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 1202
+        width: 338
+        height: 164
+      alignment: 9
+      pivot: {x: 0.3372781, y: 0.0109756095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92c4152f3ec9a9b44bda0578ae3024d3
+      internalID: -561185496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1374
+        width: 334
+        height: 162
+      alignment: 9
+      pivot: {x: 0.32934132, y: 0.014197531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3d5e6097753c98408c61066720d6faa
+      internalID: -1203287613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_15
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1374
+        width: 324
+        height: 160
+      alignment: 9
+      pivot: {x: 0.3271605, y: 0.020625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e7851a09a6e024da3ebbce830f6c78
+      internalID: 837003755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1540
+        width: 310
+        height: 156
+      alignment: 9
+      pivot: {x: 0.32741934, y: 0.011538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dab9efd915dd9a4dab4972f951e6e78
+      internalID: -1237308245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_17
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 1540
+        width: 286
+        height: 154
+      alignment: 9
+      pivot: {x: 0.3374126, y: 0.014935065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc90f22bccf1d840a7551c456a8c2b2
+      internalID: 491070371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_18
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 1540
+        width: 278
+        height: 154
+      alignment: 9
+      pivot: {x: 0.33453238, y: 0.011688312}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39c9a2668c3625844bda4ac04d97dc81
+      internalID: -1939569905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1540
+        width: 268
+        height: 156
+      alignment: 9
+      pivot: {x: 0.33395523, y: 0.017948719}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0824d5b2b5aa9c54389ee37ff07db083
+      internalID: -1517920157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_20
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1374
+        width: 260
+        height: 158
+      alignment: 9
+      pivot: {x: 0.33461538, y: 0.011392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4bab2e9ef36cf4c8c6c587d520130b
+      internalID: 614481812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_21
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1374
+        width: 266
+        height: 162
+      alignment: 9
+      pivot: {x: 0.32142857, y: 0.01728395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ece3cda77628693419f3c2bbcdf1e020
+      internalID: -176914048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_22
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 1202
+        width: 272
+        height: 164
+      alignment: 9
+      pivot: {x: 0.31617647, y: 0.0109756095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6a045667470a6f47afeefcc6e152a39
+      internalID: 1680360734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_23
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1202
+        width: 278
+        height: 168
+      alignment: 9
+      pivot: {x: 0.32374102, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1ee4725afc497c45ab8323f5ae9315e
+      internalID: 833276565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_24
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1020
+        width: 282
+        height: 170
+      alignment: 9
+      pivot: {x: 0.33687943, y: 0.010588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb84e84f0f60744892d6acd812dea83
+      internalID: -943513662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_25
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1020
+        width: 274
+        height: 172
+      alignment: 9
+      pivot: {x: 0.36131388, y: 0.010465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78dd377dc3ad812449b9b4c4b5777a16
+      internalID: 430611384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_26
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 598
+        width: 258
+        height: 204
+      alignment: 9
+      pivot: {x: 0.39147288, y: 0.01372549}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 323b66e23fd53894d9bd6cdaff82ed7c
+      internalID: -1181973990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 598
+        width: 236
+        height: 230
+      alignment: 9
+      pivot: {x: 0.43644068, y: 0.007826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bdec648b4751c9418e2a2f50223ec29
+      internalID: 912612499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_28
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 304
+        width: 210
+        height: 264
+      alignment: 9
+      pivot: {x: 0.50476193, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8073a585b6d2ca949ad87dce2f32b81b
+      internalID: 1112160068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_29
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 2
+        width: 194
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5670103, y: 0.0061643836}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56d5478602cdce8479a7eb68cb28fa46
+      internalID: 1424100206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_30
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 2
+        width: 198
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5707071, y: 0.011073826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d979c3e1c8509d9439001bcde92f81ac
+      internalID: -1310401692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 304
+        width: 200
+        height: 290
+      alignment: 9
+      pivot: {x: 0.575, y: 0.009655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1ac62a55417f6a4280fb59aff2895d0
+      internalID: -1920138285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_32
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 304
+        width: 202
+        height: 286
+      alignment: 9
+      pivot: {x: 0.5767327, y: 0.008041958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c60d94adeb514f0449f62716af670f1c
+      internalID: 854301452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_33
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 304
+        width: 202
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5841584, y: 0.00625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aeda7371eed45e49b328445e89d0ec0
+      internalID: -1353605531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_34
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 2
+        width: 206
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5873786, y: 0.009589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4d4c4ec0449075408e5949264eec4c1
+      internalID: 1745608250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_35
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 2
+        width: 208
+        height: 294
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.007823129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a2bef7ad01d1a458167234d45e01ab
+      internalID: -1043950799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.draw_36
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 2
+        width: 208
+        height: 296
+      alignment: 9
+      pivot: {x: 0.60336536, y: 0.009459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c0d32ad8e4afcb47a61e416d65b9468
+      internalID: 1365062823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aeceafa54a4e0664c9abef4a853b732a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.draw_00: -128475067
+      tenkai.draw_01: 1142947659
+      tenkai.draw_02: -1804374833
+      tenkai.draw_03: 1115317335
+      tenkai.draw_04: -177066434
+      tenkai.draw_05: -1389784241
+      tenkai.draw_06: 157753458
+      tenkai.draw_07: -1297142847
+      tenkai.draw_08: -2051495827
+      tenkai.draw_09: -1918947922
+      tenkai.draw_10: -159139248
+      tenkai.draw_11: 1544950124
+      tenkai.draw_12: 9910446
+      tenkai.draw_13: -561185496
+      tenkai.draw_14: -1203287613
+      tenkai.draw_15: 837003755
+      tenkai.draw_16: -1237308245
+      tenkai.draw_17: 491070371
+      tenkai.draw_18: -1939569905
+      tenkai.draw_19: -1517920157
+      tenkai.draw_20: 614481812
+      tenkai.draw_21: -176914048
+      tenkai.draw_22: 1680360734
+      tenkai.draw_23: 833276565
+      tenkai.draw_24: -943513662
+      tenkai.draw_25: 430611384
+      tenkai.draw_26: -1181973990
+      tenkai.draw_27: 912612499
+      tenkai.draw_28: 1112160068
+      tenkai.draw_29: 1424100206
+      tenkai.draw_30: -1310401692
+      tenkai.draw_31: -1920138285
+      tenkai.draw_32: 854301452
+      tenkai.draw_33: -1353605531
+      tenkai.draw_34: 1745608250
+      tenkai.draw_35: -1043950799
+      tenkai.draw_36: 1365062823
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

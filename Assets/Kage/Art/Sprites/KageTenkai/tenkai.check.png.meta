@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: f6fef303a0049e040abcdb3583ba242e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.check_00
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 2
+        width: 208
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5985577, y: 0.009459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56f0be37ff295d44e9afcdc2c6a90cd6
+      internalID: -896921068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_01
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 318
+        width: 206
+        height: 292
+      alignment: 9
+      pivot: {x: 0.59951454, y: 0.009589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 314d189db836d4e48af17e46dd331a5e
+      internalID: 1582792137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_02
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 318
+        width: 212
+        height: 286
+      alignment: 9
+      pivot: {x: 0.6084906, y: 0.011538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 239e7c363dc7e6e4bbade1111a4bee0d
+      internalID: -678814713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_03
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 318
+        width: 218
+        height: 278
+      alignment: 9
+      pivot: {x: 0.6261468, y: 0.00647482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c788e064d294774c9eb8f6e903acfaa
+      internalID: -527532225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_04
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 318
+        width: 230
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6391304, y: 0.012222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f937c0386fb8b14c955f68377c07f84
+      internalID: 1036509574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_05
+      rect:
+        serializedVersion: 2
+        x: 1798
+        y: 318
+        width: 236
+        height: 258
+      alignment: 9
+      pivot: {x: 0.65254235, y: 0.008914729}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74b203a7dbfba6b45b7e031418f6e3b2
+      internalID: -403894242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_06
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 614
+        width: 240
+        height: 252
+      alignment: 9
+      pivot: {x: 0.65416664, y: 0.011111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fc0bd44165cd12468ba624cf0cc683a
+      internalID: 874312261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_07
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 614
+        width: 238
+        height: 252
+      alignment: 9
+      pivot: {x: 0.65756303, y: 0.0091269845}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73fa55b1b28ce4c41baa2ee7583f1408
+      internalID: -488742888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_08
+      rect:
+        serializedVersion: 2
+        x: 2038
+        y: 318
+        width: 236
+        height: 258
+      alignment: 9
+      pivot: {x: 0.65254235, y: 0.010852713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ba0eae1bdf1a0349a540bc74848b0ec
+      internalID: -39008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_09
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 318
+        width: 232
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6487069, y: 0.010526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40e41ebf84386b4ca85c69552567a1e
+      internalID: 2145468410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 318
+        width: 228
+        height: 292
+      alignment: 9
+      pivot: {x: 0.6403509, y: 0.011301369}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16187f57552aed249b935c15baf39f6b
+      internalID: 1074567110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_11
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 318
+        width: 222
+        height: 292
+      alignment: 9
+      pivot: {x: 0.6306306, y: 0.009589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dbcadc2f5d173244893310a696c8d3f
+      internalID: -1110834378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 614
+        width: 274
+        height: 254
+      alignment: 9
+      pivot: {x: 0.48722628, y: 0.012992126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95c146177805e2649a557122b4a976c4
+      internalID: 1529336668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_13
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 614
+        width: 298
+        height: 224
+      alignment: 9
+      pivot: {x: 0.4194631, y: 0.010267857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8715f83b45500eb46af8c383c225765d
+      internalID: -2054234338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_14
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 614
+        width: 314
+        height: 198
+      alignment: 9
+      pivot: {x: 0.37261146, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 789cb900c5842e6418977fd3269770d9
+      internalID: 1721420272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 872
+        width: 320
+        height: 190
+      alignment: 9
+      pivot: {x: 0.340625, y: 0.009473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ccce458d05e43d449c2590d3c2cfe4b
+      internalID: -770737126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_16
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 614
+        width: 322
+        height: 190
+      alignment: 9
+      pivot: {x: 0.32453415, y: 0.014736842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47422ea86931d8744a62dedea5a57f50
+      internalID: 569888460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_17
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 872
+        width: 320
+        height: 188
+      alignment: 9
+      pivot: {x: 0.315625, y: 0.009574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27182c9d022f94245a15bc5c0bdc0025
+      internalID: 1800419243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_18
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 872
+        width: 316
+        height: 188
+      alignment: 9
+      pivot: {x: 0.31487343, y: 0.0148936175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e97eeaad789df074c82ac4c99ebe2fae
+      internalID: -1804463900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_19
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 872
+        width: 312
+        height: 188
+      alignment: 9
+      pivot: {x: 0.3221154, y: 0.012234042}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 894080d6bc679e34a965fa6c581bf270
+      internalID: 648342380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_20
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 872
+        width: 306
+        height: 188
+      alignment: 9
+      pivot: {x: 0.33496732, y: 0.012234042}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1944720d4b581dd4da3197ef4ce2ba39
+      internalID: -1841080100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_21
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 872
+        width: 300
+        height: 190
+      alignment: 9
+      pivot: {x: 0.35333332, y: 0.017368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03cedfffd905ec54394c9fd11523a0c3
+      internalID: 1330933507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_22
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 872
+        width: 294
+        height: 190
+      alignment: 9
+      pivot: {x: 0.3792517, y: 0.012105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d267e70d0cefa784fb1fc9f4eb24a5ce
+      internalID: 1153671036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_23
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 614
+        width: 284
+        height: 216
+      alignment: 9
+      pivot: {x: 0.41197184, y: 0.0129629625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eae985ad3e5aeb14e9fe12bb3f2d4043
+      internalID: -632172400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_24
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 614
+        width: 258
+        height: 254
+      alignment: 9
+      pivot: {x: 0.4728682, y: 0.011023622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5309a3fae68ae4a40ba91ed87663d3eb
+      internalID: 1023677792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_25
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 318
+        width: 216
+        height: 288
+      alignment: 9
+      pivot: {x: 0.587963, y: 0.011458334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d54dc9e6b7696b42bb24f4bbe8ede03
+      internalID: 1062382169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_26
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 2
+        width: 212
+        height: 304
+      alignment: 9
+      pivot: {x: 0.6084906, y: 0.005921053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acaeb5e23d087354186ed4c37e36130a
+      internalID: 1961914443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 212
+        height: 312
+      alignment: 9
+      pivot: {x: 0.6108491, y: 0.010576923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d01516dcd21372441b32437918c37c03
+      internalID: 597201856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_28
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 2
+        width: 212
+        height: 308
+      alignment: 9
+      pivot: {x: 0.6108491, y: 0.0074675325}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41a6126604eeb9a4599488fb256c99a7
+      internalID: -1535566913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_29
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 2
+        width: 208
+        height: 304
+      alignment: 9
+      pivot: {x: 0.60336536, y: 0.010855263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b63ffd5c9774f364f88423fcf65397f1
+      internalID: 137152562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_30
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 2
+        width: 204
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5955882, y: 0.0077181207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f5966d1d540dbd4fa6f96e53c12f99a
+      internalID: -1161115200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_31
+      rect:
+        serializedVersion: 2
+        x: 2124
+        y: 2
+        width: 202
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5940594, y: 0.006081081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f95c3c9afba325144bb60b1e8119b223
+      internalID: 1167749616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_32
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 2
+        width: 204
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5955882, y: 0.006081081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acea750e731f30348b2bc8494550dadb
+      internalID: -1607808543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_33
+      rect:
+        serializedVersion: 2
+        x: 1706
+        y: 2
+        width: 206
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5970874, y: 0.006081081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3474a6098a35754a9b22943e56aa9dd
+      internalID: 1820910911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_34
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 2
+        width: 208
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5985577, y: 0.006081081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68330d6124de5f84ba6f377cf5ceba8a
+      internalID: 834948500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.check_35
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 2
+        width: 208
+        height: 296
+      alignment: 9
+      pivot: {x: 0.60336536, y: 0.006081081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a764c853bed2d4d49b0df3fc812d047d
+      internalID: 1753932052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d03b4caab0ee2744984a0753f6ee5c0b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.check_00: -896921068
+      tenkai.check_01: 1582792137
+      tenkai.check_02: -678814713
+      tenkai.check_03: -527532225
+      tenkai.check_04: 1036509574
+      tenkai.check_05: -403894242
+      tenkai.check_06: 874312261
+      tenkai.check_07: -488742888
+      tenkai.check_08: -39008
+      tenkai.check_09: 2145468410
+      tenkai.check_10: 1074567110
+      tenkai.check_11: -1110834378
+      tenkai.check_12: 1529336668
+      tenkai.check_13: -2054234338
+      tenkai.check_14: 1721420272
+      tenkai.check_15: -770737126
+      tenkai.check_16: 569888460
+      tenkai.check_17: 1800419243
+      tenkai.check_18: -1804463900
+      tenkai.check_19: 648342380
+      tenkai.check_20: -1841080100
+      tenkai.check_21: 1330933507
+      tenkai.check_22: 1153671036
+      tenkai.check_23: -632172400
+      tenkai.check_24: 1023677792
+      tenkai.check_25: 1062382169
+      tenkai.check_26: 1961914443
+      tenkai.check_27: 597201856
+      tenkai.check_28: -1535566913
+      tenkai.check_29: 137152562
+      tenkai.check_30: -1161115200
+      tenkai.check_31: 1167749616
+      tenkai.check_32: -1607808543
+      tenkai.check_33: 1820910911
+      tenkai.check_34: 834948500
+      tenkai.check_35: 1753932052
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

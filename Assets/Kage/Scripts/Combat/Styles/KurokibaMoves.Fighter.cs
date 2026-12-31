@@ -40,6 +40,21 @@ namespace Kage
             _hauledTo = rooted;
         }
 
+        /// <summary>
+        /// Each frame of the way home until the inside of the beard has him: a foe who was backing away when the edge met him comes along with the axe. The edge reaches 0.4 m further
+        /// than the beard, and at that distance the beard is behind him already. Without this it passed in front of him and dragged nobody.
+        /// </summary>
+        internal void BringAlong()
+        {
+            if (_fled == null || _pullLeft > 0 || ctx.Clock.Frame - _fledAt > 45 || _fled.state != FState.Hitstun || _fled.health <= 0f || !SameFloor(_fled)) return;
+            float comes = ReferenceMass / _fled.rb.mass * _fled.KnockbackTaken;
+            if (comes < KurokibaMoves.MovedAtLeast) return;
+            // quick enough that he is where the beard bites (KurokibaMoves.BeardReach) while it is still there
+            float gap = Mathf.Abs(_fled.Pos.x - Pos.x) - KurokibaMoves.BeardReach;
+            float step = Mathf.Max(KurokibaMoves.PullMetres / KurokibaMoves.PullFrames, gap / Mathf.Max(1, KurokibaMoves.HookBack + 4 - moveFrame));
+            DrawIn(_fled, step * Mathf.Min(1f, comes), KurokibaMoves.PullStop);
+        }
+
         /// <summary>The beard is home. With nobody on it the weight drops: the sound of the opening he leaves (the picture is KurokibaFx's).</summary>
         internal void HookCameHome()
         {

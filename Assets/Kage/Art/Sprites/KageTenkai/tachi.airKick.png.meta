@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: 35e5cd69b7422cf459c0c6ed151693a9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tachi.airKick_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 286
+      alignment: 9
+      pivot: {x: 0.55454546, y: 0.011538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8446168c6281793419ebf686a3dc7800
+      internalID: -1665560895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_01
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 2
+        width: 252
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5972222, y: 0.0077586207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2676e5b6172be2a4c9a18d395fa88104
+      internalID: -865506174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1556
+        width: 252
+        height: 180
+      alignment: 9
+      pivot: {x: 0.64285713, y: -0.33166668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8961df85e5cf2d8409abe674b16fdc01
+      internalID: -2134772419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_03
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1556
+        width: 246
+        height: 178
+      alignment: 9
+      pivot: {x: 0.66463417, y: -0.2483146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bae8c691e973be47a6100b436ba0704
+      internalID: -7121004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_04
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1352
+        width: 298
+        height: 198
+      alignment: 9
+      pivot: {x: 0.6308725, y: 0.014141414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1a23dd4deeb76d4c9db635b38aaec93
+      internalID: -19223852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_05
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1352
+        width: 298
+        height: 200
+      alignment: 9
+      pivot: {x: 0.63255036, y: 0.0165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19d25c08d1050bd4391c0c443f38d800
+      internalID: 450478148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1352
+        width: 300
+        height: 200
+      alignment: 9
+      pivot: {x: 0.63, y: 0.0115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9fc0e467849e274cac267dd5a848e15
+      internalID: -775181343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_07
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 1352
+        width: 300
+        height: 200
+      alignment: 9
+      pivot: {x: 0.63166666, y: 0.009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab96d9aeafb380f45bc8fc347e6dacb4
+      internalID: -1921690914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_08
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1146
+        width: 300
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6333333, y: 0.013861386}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6518a2cead78b324680f91748d422d65
+      internalID: -1152011694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1146
+        width: 302
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6307947, y: 0.011386138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 171c4b340e1baac4e8b401e739d320c2
+      internalID: -1511160616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_10
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1146
+        width: 302
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6307947, y: 0.011386138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ed4c2dd3e7683d49aa68c804017f8e2
+      internalID: 337176221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_11
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1146
+        width: 302
+        height: 202
+      alignment: 9
+      pivot: {x: 0.63245034, y: 0.008910891}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613278323aa9f254fb72943d8989e33b
+      internalID: 596392182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_12
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 938
+        width: 304
+        height: 204
+      alignment: 9
+      pivot: {x: 0.62828946, y: 0.016176471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c3f07ffd3cbc6e49933243c4a5ea3e4
+      internalID: -599592040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_13
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 938
+        width: 304
+        height: 204
+      alignment: 9
+      pivot: {x: 0.6299342, y: 0.01372549}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cbc547e1761b064983ad6676275c75f
+      internalID: 1645563075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_14
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 938
+        width: 304
+        height: 204
+      alignment: 9
+      pivot: {x: 0.6315789, y: 0.00882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d96f1e6b13f834f88cd7b630f399b2
+      internalID: 940064320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_15
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 726
+        width: 306
+        height: 206
+      alignment: 9
+      pivot: {x: 0.627451, y: 0.016019417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9977adf8fefd6c544b0bfcdb58f4cd49
+      internalID: -2091752549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_16
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 726
+        width: 306
+        height: 206
+      alignment: 9
+      pivot: {x: 0.63071895, y: 0.011165049}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 131726f5855ac5046bef50627d6eaf78
+      internalID: 1898226236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 726
+        width: 308
+        height: 208
+      alignment: 9
+      pivot: {x: 0.6282467, y: 0.015865386}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 449372c2131edaa4d94f16f3c0311ab1
+      internalID: 288780512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_18
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 726
+        width: 308
+        height: 208
+      alignment: 9
+      pivot: {x: 0.6298701, y: 0.013461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb5ba02e693fd1c42a2c67bb134dd0ed
+      internalID: -2020461126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_19
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 510
+        width: 310
+        height: 208
+      alignment: 9
+      pivot: {x: 0.62741935, y: 0.008653847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b84648839c465c54eb0478ba5387140c
+      internalID: -651815611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_20
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 510
+        width: 310
+        height: 210
+      alignment: 9
+      pivot: {x: 0.63064516, y: 0.013333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 135a5caa72e13e44c95c101eaa5c113d
+      internalID: -1253219172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_21
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 510
+        width: 312
+        height: 210
+      alignment: 9
+      pivot: {x: 0.6298077, y: 0.006190476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0a6607647faae41a2ad3f80137a8f2
+      internalID: 1639543337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 510
+        width: 314
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6289809, y: 0.010849057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa84b7eb0098017489470328903eecce
+      internalID: -783344614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_23
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 292
+        width: 314
+        height: 214
+      alignment: 9
+      pivot: {x: 0.63375795, y: 0.015420561}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d05cc25ba21cc1545b0c0e8293117dd9
+      internalID: -1208937773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_24
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 292
+        width: 316
+        height: 214
+      alignment: 9
+      pivot: {x: 0.6329114, y: 0.010747664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c26796fd72b877428f872740330c95d
+      internalID: 629401991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 292
+        width: 318
+        height: 214
+      alignment: 9
+      pivot: {x: 0.6320755, y: 0.008411215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 412aefc4f43ba4040ab230e4b988f4a5
+      internalID: 1984414520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 938
+        width: 316
+        height: 204
+      alignment: 9
+      pivot: {x: 0.65822786, y: 0.016176471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7c2e01a99554fb43ba5ecd492bda547
+      internalID: 1411313680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_27
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 1556
+        width: 280
+        height: 162
+      alignment: 9
+      pivot: {x: 0.69285715, y: 0.014197531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa0e3edb8370bc4e8953e6cd2a587ac
+      internalID: -226485361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_28
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 1556
+        width: 240
+        height: 160
+      alignment: 9
+      pivot: {x: 0.60625, y: 0.0175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39cc3d00433c2f746aac029e504e2e26
+      internalID: 1818132296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_29
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1556
+        width: 226
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5221239, y: 0.012777777}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e44abc5e76f3b42ba2bdb02ae019cc
+      internalID: -1714514522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_30
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 2
+        width: 220
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5, y: 0.015277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df74ef00e8a8d994cac4445a3fcec7cb
+      internalID: -1590172056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_31
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 2
+        width: 222
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5337838, y: 0.011475409}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b3063fd73721f34494d0e8f0c1ab538
+      internalID: 1111038125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.airKick_32
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 214
+        height: 284
+      alignment: 9
+      pivot: {x: 0.5771028, y: 0.009859155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b2dd7a99c125e046b94187820ff0111
+      internalID: 1787023537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 793dbad6c4ea60c4c9ae50de8b78fee0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tachi.airKick_00: -1665560895
+      tachi.airKick_01: -865506174
+      tachi.airKick_02: -2134772419
+      tachi.airKick_03: -7121004
+      tachi.airKick_04: -19223852
+      tachi.airKick_05: 450478148
+      tachi.airKick_06: -775181343
+      tachi.airKick_07: -1921690914
+      tachi.airKick_08: -1152011694
+      tachi.airKick_09: -1511160616
+      tachi.airKick_10: 337176221
+      tachi.airKick_11: 596392182
+      tachi.airKick_12: -599592040
+      tachi.airKick_13: 1645563075
+      tachi.airKick_14: 940064320
+      tachi.airKick_15: -2091752549
+      tachi.airKick_16: 1898226236
+      tachi.airKick_17: 288780512
+      tachi.airKick_18: -2020461126
+      tachi.airKick_19: -651815611
+      tachi.airKick_20: -1253219172
+      tachi.airKick_21: 1639543337
+      tachi.airKick_22: -783344614
+      tachi.airKick_23: -1208937773
+      tachi.airKick_24: 629401991
+      tachi.airKick_25: 1984414520
+      tachi.airKick_26: 1411313680
+      tachi.airKick_27: -226485361
+      tachi.airKick_28: 1818132296
+      tachi.airKick_29: -1714514522
+      tachi.airKick_30: -1590172056
+      tachi.airKick_31: 1111038125
+      tachi.airKick_32: 1787023537
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

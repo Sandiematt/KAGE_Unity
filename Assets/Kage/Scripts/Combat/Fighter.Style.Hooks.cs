@@ -41,6 +41,8 @@ namespace Kage
         bool _catching;                         // the blow being resolved meets a falling foe
         int _caughtEntry = -1;                  // the move that caught one, by its state entry
         int _hooking = -1;                      // the pull the blow being resolved starts
+        Fighter _fled;                          // who was backing away when an earlier window of the hook met him
+        long _fledAt;                           // and the frame of the fight it was
         Fighter _pulled;
         int _pullLeft;
         float _pullStep, _pullStop;
@@ -74,7 +76,7 @@ namespace Kage
             _spending = null;
             _chargeBounced = _catching = false;
             _caughtEntry = _hooking = -1;
-            _pulled = null;
+            _pulled = _fled = null;
             _answerMove = null;
         }
 
@@ -172,7 +174,8 @@ namespace Kage
             {
                 FState.Dash => toward > 0f,
                 FState.Walk or FState.Run => toward >= speed,
-                FState.Attack => move != null && toward >= speed && moveFrame <= LastActiveFrame(move),
+                // a lunge carries a foe at 1.6 m/s where a run has 4.6, and it is a rush all the same
+                FState.Attack => move != null && toward >= speed * 0.5f && moveFrame <= LastActiveFrame(move),
                 _ => false,
             };
         }
@@ -237,7 +240,15 @@ namespace Kage
                 for (int i = 0; i < s.pulls.Length; i++)
                 {
                     var p = s.pulls[i];
-                    if (p.moveId != move.id || (p.window >= 0 && p.window != info.window) || (p.retreatingOnly && !foe.Retreats(this))) continue;
+                    if (p.moveId != move.id) continue;
+                    if (p.retreatingOnly && info.window < p.window && foe.Retreats(this))
+                    {
+                        // The edge meets him on the way out, before the hook does. It stops him where he is: knocked on, he would be out of reach of it, and reeling he no longer backs away.
+                        (_fled, _fledAt) = (foe, ctx.Clock.Frame);
+                        info.kb = new Vector2(facing * 0.01f, 0f);
+                    }
+                    if (p.window >= 0 && p.window != info.window) continue;
+                    if (p.retreatingOnly && !foe.Retreats(this) && !(_fled == foe && ctx.Clock.Frame - _fledAt < 40)) continue;
                     _hooking = i;
                     info.kb = new Vector2(facing * 0.01f, 0f);      // held, not knocked away; its sign still tells a guard which way the blow came
                     break;

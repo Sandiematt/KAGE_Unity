@@ -29,6 +29,8 @@ namespace Kage
         public const int HookBack = 20, HookBackEnd = 28, HookOpens = 32;
         /// <summary>The short step a foe is pulled, metres and frames, and the distance at which it stops: arm's length, where the punch button reaches him.</summary>
         public const float PullMetres = 0.6f, PullStop = 0.92f;
+        /// <summary>Metres ahead of his feet at which the inside of the beard bites.</summary>
+        public const float BeardReach = 1.12f;
         public const int PullFrames = 8;
         /// <summary>A foe that a blow moves less than this share as far as it moves Kage does not come (Garan, Raikon, the Ironclad, the Husk): Kage goes to him.</summary>
         public const float MovedAtLeast = 0.6f;
@@ -99,6 +101,7 @@ namespace Kage
                 .Gust(17, new Vector2(10f, -4f), 0.16f).Gust(HookBack + 1, new Vector2(-9f, 1f), 0.16f)
                 .Fx(15, 29, FxKind.TrailBlade).Fx(17, 17, FxKind.Dust).Fx(24, 24, FxKind.Dust).Sword();
             for (int f = HookBack + 1; f <= HookBackEnd + PullFrames; f++) hook.Step(f, self => self.FollowHook(hook.hits[HookWindow], Haul));
+            for (int f = HookBack; f <= HookBackEnd; f++) hook.Step(f, self => self.BringAlong());
             hook.Step(HookBackEnd + 1, self => self.HookCameHome());
 
             check = new MoveDef("kurokiba.check", "Haft Check", 33)

@@ -4,6 +4,8 @@ The contract between Kurokiba's fight, its drawings and its effects (SAN-323). T
 
 **How it wins:** he breaks a retreat. The axe goes out over the foe as far as he can lean and comes home with the hook of its beard behind him. Who backs away is brought into reach of his fists; who stands or guards is not, and a hook that catches nobody leaves him open for more than half a second.
 
+**The edge and the beard work together.** The edge reaches 1.82 m, the inside of the beard only 1.17 m. A foe who is backing away when the edge meets him is not knocked on: it stops him, he comes along with the axe on its way home (`Fighter.BringAlong`), and the beard bites him at about 1.1 m and draws him to 0.92 m. Played by buttons alone: `Kage.Tests.WeaponTrickCheck`.
+
 ## The axe in his hands
 
 - **The model**, after `docs/reference/final-act-weapons/06-kurokiba.png`: a dark haft in two orange wraps, gold collars and butt, a square iron poll behind and a broad black blade in front with a bright edge. The lower end of the blade runs down into the beard, whose inside is lined with gold. A gold boar looks out of each cheek over an ivory tusk.

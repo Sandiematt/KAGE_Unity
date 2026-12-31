@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: ec552004fb7c2834b9713ef08c2a63cf
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.step_00
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 3094
+        width: 274
+        height: 176
+      alignment: 9
+      pivot: {x: 0.4270073, y: 0.010227272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a17dd8c5997b24b45901648ac7fd9cae
+      internalID: 600297198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_01
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1972
+        width: 288
+        height: 194
+      alignment: 9
+      pivot: {x: 0.4079861, y: 0.01185567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c81bd2291ccd7842a841cf49195dbb8
+      internalID: -2000007528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1352
+        width: 306
+        height: 208
+      alignment: 9
+      pivot: {x: 0.38398692, y: 0.008653847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08e84569e5f21e24c884bdd8b1e93854
+      internalID: -441955751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1130
+        width: 324
+        height: 218
+      alignment: 9
+      pivot: {x: 0.36419752, y: 0.012844036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb722842e788f29458f052c92556a4f5
+      internalID: -2066522950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_04
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 898
+        width: 346
+        height: 220
+      alignment: 9
+      pivot: {x: 0.35115606, y: -0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe32e17135fc48348a10fd70620212a5
+      internalID: 866935454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_05
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1130
+        width: 342
+        height: 210
+      alignment: 9
+      pivot: {x: 0.35672516, y: -0.036666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c26d21926ce5ad64ebf249972f4a9f3f
+      internalID: -1677076882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1564
+        width: 350
+        height: 200
+      alignment: 9
+      pivot: {x: 0.35714287, y: -0.0535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96439389bdb94164f83bcc91f3b858d7
+      internalID: 199998042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_07
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 2170
+        width: 350
+        height: 184
+      alignment: 9
+      pivot: {x: 0.34142858, y: -0.06902174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9080df96afc0b1b4e89d9563fd6aa23d
+      internalID: -1382057930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3446
+        width: 344
+        height: 152
+      alignment: 9
+      pivot: {x: 0.3110465, y: -0.11644737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5df781b98b93da048bdb6bf7aedf9bd4
+      internalID: 1445130851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_09
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 3446
+        width: 338
+        height: 148
+      alignment: 9
+      pivot: {x: 0.2677515, y: -0.10945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a67d6fd9dc69954c9d388dbfa5d22e0
+      internalID: -586274658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_10
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 3274
+        width: 336
+        height: 158
+      alignment: 9
+      pivot: {x: 0.2470238, y: -0.10886076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0d6b081f01a44043ae6ad5f595c64fe
+      internalID: 661863164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3274
+        width: 320
+        height: 168
+      alignment: 9
+      pivot: {x: 0.221875, y: -0.08452381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95e7b65d0dca8fd4088e2655241ef714
+      internalID: 2117675871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2548
+        width: 314
+        height: 180
+      alignment: 9
+      pivot: {x: 0.22133759, y: -0.062222224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6227cd7264d95f545a563fcd36d2e70c
+      internalID: 1065069738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_13
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1768
+        width: 314
+        height: 196
+      alignment: 9
+      pivot: {x: 0.23726115, y: -0.039285716}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c73352dc772987f4fb9332fc1b2d6a70
+      internalID: 1177229425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_14
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1352
+        width: 320
+        height: 202
+      alignment: 9
+      pivot: {x: 0.2671875, y: -0.018316831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1e5b7c8e1fe0bb43a56ffa2f0c5119f
+      internalID: -133684228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1768
+        width: 328
+        height: 200
+      alignment: 9
+      pivot: {x: 0.3003049, y: -0.0085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd1518b2634aedc4c812eef5ea85ac26
+      internalID: -1208708889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_16
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1564
+        width: 338
+        height: 200
+      alignment: 9
+      pivot: {x: 0.33579883, y: 0.009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91fbaac0667668a45a08c5451fde1e39
+      internalID: 478755851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2362
+        width: 346
+        height: 182
+      alignment: 9
+      pivot: {x: 0.34537572, y: 0.015384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4891d4b9012605468b38d15c0ab4d88
+      internalID: 1673660669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 2548
+        width: 338
+        height: 178
+      alignment: 9
+      pivot: {x: 0.32840237, y: 0.012921348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 785589957f8602e4b8e688466058429b
+      internalID: 2142210637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_19
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 2732
+        width: 328
+        height: 176
+      alignment: 9
+      pivot: {x: 0.3003049, y: 0.010227272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f633c9969acc567439722ca6afb2e13a
+      internalID: 1238576423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2914
+        width: 324
+        height: 176
+      alignment: 9
+      pivot: {x: 0.29012346, y: 0.01590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 432b24e2a84481c49a25fb1585f518a5
+      internalID: 527319339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_21
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 2914
+        width: 324
+        height: 176
+      alignment: 9
+      pivot: {x: 0.29012346, y: 0.01875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc61d7f6d429dc47a2c36ae20023629
+      internalID: 626614178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3094
+        width: 322
+        height: 176
+      alignment: 9
+      pivot: {x: 0.29813665, y: 0.01590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95f02a09927203e4b83ba2c3f7c49172
+      internalID: -1423220556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2732
+        width: 322
+        height: 178
+      alignment: 9
+      pivot: {x: 0.3167702, y: 0.015730336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ccc9990bcb197c4996e0b65b007c2e1
+      internalID: 815694968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_24
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 2362
+        width: 322
+        height: 182
+      alignment: 9
+      pivot: {x: 0.3400621, y: 0.018131869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a48ba31e34a6ab4fb4ecea095bdac33
+      internalID: -1242324751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2170
+        width: 314
+        height: 188
+      alignment: 9
+      pivot: {x: 0.36942676, y: 0.012234042}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df12e85204afae7419c9eed4e5b35a5b
+      internalID: 1710458906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1972
+        width: 296
+        height: 194
+      alignment: 9
+      pivot: {x: 0.41047296, y: 0.0092783505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46ee6b1a92d24004aa5bbdff9f24c65b
+      internalID: 458326254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 898
+        width: 272
+        height: 228
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.0057017542}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b532e2f672c5fe74d974d5e6dcfbc5b0
+      internalID: 1070313420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_28
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 616
+        width: 240
+        height: 254
+      alignment: 9
+      pivot: {x: 0.56041664, y: 0.009055118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf4929f79eb29848a7e7ac011f2e78a
+      internalID: 779939793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 616
+        width: 230
+        height: 278
+      alignment: 9
+      pivot: {x: 0.59347826, y: 0.00647482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6877fe4efd545584c8f34799fef741a3
+      internalID: -542223886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_30
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 310
+        width: 222
+        height: 300
+      alignment: 9
+      pivot: {x: 0.6036036, y: 0.009333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3fde48ef8cca6048876258e8342e34e
+      internalID: 1088892837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 218
+        height: 304
+      alignment: 9
+      pivot: {x: 0.6055046, y: 0.005921053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6495fe5795aea224792d676a06f9d08a
+      internalID: 1547400108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_32
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 2
+        width: 214
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6098131, y: 0.0059602647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffddb7f7a7131624a8e2a465edff4cb5
+      internalID: 1734683437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_33
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 2
+        width: 214
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6051402, y: 0.0059602647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f37e462a44342344dbc843423e477991
+      internalID: -801958691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_34
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 310
+        width: 212
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6037736, y: 0.010927152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f792f86f6aeaa874981e4b2df685d802
+      internalID: -1318980841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.step_35
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 310
+        width: 210
+        height: 298
+      alignment: 9
+      pivot: {x: 0.60238093, y: 0.0077181207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47615ce84a4db1d488cdb90f339489d9
+      internalID: 341346075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e426e4785f9d6604d9c3f24e2dc63445
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.step_00: 600297198
+      tenkai.step_01: -2000007528
+      tenkai.step_02: -441955751
+      tenkai.step_03: -2066522950
+      tenkai.step_04: 866935454
+      tenkai.step_05: -1677076882
+      tenkai.step_06: 199998042
+      tenkai.step_07: -1382057930
+      tenkai.step_08: 1445130851
+      tenkai.step_09: -586274658
+      tenkai.step_10: 661863164
+      tenkai.step_11: 2117675871
+      tenkai.step_12: 1065069738
+      tenkai.step_13: 1177229425
+      tenkai.step_14: -133684228
+      tenkai.step_15: -1208708889
+      tenkai.step_16: 478755851
+      tenkai.step_17: 1673660669
+      tenkai.step_18: 2142210637
+      tenkai.step_19: 1238576423
+      tenkai.step_20: 527319339
+      tenkai.step_21: 626614178
+      tenkai.step_22: -1423220556
+      tenkai.step_23: 815694968
+      tenkai.step_24: -1242324751
+      tenkai.step_25: 1710458906
+      tenkai.step_26: 458326254
+      tenkai.step_27: 1070313420
+      tenkai.step_28: 779939793
+      tenkai.step_29: -542223886
+      tenkai.step_30: 1088892837
+      tenkai.step_31: 1547400108
+      tenkai.step_32: 1734683437
+      tenkai.step_33: -801958691
+      tenkai.step_34: -1318980841
+      tenkai.step_35: 341346075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
