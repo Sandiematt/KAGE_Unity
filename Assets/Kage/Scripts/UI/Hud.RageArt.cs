@@ -213,13 +213,13 @@ namespace Kage
             var hair = new[] { tier.Trim.WithA(.12f), tier.Trim.WithA(.58f), tier.Trim.WithA(.58f), tier.Trim.WithA(.12f) };
             foreach (var line in _bandHairs) line.Set(true, hair);
             _bandRule.Set(true, new[] { tier.Trim.WithA(0f), (tier.Rainbow ? new Color(1f, .84f, .48f) : tier.LineMiddle).WithA(.78f), tier.Trim.WithA(.95f) });
-            _bandName.color = tier.Letters(look);
+            _bandName.color = Color.Lerp(tier.Letters(look), LegendKanji, .24f);
             _bandKanji.color = tier.Rainbow ? LegendKanji : Color.Lerp(LegendKanji, look.hot, .6f);
             _bandSub.color = tier.Trim;
             _bandSize = tier.Size;
-            Color edge = Color.Lerp(look.deep, ArtInk, .42f).WithA(.95f);
-            _bandBg.Set(true, new[] { edge, Color.Lerp(look.deep, ArtInk, .2f).WithA(.94f), edge });
-            _bandWash.Set(true, new[] { look.col.WithA(.03f), look.col.WithA(.2f), look.col.WithA(.12f), look.col.WithA(.05f) });
+            Color edge = Color.Lerp(look.deep, ArtInk, .6f).WithA(.99f);
+            _bandBg.Set(true, new[] { edge, Color.Lerp(look.deep, ArtInk, .45f).WithA(.99f), edge });
+            _bandWash.Set(true, new[] { look.col.WithA(.03f), look.col.WithA(.12f), look.col.WithA(.06f), look.col.WithA(.05f) });
             _bandTint = look.col;
 
             int size = kanji.Length <= 2 ? 112 : 92;

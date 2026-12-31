@@ -65,7 +65,7 @@ namespace Kage
             var num = Ui.Label(p, value, UiFont.Title, 20, Ui.Bone, 48, 6, 200, 32, TextAnchor.MiddleLeft);
             float w = Mathf.Max(minW, 48f + Width(num) + 22f), x = right - w;
             var rt = Ui.Node(p, coin ? "Coins" : "Gems", x, y, w, 44);
-            Ui.Box(rt, 0, 0, w, 44, Ui.PanelA(0.88f));
+            Ui.Box(rt, 0, 0, w, 44, Ui.PanelA(0.96f));
             Ui.Box(rt, 0, 0, w, 1.5f, Ui.A(Ui.Gold, 0.32f));
             Ui.Frame(rt, 0, 0, w, 44, 1, Ui.A(Ui.GoldDim, 0.85f));
             if (coin)
@@ -94,14 +94,14 @@ namespace Kage
             float cx = 0f;
             foreach (var k in keys)
             {
-                var cap = Ui.Label(rt, k[0], UiFont.Cond, 13, capColor, 0, 0, 200, 26, TextAnchor.MiddleLeft, 1.56f);
-                float kw = Width(cap, 1.56f) + 18f;
-                cap.rectTransform.anchoredPosition = new Vector2(cx + 9f, -11f);
+                var cap = Ui.Label(rt, k[0], UiFont.Cond, 16, capColor, 0, 0, 200, 26, TextAnchor.MiddleLeft, 1.56f);
+                float kw = Width(cap, 1.56f) + 12f;
+                cap.rectTransform.anchoredPosition = new Vector2(cx + 6f, -11f);
                 Ui.Box(rt, cx, 11, kw, 26, Ui.PanelA(0.88f)).transform.SetAsFirstSibling();
                 Ui.Box(rt, cx, 35, kw, 2, Ui.A(borderColor, 0.65f));
                 Ui.Frame(rt, cx, 11, kw, 26, 1, Ui.A(borderColor, 0.85f));
-                var lb = Ui.Label(rt, k[1], UiFont.Title, 14, labelColor, cx + kw + 9f, 11, 200, 26, TextAnchor.MiddleLeft);
-                cx += kw + 9f + Width(lb) + 18f;
+                var lb = Ui.Label(rt, k[1], UiFont.Title, 15, labelColor, cx + kw + 7f, 11, 200, 26, TextAnchor.MiddleLeft);
+                cx += kw + 7f + Width(lb) + 13f;
             }
         }
 
@@ -124,11 +124,11 @@ namespace Kage
             var plate = Ui.Chamfer(0, 0, w, h, bevel);
             bool gold = theme == BrushTheme.Gold, waiting = theme == BrushTheme.Waiting;
             Color d0 = gold ? Ui.Hex("#c8a344") : Ui.Hex("#8e2224");
-            Color d1 = gold ? Ui.Hex("#e8c766") : Ui.Acc;
+            Color d1 = gold ? Ui.Hex("#e8c766") : Ui.Deep;
             Color d2 = gold ? Ui.Hex("#ba9438") : Ui.Hex("#7d1c1f");
-            Color h0 = gold ? Ui.Hex("#e0bc58") : Ui.Acc;
-            Color h1 = gold ? Ui.Hex("#fff1c2") : Ui.Hot;
-            Color h2 = gold ? Ui.Hex("#d2ae4f") : Ui.Acc;
+            Color h0 = gold ? Ui.Hex("#e0bc58") : Ui.Deep;
+            Color h1 = gold ? Ui.Hex("#fff1c2") : Ui.Mix(Ui.Acc, Ui.Deep, .55f);
+            Color h2 = gold ? Ui.Hex("#d2ae4f") : Ui.Deep;
             Color l0 = waiting ? Ui.Hex("#4a3a14") : gold ? Ui.Hex("#362b12") : Ui.Hex("#26211e");
             Color l1 = waiting ? Ui.Hex("#5c481b") : gold ? Ui.Hex("#3e3114") : Ui.Hex("#322c27");
             Color l2 = waiting ? Ui.Hex("#4a3a14") : gold ? Ui.Hex("#2e240e") : Ui.Hex("#221d1a");
@@ -325,7 +325,7 @@ namespace Kage
             float icon = dot ? 26f : 0f;
             float w = 14f + icon + kw + vw + 14f;
             var rt = Ui.Node(p, "Chip", x, y, w, 38);
-            Ui.Box(rt, 0, 0, w, 38, Ui.PanelA(0.72f)).transform.SetAsFirstSibling();
+            Ui.Box(rt, 0, 0, w, 38, Ui.PanelA(0.97f)).transform.SetAsFirstSibling();
             Ui.Frame(rt, 0, 0, w, 38, 1, gold ? Ui.GoldDim : Ui.Hair);
             v.transform.SetParent(rt, false);
             v.rectTransform.anchoredPosition = new Vector2(14 + icon + kw, 0);

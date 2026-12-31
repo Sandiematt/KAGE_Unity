@@ -69,11 +69,12 @@ namespace Kage
             var foe = JsTables.Enemy(stage.Enemy);
             bool stretch = stage.Kind == "stretch";
 
-            // atmosphere over the live tableau
-            Ui.Grad(Root, 0, 0, 1600, 320, Ui.A(Ui.Sky3, 0.86f), Ui.A(Ui.Sky3, 0f));
-            // Subtle top-right scrim behind the foe title block so text stays crisp even over the bright moon
-            // (a glow: a box of shade left a hard edge across the stage)
-            Ui.Glow(Root, 1430, 190, 430, Ui.PanelA(0.85f), 1.1f);
+            bool day = stage.Location == Location.Fortress;
+            Color ink = day ? ActLook.SkyInk : Ui.Bone;
+            Color detail = day ? ActLook.SkyInkSoft : Ui.PaleGold;
+            // Keep a quiet field for both names, even as a fighter moves under one.
+            Color wash = day ? ActLook.Fortress.SkyMid : Ui.Sky3;
+            Ui.Grad(Root, 0, 0, 1600, 448, Ui.A(wash, day ? .7f : .98f), Ui.A(wash, 0f), false, Ui.A(wash, day ? .6f : .97f));
             // the dividing line stops at the versus mark
             Ui.Grad(Root, 799, 120, 1.5f, 290, Color.clear, Ui.A(Ui.Bone, 0.30f));
             Ui.Grad(Root, 799, 550, 1.5f, 210, Ui.A(Ui.Bone, 0.30f), Color.clear);
@@ -81,20 +82,20 @@ namespace Kage
             var vs = Ui.Node(Root, "Vs", 720, 400, 160, 160);
             Enter(vs, UiAnims.VsPop(.7f, .15f, 2f, -12f));
             Ui.Glow(vs, 80, 80, 68, Ui.A(Ui.Acc, 0.22f), 1.6f);
-            Ui.Diamond(vs, 80, 80, 92, Ui.PanelA(0.90f), Ui.Gold, 2f);
+            Ui.Diamond(vs, 80, 80, 92, Ui.PanelA(.98f), Ui.Gold, 2f);
             Ui.Diamond(vs, 80, 80, 80, Color.clear, Ui.A(Ui.Gold, 0.32f), 1f);
-            Ui.Label(vs, "対", UiFont.Brush, 64, Ui.Acc, 0, 0, 160, 160, TextAnchor.MiddleCenter);
+            Ui.Label(vs, "対", UiFont.Brush, 56, Ui.Coral, 0, 0, 160, 160, TextAnchor.MiddleCenter);
 
             // top bar
             UiParts.Back(Root, Nav, () => C.Back(), 40, 15);
-            Ui.Label(Root, "PREPARE FOR BATTLE", UiFont.Title, 16, Ui.Gold, 118, 24, 500, 40, TextAnchor.MiddleLeft, 4.8f);
+            Ui.Label(Root, "PREPARE FOR BATTLE", UiFont.Title, 18, detail, 118, 24, 500, 40, TextAnchor.MiddleLeft, 4.8f);
             UiParts.Pills(Root, save, 1560f);
 
             // Kage
-            Enter(Ui.Label(Root, "KAGE", UiFont.Title, 60, Ui.Bone, 64, 104, 320, 70, TextAnchor.MiddleLeft, 2.4f).transform, UiAnims.WRise(.6f));
+            Enter(Ui.Label(Root, "KAGE", UiFont.Title, 60, ink, 64, 104, 320, 70, TextAnchor.MiddleLeft, 2.4f).transform, UiAnims.WRise(.6f));
             var stats = Ui.Node(Root, "Stats", 64 + 210, 112, 220, 52);
             Enter(stats, UiAnims.WRise(.6f));
-            Ui.Box(stats, 0, 0, 220, 52, Ui.PanelA(0.82f));
+            Ui.Box(stats, 0, 0, 220, 52, Ui.PanelA(.98f));
             Ui.Frame(stats, 0, 0, 220, 52, 1, Ui.GoldDim);
             Ui.Label(stats, "LV", UiFont.Title, 14, Ui.Gold, 18, 0, 40, 52, TextAnchor.MiddleLeft, 2f);
             Ui.Label(stats, save.level.ToString(), UiFont.Title, 26, Ui.Bone, 48, 0, 50, 52, TextAnchor.MiddleLeft);
@@ -117,8 +118,8 @@ namespace Kage
             string[] labels = { "Calm", "Tense", "Fierce", "Brutal", "Mythic" };
             string kind = stretch ? "Stretch" : stage.Kind == "boss" ? "Boss" : "Sub-boss";
             string eyeText = (ch.Name + " · " + kind + " · " + labels[dl]).ToUpperInvariant();
-            var eye = Ui.Label(Root, eyeText, UiFont.Title, 15, Ui.Hot, 956, 108, 580, 24, TextAnchor.MiddleRight, 3.6f);
-            Soften(eye);
+            var eye = Ui.Label(Root, eyeText, UiFont.Title, 17, day ? ActLook.SkyInkSoft : Ui.Coral, 956, 108, 580, 24, TextAnchor.MiddleRight, 3.6f);
+            if (!day) Soften(eye);
             Enter(eye.transform, UiAnims.WRise(.6f, .08f));
             var pipsHolder = Ui.Node(Root, "PipsRow", 0, 0, 1600, 900);
             UiParts.Pips(pipsHolder, 1536 - UiParts.Width(eye, 3.6f) - 14 - 76, 118, lit);
@@ -126,11 +127,11 @@ namespace Kage
             string title = stretch ? stage.Name : (stage.Foe ?? (foe != null ? foe.Name : stage.Name));
             // a stretch names where it is fought (the stage's location, not the chapter's region), a foe his title
             string sub = stretch ? (Screenplay.TryLocationOf(stage.Id, out var location) ? Screenplay.NameOf(location) : ch.Place) : (stage.FoeTitle ?? (foe != null ? foe.Title : ""));
-            var titleLabel = Ui.Label(Root, title, UiFont.Mincho, 50, Ui.Bone, 856, 136, 680, 66, TextAnchor.MiddleRight);
-            Soften(titleLabel);
+            var titleLabel = Ui.Label(Root, title, UiFont.Mincho, 50, ink, 856, 136, 680, 66, TextAnchor.MiddleRight);
+            if (!day) Soften(titleLabel);
             Enter(titleLabel.transform, UiAnims.WRise(.6f, .08f));
-            var subLabel = Ui.Label(Root, sub, UiFont.Title, 16, Ui.Bone, 956, 206, 580, 24, TextAnchor.MiddleRight, 1.28f);
-            Soften(subLabel);
+            var subLabel = Ui.Label(Root, sub, UiFont.Title, 18, ink, 956, 206, 580, 24, TextAnchor.MiddleRight, 1.28f);
+            if (!day) Soften(subLabel);
             Enter(subLabel.transform, UiAnims.WRise(.6f, .08f));
             // chips, right aligned
             var reward = GameRules.StageRewardPreview(save, stage.Id);
@@ -153,7 +154,7 @@ namespace Kage
             float w = 18f + 20f + 10f + UiParts.Width(label, 1.68f) + 1.68f + 18f;
             var rt = Ui.Node(Root, "ChangeGear", x, y, w, 58);
             Enter(rt, UiAnims.WRise(.6f));
-            Ui.Box(rt, 0, 0, w, 58, Ui.PanelA(0.88f)).transform.SetAsFirstSibling();
+            Ui.Box(rt, 0, 0, w, 58, Ui.PanelA(.98f)).transform.SetAsFirstSibling();
             var hl = Ui.Box(rt, 0, 0, w, 58, Color.clear, "Light");
             Ui.Frame(rt, 0, 0, w, 58, 1.2f, Ui.Gold);
             var ring = Ui.Frame2(rt, w, 58);
@@ -183,10 +184,10 @@ namespace Kage
             var rt = Ui.Node(Root, "Cell_" + k, x, y + 0, w, 58);
             Enter(rt, UiAnims.WRise(.6f));
             cellIndex++;
-            Ui.Box(rt, 0, 0, w, 58, Ui.PanelA(0.82f)).transform.SetAsFirstSibling();
+            Ui.Box(rt, 0, 0, w, 58, Ui.PanelA(.98f)).transform.SetAsFirstSibling();
             Ui.Frame(rt, 0, 0, w, 58, 1, Ui.Hair);
             Ui.Box(rt, 0, 0, 3, 58, Ui.Acc);
-            Ui.Label(rt, k.ToUpperInvariant(), UiFont.Title, 12, Ui.Muted, 19, 8, 200, 18, TextAnchor.MiddleLeft, 2.4f);
+            Ui.Label(rt, k.ToUpperInvariant(), UiFont.Title, 14, Ui.PaleGold, 19, 8, 200, 18, TextAnchor.MiddleLeft, 2.4f);
             val.transform.SetParent(rt, false);
             val.rectTransform.anchoredPosition = new Vector2(19, -28);
             val.rectTransform.sizeDelta = new Vector2(w - 24, 26);
@@ -216,13 +217,13 @@ namespace Kage
 
         void Dock(SaveData save, CampaignStage stage)
         {
-            Ui.Grad(Root, 0, 780, 1600, 120, Ui.A(Ui.Sky3, 0f), Ui.A(Ui.Sky3, 0.88f), false);
+            Ui.Grad(Root, 0, 706, 1600, 194, Color.clear, Ui.Sky3, false, Ui.A(Ui.Sky3, .95f));
             Ui.Box(Root, 0, 836, 1600, 64, Ui.A(Ui.Sky3, 0.5f));
 
             var owned = OwnedWeapons(save, stage.Id);
             string held = GameRules.HeldWeapon(save, stage.Id);
 
-            var head = Ui.Label(Root, owned.Count > 0 ? "CHOOSE WEAPON" : "BARE HANDS", UiFont.Title, 13, Ui.Muted, 56, 788, 300, 18, TextAnchor.MiddleLeft, 4.42f);
+            var head = Ui.Label(Root, owned.Count > 0 ? "CHOOSE WEAPON" : "BARE HANDS", UiFont.Title, 15, Ui.Bone, 56, 788, 300, 18, TextAnchor.MiddleLeft, 4.42f);
             if (owned.Count == 0) BareHands();
             else Weapons(owned, held, UiParts.Width(head, 4.42f));
 
@@ -234,7 +235,7 @@ namespace Kage
         {
             content = null;
             maxScroll = scroll = 0f;
-            var line = Ui.Label(Root, "Your weapons were taken at the toll. You fight with bare hands until you buy a new one.", UiFont.Title, 16, Ui.Bone, 76, 812, 980, 70, TextAnchor.MiddleLeft);
+            var line = Ui.Label(Root, "Your weapons were taken at the toll. You fight with bare hands until you buy a new one.", UiFont.Body, 21, Ui.Bone, 76, 812, 980, 70, TextAnchor.MiddleLeft);
             var plate = Ui.Node(Root, "BareHands", 56, 812, UiParts.Width(line) + 40, 70);
             Ui.Box(plate, 0, 0, plate.sizeDelta.x, 70, Ui.PanelA(0.92f));
             Ui.Frame(plate, 0, 0, plate.sizeDelta.x, 70, 1, Ui.Hair);

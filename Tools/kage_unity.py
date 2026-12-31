@@ -5,7 +5,7 @@
 The project path, -batchmode and the log (Logs/LABEL.log) are added. The method ends Unity itself, or give -quit. It waits up to 15 minutes for its turn. Exit codes: Unity's own;
 90 the code does not compile (nothing was started: the errors say whose file it is); 91 no turn; 92 the job ran longer than KAGE_UNITY_MINUTES (8).
 """
-import msvcrt, os, shutil, subprocess, sys, tempfile, time
+import msvcrt, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,8 +15,9 @@ LOCK = ROOT/'Logs/unity.lock'
 def busy():
     """A Unity that has this project open and was not started here."""
     ask = "(Get-CimInstance Win32_Process -Filter \"Name='Unity.exe'\" | ?{$_.CommandLine -notmatch 'AssetImportWorker'}).CommandLine"
-    lines = subprocess.run(['powershell','-NoProfile','-Command',ask],capture_output=True,text=True).stdout.lower().replace('\\','/')
-    return ROOT.as_posix().lower() in lines or '-projectpath .' in lines
+    lines = subprocess.run(['powershell','-NoProfile','-Command',ask],capture_output=True,text=True).stdout.lower().replace('\\','/').splitlines()
+    here = re.escape(ROOT.as_posix().lower())       # this folder only: a worktree of its own lies below the project's and does not stand in the way
+    return any(re.search(rf'-projectpath\s+(?:"?{here}/?"?(?:\s|$)|\.(?:\s|$))',line) for line in lines)
 
 
 def main():

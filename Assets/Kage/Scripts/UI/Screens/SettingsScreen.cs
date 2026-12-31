@@ -55,7 +55,7 @@ namespace Kage
             var rt = HomeKit.Panel(Root, SideX, PanelY, SideW, h, false, true, "Guide");
             Enter(rt, UiAnims.WRise(.6f, .12f));
             HomeKit.Header(rt, 36, 26, "Codex", "Controls", "Controls Guide", 36, SideW - 140);
-            Ui.Label(rt, "Every key and button: in a fight, in the menus and in the story.", UiFont.Body, 15, Ui.A(Ui.Bone, 0.86f), 36, 130, SideW - 150, 44, TextAnchor.UpperLeft, 0, true, 1.3f);
+            Ui.Label(rt, "Every key and button: in a fight, in the menus and in the story.", UiFont.Body, 17, Ui.A(Ui.Bone, 0.86f), 36, 130, SideW - 150, 44, TextAnchor.UpperLeft, 0, true, 1.3f);
             // the play disc of the Continue card: a gold ring, the dark well and the arrow
             Ui.Disc(rt, SideW - 52, h - 52, 29, Ui.Gold);
             Ui.Disc(rt, SideW - 52, h - 52, 26.5f, Ui.Mix(Ui.Panel, Color.black, 0.92f));
@@ -75,8 +75,8 @@ namespace Kage
             var rt = HomeKit.Tile(Root, SideX, y, SideW, h, false, "Data");
             Enter(rt, UiAnims.WRise(.6f, .2f));
             HomeKit.Section(rt, 28, 24, SideW - 56, "Help & Data");
-            Ui.Label(rt, "Keyboard, gamepad and mouse all work in the menus: arrows or d-pad to move, Enter or A to choose, Esc or B to go back.", UiFont.Body, 15, Ui.A(Ui.Bone, 0.86f), 28, 62, SideW - 56, 48, TextAnchor.UpperLeft, 0, true, 1.3f);
-            Ui.Label(rt, "Progress and settings save by themselves after every change.", UiFont.Body, 15, Ui.Muted, 28, 122, SideW - 56, 24, TextAnchor.UpperLeft);
+            Ui.Label(rt, "Keyboard, gamepad and mouse all work in the menus: arrows or d-pad to move, Enter or A to choose, Esc or B to go back.", UiFont.Body, 17, Ui.A(Ui.Bone, 0.86f), 28, 62, SideW - 56, 48, TextAnchor.UpperLeft, 0, true, 1.3f);
+            Ui.Label(rt, "Progress and settings save by themselves after every change.", UiFont.Body, 17, Ui.Muted, 28, 122, SideW - 56, 24, TextAnchor.UpperLeft);
         }
 
         /// <summary>The way back to the settings of a fresh game.</summary>
@@ -85,7 +85,7 @@ namespace Kage
             var rt = HomeKit.Tile(Root, SideX, y, SideW, h, false, "Defaults");
             Enter(rt, UiAnims.WRise(.6f, .26f));
             HomeKit.Section(rt, 28, 24, SideW - 56, "Defaults");
-            Ui.Label(rt, "Puts Audio and Comfort back as they were. Your progress is not touched.", UiFont.Body, 15, Ui.A(Ui.Bone, 0.86f), 28, 62, SideW - 56, 24, TextAnchor.UpperLeft);
+            Ui.Label(rt, "Puts Audio and Comfort back as they were. Your progress is not touched.", UiFont.Body, 17, Ui.A(Ui.Bone, 0.86f), 28, 62, SideW - 56, 24, TextAnchor.UpperLeft);
             HomeKit.Row(rt, Nav, "reset", 22, h - 24 - 52, HomeKit.CompactWidth(rt, "Restore defaults") + 40f, "定", "Restore defaults", () => C.ResetSettings(), compact: true);
         }
     }

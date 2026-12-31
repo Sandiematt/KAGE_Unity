@@ -18,6 +18,8 @@ namespace Kage
         Camera _cam;
         Text _announce, _banner, _mode, _hint, _moveList, _training;
         Image _flash;
+        ShapeGraphic _announceWash, _bannerWash;
+        float _announceWidth;
         GameObject _moveListPanel;
         float _announceT = 99f, _announceDur = 1f, _bannerT = 99f, _bannerDur = 1f;
         Sprite _circle;
@@ -47,6 +49,11 @@ namespace Kage
             BuildJs();
 
             _mode = MakeText("Mode", _root, 18, TextAnchor.MiddleLeft, new Color(1, 1, 1, 0.55f), new Vector2(0f, 0f), new Vector2(380, 132), new Vector2(720, 26), false);
+            if (BrightSky.On)
+            {
+                _announceWash = MessageWash(_root, 90f);
+                _bannerWash = MessageWash(_root, -150f);
+            }
             _announce = MakeText("Announce", _root, 132, TextAnchor.MiddleCenter, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1600, 200), true);
             _banner = MakeText("Banner", _root, 46, TextAnchor.MiddleCenter, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, -150), new Vector2(1400, 80), true);
             _hint = MakeText("Hint", _root, 19, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.62f), new Vector2(0f, 0f), new Vector2(380, 54), new Vector2(720, 90), false);
@@ -55,6 +62,28 @@ namespace Kage
             _announce.text = _banner.text = "";
 
             BuildMoveList();
+        }
+
+        // Scale the same tapered stroke as the result banner. Keep its mesh across messages.
+        static ShapeGraphic MessageWash(RectTransform parent, float y)
+        {
+            var points = InkBanner.Stroke(-.5f, 0, .5f, 0, 1, 17);
+            // Keep the ink under the end letters and let the bristles taper outside them.
+            for (int i = 0; i < points.Length; i++)
+            {
+                float u = Mathf.Abs(points[i].x) * 2f;
+                points[i].x *= 1.35f - .35f * u;
+            }
+            var ink = Ui.Shape(parent, 0, 0, 1, 1, points, Ui.PanelA(.98f), name: "InkStroke");
+            Place(ink.rectTransform, new Vector2(.5f, .5f), new Vector2(0, y), Vector2.one);
+            ink.gameObject.SetActive(false);
+            return ink;
+        }
+
+        static void FitWash(ShapeGraphic wash, float width, float height)
+        {
+            wash.rectTransform.localScale = new Vector3(width, height, 1);
+            wash.gameObject.SetActive(true);
         }
 
         void OnDestroy()
@@ -257,8 +286,17 @@ namespace Kage
                 float pop = _announceT < 0.12f ? Mathf.Lerp(1.8f, 1f, KMath.Apply(Ease.OutBack, _announceT / 0.12f)) : 1f + (u * 0.08f);
                 _announce.rectTransform.localScale = Vector3.one * pop;
                 var c = _announce.color; c.a = u > 0.8f ? (1f - u) / 0.2f : 1f; _announce.color = c;
+                if (_announceWash != null)
+                {
+                    _announceWash.canvasRenderer.SetAlpha(c.a);
+                    _announceWash.rectTransform.localScale = new Vector3(_announceWidth * pop, 174f * pop, 1);
+                }
             }
-            else _announce.text = "";
+            else if (_announce.text.Length != 0)
+            {
+                _announce.text = "";
+                if (_announceWash != null) _announceWash.gameObject.SetActive(false);
+            }
 
             TickInk(dt);
             TickRageCue(l, dt);
@@ -270,8 +308,13 @@ namespace Kage
                 float u = _bannerT / _bannerDur;
                 float slide = _bannerT < 0.15f ? Mathf.Lerp(-600f, 0f, KMath.Apply(Ease.OutExpo, _bannerT / 0.15f)) : (u > 0.8f ? Mathf.Lerp(0f, 600f, (u - 0.8f) / 0.2f) : 0f);
                 _banner.rectTransform.anchoredPosition = new Vector2(slide, -150);
+                if (_bannerWash != null) _bannerWash.rectTransform.anchoredPosition = _banner.rectTransform.anchoredPosition;
             }
-            else _banner.text = "";
+            else if (_banner.text.Length != 0)
+            {
+                _banner.text = "";
+                if (_bannerWash != null) _bannerWash.gameObject.SetActive(false);
+            }
 
             var fc = GameFeel.flashColor; fc.a = GameFeel.flashAmount;
             _flash.color = fc;
@@ -295,6 +338,12 @@ namespace Kage
         {
             _announce.text = text;
             _announce.color = c;
+            if (_announceWash != null)
+            {
+                _announceWidth = _announce.preferredWidth * 1.4f + 58f;
+                FitWash(_announceWash, _announceWidth, 174f);
+                _announceWash.canvasRenderer.SetAlpha(1);
+            }
             _announceT = 0f;
             _announceDur = dur;
         }
@@ -303,6 +352,7 @@ namespace Kage
         {
             _banner.text = text;
             _banner.color = c;
+            if (_bannerWash != null) FitWash(_bannerWash, _banner.preferredWidth * 1.4f + 34f, 82f);
             _bannerT = 0f;
             _bannerDur = dur;
         }

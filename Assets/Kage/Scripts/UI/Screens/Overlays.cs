@@ -58,8 +58,8 @@ namespace Kage
             string name = stage == null ? "Paused" : foe ? stage.Foe : stage.Name;
             string place = stage == null ? "" : GameRules.ChapterOf(stage.Id).Name + " · " + CampaignView.KindName(stage.Kind);
 
-            HomeKit.Dim(Root, 0.6f);
-            HomeKit.SideShade(Root, 720f, 0.95f);
+            HomeKit.Dim(Root, 0.78f);
+            HomeKit.SideShade(Root, 980f, 0.98f);
 
             // the left: where the fight stands, then the menu (the home's rows, 82 px apart)
             var head = Ui.Node(Root, "Head", 64, 150, 560, 150);
@@ -69,7 +69,7 @@ namespace Kage
             var sh = nm.gameObject.AddComponent<UnityEngine.UI.Shadow>();
             sh.effectColor = new Color(0f, 0f, 0f, 0.85f);
             sh.effectDistance = new Vector2(0f, -2.5f);
-            if (foe && !string.IsNullOrEmpty(stage.FoeTitle)) Ui.Label(head, stage.FoeTitle.ToUpperInvariant(), UiFont.Title, 15, Ui.Muted, 0, 108, 560, 22, TextAnchor.MiddleLeft, 3f);
+            if (foe && !string.IsNullOrEmpty(stage.FoeTitle)) Ui.Label(head, stage.FoeTitle.ToUpperInvariant(), UiFont.Title, 17, Ui.Bone, 0, 108, 560, 22, TextAnchor.MiddleLeft, 3f);
 
             float ry = 330f;
             HomeKit.Row(Root, Nav, "resume", 40, ry, 380, "戦", "Resume", () => C.Resume(), enter: Fresh, delay: 0f);
@@ -320,7 +320,7 @@ namespace Kage
             for (int i = 0; i < rows.Length; i++)
             {
                 var r = rows[i];
-                Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, labelW, Pitch - 4, TextAnchor.MiddleLeft);
+                Ui.Label(card, r[0], UiFont.Body, 16, Ui.Bone, x, ry, labelW, Pitch - 4, TextAnchor.MiddleLeft);
                 // the keys as caps, then any note after them ("kunai: ↓ + I") in muted text
                 string value = r[1], note = null;
                 if (value.StartsWith(NoteMark)) { note = value.Substring(NoteMark.Length); value = ""; }
@@ -332,13 +332,13 @@ namespace Kage
                 float cx = x + labelW;
                 foreach (var key in value.Split(new[] { "  ·  " }, System.StringSplitOptions.RemoveEmptyEntries))
                     cx += Cap(card, cx, ry + 1, key.Trim()) + 6f;
-                if (note != null) Ui.Label(card, note, UiFont.Body, 14, Ui.A(Ui.Bone, note.Length > 24 ? 0.82f : 0.6f), cx + (value.Length > 0 ? 6f : 0f), ry, x + width - cx, Pitch - 4, TextAnchor.MiddleLeft);
+                if (note != null) Ui.Label(card, note, UiFont.Body, 15, Ui.A(Ui.Bone, 0.88f), cx + (value.Length > 0 ? 6f : 0f), ry, x + width - cx, Pitch - 4, TextAnchor.MiddleLeft);
                 if (i + 1 < rows.Length) Ui.Grad(card, x, ry + Pitch - 2, width, 1, Ui.A(Ui.GoldDim, 0.35f), Ui.A(Ui.GoldDim, 0.04f), true);
                 ry += Pitch;
             }
         }
 
-        /// <summary>One key as a cap (the home's key hints): a dark box, a warm frame and a gold foot. Returns its width.</summary>
+        /// <summary>One key as a cap (the home's key hints): a dark box, a warm frame. Returns its width.</summary>
         static float Cap(Transform card, float x, float y, string key)
         {
             var t = Ui.Label(card, key, UiFont.Cond, 15, Ui.Bone, x + 9, y, 200, CapH, TextAnchor.MiddleLeft, 1f);
@@ -347,11 +347,10 @@ namespace Kage
             if (w == CapH) { t.alignment = TextAnchor.MiddleCenter; t.rectTransform.anchoredPosition = new Vector2(x, -y); t.rectTransform.sizeDelta = new Vector2(w, CapH); }
             var bg = Ui.Box(card, x, y, w, CapH, Ui.PanelA(0.9f));
             bg.transform.SetSiblingIndex(t.transform.GetSiblingIndex());
-            Ui.Box(card, x, y + CapH - 2, w, 2, Ui.A(Ui.Gold, 0.6f));
-            Ui.Frame(card, x, y, w, CapH, 1, Ui.A(HomeKit.Edge, 0.55f));
+            Ui.Frame(card, x, y, w, CapH, 1, Ui.A(HomeKit.Edge, .29f));
             return w;
         }
 
-        const float CapH = 20f;
+        const float CapH = 21f;
     }
 }

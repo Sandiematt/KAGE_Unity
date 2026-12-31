@@ -58,7 +58,8 @@ namespace Kage
         /// <summary>The arriving landscape lights the moving edge. The one-time ceremony has its own brighter flash.</summary>
         public static void Set(RectTransform stage, float open, bool outside, ActLook look)
         {
-            Set(stage, open, outside, look.Light, look.Turn);
+            // A long wash of the next sky bleaches the outgoing chapter before the cut reaches it.
+            Set(stage, open, outside, look.Light, Ui.A(look.Turn, .14f));
         }
 
         /// <summary>
@@ -69,7 +70,7 @@ namespace Kage
         {
             Vector2 half = ((RectTransform)stage.GetComponentInParent<Canvas>().rootCanvas.transform).rect.size * .5f;       // the screen in px of the stage, which stands in its middle
             Shader.SetGlobalVector(AtId, new Vector4(half.x, half.y, 0f, Radius(open)));
-            Shader.SetGlobalVector(HowId, new Vector4(outside ? 1f : -1f, Ragged, 720f, outside ? 26f : 13f));
+            Shader.SetGlobalVector(HowId, new Vector4(outside ? 1f : -1f, Ragged, 96f, outside ? 7f : 6f));
             Shader.SetGlobalVector(LightId, Shown(light));
             Shader.SetGlobalVector(TurnId, Shown(Ui.A(turn, turn.a * Mathf.Clamp01((outside ? open : 1f - open) * 9f + early))));
             Shader.SetGlobalTexture(NoiseId, noise);
@@ -262,7 +263,11 @@ namespace Kage
                 }
                 if (old.Card != null && old.Card.childCount > 0) UiFx.In(old.Card, new UiAnim("cardOut", .18f).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f));
             }
-            if (first && opening && arriving.PetalLight.a > 0f) PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44, arriving);
+            if (first && opening && arriving.PetalLight.a > 0f)
+            {
+                var rush = PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44, arriving);
+                if (now.Bar.Count > 0) rush.transform.SetSiblingIndex(now.Bar[0].GetSiblingIndex());
+            }
             Step(open);
         }
 

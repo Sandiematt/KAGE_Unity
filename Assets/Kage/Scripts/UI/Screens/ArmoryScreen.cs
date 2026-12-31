@@ -86,7 +86,7 @@ namespace Kage
             enterDetail = enterTiles || builtSelection != v.SelectedId;
             builtTab = v.Tab; builtSelection = v.SelectedId; builtPhase = v.Phase;
             if (!headwear && !v.PhaseClosed)
-                Ui.Label(Root, v.Kanji, UiFont.Brush, armor ? 46 : 64, Ui.A(Ui.Bone, 0.2f), armor ? 44 : 64, armor ? 98 : 150, 400, armor ? 60 : 80, TextAnchor.UpperLeft);
+                Ui.Label(Root, v.Kanji, UiFont.Brush, armor ? 34 : 64, Ui.A(Ui.Bone, 0.85f), armor ? 44 : 64, armor ? 92 : 150, 400, armor ? 60 : 80, TextAnchor.UpperLeft);
             if (!string.IsNullOrEmpty(v.PreviewKey)) Preview(v, back);
             if (armor) ArmorBody(v, save, back);
             else if (headwear) HeadwearGallery(v);
@@ -100,7 +100,7 @@ namespace Kage
                 Tiles(v);
             }
             Header(v);
-            if (world != null)
+            if (world != null && Application.isPlaying)
             {
                 Fighters(world, v, save);
                 // the row of ten takes a moment to stand up, and a weapon's sheet one to be read
@@ -304,7 +304,7 @@ namespace Kage
         float Level(Transform p, float x, float y, float w, ArmoryView v)
         {
             Ui.Label(p, "LEVEL", UiFont.Title, 14, Ui.Muted, x, y, 120f, 22f, TextAnchor.MiddleLeft, 4.2f);
-            if (v.Equipped) Ui.Label(p, "◆ EQUIPPED", UiFont.Title, 12, Ui.Gold, x + 94f, y, 200f, 22f, TextAnchor.MiddleLeft, 2.4f);
+            if (v.Equipped) Ui.Label(p, "◆ EQUIPPED", UiFont.Title, 14, Ui.Gold, x + 94f, y, 200f, 22f, TextAnchor.MiddleLeft, 2.4f);
             Ui.Label(p, v.LevelText, UiFont.Title, 18, Ui.Bone, x, y, w, 22f, TextAnchor.MiddleRight);
             float sy = y + 22f + 10f;
             int n = Mathf.Max(1, v.MaxLevel);
@@ -370,12 +370,12 @@ namespace Kage
             for (int i = 0; i < v.Stats.Length; i++)
             {
                 var s = v.Stats[i];
-                Ui.Label(p, s.Label.ToUpperInvariant(), UiFont.Title, 13, Ui.Bone, x, cy, 260f, 19f, TextAnchor.MiddleLeft, 2.4f);
+                Ui.Label(p, s.Label.ToUpperInvariant(), UiFont.Title, 15, Ui.Bone, x, cy, 260f, 19f, TextAnchor.MiddleLeft, 2.4f);
                 var val = Ui.Label(p, s.Value, UiFont.Title, 16, Ui.Bone, x, cy, w, 19f, TextAnchor.MiddleRight);
                 if (!string.IsNullOrEmpty(s.Preview))
                 {
                     float vw = UiParts.Width(val);
-                    Ui.Label(p, s.Preview, UiFont.Title, 13, Ui.Gold, x, cy, w - vw - 8f, 19f, TextAnchor.MiddleRight);
+                    Ui.Label(p, s.Preview, UiFont.Title, 15, Ui.Gold, x, cy, w - vw - 8f, 19f, TextAnchor.MiddleRight);
                 }
                 float by = cy + 19f + 6f;
                 Ui.Box(p, x, by, w, 4f, Ui.A(Ui.Bone, 0.12f), "Track");
@@ -450,7 +450,7 @@ namespace Kage
             if (buy)
             {
                 var g0 = on ? Ui.Deep : Ui.Mix(Ui.Deep, Ui.Charcoal, 0.45f);
-                var g1 = on ? Ui.Acc : Ui.Mix(Ui.Acc, Ui.Charcoal, 0.45f);
+                var g1 = on ? Ui.Mix(Ui.Acc, Ui.Deep, .5f) : Ui.Mix(Ui.Acc, Ui.Charcoal, 0.45f);
                 Ui.Grad(rt, 0, 0, w, H, g0, g1, true);
                 text = on ? Ui.Bone : Ui.A(Ui.Bone, 0.55f);
                 edge = on ? Ui.Hot : Ui.Mix(Ui.Hot, Ui.Charcoal, 0.4f);
@@ -459,7 +459,7 @@ namespace Kage
             else if (style == ButtonStyle.Gold || style == ButtonStyle.Equip)
             {
                 Ui.Box(rt, 0, 0, w, H, style == ButtonStyle.Gold ? Ui.A(Ui.Gold, 0.12f) : Ui.A(Ui.Gold, on ? 0.04f : 0f));
-                text = on || style == ButtonStyle.Gold ? Ui.Gold : Ui.A(Ui.Gold, 0.55f);
+                text = on || style == ButtonStyle.Gold ? Ui.PaleGold : Ui.Gold;
                 edge = on || style == ButtonStyle.Gold ? Ui.Gold : Ui.A(Ui.Gold, 0.45f);
                 edgeW = 1.5f;
             }
@@ -616,7 +616,7 @@ namespace Kage
             else
             {
                 GearArt.Silhouette(rt, t.Id, (tileWidth - 86f) / 2f, t.Owned ? 14 : 6, 86, 50);
-                if (!t.Owned) Ui.Label(rt, t.Name.ToUpperInvariant(), UiFont.Title, 13, t.Selected ? Ui.Gold : Ui.Bone,
+                if (!t.Owned) Ui.Label(rt, t.Name.ToUpperInvariant(), UiFont.Title, 13, t.Selected ? Ui.PaleGold : Ui.Bone,
                     0, 57, tileWidth, 20, TextAnchor.MiddleCenter, .6f);
             }
             if (t.Equipped) Ui.Diamond(rt, 14f, 14f, 8f, Ui.Gold, Ui.Gold, 0f);
@@ -625,18 +625,18 @@ namespace Kage
             // the name, the price or the lock label
             if (t.Owned)
             {
-                Ui.Label(rt, Ellipsis(t.Name.ToUpperInvariant(), 14, 0.84f, tileWidth - 7f), UiFont.Title, 14, t.Selected ? Ui.Gold : Ui.Bone, 0, H - 10f - 20f, tileWidth, 20f, TextAnchor.MiddleCenter, 0.84f);
+                Ui.Label(rt, Ellipsis(t.Name.ToUpperInvariant(), 14, 0.84f, tileWidth - 7f), UiFont.Title, 14, t.Selected ? Ui.PaleGold : Ui.Bone, 0, H - 10f - 20f, tileWidth, 20f, TextAnchor.MiddleCenter, 0.84f);
             }
             else if (t.LockLabel != null)
             {
-                var lockText = Ui.Label(rt, t.LockLabel.ToUpperInvariant(), UiFont.Title, 11, Ui.Hot, 0, H - 10f - 18f, tileWidth, 18f, TextAnchor.MiddleCenter, 1.6f);
+                var lockText = Ui.Label(rt, t.LockLabel.ToUpperInvariant(), UiFont.Title, 13, Ui.Coral, 0, H - 10f - 18f, tileWidth, 18f, TextAnchor.MiddleCenter, 1.6f);
                 if (t.LockLabel == JsTables.Legendary.Label) lockText.gameObject.AddComponent<Rainbow>();
             }
             else
             {
                 bool gem = t.Gems > 0;
                 string num = gem ? t.Gems.ToString() : UiParts.Num(t.Coins);
-                var nl = Ui.Label(rt, num, UiFont.Title, 13, Ui.Muted, 0, H - 10f - 18f, 120f, 18f, TextAnchor.MiddleLeft);
+                var nl = Ui.Label(rt, num, UiFont.Title, 15, Ui.Bone, 0, H - 10f - 18f, 120f, 18f, TextAnchor.MiddleLeft);
                 float w = 14f + 6f + UiParts.Width(nl);
                 float sx = (tileWidth - w) / 2f;
                 if (gem) Ui.Diamond(rt, sx + 7f, H - 10f - 9f, 9f, Ui.Ruby, Ui.Ruby, 0f);
@@ -654,7 +654,7 @@ namespace Kage
             var lift = UiFocusTween.On(rt, .16f, k =>
             {
                 UiOffsets.Of(rt).SetFocus(new Vector2(0f, 3f * k));
-                wash.color = Ui.A(Ui.Gold, 0.12f * k);
+                wash.color = Ui.A(Ui.Gold, 0.07f * k);
             });
             var item = UiParts.Make(rt, Nav, "tile:" + id, null, f =>
             {
@@ -842,7 +842,7 @@ namespace Kage
                 style.Equipped ? Ui.Hex("#2E2322") : Ui.Hex("#242526"), true);
             Ui.Frame(card, 0, 0, w, h, 1, edge);
             bool helmet = style.TierId != null;
-            float artH = helmet ? 68 : 111;
+            float artH = helmet ? 64 : 111;
             float artW = artH * (helmet ? 480f / 464f : 1.25f);
             Ui.Pic(card, style.Art.Key, (w - artW) / 2, 3, artW, artH);
             Ui.Label(card, style.Name, UiFont.Mincho, helmet ? 17 : 21, Ui.Bone, 4, artH + 1, w - 8, helmet ? 21 : h - artH - 2, TextAnchor.MiddleCenter);
@@ -1025,14 +1025,14 @@ namespace Kage
                 var badge = Ui.Node(rt, "EquippedBadge", 10f, 10f, 80f, 20f);
                 Ui.Box(badge, 0f, 0f, 80f, 20f, Ui.PanelA(0.94f));
                 Ui.Frame(badge, 0f, 0f, 80f, 20f, 1f, Ui.Hex("#EAB308"));
-                Ui.Label(badge, "◆ EQUIPPED", UiFont.Cond, 10, Ui.Hex("#FDE047"), 0f, 0f, 80f, 20f, TextAnchor.MiddleCenter, 0.9f);
+                Ui.Label(badge, "◆ EQUIPPED", UiFont.Cond, 14, Ui.Hex("#FDE047"), 0f, 0f, 80f, 20f, TextAnchor.MiddleCenter, 0.9f);
             }
             else if (t.Owned)
             {
                 var lvPill = Ui.Node(rt, "LvPill", w - 52f, 10f, 42f, 20f);
                 Ui.Box(lvPill, 0f, 0f, 42f, 20f, Ui.PanelA(0.90f));
                 Ui.Frame(lvPill, 0f, 0f, 42f, 20f, 1f, Ui.A(style.Primary, 0.65f));
-                Ui.Label(lvPill, "Lv " + t.Level, UiFont.Cond, 11, LabelLight, 0f, 0f, 42f, 20f, TextAnchor.MiddleCenter, 0.6f);
+                Ui.Label(lvPill, "Lv " + t.Level, UiFont.Cond, 14, LabelLight, 0f, 0f, 42f, 20f, TextAnchor.MiddleCenter, 0.6f);
             }
             else if (t.LockLabel != null)
             {
@@ -1045,8 +1045,8 @@ namespace Kage
             {
                 // Structured dark price pill so costs stay legible over every armor backdrop
                 float pillW = 10f;
-                if (t.Gems > 0) pillW += 22f + t.Gems.ToString().Length * 8f;
-                if (t.Coins > 0) pillW += 22f + UiParts.Num(t.Coins).Length * 7.5f;
+                if (t.Gems > 0) pillW += 22f + t.Gems.ToString().Length * 10f;
+                if (t.Coins > 0) pillW += 22f + UiParts.Num(t.Coins).Length * 9.8f;
                 if (t.Gems > 0 && t.Coins > 0) pillW += 6f;
                 pillW = Mathf.Clamp(pillW, 56f, w - 20f);
                 var pill = Ui.Node(rt, "PricePill", w - 10f - pillW, 10f, pillW, 22f);
@@ -1055,7 +1055,7 @@ namespace Kage
                 float rx = pillW - 7f;
                 if (t.Gems > 0)
                 {
-                    var gl = Ui.Label(pill, t.Gems.ToString(), UiFont.Title, 11, LabelLight, 0, 1f, pillW, 20f, TextAnchor.MiddleLeft, 0.6f);
+                    var gl = Ui.Label(pill, t.Gems.ToString(), UiFont.Title, 14, LabelLight, 0, 1f, pillW, 20f, TextAnchor.MiddleLeft, 0.6f);
                     float gw = UiParts.Width(gl, 0.6f);
                     gl.rectTransform.anchoredPosition = new Vector2(rx - gw, -1f);
                     Ui.Diamond(pill, rx - gw - 9f, 11f, 7.5f, Ui.Ruby, Ui.Ruby, 0f);
@@ -1063,7 +1063,7 @@ namespace Kage
                 }
                 if (t.Coins > 0)
                 {
-                    var cl = Ui.Label(pill, UiParts.Num(t.Coins), UiFont.Title, 11, LabelLight, 0, 1f, pillW, 20f, TextAnchor.MiddleLeft, 0.6f);
+                    var cl = Ui.Label(pill, UiParts.Num(t.Coins), UiFont.Title, 14, LabelLight, 0, 1f, pillW, 20f, TextAnchor.MiddleLeft, 0.6f);
                     float cw = UiParts.Width(cl, 0.6f);
                     cl.rectTransform.anchoredPosition = new Vector2(rx - cw, -1f);
                     Ui.Disc(pill, rx - cw - 8.5f, 11f, 5.2f, Ui.Gold);
@@ -1075,13 +1075,13 @@ namespace Kage
             // 4. Structured footer: crisp tier tag, divider, Armor name & refined diamond ornament
             float divY = 492f - Y;
             string tierTag = t.TierId == "starter" ? "STARTER" : style.Label;
-            var tierLbl = Ui.Label(rt, tierTag, UiFont.TitleHeavy, leg ? 11 : 10, style.Primary, 0f, divY - 20f, w, 17f, TextAnchor.MiddleCenter, leg ? 2.4f : 2.0f);
+            var tierLbl = Ui.Label(rt, tierTag, UiFont.TitleHeavy, 14, style.Primary, 0f, divY - 20f, w, 17f, TextAnchor.MiddleCenter, leg ? 2.4f : 2.0f);
             var tShadow = tierLbl.gameObject.AddComponent<Shadow>();
             tShadow.effectColor = new Color(0f, 0f, 0f, 0.9f);
             tShadow.effectDistance = new Vector2(0f, -1.2f);
 
             Ui.Box(rt, 14f, divY, w - 28f, 1f, Ui.A(style.Primary, 0.55f));
-            var nm = Ui.Label(rt, Ellipsis(t.Name.ToUpperInvariant(), 14, 0f, w - 16f), UiFont.Mincho, 14, sel ? style.Highlight : LabelLight, 0, 502f - Y, w, 26f, TextAnchor.MiddleCenter);
+            var nm = Ui.Label(rt, Ellipsis(t.Name.ToUpperInvariant(), 16, 0f, w - 16f), UiFont.Mincho, 16, sel ? style.Highlight : LabelLight, 0, 502f - Y, w, 26f, TextAnchor.MiddleCenter);
             var nShadow = nm.gameObject.AddComponent<Shadow>();
             nShadow.effectColor = new Color(0f, 0f, 0f, 0.9f);
             nShadow.effectDistance = new Vector2(0f, -1.5f);

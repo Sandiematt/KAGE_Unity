@@ -29,7 +29,7 @@ namespace Kage
             Ui.Frame(seal, 4, 4, 48, 48, 1f, Ui.A(Ui.Bone, 0.22f));
             Ui.Label(seal, "影", UiFont.Brush, 36, Ui.Bone, 0, 0, 56, 56, TextAnchor.MiddleCenter);
             Ui.Label(Root, "KAGE", UiFont.Title, 26, Ui.Bone, 122, 14, 200, 34, TextAnchor.MiddleLeft, 1.56f);
-            Ui.Label(Root, "Lv. " + save.level, UiFont.Title, 22, Ui.Gold, 232, 17, 120, 30, TextAnchor.MiddleLeft);
+            Ui.Label(Root, "Lv. " + save.level, UiFont.Title, 22, Ui.PaleGold, 232, 17, 120, 30, TextAnchor.MiddleLeft);
             float xp = Mathf.Clamp01(save.xp / (float)GameRules.XpForLevel(save.level));
             Ui.Box(Root, 122, 58, 310, 4, new Color(0.925f, 0.898f, 0.827f, 0.16f));
             if (xp > 0f) Ui.Grad(Root, 122, 58, 310 * xp, 4, Ui.Hex("#e2b56a"), Ui.Gold, true);
@@ -39,9 +39,9 @@ namespace Kage
             if (save.devMode)
             {
                 var badge = Ui.Node(Root, "DevBadge", 690, 26, 220, 26);
-                Ui.Box(badge, 0, 0, 220, 26, Ui.A(Ui.Acc, 0.92f));
+                Ui.Box(badge, 0, 0, 220, 26, Ui.Deep);
                 Ui.Frame(badge, 0, 0, 220, 26, 1, Ui.Gold);
-                Ui.Label(badge, "DEV · EVERYTHING UNLOCKED", UiFont.Cond, 13, Ui.Bone, 0, 0, 220, 26, TextAnchor.MiddleCenter, 1.2f);
+                Ui.Label(badge, "DEV · EVERYTHING UNLOCKED", UiFont.Cond, 15, Ui.Bone, 0, 0, 220, 26, TextAnchor.MiddleCenter, 1.2f);
             }
 
             // brand: rises as one
@@ -167,7 +167,7 @@ namespace Kage
                 wedge.rectTransform.localScale = new Vector3(Mathf.Max(0.001f, e), 1f, 1f);
                 accent.color = Ui.A(Ui.Gold, 0.9f * e);
                 lb.rectTransform.anchoredPosition = new Vector2(106f + 4f * e, 0f);
-                dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Acc, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
+                dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Deep, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
             });
             // only the focused row is lit: a first row lit as well looked like a second cursor
             UiParts.Make(rt, Nav, key, onSubmit, f => tween.Set(f)).press = 0.97f;
@@ -198,9 +198,9 @@ namespace Kage
             rt.gameObject.AddComponent<RectMask2D>();        // the hills slide past its edges (JS overflow hidden)
             Enter(rt, UiAnims.WRise(.7f, .1f));
             Ui.Grad(rt, 0, 0, 556, 214, Ui.Mix(Ui.Acc, Ui.Panel, 0.16f), Ui.Mix(Ui.Acc, Ui.Sky1, 0.38f));
-            Ui.Glow(rt, 411, 90, 210, Ui.A(Ui.Hot, 0.5f), 1.3f);
+            Ui.Glow(rt, 486, 64, 138, Ui.A(Ui.Hot, 0.32f), 1.3f);
             // the moon breathes (hmCMoon, 5 s)
-            UiFx.Loop(Ui.Disc(rt, 470, 66, 38, Ui.A(Ui.Mix(Ui.Hot, Color.white, 0.7f), 0.85f)).transform, UiAnims.HmCMoon());
+            UiFx.Loop(Ui.Disc(rt, 486, 64, 35, Ui.A(Ui.Mix(Ui.Hot, Color.white, 0.7f), 0.85f)).transform, UiAnims.HmCMoon());
             // two hills slide 10 px either way, out of step (hmHill)
             var h1 = Ui.Ground2(rt, new float[] { 0, 140, 60, 112, 130, 122, 200, 100, 270, 116, 340, 92, 420, 110, 490, 96, 556, 108 }, 214, Ui.A(Ui.Mix(Ui.Acc, Ui.Sky1, 0.42f), 0.55f));
             h1.rectTransform.sizeDelta = new Vector2(556, 214);
@@ -209,7 +209,7 @@ namespace Kage
             h2.rectTransform.sizeDelta = new Vector2(556, 214);
             UiFx.Loop(h2.transform, new UiAnim("hmHill2", 10f).Eased(UiEase.EaseInOut).FromTo(UiProp.X, 10, -10).Repeat(true).Delayed(-4f));
             Ui.Ground2(rt, new float[] { 0, 196, 110, 174, 230, 186, 350, 172, 450, 182, 556, 178 }, 214, Ui.Mix(Ui.Ground, Color.black, 0.62f)).rectTransform.sizeDelta = new Vector2(556, 214);
-            Ui.Grad(rt, 0, 0, 420, 214, Ui.PanelA(0.92f), Ui.PanelA(0f), true, Ui.PanelA(0.62f));
+            Ui.Grad(rt, 0, 0, 460, 214, Ui.PanelA(0.92f), Ui.PanelA(0f), true, Ui.PanelA(0.78f));
             HomeKit.Crumb(rt, 36, 24, 420, "Continue", eyebrow);
             var ttl = Ui.Label(rt, title, UiFont.Mincho, 38, Ui.Bone, 36, 54, 380, 100, TextAnchor.UpperLeft, 0, true, 0.95f);
             var ttlSh = ttl.gameObject.AddComponent<Shadow>();
@@ -337,7 +337,7 @@ namespace Kage
                 tipSh.effectDistance = new Vector2(0f, -1.5f);
                 var tween = UiFocusTween.On(rt, .2f, v =>
                 {
-                    dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Acc, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
+                    dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Deep, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
                     tip.color = Ui.A(Ui.Gold, v);
                     rt.localScale = Vector3.one * (1f + 0.08f * v);
                 });

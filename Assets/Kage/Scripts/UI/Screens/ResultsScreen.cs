@@ -12,8 +12,8 @@ namespace Kage
     public sealed class ResultsScreen : FlowPanel
     {
         const float ColX = 944f, ColY = 117f, ColW = 496f;
-        /// <summary>How dark the wash behind the column is (the UI blends in linear light, so this leaves about a quarter of the stage's brightness).</summary>
-        const float WashAlpha = 0.93f;
+        /// <summary>Keep the results readable even where the sun meets the column.</summary>
+        const float WashAlpha = 0.98f;
         /// <summary>The loss's tip card: its padding and the height of its "Tip" line; the card grows with the tip's text.</summary>
         const float TipPad = 18f;
         const float CountDelay = 0.5f, CountSeconds = 0.9f, BarDelay = 0.6f, BarSeconds = 1.1f;
@@ -50,7 +50,7 @@ namespace Kage
             shownAt = UiClock.Now + UiClock.EntranceDelay;
             toastsShown = 0;
             var v = view;
-            var accent = v.Win ? Hex("#f3d48f") : Hex("#e8443a");
+            var accent = v.Win ? Ui.PaleGold : Ui.Coral;
 
             // the obsidian wash under the results column: it fades in from the fighters' side and is nearly solid behind the text, so the
             // column reads the same over any stage (a bright sky, a lit sign, the foe's coat)
@@ -66,9 +66,9 @@ namespace Kage
             Ui.Label(titleNode, v.Title, UiFont.Mincho, 100, Ui.A(Color.black, 0.5f), 0, 4, ColW, 108, TextAnchor.MiddleLeft);
             Ui.Label(titleNode, v.Title, UiFont.Mincho, 100, accent, 0, 0, ColW, 108, TextAnchor.MiddleLeft);
             Enter(titleNode, UiAnims.TitleRise());
-            y += 108 + 4;
+            y += 108 + 12;
             Ui.Label(Root, v.Line, UiFont.Mincho, 23, Ui.Bone, ColX, y, ColW, 60, TextAnchor.UpperLeft, 0, true, 1.1f);
-            y += 62 + 24;
+            y += 62 + 16;
 
             if (v.ShowRewards)
             {
@@ -81,12 +81,12 @@ namespace Kage
                     Enter(sealNode, UiAnims.CardIn(.5f, .25f + i * .12f));
                     Ui.Diamond(sealNode, 60, 32, 40, on ? Ui.Acc : Color.clear, on ? Hex("#e05a4f") : Ui.Hex("#3a342b"), 2f);
                     if (on) Ui.Diamond(sealNode, 60, 32, 12, Ui.Bone, Ui.Bone, 0);
-                    Ui.Label(sealNode, v.SealNames[i].ToUpperInvariant(), UiFont.Title, 12, on ? Ui.Gold : Ui.Muted, 0, 74, 120, 18, TextAnchor.MiddleCenter, 1.8f);
+                    Ui.Label(sealNode, v.SealNames[i].ToUpperInvariant(), UiFont.Title, 14, on ? Ui.Gold : Ui.Muted, 0, 74, 120, 18, TextAnchor.MiddleCenter, 1.8f);
                 }
                 var ratingNode = Ui.Node(Root, "Rating", ColX + ColW - 110, y + 2, 110, 90);
                 Enter(ratingNode, UiAnims.VsPop(.6f, .6f, 2.4f, -8f));
                 Ui.Label(ratingNode, v.Rating, UiFont.Mincho, 56, Ui.Gold, 0, 0, 110, 66, TextAnchor.MiddleCenter);
-                Ui.Label(ratingNode, "RATING", UiFont.Title, 12, Ui.Gold, 0, 72, 110, 18, TextAnchor.MiddleCenter, 1.8f);
+                Ui.Label(ratingNode, "RATING", UiFont.Title, 14, Ui.Gold, 0, 72, 110, 18, TextAnchor.MiddleCenter, 1.8f);
                 y += 100 + 28;
 
                 // rewards: the coins, the gems and each item pop in (cardIn2, .45 s; the first two after .5 and .62 s)
@@ -139,12 +139,12 @@ namespace Kage
             {
                 Rule(ColX, y);
                 Ui.Label(Root, v.EnemyDamagePct + "%", UiFont.Title, 26, Ui.Bone, ColX, y + 20, 180, 36, TextAnchor.MiddleLeft);
-                Ui.Label(Root, (JsTables.Enemy(GameRules.Stage(v.StageId).Enemy) != null && JsTables.Enemy(GameRules.Stage(v.StageId).Enemy).Type == "regular" ? "ENEMY" : "BOSS") + " HEALTH TAKEN", UiFont.Title, 12, Ui.Gold, ColX, y + 56, 260, 18, TextAnchor.MiddleLeft, 1.8f);
+                Ui.Label(Root, (JsTables.Enemy(GameRules.Stage(v.StageId).Enemy) != null && JsTables.Enemy(GameRules.Stage(v.StageId).Enemy).Type == "regular" ? "ENEMY" : "BOSS") + " HEALTH TAKEN", UiFont.Title, 14, Ui.Gold, ColX, y + 56, 260, 18, TextAnchor.MiddleLeft, 1.8f);
                 Ui.Disc(Root, ColX + 270 + 10, y + 38, 10, Ui.Gold);
                 Ui.Disc(Root, ColX + 270 + 10, y + 38, 6, Ui.Mix(Ui.Gold, Ui.Panel, 0.45f));
                 Ui.Disc(Root, ColX + 270 + 10, y + 38, 3.2f, Ui.Gold);
                 Ui.Label(Root, "+" + v.Coins, UiFont.Title, 24, Ui.Bone, ColX + 270 + 30, y + 20, 140, 36, TextAnchor.MiddleLeft);
-                Ui.Label(Root, "KEPT", UiFont.Title, 12, Ui.Gold, ColX + 270, y + 56, 120, 18, TextAnchor.MiddleLeft, 1.8f);
+                Ui.Label(Root, "KEPT", UiFont.Title, 14, Ui.Gold, ColX + 270, y + 56, 120, 18, TextAnchor.MiddleLeft, 1.8f);
                 y += 96;
                 Rule(ColX, y);
                 y += 1 + 20;
@@ -295,7 +295,7 @@ namespace Kage
             string name = stage.Name;      // the screenplay's name: a sub-boss stage is "Kuroe, the Ink Censor" (SAN-134)
             var c = Ui.Node(Root, "TitleCard", 0, 330, 1600, 240);
             card = c.gameObject.AddComponent<CanvasGroup>();
-            Ui.Grad(c, 0, 0, 1600, 240, Ui.A(Color.black, 0f), Ui.A(Color.black, 0f), false, Ui.A(Color.black, 0.72f));
+            Ui.InkWash(c, 0, 0, 1600, 240);
             Ui.Grad(c, 220, 40, 1160, 1, Color.clear, Color.clear, true, Ui.A(Ui.Gold, 0.45f));
             Ui.Grad(c, 220, 200, 1160, 1, Color.clear, Color.clear, true, Ui.A(Ui.Gold, 0.45f));
             Ui.Label(c, (ch.Name + " · " + CampaignView.KindName(stage.Kind)).ToUpperInvariant(), UiFont.Title, 16, Ui.Gold, 0, 60, 1600, 24, TextAnchor.MiddleCenter, 6f);
@@ -304,7 +304,7 @@ namespace Kage
             nmSh.effectColor = new Color(0f, 0f, 0f, 0.85f);
             nmSh.effectDistance = new Vector2(0f, -2.5f);
             Ui.Box(c, 740, 182, 120, 2, Ui.Gold);
-            hint = Ui.Label(Root, "ESC / START  ·  PAUSE", UiFont.Cond, 13, Ui.A(Ui.Bone, 0.55f), 1100, 860, 460, 20, TextAnchor.MiddleRight, 2.4f);
+            hint = Ui.Label(Root, "ESC / START  ·  PAUSE", UiFont.Cond, 16, Ui.Bone, 1100, 860, 460, 20, TextAnchor.MiddleRight, 2.4f);
         }
 
         public override void Tick()

@@ -39,6 +39,7 @@ namespace Kage
     {
         // ---- palette (wonder.css :root and #ui, Raikon) ----
         public static readonly Color Void = Hex("#0a0908"), Charcoal = Hex("#14120f");
+        public static readonly Color PaleGold = Hex("#f3d48f"), Coral = Hex("#ff8975");
         public static readonly Color Bone = Hex("#ece5d3"), Muted = Hex("#a09785");
         public static readonly Color Gold = Hex("#c9a45c"), GoldDim = Hex("#7d6638");
         public static readonly Color Acc = Hex("#c8343a"), Deep = Hex("#a3302a"), Hot = Hex("#e05a4f");
@@ -278,6 +279,15 @@ namespace Kage
             g.raycastTarget = false;
             g.Set(horizontal, mid.HasValue ? new[] { a, mid.Value, b } : new[] { a, b });
             return g;
+        }
+
+        // A steady field behind lettering. Only the margins fade into the artwork.
+        public static GradRect InkWash(Transform parent, float x, float y, float w, float h)
+        {
+            var shade = Grad(parent, x, y, w, h, Color.clear, Color.clear);
+            Color ink = PanelA(.98f);
+            shade.Set(false, new[] { Color.clear, ink, ink, ink, ink, ink, Color.clear });
+            return shade;
         }
 
         public static RadialGlow Glow(Transform parent, float cx, float cy, float r, Color center, float power = 1.6f)

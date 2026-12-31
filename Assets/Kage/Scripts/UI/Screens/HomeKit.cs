@@ -116,12 +116,12 @@ namespace Kage
         public static void Crumb(Transform p, float x, float y, float w, string a, string b, int size = 16, float tracking = 1.92f, float h = 24f)
         {
             const float gap = 12f;
-            var first = Ui.Label(p, a.ToUpperInvariant(), UiFont.Title, size, Ui.Gold, x, y, w, h, TextAnchor.MiddleLeft, tracking);
+            var first = Ui.Label(p, a.ToUpperInvariant(), UiFont.Title, size, Ui.PaleGold, x, y, w, h, TextAnchor.MiddleLeft, tracking);
             if (string.IsNullOrEmpty(b)) return;
             float cx = x + UiParts.Width(first, tracking) + gap;
-            var chevron = Ui.Label(p, "›", UiFont.Title, size, Ui.Gold, cx, y, 20, h, TextAnchor.MiddleLeft);
+            var chevron = Ui.Label(p, "›", UiFont.Title, size, Ui.PaleGold, cx, y, 20, h, TextAnchor.MiddleLeft);
             cx += UiParts.Width(chevron) + gap;
-            Ui.Label(p, b.ToUpperInvariant(), UiFont.Title, size, Ui.Gold, cx, y, x + w - cx, h, TextAnchor.MiddleLeft, tracking);
+            Ui.Label(p, b.ToUpperInvariant(), UiFont.Title, size, Ui.PaleGold, cx, y, x + w - cx, h, TextAnchor.MiddleLeft, tracking);
         }
 
         /// <summary>A section title inside a panel: the red diamond and gold tracked Cinzel (the home's eyebrow, smaller), with a hairline running on to <paramref name="w"/>.</summary>
@@ -186,7 +186,7 @@ namespace Kage
                 wedge.rectTransform.localScale = new Vector3(Mathf.Max(0.001f, e), 1f, 1f);
                 accent.color = Ui.A(Ui.Gold, 0.9f * e);
                 lb.rectTransform.anchoredPosition = new Vector2(labelX + 4f * e, 0f);
-                dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Acc, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
+                dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Deep, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
             });
             var item = UiParts.Make(rt, nav, key, onSubmit, f => tween.Set(f));
             item.press = 0.97f;
@@ -345,7 +345,7 @@ namespace Kage
         {
             bool hinted = !string.IsNullOrEmpty(hint);
             Ui.Label(p, label, UiFont.Title, 18, Ui.Bone, x, hinted ? mid - 24 : mid - 13, w * 0.6f, 26, TextAnchor.MiddleLeft);
-            if (hinted) Ui.Label(p, hint, UiFont.Body, 14, Ui.A(Ui.Bone, 0.62f), x, mid + 3, w * 0.6f, 20, TextAnchor.UpperLeft);
+            if (hinted) Ui.Label(p, hint, UiFont.Body, 16, Ui.A(Ui.Bone, 0.82f), x, mid + 3, w * 0.6f, 20, TextAnchor.UpperLeft);
         }
 
         /// <summary>One setting line: the name in Cinzel and its hint under it on the left, the toggle on the right, both on one centre line.</summary>

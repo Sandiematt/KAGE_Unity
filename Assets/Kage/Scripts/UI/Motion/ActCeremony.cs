@@ -179,8 +179,9 @@ namespace Kage
             var chapter = GameRules.Chapter(entry.Chapter);
             title = Ui.Node(scene, "Title", 0f, 0f, 1600f, 900f);
             titleGroup = Group(title);
-            Ui.Glow(title, entry.TitleX, 430f, 720f, entry.TitleGlow, 1.8f);
             var small = Ui.Node(title, "Small", 0f, 0f, 1600f, 900f);
+            // The glow belongs to the full-screen title. Let it go before the map is readable.
+            Ui.Glow(small, entry.TitleX, 430f, 720f, entry.TitleGlow, 1.8f);
             smallGroup = Group(small);
             Shade(Ui.Label(small, chapter.Name.ToUpperInvariant(), UiFont.Title, 34, entry.EyebrowColor, entry.TitleX - 400f, 306f, 800f, 44f, TextAnchor.MiddleCenter, 15f));
             stroke = Ui.Node(small, "Stroke", entry.TitleX - 330f, 512f, 660f, 30f);
@@ -264,8 +265,10 @@ namespace Kage
             foreach (var part in map.Bar) UiFx.In(part, UiAnims.WFade(.45f));
             if (map.Keys != null) UiFx.In(map.Keys, UiAnims.WFade(.45f, .2f));
             if (map.Card != null) Alpha(map.Card, 1f);
-            for (int i = 0; i < map.Rows.Count; i++) UiFx.In(map.Rows[i], UiAnims.WRise(.5f, .05f * i));
-            if (map.Map != null) UiFx.In(map.Map, UiAnims.WFade(.4f));
+            // Let the flying word clear the rail and route before they appear underneath.
+            float delay = flies ? ActUnlock.TitleFlight * .55f : 0f;
+            for (int i = 0; i < map.Rows.Count; i++) UiFx.In(map.Rows[i], UiAnims.WRise(.4f, delay + .04f * i));
+            if (map.Map != null) UiFx.In(map.Map, UiAnims.WFade(.3f, delay));
             for (int i = 0; i < map.Nodes.Count; i++) UiFx.In(map.Nodes[i], UiAnims.NodePop((flies ? .34f : .08f) + .05f * i));
             if (place != null) place.enabled = !flies;       // the flying one takes its place
             foreach (var row in map.Rows)
@@ -325,7 +328,7 @@ namespace Kage
             raysAt.localRotation = Quaternion.Euler(0f, 0f, 5f * t);
 
             rush.At(t - ActUnlock.TurnAt - .25f);
-            petals.SetAlpha(Mathf.Clamp01((ActUnlock.End - t) / .6f));
+            petals.SetAlpha(Mathf.Clamp01((ActUnlock.LandAt + .1f - t) / .45f));
 
             // the title, then its flight to the map
             float up = Ramp(t, ActUnlock.TitleAt, .5f), rise = UiEase.Ease.Evaluate(up), flight = UiEase.Wipe.Evaluate(Ramp(t, ActUnlock.LandAt, ActUnlock.TitleFlight));
@@ -443,12 +446,13 @@ namespace Kage
         }
 
         /// <summary>A small rush on its own, from now, that goes when it has blown over (a change between the acts, <see cref="MapChange"/>).</summary>
-        public static void Loose(Transform screen, int petals, ActLook look = null)
+        public static PetalRush Loose(Transform screen, int petals, ActLook look = null)
         {
             bool useTexture = look == null || look == ActLook.Sakura;
             var g = Build(screen, petals, 1.1f, useTexture, look != null ? look.PetalLight : default, look != null ? look.PetalDeep : default);
             g.gameObject.AddComponent<Canvas>();
             g.loose = true;
+            return g;
         }
 
         void Update()

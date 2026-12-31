@@ -115,7 +115,8 @@ namespace Kage
             if (any)
             {
                 var band = InkBanner.Band(x1, _inkSeed, xs);
-                _inkBand.Set(Scale(band), new Color(3f / 255f, 3f / 255f, 3f / 255f, 0.84f * alpha), new Color(3f / 255f, 3f / 255f, 3f / 255f, 0.84f * alpha), new Color(3f / 255f, 3f / 255f, 3f / 255f, 0.84f * alpha), false);
+                var ink = Ui.A(Ui.Void, .98f * alpha);
+                _inkBand.Set(Scale(band), ink, ink, ink, false);
 
                 float a0 = xs + 40f, a1 = Mathf.Max(a0 + 1f, x1 - 40f);
                 var top = InkBanner.Stroke(a0, cy - hh + 4f, a1, cy - hh - 2f, 5f, _inkSeed + 1);

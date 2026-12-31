@@ -51,7 +51,7 @@ namespace Kage
             _cardGroup = go.GetComponent<CanvasGroup>();
             _cardGroup.blocksRaycasts = false;
             Place(_card, new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(2400f, 300f));
-            var bg = MakeImage("Bg", _card, new Color(0.03f, 0.02f, 0.02f, 0.76f));
+            var bg = MakeImage("Bg", _card, Ui.PanelA(.98f));
             Stretch(bg.rectTransform);
             var topLine = MakeImage("TopLine", _card, KMath.Hex("#C9A45C").WithA(0.45f));
             Place(topLine.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -2f), new Vector2(1500f, 2f));
@@ -174,7 +174,7 @@ namespace Kage
             s.verb = MakeText("Verb", s.root, 48, TextAnchor.MiddleLeft, KMath.Hex("#1A1512"), new Vector2(0f, 1f), new Vector2(40f + 100f, -48f), new Vector2(240f, 70f), false);
             s.verb.font = Ui.FontOf(UiFont.Title);
             var vo = s.verb.GetComponent<Outline>();
-            if (vo != null) Destroy(vo);
+            if (vo != null) vo.enabled = false;
             s.verb.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             for (int i = 0; i < MaxSlipCaps; i++)
             {
@@ -182,7 +182,7 @@ namespace Kage
                 s.capText[i] = MakeText("CapText" + i, s.capBg[i].transform, 32, TextAnchor.MiddleCenter, KMath.Hex("#ECE5D3"), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(300f, 56f), false);
                 s.capText[i].font = Ui.FontOf(UiFont.Cond);
                 var o = s.capText[i].GetComponent<Outline>();
-                if (o != null) Destroy(o);
+                if (o != null) o.enabled = false;
                 s.capText[i].horizontalOverflow = HorizontalWrapMode.Overflow;
             }
             for (int i = 0; i < MaxSlipCaps - 1; i++)
@@ -190,12 +190,12 @@ namespace Kage
                 s.slash[i] = MakeText("Slash" + i, s.root, 32, TextAnchor.MiddleCenter, KMath.Hex("#1A1512"), new Vector2(0f, 1f), Vector2.zero, new Vector2(30f, 50f), false);
                 s.slash[i].font = Ui.FontOf(UiFont.Cond);
                 var so = s.slash[i].GetComponent<Outline>();
-                if (so != null) Destroy(so);
+                if (so != null) so.enabled = false;
             }
-            s.hint = MakeText("Hint", s.root, 24, TextAnchor.MiddleLeft, new Color(0.08f, 0.06f, 0.05f, 0.78f), new Vector2(0f, 0f), new Vector2(40f + 270f, 30f), new Vector2(540f, 36f), false);
+            s.hint = MakeText("Hint", s.root, 24, TextAnchor.MiddleLeft, ActLook.SkyInk, new Vector2(0f, 0f), new Vector2(40f + 270f, 30f), new Vector2(540f, 36f), false);
             s.hint.font = Ui.FontOf(UiFont.Body);
             var ho = s.hint.GetComponent<Outline>();
-            if (ho != null) Destroy(ho);
+            if (ho != null) ho.enabled = false;
             s.strike = MakeImage("Strike", s.root, KMath.Hex("#C8343A"));
             go.SetActive(false);
             return s;

@@ -163,9 +163,9 @@ namespace Kage
                     sh.effectDistance = new Vector2(0f, -1.5f);
                 }
                 string place = GameRules.ChapterOf(st.Id).Name + " · " + (st.FoeTitle ?? "");
-                Ui.Label(rt, place, UiFont.Body, 15, got ? Ui.A(Ui.Bone, 0.8f) : Ui.A(Ui.Muted, 0.7f), tx, 50, tw, 24, TextAnchor.MiddleLeft);
+                Ui.Label(rt, place, UiFont.Body, 16, got ? Ui.Bone : Ui.Muted, tx, 50, tw, 24, TextAnchor.MiddleLeft);
                 if (got) Ui.Diamond(rt, tx + 5, 92, 7, Ui.Gold, Ui.Gold, 0);
-                Ui.Label(rt, got ? "DEFEATED" : "NOT YET DEFEATED", UiFont.Title, 12, got ? Ui.Gold : Ui.A(Ui.Muted, 0.65f), got ? tx + 16 : tx, 82, tw, 20, TextAnchor.MiddleLeft, 2.2f);
+                Ui.Label(rt, got ? "DEFEATED" : "NOT YET DEFEATED", UiFont.Title, 14, got ? Ui.Gold : Ui.Muted, got ? tx + 16 : tx, 82, tw, 20, TextAnchor.MiddleLeft, 2.2f);
             }
             OverlayKit.CloseRow(card, Nav, Pad - 6, btnY, "Close", () => flow.CloseInfo());
         }
@@ -255,7 +255,7 @@ namespace Kage
             pic.raycastTarget = false;
             ProfilePicture.Show(pic, k, PortW, PortH);
 
-            Ui.Label(port, "影", UiFont.Kanji, 40, Ui.A(Ui.Bone, 0.16f), 14, 10, 60, 60, TextAnchor.UpperLeft);
+            Ui.Label(port, "影", UiFont.Kanji, 40, Ui.A(Ui.Bone, .86f), 14, 10, 60, 60, TextAnchor.UpperLeft);
             Ui.Box(card, Pad, TopY, PortW, 2, Ui.Gold);
             Ui.Frame(card, Pad, TopY, PortW, PortH, 1.5f, HomeKit.Edge);
             Ui.Frame(card, Pad + 4, TopY + 4, PortW - 8, PortH - 8, 1f, Ui.A(Ui.Gold, 0.2f));
@@ -278,7 +278,7 @@ namespace Kage
             Ui.Box(row, RowH, 0, 1, RowH, Ui.A(HomeKit.Edge, 0.45f));
             float tx = RowH + 18f;
             Ui.Label(row, name, UiFont.Mincho, 24, Ui.Bone, tx, 10, w - tx - 70, 34, TextAnchor.MiddleLeft);
-            Ui.Label(row, kindName.ToUpperInvariant(), UiFont.Title, 12, Ui.A(Ui.Gold, 0.8f), tx, 46, 200, 18, TextAnchor.MiddleLeft, 2.2f);
+            Ui.Label(row, kindName.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, tx, 46, 200, 18, TextAnchor.MiddleLeft, 2.2f);
             if (lv > 0) Ui.Label(row, "LV " + lv, UiFont.Title, 16, Ui.Gold, w - 80, 0, 64, RowH, TextAnchor.MiddleRight, 1.2f);
         }
 
@@ -286,7 +286,7 @@ namespace Kage
         {
             var tile = HomeKit.Tile(card, x, y, w, 66, false, "PStat_" + label);
             Ui.Label(tile, value, UiFont.Title, 24, Ui.Bone, 16, 6, w - 24, 32, TextAnchor.MiddleLeft);
-            Ui.Label(tile, label.ToUpperInvariant(), UiFont.Title, 11, Ui.A(Ui.Gold, 0.8f), 16, 40, w - 24, 18, TextAnchor.MiddleLeft, 2.2f);
+            Ui.Label(tile, label.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, 16, 40, w - 24, 18, TextAnchor.MiddleLeft, 2.2f);
         }
 
         static void Fit(RawImage pic, float w, float h)

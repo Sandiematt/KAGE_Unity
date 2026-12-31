@@ -132,6 +132,14 @@ namespace Kage
             _js.localScale = new Vector3(JsScale, JsScale, 1f);
             ResizeJs();
 
+            if (BrightSky.On)
+            {
+                // Cover the full width, including the road and the numbers beside the bars.
+                var top = Ui.Grad(_js, 0, 0, 0, 150, Ui.Panel, Color.clear);
+                top.rectTransform.anchorMax = Vector2.one;
+                top.Set(false, new[] { Ui.PanelA(.98f), Ui.PanelA(.96f), Ui.PanelA(.94f), Color.clear });
+            }
+
             _left = Container("Left", new Vector2(0f, 1f), new Vector2(HudLayoutRects.PanelInset, -HudLayoutRects.PanelTop), new Vector2(PanelW, Medal));
             _right = Container("Right", new Vector2(1f, 1f), new Vector2(-HudLayoutRects.PanelInset, -HudLayoutRects.PanelTop), new Vector2(PanelW, Medal));
             _pl = BuildPanel(_left, false);
@@ -493,7 +501,7 @@ namespace Kage
             _center = Container("Clock", new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(ClockSize, ClockSize));
             _clock = _center;
             float c = ClockSize / 2f, k = ClockSize / 100f;
-            Ui.Disc(_clock, c, c, 44f * k, A(Hex("#060303"), 0.72f));
+            Ui.Disc(_clock, c, c, 44f * k, A(Hex("#060303"), .94f));
             Ui.Line(_clock, Arc(c, c, 41f * k, -90f, 219f), 5f * k, A(Gold, 0.85f));
             Ui.Line(_clock, Arc(c, c, 41f * k, 227f, 256f), 3f * k, Crimson);
             _clockText = Lbl(_clock, "", UiFont.Num, 34, Cream, 0f, 22f, ClockSize, 33.6f, TextAnchor.MiddleCenter);
@@ -520,7 +528,7 @@ namespace Kage
             var want = inf ? _fallbackFont : Ui.FontOf(UiFont.Num);
             if (_clockText.font != want) _clockText.font = want;
             if (_clockText.text != v.Text) _clockText.text = v.Text;
-            _clockText.color = v.Urgent ? Color.Lerp(Hex("#ff5a4a"), Hex("#7a2a24"), Mathf.PingPong(Time.unscaledTime / 0.6f, 1f)) : Cream;
+            _clockText.color = v.Urgent ? Color.Lerp(Ui.Coral, Hex("#ed5548"), Mathf.PingPong(Time.unscaledTime / 0.6f, 1f)) : Cream;
             // pips
             int n = v.PipsVisible ? v.Pips.Length : 0;
             while (_pips.Count < n)
@@ -656,7 +664,7 @@ namespace Kage
         ShapeGraphic _comboInk;
         int _comboShown = -1;
         Font _comboJp;
-        static readonly Color BrushRedColor = new Color(0.639f, 0.188f, 0.165f, 0.92f);
+        static readonly Color BrushRedColor = new Color(0.55f, 0.13f, 0.12f, 1f);
 
         void BuildCombo()
         {
@@ -691,13 +699,13 @@ namespace Kage
                     pts.Add(u * u * u * a + 3f * u * u * t * b + 3f * u * t * t * c + t * t * t * d);
                 }
             }
-            var p0 = new Vector2(6, 58);
+            var p0 = new Vector2(6, 50);
             pts.Add(p0);
-            Bez(p0, new Vector2(30, 30), new Vector2(90, 22), new Vector2(160, 18));
-            Bez(new Vector2(160, 18), new Vector2(220, 15), new Vector2(270, 16), new Vector2(294, 26));
+            Bez(p0, new Vector2(20, 0), new Vector2(70, -3), new Vector2(160, 2));
+            Bez(new Vector2(160, 2), new Vector2(220, 8), new Vector2(270, 12), new Vector2(294, 26));
             pts.Add(new Vector2(288, 34)); pts.Add(new Vector2(296, 40));
-            Bez(new Vector2(296, 40), new Vector2(262, 54), new Vector2(200, 62), new Vector2(140, 66));
-            Bez(new Vector2(140, 66), new Vector2(80, 70), new Vector2(30, 76), new Vector2(6, 58));
+            Bez(new Vector2(296, 40), new Vector2(270, 85), new Vector2(200, 82), new Vector2(140, 82));
+            Bez(new Vector2(140, 82), new Vector2(80, 82), new Vector2(30, 88), p0);
             for (int i = 0; i < pts.Count; i++) pts[i] = new Vector2(pts[i].x * sx, pts[i].y * sy);
             return pts.ToArray();
         }
@@ -720,7 +728,7 @@ namespace Kage
                 // the stroke: the padded box grown by the JS insets (-1.4rem left, -1rem right, -.2rem top, -.4rem bottom), tilted four degrees
                 float boxW = hx + 44f + 56f + 25.6f, w = boxW + 22.4f + 16f, h = 70f + 3.2f + 6.4f;
                 _comboInkRoot.sizeDelta = new Vector2(w, h);
-                _comboInkRoot.anchoredPosition = new Vector2(-22.4f + w / 2f, -(-3.2f + h / 2f));
+                _comboInkRoot.anchoredPosition = new Vector2(-22.4f + w / 2f, -(h / 2f - 3.2f));
                 _comboInk.rectTransform.sizeDelta = new Vector2(w, h);
                 _comboInk.Set(BrushRed(w, h), BrushRedColor, BrushRedColor, BrushRedColor, false);
                 _comboInkRoot.localRotation = Quaternion.Euler(0f, 0f, 4f);
