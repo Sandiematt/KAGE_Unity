@@ -57,8 +57,9 @@ namespace Kage
             m = FinisherInstead(m) ?? m;         // a nearly beaten mini-boss or sub-boss in reach: the knockout finisher (Fighter.Finisher.cs)
             m = ExecutionFromHere(m);            // one that waited for him to land warps from where he stands now (Fighter.ChainExecution.cs)
             EndFxMove(state == FState.Attack ? m : null);        // his weapon's effects let go of the move before (Fighter.Weapon.cs)
-            _legendaryChainEnd = LegendaryArmed && state == FState.Attack &&
-                ((moves is NichirinMoves sun && move == sun.reverse && m == sun.wheel) ||
+            _legendaryChainEnd = LegendArmed && state == FState.Attack &&
+                (LegendCloses(m) ||
+                 (moves is NichirinMoves sun && move == sun.reverse && m == sun.wheel) ||
                  (moves is HammerMoves hammer && move == hammer.rise && m == hammer.haymaker));
             meter = Mathf.Max(0f, meter - m.meterCost);
             _fromJump = false;

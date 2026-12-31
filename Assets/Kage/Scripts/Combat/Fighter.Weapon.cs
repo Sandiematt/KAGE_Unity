@@ -602,7 +602,7 @@ namespace Kage
 
         bool OwnsTrait(string trait, Vector2 at, Vector2 dir, float amount)
         {
-            if (trait is "opening" or "brace" or "pull") PlayRareTrait(trait, at);
+            if (trait is "opening" or "brace" or "pull" or "charge" or "spend" or "chargeLost" or "catch" or "place" or "placeCut") PlayRareTrait(trait, at);
             return Fx is { } fx && fx.TryTrait(trait, at, dir, amount);
         }
 

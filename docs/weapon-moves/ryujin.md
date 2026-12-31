@@ -1,6 +1,6 @@
 # Ryūjin, the dragon trident: the move sheet
 
-The contract between Ryūjin's fight, its drawings and its effects (SAN-325). The fight is `Combat/Styles/RyujinMoves.cs`, `RyujinMoves.Fighter.cs` and `RyujinStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_ryujin.py`, the model `kage_ryujin_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageRyujin`. The effects (`VFX/Weapons/RyujinFx.cs`) are another ticket: what they need is under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
+The contract between Ryūjin's fight, its drawings and its effects (SAN-325). The fight is `Combat/Styles/RyujinMoves.cs`, `RyujinMoves.Fighter.cs` and `RyujinStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_ryujin.py`, the model `kage_ryujin_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageRyujin`. The effects are `VFX/Weapons/RyujinFx.cs` ([brief](../weapon-vfx/ryujin.md)); the frames they were made to are under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
 
 **How it wins:** by catching a landing. The sweeps throw a foe up, a ledge drops one, a jump brings one down. Whoever is falling when the fork goes up is held between the horns, and only then is the big thrust there.
 

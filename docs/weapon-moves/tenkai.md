@@ -1,6 +1,6 @@
 # Tenkai, the rift greatblade: the move sheet
 
-The contract between Tenkai's fight, its drawings and its effects (SAN-326). The fight is `Combat/Styles/TenkaiMoves.cs`, `TenkaiMoves.Fighter.cs`, `TenkaiRift.cs` and `TenkaiStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_tenkai.py`, the model `kage_tenkai_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageTenkai`. The effects (`VFX/Weapons/TenkaiFx.cs`) are another ticket: what they need is under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
+The contract between Tenkai's fight, its drawings and its effects (SAN-326). The fight is `Combat/Styles/TenkaiMoves.cs`, `TenkaiMoves.Fighter.cs`, `TenkaiRift.cs` and `TenkaiStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_tenkai.py`, the model `kage_tenkai_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageTenkai`. The effects are `VFX/Weapons/TenkaiFx.cs` ([brief](../weapon-vfx/tenkai.md)); the frames they were made to are under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
 
 **How it wins:** by choosing the second strike. His third blow tears the air where it lands, and for one second he can cut that place again or go into it. A foe who backs off is met by the step, one who comes back in is met by the cut. He has one of the two, once.
 
@@ -83,7 +83,7 @@ Thunder Poise (Back + Punch on Raiko no Tachi) is that sword's own: here the pre
 
 In code: the mark, the count and the press are the shared hooks (`Fighter.Style.Hooks.cs`, `placeMarks` and `placeAnswers`), set in `TenkaiStyle`. The leap, the turn and the closing are in `TenkaiMoves.Fighter.cs`. The shared hook's own step (`stepFrom`, `stepTo`) is not used, because it does not know the ends of a ledge.
 
-**The sign in the game** (`TenkaiRift.cs`): a black tear with a gold and a white edge, and a gold line on the floor under it, as wide as the Closing Cut strikes. Both narrow as the time runs out and blink in the last 18 frames. An answered rift stays whole until the sword goes through it. It is drawn by code and plain on purpose. When `TenkaiFx` draws the rift itself, the drawing in `LateUpdate` can go; `LateTick` has to stay, because it is what closes the rift.
+**What is seen of it** is drawn by `TenkaiFx` (`Vfx.Rift.cs`, [brief](../weapon-vfx/tenkai.md)): a thin black seam, and two lines on the deck as wide as the Closing Cut strikes. Both narrow as the time runs out, and the seam stutters in the last 18 frames. An answered rift stays whole until the sword goes through it. `TenkaiRift.LateTick` closes the rift when he falls and plays its shutting.
 
 ## Cues for the effects
 

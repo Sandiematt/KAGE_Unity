@@ -13,7 +13,7 @@ namespace Kage
     /// with the charge in hand.</item>
     /// <item><b>Both at once</b> (<see cref="eclipse"/>, <see cref="dive"/>, <see cref="pin"/>) neither store nor spend.</item>
     /// </list>
-    /// The fighter keeps the count and clears it (Fighter.Style.Hooks.cs). This set shows it: <see cref="NisshokuCharge"/>.
+    /// The fighter keeps the count and clears it (Fighter.Style.Hooks.cs). Its effects show it, on the sun crescent (<see cref="NisshokuFx"/>).
     /// <para>
     /// The poses and the steps are taken from the drawings (Tools/kage_combat/characters/kage_nisshoku.py), where the frames and windows stand once more: change both. <c>BladeN</c> is
     /// always the moon and <c>Blade</c> always the sun, whichever way he faces: one short line each, from the bar out through the arc. The plain kicks are the twin family's legs with
@@ -266,11 +266,6 @@ namespace Kage
             shove = Legs(family.pushKick, "nisshoku.shove", "Shove Kick");
             sweep = Legs(family.sweep, "nisshoku.sweep", "Low Sweep");
             airKick = Legs(family.airKick, "nisshoku.airKick", "Swoop Kick");
-
-            // ===================== THE SIGN =====================
-            // on every frame the charge can come in: a quick hand skips some
-            foreach (var m in new[] { hook, retreat, ankle, tap, dip, swat })
-                for (int f = m.hits[0].from; f <= m.hits[0].to + 2; f++) m.Step(f, NisshokuCharge.Show);
 
             // ===================== THE STEPS =====================
             // the way of the hips in the drawings, so that a planted boot stands still

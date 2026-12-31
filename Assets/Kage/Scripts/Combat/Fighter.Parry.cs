@@ -190,7 +190,7 @@ namespace Kage
             bool wood = moves is BokkenMoves && attacker.moves is BokkenMoves && info.w.sword;
             if (wood) GameFeel.Hitstop(LastParryPerfect ? 7 : 4);
             else if ((goesOn || info.parryable) && !attacker.GuardBroken) GameFeel.Hitstop(t.stringHitstopFrames);      // rings come one after the other, as the blows of a string do
-            else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendaryArmed && LastParryPerfect ? (SunBlade ? 1 : 2) : 0));
+            else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendArmed && LastParryPerfect ? (SunBlade ? 1 : 2) : 0));
             NoteDefended(true);                                            // a parry opens the weapon's riposte (Fighter.Style.cs)
             if (PresentsCombat) GameFeel.Shake(wood ? .14f : t.shake);
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
@@ -501,7 +501,7 @@ namespace Kage
                 audio.Play(SfxKind.Clang);
                 audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
             }
-            else if (perfect && audio != null && a.owner.SoundWeapon is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui" or "kurokiba")
+            else if (perfect && audio != null && a.owner.SoundWeapon is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui" or "kurokiba" or "nisshoku" or "ryujin" or "tenkai")
                 audio.Play(SfxKind.PerfectChime, .74f);
         }
 

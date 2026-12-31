@@ -44,7 +44,7 @@ namespace Kage
                 if (CharacterId == OrderBreaker.Id) return "kurokiba";       // the same bearded iron, foe or not
                 if (CharacterId == OrderHalberdier.Id && move?.id is "halberd.sweep" or "halberd.chop" or "halberd.rise")
                     return "onikiri"; // the bearded edge sounds heavier than the point
-                if (WeaponId is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui" or "kurokiba") return WeaponId;
+                if (WeaponId is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui" or "kurokiba" or "nisshoku" or "ryujin" or "tenkai") return WeaponId;
                 string like = Style?.soundsLike ?? WeaponId;
                 switch (like)
                 {
@@ -93,6 +93,7 @@ namespace Kage
             if (move?.id == YamanekoMoves.ChaseId && weapon == "yamaneko") return "swing_yamaneko_chase";
             if (move?.id == "shiranui.quick" && weapon == "shiranui") return "swing_shiranui_quick";
             if (move?.id == KurokibaMoves.HookId && weapon == "kurokiba") return w == move.hits[KurokibaMoves.HookWindow] ? "swing_kurokiba_haul" : "swing_kurokiba_reach";
+            if (LegendSwing(weapon, heavy) is { } legend) return legend;
             if (CharacterId == Raikon.Id && weapon == "tachi")
             {
                 if (RaikonAscendant.OwnsSwing(move, w)) return null;
@@ -175,6 +176,7 @@ namespace Kage
                 case "kurokiba":
                     if (KurokibaMoves.Blunt(move?.id)) return "wpn_kurokiba_knock";      // the poll and the haft: iron and wood, no edge
                     return strong ? "wpn_kurokiba_hit_heavy" : "wpn_kurokiba_hit_light";
+                case "nisshoku": case "ryujin": case "tenkai": return LegendHit(SoundWeapon, move?.id, strong);
                 case "shizuka": return strong ? "wpn_shizuka_hit_heavy" : "wpn_shizuka_hit_light";
                 case "tsubame": return strong ? "wpn_tsubame_hit_heavy" : "wpn_tsubame_hit_light";
                 case "nichirin": return strong ? "wpn_nichirin_hit_heavy" : "wpn_nichirin_hit_light";

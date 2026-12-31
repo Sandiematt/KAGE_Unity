@@ -9,6 +9,15 @@ namespace Kage
         bool SunBlade => WeaponId == "nichirin";
         bool _legendaryChainEnd;
 
+        /// <summary>
+        /// The three of Act III. They hold their heavy blows as long as the legendary weapons of the first two acts and draw their own sparks (<see cref="LegendaryWeaponFx"/>), but take nothing else of
+        /// theirs: their style is not marked <see cref="WeaponStyle.legendary"/>, which would bring the hammer's shapes and sounds with it.
+        /// </summary>
+        bool NewLegend => Style != null && !SwordBroken && WeaponId is "nisshoku" or "ryujin" or "tenkai";
+        bool LegendArmed => LegendaryArmed || NewLegend;
+        /// <summary>The blow each of them is built round, when it follows from the one before it: the eclipse, the claim and the breach.</summary>
+        bool LegendCloses(MoveDef next) => NewLegend && next.id is "nisshoku.eclipse" or "ryujin.claim" or TenkaiMoves.BreachId;
+
         bool FinishingWindow(HitWindow w) =>
             _legendaryChainEnd && move != null && move.hits.Count > 0 && w == move.hits[move.hits.Count - 1];
 
@@ -20,9 +29,10 @@ namespace Kage
 
         int LegendaryHold(HitWindow w, bool crit)
         {
-            if (!w.sword || !LegendaryArmed) return 0;
-            if (FinishingWindow(w)) return SunBlade ? 3 : 4;
-            if (crit || LegendaryHeavy(w)) return SunBlade ? 1 : 2;
+            if (!w.sword || !LegendArmed) return 0;
+            bool quick = SunBlade || WeaponId == "nisshoku";
+            if (FinishingWindow(w)) return quick ? 3 : 4;
+            if (crit || LegendaryHeavy(w)) return quick ? 1 : 2;
             return 0;
         }
 

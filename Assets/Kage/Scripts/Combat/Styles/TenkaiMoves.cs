@@ -95,7 +95,7 @@ namespace Kage
             .Key(30, P(-0.17f, 8, -0.54f, 0.54f, 0.37f, 1.09f, 2))
             .Key(36, P(-0.15f, -3, -0.54f, 0.54f, 0.27f, 0.92f, 62))
             .Key(44, Rest(), Ease.InOutQuad)
-            .Step(0, self => self.TurnToRift())
+            .Step(0, self => self.TurnToRift()).Step(18, self => self.SwingAtRift())
             .Fx(20, 29, FxKind.TrailBlade).Fx(22, 22, FxKind.Dust).Sword();
 
         /// <summary>What opens at the rift on <see cref="CloseCuts"/>. It can be guarded or left, and a parry does not reel him: he is not in it.</summary>

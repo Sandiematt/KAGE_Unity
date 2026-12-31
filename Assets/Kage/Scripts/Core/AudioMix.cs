@@ -166,6 +166,7 @@ namespace Kage
                 case "def_bokken": case "def_parry_kage": case "def_parry_perfect": case "def_parry_foe":
                 case "def_parry_kannuki": case "def_parry_hibari": case "def_parry_tetsugan":
                 case "def_parry_yamaneko": case "def_parry_shiranui": case "def_parry_kurokiba":
+                case "def_parry_nisshoku": case "def_parry_ryujin": case "def_parry_tenkai":
                 case "kind_clang": case "kind_clashring": case "kind_foeparry": case "kind_perfectchime":
                     return SfxCategory.Parry;
                 case "move_dash_ground": case "move_dash_air": case "move_backstep": case "move_shadow_slide":

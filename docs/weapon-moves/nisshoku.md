@@ -1,6 +1,6 @@
 # Nisshoku, the eclipse crescents: the move sheet
 
-The contract between Nisshoku's fight, its drawings and its effects (SAN-324). The fight is `Combat/Styles/NisshokuMoves.cs` and `NisshokuStyle.cs`, the sign of the charge is `NisshokuCharge.cs`, the drawings are `Tools/kage_combat/characters/kage_nisshoku.py`, the model is `kage_nisshoku_parts.py`, the sheets are in `Assets/Kage/Art/Sprites/KageNisshoku`. The effects (`VFX/Weapons/NisshokuFx.cs`) are another ticket: what they need is under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
+The contract between Nisshoku's fight, its drawings and its effects (SAN-324). The fight is `Combat/Styles/NisshokuMoves.cs` and `NisshokuStyle.cs`, the drawings are `Tools/kage_combat/characters/kage_nisshoku.py`, the model is `kage_nisshoku_parts.py`, the sheets are in `Assets/Kage/Art/Sprites/KageNisshoku`. The effects are `VFX/Weapons/NisshokuFx.cs` ([brief](../weapon-vfx/nisshoku.md)); the frames they were made to are under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
 
 **How it wins:** he strikes with the moon, then with the sun. The moon stores, the sun spends, and what it spends throws the foe up and off the deck again.
 
@@ -33,9 +33,9 @@ Two crescents with a fist inside each, on a wrapped bar across the open side. Th
 | **Keeps it** | Back + Weapon, also out of a string: the Moon Retreat strikes and carries him off. Kicks, throws and the blows of both hands (Crossing Eclipse, Overlapping Dive, Fallen Eclipse) leave it alone as well |
 | **Spends nothing** | A sun blow that misses or is guarded |
 | **Loses it** | A clean hit taken, a throw taken, a new round. A blow he guards does not |
-| **How one sees it** | A small eclipse over his head, a black disc in a silver sickle, for as long as he holds it |
+| **How one sees it** | A rim of moonlight on the sun crescent, for as long as he holds it |
 
-In code: `WeaponStyle.chargeMoves`, `chargeMax` and `chargeSpends`, which the fighter counts (Fighter.Style.Hooks.cs), and `ChargeSpend` for each sun blow with its own throw. `NisshokuCharge.Show` is a step of every moon blow: it hangs the sign up when `Fighter.StyleCharge` is above 0, and the sign takes itself down.
+In code: `WeaponStyle.chargeMoves`, `chargeMax` and `chargeSpends`, which the fighter counts (Fighter.Style.Hooks.cs), and `ChargeSpend` for each sun blow with its own throw. `NisshokuFx` reads `Fighter.StyleCharge` and draws the rim.
 
 What a charge throws, metres a second away and up:
 
@@ -142,7 +142,7 @@ Frames are of the move. *Moon* is `OffWeapon(along)`, *sun* is `Weapon(along)`, 
 | Sun Flare, Sun Press | 1 | 7, 8 | 8 to 11, 9 to 12 | 13, 14 | sun: the same in gold |
 | Fallen Eclipse | 1, raised on 7 | 9 | 10 to 14 | 16 | both, into the deck; dust on 11 |
 
-- **The charge** has traits of its own (`WeaponFx.Trait`): `charge` when it is stored, `spend` when the sun uses it, `chargeLost`. Until the weapon draws them the first two show the shared glint, and the sign over his head (`NisshokuCharge`) is there in between. When the effects show a held charge on the moon itself, take the sign out: its steps are one loop in `NisshokuMoves`.
+- **The charge** has traits of its own (`WeaponFx.Trait`): `charge` when it is stored, `spend` when the sun uses it, `chargeLost`. In between the rim on the sun crescent shows it.
 - **Colours:** gold `#F6A22C` for the body of a stroke, pale `#F3F7FF` for its core and for the moon, night `#14122A` for its rim (`NisshokuStyle`).
 
 ## Checked, and not checked
@@ -152,4 +152,4 @@ Frames are of the move. *Moon* is `OffWeapon(along)`, *sun* is `Weapon(along)`, 
 - No picture stays longer than two frames of 60, which is the 45 drawings a second. The sheets are stored at half scale, as every set in the game is, with every drawing kept.
 - **Feet.** Furthest a foot slides that stands on the deck: 2.2 cm or less in the nine blows over planted feet. In the four with steps it is 5.8 cm (Crossing Eclipse), 5.4 (Moon Retreat), 5.2 (Sun Launcher) and 4.7 (Sun Shoulder Cut), mostly while the stance and the take change over. In the kicks he shares it is less than with Tsubame, measured the same way: Snap Kick 17 cm (56), Heel Kick 17 (58), Turning Kick 3 (26), Shove Kick 20 (43), Low Sweep 14 (18).
 - **The string after a charge** is worked out by hand from the speeds: 18 frames after the uppercut a foe of ordinary weight is about 0.6 m up and falling when the eclipse closes at chest height. A heavier one is lower, and nobody has seen either.
-- Nothing has been played. No test has been run, and the set asset is not built. The sign over his head has been compiled and not seen.
+- Nothing has been played. No test has been run, and the set asset is not built.
