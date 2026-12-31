@@ -6,6 +6,7 @@ namespace Kage
     {
         // Read the actual one-use window, including its expiry, consumption and round reset.
         internal int GateOpeningLeft => _lastMomentLeft;
+        internal bool AirStrikeReady => _airStrikes > 0;
 
         // The folded tonfa hit with the fists and Hibari's butt with the hilt. Their windows
         // intentionally remain body blows for combat, but what the listener hears is iron.
@@ -21,6 +22,8 @@ namespace Kage
             "kannuki" => "def_block_kannuki",
             "hibari" => "def_block_hibari",
             "tetsugan" => "def_block_tetsugan",
+            "yamaneko" => "def_block_yamaneko",
+            "shiranui" => "def_block_shiranui",
             _ => null,
         };
 
@@ -29,6 +32,8 @@ namespace Kage
             "kannuki" => "def_parry_kannuki",
             "hibari" => "def_parry_hibari",
             "tetsugan" => "def_parry_tetsugan",
+            "yamaneko" => "def_parry_yamaneko",
+            "shiranui" => "def_parry_shiranui",
             _ => perfect ? "def_parry_perfect" : "def_parry_kage",
         };
 
@@ -39,6 +44,15 @@ namespace Kage
                 CombatAudio?.PlayAt(at, "wpn_kannuki_open", SfxKind.Counter);
             if (trait == "brace" && WeaponId == "tetsugan")
                 CombatAudio?.PlayAt(at, "wpn_tetsugan_brace", SfxKind.Thud);
+        }
+
+        void PlayEpicHitCue(in HitInfo info, bool plated)
+        {
+            if (!PresentsCombat || SwordBroken) return;
+            if (!plated && SoundWeapon == "yamaneko" && info.moveId == YamanekoMoves.RiseId)
+                CombatAudio?.PlayAt(info.contact, "wpn_yamaneko_chase_ready", SfxKind.Counter);
+            if (SoundWeapon == "shiranui" && info.moveId == ShiranuiMoves.CutId)
+                CombatAudio?.PlayAt(info.contact, "wpn_shiranui_ready", SfxKind.Counter);
         }
     }
 }

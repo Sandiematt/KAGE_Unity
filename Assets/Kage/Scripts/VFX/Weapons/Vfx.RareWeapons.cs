@@ -134,6 +134,17 @@ namespace Kage
                         arc[n++] = Vector2.Lerp(wasG, g, u) + KMath.Rot(Axis(a), turn * u) * Mathf.Lerp(a.magnitude, b.magnitude, u);
                     }
                 }
+                // The hand itself goes straight from one drawing to the next, and on a short weapon that is most of the way: round the corners off, and leave both ends where they are.
+                for (int pass = 0; pass < 10; pass++)
+                {
+                    Vector2 before = arc[0];
+                    for (int i = 1; i < n - 1; i++)
+                    {
+                        Vector2 here = arc[i];
+                        arc[i] = (before + 2f * here + arc[i + 1]) / 4f;
+                        before = here;
+                    }
+                }
                 return n;
             }
 

@@ -41,7 +41,7 @@ namespace Kage
                 if (SwordBroken) return "fists";
                 if (CharacterId == OrderHalberdier.Id && move?.id is "halberd.sweep" or "halberd.chop" or "halberd.rise")
                     return "onikiri"; // the bearded edge sounds heavier than the point
-                if (WeaponId is "kannuki" or "hibari" or "tetsugan") return WeaponId;
+                if (WeaponId is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui") return WeaponId;
                 string like = Style?.soundsLike ?? WeaponId;
                 switch (like)
                 {
@@ -86,6 +86,9 @@ namespace Kage
             string weapon = !w.sword && !RareIron(w) ? "fists" : moves is BokkenMoves ? "bokken" : SoundWeapon;
             if (move?.id == "kannuki.kick" && SoundWeapon == "kannuki") return "swing_kannuki_release";
             if (move?.id == "hibari.turn" && weapon == "hibari") return "swing_hibari_turn";
+            if (move?.id == "yamaneko.pounce" && weapon == "yamaneko") return "swing_yamaneko_pounce";
+            if (move?.id == YamanekoMoves.ChaseId && weapon == "yamaneko") return "swing_yamaneko_chase";
+            if (move?.id == "shiranui.quick" && weapon == "shiranui") return "swing_shiranui_quick";
             if (CharacterId == Raikon.Id && weapon == "tachi")
             {
                 if (RaikonAscendant.OwnsSwing(move, w)) return null;
@@ -97,6 +100,8 @@ namespace Kage
                 "kannuki" => heavy ? "swing_kannuki_heavy" : "swing_kannuki_light",
                 "hibari" => heavy ? "swing_hibari_heavy" : "swing_hibari_light",
                 "tetsugan" => heavy ? "swing_tetsugan_heavy" : "swing_tetsugan_light",
+                "yamaneko" => heavy ? "swing_yamaneko_heavy" : "swing_yamaneko_light",
+                "shiranui" => heavy ? "swing_shiranui_heavy" : "swing_shiranui_light",
                 "bokken" => heavy ? "swing_wood_heavy" : "swing_wood_light",
                 "yamigama" => heavy ? "swing_chain_heavy" : "swing_chain_light",
                 "iwakudaki" => heavy ? "swing_maul_heavy" : "swing_maul_light",
@@ -149,6 +154,7 @@ namespace Kage
                 audio.PlayAt(info.contact, "off_combo_edge", intensity: lift, pitch: 1f + lift * .14f);
             if (strong && !plated && victim != null && victim.state == FState.Hitstun && !victim.GuardBroken)
                 audio.PlayAt(info.contact, "body_stagger");
+            PlayEpicHitCue(info, plated);
         }
 
         string BladeHitKey(bool strong)
@@ -159,6 +165,8 @@ namespace Kage
                 case "kannuki": return strong ? "wpn_kannuki_hit_heavy" : "wpn_kannuki_hit_light";
                 case "hibari": return strong ? "wpn_hibari_hit_heavy" : "wpn_hibari_hit_light";
                 case "tetsugan": return strong ? "wpn_tetsugan_hit_heavy" : "wpn_tetsugan_hit_light";
+                case "yamaneko": return strong ? "wpn_yamaneko_hit_heavy" : "wpn_yamaneko_hit_light";
+                case "shiranui": return strong ? "wpn_shiranui_hit_heavy" : "wpn_shiranui_hit_light";
                 case "shizuka": return strong ? "wpn_shizuka_hit_heavy" : "wpn_shizuka_hit_light";
                 case "tsubame": return strong ? "wpn_tsubame_hit_heavy" : "wpn_tsubame_hit_light";
                 case "nichirin": return strong ? "wpn_nichirin_hit_heavy" : "wpn_nichirin_hit_light";
