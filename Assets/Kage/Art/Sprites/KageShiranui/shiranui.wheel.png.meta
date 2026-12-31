@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: d582f20827b404447bcfe22630f74af8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shiranui.wheel_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 986
+        width: 250
+        height: 208
+      alignment: 9
+      pivot: {x: 0.594, y: 0.014182692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7491306ec0f6b94ea44b2cef79d12fe
+      internalID: 148457012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 304
+        width: 238
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6533613, y: 0.0060416665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ce7843483d7a964eb1b6cdad8957f57
+      internalID: 1605692198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_02
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 2
+        width: 222
+        height: 288
+      alignment: 9
+      pivot: {x: 0.6801802, y: 0.010243055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df25485fb4fc15844b55aec70bf52671
+      internalID: -1719639690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_03
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 222
+        height: 292
+      alignment: 9
+      pivot: {x: 0.6756757, y: 0.008390411}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32889bacbbba4704bb8d4df576b29421
+      internalID: 1071935724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 298
+      alignment: 9
+      pivot: {x: 0.67727274, y: 0.009899328}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9f24b459c1a8b34990cf6549f70db5f
+      internalID: 1586742828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_05
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 304
+        width: 270
+        height: 224
+      alignment: 9
+      pivot: {x: 0.46296296, y: 0.0064732144}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c46d7fcf02e1d342835416ac88fd336
+      internalID: 989809339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_06
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 548
+        width: 276
+        height: 212
+      alignment: 9
+      pivot: {x: 0.39855072, y: 0.013915095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c91f86d8c94aa41b321633521fa785
+      internalID: 1597962195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_07
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 770
+        width: 270
+        height: 210
+      alignment: 9
+      pivot: {x: 0.39074075, y: 0.006904762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecc232a8ddef4974094e2a5c00e58d01
+      internalID: 1010278451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_08
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 770
+        width: 262
+        height: 210
+      alignment: 9
+      pivot: {x: 0.3874046, y: 0.011666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cbcb3bde14035d499cfafd36b61b928
+      internalID: -1887175800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_09
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 986
+        width: 250
+        height: 208
+      alignment: 9
+      pivot: {x: 0.394, y: 0.006971154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ec84c34887c9c44daf16129c6ac295a
+      internalID: 809340621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 770
+        width: 222
+        height: 212
+      alignment: 9
+      pivot: {x: 0.43693694, y: 0.009198113}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d10ee2416912614ca0a44a5b122b8cf
+      internalID: 118908296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_11
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 304
+        width: 186
+        height: 228
+      alignment: 9
+      pivot: {x: 0.52150536, y: 0.012938596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 898b584a5bba8cf42a6b211334dc9f28
+      internalID: -1478691636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_12
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 986
+        width: 226
+        height: 208
+      alignment: 9
+      pivot: {x: 0.4358407, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c35c0c1400711344db45e8702a1adba3
+      internalID: -264991857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_13
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1198
+        width: 242
+        height: 202
+      alignment: 9
+      pivot: {x: 0.411157, y: 0.012128713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f3c89e5817d45c489aff1cf1b2568cf
+      internalID: -1425977512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1410
+        width: 250
+        height: 200
+      alignment: 9
+      pivot: {x: 0.402, y: 0.00975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5da815d04359fb8498ac0d2589b60d63
+      internalID: 676120208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_15
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 1198
+        width: 252
+        height: 200
+      alignment: 9
+      pivot: {x: 0.40079364, y: 0.01475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 462465f54c6ce194a8c5baff56eac68e
+      internalID: 802178871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_16
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1410
+        width: 252
+        height: 198
+      alignment: 9
+      pivot: {x: 0.39880952, y: 0.0073232325}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f60979bfa99c1145a46e74c947907ac
+      internalID: -64949004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1614
+        width: 252
+        height: 198
+      alignment: 9
+      pivot: {x: 0.3968254, y: 0.012373737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c3ecc98a45c1643a66e0be99910999
+      internalID: 1843250686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_18
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1614
+        width: 248
+        height: 198
+      alignment: 9
+      pivot: {x: 0.39717743, y: 0.012373737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebaf3adf4accbf647ba6e267b42c5095
+      internalID: 852678402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2422
+        width: 230
+        height: 198
+      alignment: 9
+      pivot: {x: 0.42391303, y: 0.012373737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff897603f9994a04e9b72f29f4718bcf
+      internalID: 1430772917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_20
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 548
+        width: 192
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5104167, y: 0.009027778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cab981c4f49a4544f819094f760c03db
+      internalID: 2059033887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 548
+        width: 188
+        height: 218
+      alignment: 9
+      pivot: {x: 0.53457445, y: 0.0135321105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 707170a745260ca4bbf5fa9bfb073093
+      internalID: 952112551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1198
+        width: 208
+        height: 208
+      alignment: 9
+      pivot: {x: 0.48798078, y: 0.014182692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7360cae1694b0164f859ca96705a3ee2
+      internalID: 823423673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_23
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 2220
+        width: 232
+        height: 198
+      alignment: 9
+      pivot: {x: 0.44612068, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b67634f9661c2d543b530a3eabae0bd1
+      internalID: 1102560692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1816
+        width: 248
+        height: 198
+      alignment: 9
+      pivot: {x: 0.42137095, y: 0.012373737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8187fdd6e4d4864da0ca030ccfaa40b
+      internalID: -920612267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1410
+        width: 254
+        height: 198
+      alignment: 9
+      pivot: {x: 0.41338584, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4753a47f4c13845ad0fca4e4636c79
+      internalID: -300271009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_26
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1614
+        width: 252
+        height: 198
+      alignment: 9
+      pivot: {x: 0.4186508, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e84cd44787b964c4e9712e849933c7ae
+      internalID: 290980561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_27
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 1816
+        width: 246
+        height: 198
+      alignment: 9
+      pivot: {x: 0.43089432, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab7bc171885ccc46ac49f0e20b4f830
+      internalID: -2105962362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_28
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 2220
+        width: 242
+        height: 198
+      alignment: 9
+      pivot: {x: 0.43801653, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1a955f1e75796f48bcc64b3a7f53650
+      internalID: 2044360939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_29
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 2018
+        width: 244
+        height: 198
+      alignment: 9
+      pivot: {x: 0.4385246, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4538833aab1fdcc4691e83686bf7e22d
+      internalID: 263877126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2220
+        width: 244
+        height: 198
+      alignment: 9
+      pivot: {x: 0.44057378, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d1dffd212e8234fb4e7520617b6f48
+      internalID: -1060379943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_31
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 2422
+        width: 244
+        height: 196
+      alignment: 9
+      pivot: {x: 0.44467214, y: 0.007397959}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75169da334070b7469f10c47fbcfa600
+      internalID: -1868222919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_32
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 2422
+        width: 244
+        height: 196
+      alignment: 9
+      pivot: {x: 0.44672132, y: 0.007397959}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 126a05e8bde9e184cb2462da36fbf086
+      internalID: 1849575865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_33
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1816
+        width: 246
+        height: 198
+      alignment: 9
+      pivot: {x: 0.44715446, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cba9c20e332a37141bd4847e1b1f1b1a
+      internalID: -2088010197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_34
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2018
+        width: 246
+        height: 198
+      alignment: 9
+      pivot: {x: 0.4512195, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c5c064a15bce374ba54802068bc16c8
+      internalID: -1488638946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.wheel_35
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 2018
+        width: 246
+        height: 198
+      alignment: 9
+      pivot: {x: 0.45325205, y: 0.01489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4223853d25f9944798ecca5cd426f90
+      internalID: -1220524168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3fd5d3e704046e7419862f28dc4a02ca
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shiranui.wheel_00: 148457012
+      shiranui.wheel_01: 1605692198
+      shiranui.wheel_02: -1719639690
+      shiranui.wheel_03: 1071935724
+      shiranui.wheel_04: 1586742828
+      shiranui.wheel_05: 989809339
+      shiranui.wheel_06: 1597962195
+      shiranui.wheel_07: 1010278451
+      shiranui.wheel_08: -1887175800
+      shiranui.wheel_09: 809340621
+      shiranui.wheel_10: 118908296
+      shiranui.wheel_11: -1478691636
+      shiranui.wheel_12: -264991857
+      shiranui.wheel_13: -1425977512
+      shiranui.wheel_14: 676120208
+      shiranui.wheel_15: 802178871
+      shiranui.wheel_16: -64949004
+      shiranui.wheel_17: 1843250686
+      shiranui.wheel_18: 852678402
+      shiranui.wheel_19: 1430772917
+      shiranui.wheel_20: 2059033887
+      shiranui.wheel_21: 952112551
+      shiranui.wheel_22: 823423673
+      shiranui.wheel_23: 1102560692
+      shiranui.wheel_24: -920612267
+      shiranui.wheel_25: -300271009
+      shiranui.wheel_26: 290980561
+      shiranui.wheel_27: -2105962362
+      shiranui.wheel_28: 2044360939
+      shiranui.wheel_29: 263877126
+      shiranui.wheel_30: -1060379943
+      shiranui.wheel_31: -1868222919
+      shiranui.wheel_32: 1849575865
+      shiranui.wheel_33: -2088010197
+      shiranui.wheel_34: -1488638946
+      shiranui.wheel_35: -1220524168
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

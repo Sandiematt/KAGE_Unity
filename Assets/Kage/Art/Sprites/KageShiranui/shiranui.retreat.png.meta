@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: 296cc050f0bf2cd47862b08836ff10ad
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shiranui.retreat_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 966
+        width: 222
+        height: 204
+      alignment: 9
+      pivot: {x: 0.536036, y: 0.014215686}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a7a7c912e7fc44ea056e81a1ea5272
+      internalID: 321661556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_01
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 966
+        width: 200
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5925, y: 0.009405941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d60460cc85793e84081f3f7e389168e5
+      internalID: -819720326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_02
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 522
+        width: 200
+        height: 214
+      alignment: 9
+      pivot: {x: 0.59, y: 0.006542056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5ff0d19c89b2b54ea367a1cecce8ecf
+      internalID: 1811710898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_03
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 2
+        width: 204
+        height: 236
+      alignment: 9
+      pivot: {x: 0.59313726, y: 0.0038135594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 579b778a6b305cb42959fc77b8994fb9
+      internalID: 1245745278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_04
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 2
+        width: 206
+        height: 252
+      alignment: 9
+      pivot: {x: 0.592233, y: 0.0035714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e2f5d3acda8a4e479972f28a518af67
+      internalID: -400640282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_05
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 2
+        width: 188
+        height: 278
+      alignment: 9
+      pivot: {x: 0.63829786, y: -0.011151079}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b317ddd38233aa4088c1c401ec4b022
+      internalID: 993784848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 176
+        height: 282
+      alignment: 9
+      pivot: {x: 0.65909094, y: -0.028723404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96fb28f66ab1aed448ff0f8d2fff02af
+      internalID: -2088350267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_07
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 2
+        width: 200
+        height: 266
+      alignment: 9
+      pivot: {x: 0.535, y: -0.030451128}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 515832702c88bab46a1f70e9bfc0cc48
+      internalID: 659808934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_08
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 2
+        width: 230
+        height: 232
+      alignment: 9
+      pivot: {x: 0.43695652, y: -0.043534484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff96fbd6d719e254ba635dc51bba5ab2
+      internalID: -784241848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 288
+        width: 244
+        height: 230
+      alignment: 9
+      pivot: {x: 0.41393444, y: -0.041739132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2d82848fe907745aecd729b835a47f
+      internalID: -288540871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_10
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 288
+        width: 248
+        height: 226
+      alignment: 9
+      pivot: {x: 0.41532257, y: -0.040265486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 084cf4b6a83937d4e8a29250e8d49945
+      internalID: -1390213870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_11
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 288
+        width: 250
+        height: 228
+      alignment: 9
+      pivot: {x: 0.416, y: -0.031140352}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52fce04372d43cb40a2dd80af6446713
+      internalID: 510870073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_12
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 288
+        width: 250
+        height: 228
+      alignment: 9
+      pivot: {x: 0.42, y: -0.028947368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ab6eb331ce4be14ea6c398f55bffc53
+      internalID: 1410435071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_13
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 288
+        width: 250
+        height: 228
+      alignment: 9
+      pivot: {x: 0.424, y: -0.022368422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd940ffe2b806624baa7e4c4d5023eda
+      internalID: 1925675017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 522
+        width: 246
+        height: 226
+      alignment: 9
+      pivot: {x: 0.4390244, y: -0.011504425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e40d7461961421049a1e7613bab20562
+      internalID: -258035623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_15
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 522
+        width: 238
+        height: 216
+      alignment: 9
+      pivot: {x: 0.44957983, y: -0.0027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45a787a80d10b0b48963fcc4d92a093d
+      internalID: 1004071409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_16
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 522
+        width: 220
+        height: 218
+      alignment: 9
+      pivot: {x: 0.46136364, y: 0.006422018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdcef39f469e13447911517fb715f38f
+      internalID: 2121244119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_17
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 288
+        width: 198
+        height: 230
+      alignment: 9
+      pivot: {x: 0.49242425, y: 0.010434783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41cb8bc012a23e6478175fb460953992
+      internalID: -1521158488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_18
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 2
+        width: 180
+        height: 234
+      alignment: 9
+      pivot: {x: 0.54444444, y: 0.005982906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ec6830c99a0087419028d1b1a691688
+      internalID: -1562761656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_19
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 2
+        width: 190
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5368421, y: 0.008189655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abbe5500154c2db4ab05a71ad28cf5bd
+      internalID: -896396940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_20
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 522
+        width: 210
+        height: 220
+      alignment: 9
+      pivot: {x: 0.46666667, y: 0.010909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8885de2548ff63648b1f321467850c53
+      internalID: -1799545726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_21
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 966
+        width: 224
+        height: 202
+      alignment: 9
+      pivot: {x: 0.421875, y: 0.009405941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc48f5481c68194782cd606b48d28ef
+      internalID: 14180023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_22
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 966
+        width: 238
+        height: 198
+      alignment: 9
+      pivot: {x: 0.40546218, y: 0.014646465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1f4d82a4b2a3134b828efe9367a3e8c
+      internalID: 1334017794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_23
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 966
+        width: 250
+        height: 200
+      alignment: 9
+      pivot: {x: 0.414, y: 0.007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55852fc49cd3fe943955dddcae5002d3
+      internalID: 1541157573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_24
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 752
+        width: 256
+        height: 204
+      alignment: 9
+      pivot: {x: 0.43164062, y: 0.011764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea6cc73f198e73e45a4971ff2054ce78
+      internalID: 839911076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_25
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 752
+        width: 254
+        height: 206
+      alignment: 9
+      pivot: {x: 0.4488189, y: 0.011650485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a72258eb6708b7e448f682a0a0eb831e
+      internalID: 244575546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_26
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 752
+        width: 244
+        height: 208
+      alignment: 9
+      pivot: {x: 0.4692623, y: 0.009134616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76465a96fdd493642aa123129635f8d3
+      internalID: 1146694231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 752
+        width: 230
+        height: 210
+      alignment: 9
+      pivot: {x: 0.4978261, y: 0.006666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3ee7930041890b4ea925bc63620708d
+      internalID: 810257606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_28
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 522
+        width: 220
+        height: 212
+      alignment: 9
+      pivot: {x: 0.52272725, y: 0.011320755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb186923cc999d34293323ae3cc6b397
+      internalID: 877334402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_29
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 522
+        width: 216
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5347222, y: 0.011320755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd0aa69c60e02cf47ade0d9f5877e4f7
+      internalID: 1859344641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_30
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 752
+        width: 218
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5344037, y: 0.009047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c1a70c86fbbf9469105082e28da58f
+      internalID: -583213366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_31
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 752
+        width: 220
+        height: 208
+      alignment: 9
+      pivot: {x: 0.53409094, y: 0.013942308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48e396d623e794d4da5d7347336532d5
+      internalID: 1936320948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_32
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 966
+        width: 222
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5337838, y: 0.009313726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e874596643b46c48b3812dcd0eabff9
+      internalID: 1613399123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiranui.retreat_33
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 966
+        width: 224
+        height: 202
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.014356435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0bbc11d715150c4d84ef425f15a1ff4
+      internalID: -579299410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f1fd18a72e43b6d4888ee9e97569b027
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shiranui.retreat_00: 321661556
+      shiranui.retreat_01: -819720326
+      shiranui.retreat_02: 1811710898
+      shiranui.retreat_03: 1245745278
+      shiranui.retreat_04: -400640282
+      shiranui.retreat_05: 993784848
+      shiranui.retreat_06: -2088350267
+      shiranui.retreat_07: 659808934
+      shiranui.retreat_08: -784241848
+      shiranui.retreat_09: -288540871
+      shiranui.retreat_10: -1390213870
+      shiranui.retreat_11: 510870073
+      shiranui.retreat_12: 1410435071
+      shiranui.retreat_13: 1925675017
+      shiranui.retreat_14: -258035623
+      shiranui.retreat_15: 1004071409
+      shiranui.retreat_16: 2121244119
+      shiranui.retreat_17: -1521158488
+      shiranui.retreat_18: -1562761656
+      shiranui.retreat_19: -896396940
+      shiranui.retreat_20: -1799545726
+      shiranui.retreat_21: 14180023
+      shiranui.retreat_22: 1334017794
+      shiranui.retreat_23: 1541157573
+      shiranui.retreat_24: 839911076
+      shiranui.retreat_25: 244575546
+      shiranui.retreat_26: 1146694231
+      shiranui.retreat_27: 810257606
+      shiranui.retreat_28: 877334402
+      shiranui.retreat_29: 1859344641
+      shiranui.retreat_30: -583213366
+      shiranui.retreat_31: 1936320948
+      shiranui.retreat_32: 1613399123
+      shiranui.retreat_33: -579299410
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
