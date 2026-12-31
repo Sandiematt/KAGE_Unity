@@ -40,6 +40,7 @@ namespace Kage.Tests
             foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
             if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, folder));
+            if (One("-melee") is { } melee) Try("melee " + melee, () => Melee(melee, One("-on") ?? "act3.stretch8", folder));
             if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, folder));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
@@ -198,6 +199,61 @@ namespace Kage.Tests
                 Debug.Log($"{Tag}hunt {id}: struck him first at {string.Join(", ", stage.Foes.Select(f => hits.TryGetValue(f, out int at) ? at.ToString() : "never"))}; idle below for {still} of {frames * 2} frames");
                 Save(sheet, Path.Combine(folder, "hunt-" + id + ".png"));
             }
+        }
+
+        /// <summary>
+        /// These foes (ids, with commas) against a Kage who stands still and is healed after every blow, with their own minds for thirty seconds on a flat piece of road. The log
+        /// has every blow with its frame, how often each foe struck, and the frames on which two of them struck at once; the picture has the moments around their blows, close.
+        /// </summary>
+        static void Melee(string who, string where, string folder)
+        {
+            using var stage = new ActTwoGalleryStage(where);
+            var kage = stage.Hero;
+            stage.Ground(stage.X - 8f, stage.X + 8f);
+            On(stage, kage, stage.X, 0f, 1f, new ScriptedInput());
+            var ids = who.Split(',');
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var f = stage.Enter(ids[i]);
+                var mind = new AIInputSource { level = .64f, chapter = "act3" };
+                mind.Configure(f.Character);
+                float x = (i % 2 == 0 ? 1f : -1f) * (2.6f + i * .7f);
+                On(stage, f, stage.X + x, 0f, -Mathf.Sign(x), mind);
+            }
+            stage.Rig.targets.Clear();
+            const int w = 640, h = 420, columns = 4, rows = 4, frames = 1800;
+            var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
+            var blows = new System.Collections.Generic.Dictionary<string, int>();
+            var was = new string[ids.Length];
+            var log = new System.Text.StringBuilder();
+            int shots = 0, last = -99, both = 0, struck = 0;
+            stage.Met += (by, whom, result) => { if (whom == kage) struck++; };
+            static bool Live(Fighter f) => f.IsAttacking && f.move.hits.Any(x => f.moveFrame >= x.from && f.moveFrame <= x.to);
+            for (int frame = 0; frame < frames; frame++)
+            {
+                stage.Step();
+                for (int i = 0; i < stage.Foes.Count; i++)
+                {
+                    var f = stage.Foes[i];
+                    string now = f.IsAttacking ? f.move.id : null;
+                    if (now != null && now != was[i]) { blows[now] = (blows.TryGetValue(now, out int n) ? n : 0) + 1; log.Append($"{frame}:{i}{now.Substring(now.IndexOf('.'))} "); }
+                    was[i] = now;
+                }
+                var live = stage.Foes.Where(Live).ToList();
+                if (live.Count > 1) { both++; if (both < 12) Debug.Log($"{Tag}melee, frame {frame}: at once {string.Join(" and ", live.Select(f => f.move.id + " " + f.moveFrame))}"); }
+                var near = stage.Foes.FirstOrDefault(f => f.IsAttacking && f.move.hits.Count > 0 && (f.moveFrame == f.move.hits[0].from - 6 || f.moveFrame == f.move.hits[0].from));
+                if (near == null || frame - last < 6 || shots >= columns * rows) continue;
+                last = frame;
+                stage.Look(new Vector2(kage.Pos.x, 1.35f), 1.75f);
+                var shot = stage.Shoot(W, H);
+                int column = shots % columns, row = rows - 1 - shots / columns;
+                for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) sheet.SetPixel(column * w + x, row * h + y, shot.GetPixelBilinear(.5f + ((x + .5f) / w - .5f) * (w / (float)h) * H / W, (y + .5f) / h));
+                Object.DestroyImmediate(shot);
+                shots++;
+            }
+            Debug.Log($"{Tag}melee {who}: {string.Join(", ", blows.OrderByDescending(b => b.Value).Select(b => b.Key + " x" + b.Value))}; struck Kage {struck} times; two at once on {both} of {frames} frames");
+            Debug.Log($"{Tag}melee order: {log}");
+            Save(sheet, Path.Combine(folder, "melee-" + who.Replace(',', '-') + ".png"));
         }
 
         /// <summary>

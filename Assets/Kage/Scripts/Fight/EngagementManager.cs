@@ -26,7 +26,7 @@ namespace Kage
     /// (<see cref="WaitsForTheKill"/>), and the one he holds gives up its place.</para>
     /// <para>In an arena with ledges a foe who can't get at Kage from the floor he is on leaves his place to one who can (SAN-340, <see cref="AIInputSource.CutOff"/>).</para>
     /// </summary>
-    public sealed class EngagementManager
+    public sealed partial class EngagementManager
     {
         readonly List<Fighter> _engaged = new();
         Fighter _token, _answer, _opener, _target, _last;
@@ -113,6 +113,7 @@ namespace Kage
 
         internal bool TryAttack(Fighter fighter)
         {
+            if (Crossing(fighter)) return true; // Scissors already spent one turn for the two X presses.
             if (!MayAttack(fighter)) return false;
             if (Limits(fighter) && fighter.opponent != null && fighter.opponent.InChain && !fighter.InAttackMove) _sinceBystander = 0;
             if (!Coordinated || !Limits(fighter)) return true;
@@ -246,6 +247,12 @@ namespace Kage
 
         /// <summary>The fight loop, each frame: applies the three rules above to <paramref name="fighters"/> (tick order).</summary>
         public void Update(List<Fighter> fighters)
+        {
+            TakePlaces(fighters);
+            ArrangeTwins();
+        }
+
+        void TakePlaces(List<Fighter> fighters)
         {
             if (_sinceBystander < 9999) _sinceBystander++;
             for (int i = _engaged.Count - 1; i >= 0; i--)

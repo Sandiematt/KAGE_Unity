@@ -207,6 +207,7 @@ namespace Kage
             ["order_footman"] = (18, 8),
             ["order_guard"] = (15, 7),
             ["order_halberdier"] = (51, 23),
+            ["order_mute"] = (16, 8),
             ["order_ironclad"] = (23, 11),
             ["order_runner"] = (15, 7),
             ["order_shieldbearer"] = (27, 12),

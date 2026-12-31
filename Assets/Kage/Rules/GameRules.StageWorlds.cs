@@ -53,7 +53,6 @@ namespace Kage.Rules
             "soma" => "sayo",
             "order_stalker" => "hollow_flicker",
             "order_powder" => "order_chainthrower",
-            "order_mute" => "hollow_shade",
             "order_mirror" => "order_shieldbearer",
             "order_lamp" => "order_chainthrower",
             "order_dancer" => "hollow_flicker",

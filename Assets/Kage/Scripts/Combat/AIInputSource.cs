@@ -100,8 +100,9 @@ namespace Kage
         public FrameInput Poll(Fighter self)
         {
             bool floors = self.ctx?.Floors != null, things = self.ctx?.Things != null;
-            if (!floors && !things) return Decides(self);
             if (floors) WatchLevels(self);                          // an arena with ledges (AIInputSource.Ledges.cs)
+            if (self.CharacterId == OrderMute.Id && TwinInput(self, out var twin)) return twin;
+            if (!floors && !things) return Decides(self);
             var input = Decides(self);
             if (floors) MindsTheLevels(self, ref input);
             if (things) MeetsThings(self, ref input);               // and one with things to throw (AIInputSource.Things.cs)

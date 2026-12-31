@@ -235,7 +235,7 @@ namespace Kage
         /// <summary>
         /// The tier of a character (<see cref="Tier"/>): Kage's is Player; a JS entry's type decides a sub-boss or a boss; Akari, the Act II
         /// boss authored in Unity with no JS entry, is a Boss (the test Footman Captain, which also has boss data and no JS entry, stays
-        /// Regular). The Halberdier is an elite even though a light blow can interrupt him.
+        /// Regular). The Order's mini-bosses count as elites even when a light blow can interrupt them.
         /// </summary>
         public static CombatTier TierOf(CharacterDef c)
         {
@@ -245,7 +245,7 @@ namespace Kage
             string type = Rules.JsTables.Enemy(c.id)?.Type;
             if (type == "boss") return CombatTier.Boss;
             if (type == "sub") return CombatTier.Sub;
-            if (c.id == OrderHalberdier.Id) return CombatTier.Elite;
+            if (c.id is OrderHalberdier.Id or OrderMute.Id) return CombatTier.Elite;
             return (c.flags & (CharacterFlags.Armour | CharacterFlags.FrontalArmour)) != 0 ? CombatTier.Elite : CombatTier.Regular;
         }
 
@@ -405,6 +405,7 @@ namespace Kage
         /// </summary>
         void BlowTells(MoveDef m, float rate)
         {
+            if (CharacterId == OrderMute.Id) return; // the sleeve tightens ahead of every window
             if (isPlayer || !PresentsCombat || moves is BokkenMoves) return;
             foreach (var w in m.hits)
             {
@@ -451,6 +452,7 @@ namespace Kage
 
         internal void AttackTell()
         {
+            if (CharacterId == OrderMute.Id) return;
             var t = ParryT;
             Vector2 hand = rig != null ? (Vector2)rig.World(B.HandF, Vector2.zero) : Pos + Vector2.up;
             Vfx.I?.Glint(hand, t.foeParryTint);

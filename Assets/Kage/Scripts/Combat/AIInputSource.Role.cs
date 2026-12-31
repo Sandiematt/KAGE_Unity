@@ -13,6 +13,7 @@ namespace Kage
         int ReactionFloor => UsesRole && profile.reactMaxFrames > 0 ? BossTuning.Current.reactionFloor : 0;
 
         internal float WindupScale(MoveDef m) =>
+            _loneTwin && m.id is "mute.cut" or "mute.low" or OrderMuteMoves.Inside ? .85f :
             UsesRole && _role.Id == "sub" && !m.roleWindupBaked ? (float)_role.Windup : 1f;
     }
 }

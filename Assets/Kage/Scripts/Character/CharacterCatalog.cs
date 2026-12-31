@@ -37,6 +37,7 @@ namespace Kage
             Add(OrderFootman.Def());
             Add(OrderGuard.Def());
             Add(OrderHalberdier.Def());
+            Add(OrderMute.Def());
             Add(OrderRunner.Def());
             Add(OrderShieldbearer.Def());
             Add(OrderIronclad.Def());
@@ -69,6 +70,7 @@ namespace Kage
             Add(new OrderFootmanPartSet());
             Add(new OrderGuardPartSet());
             Add(new OrderHalberdierPartSet());
+            Add(new OrderMutePartSet());
             Add(new OrderRunnerPartSet());
             Add(new OrderShieldbearerPartSet());
             Add(new OrderIroncladPartSet());
