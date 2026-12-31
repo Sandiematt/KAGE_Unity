@@ -4,9 +4,9 @@ The contract for Act III's tickets: names, ids, order and scope. A ticket that n
 
 ## Scope
 
-**In:** the nine weapons of the final acts and their combat, a prelude in which Kage loses his weapons and meets a merchant, an Armory in two phases, eight checkpoints with climbing arenas, four new mini-bosses, five sub-bosses, a light yellow look, and a "Coming soon" place for Takashi.
+**In:** the nine weapons of the final acts and their combat, a prelude in which Kage loses his weapons and meets a merchant, an Armory in two phases, eight checkpoints with climbing arenas, eight new mini-bosses and a new rank and file, five sub-bosses, a light yellow look, and a "Coming soon" place for Takashi.
 
-**Not now, by the owner's order:** rage arts and finishers for the new weapons, Takashi's fight, story scenes, painted backgrounds. A new weapon behaves as Mumei does for the first (no art, no prompt), and kills with the mixed finishers that any weapon without its own falls back on.
+**Not now, by the owner's order:** rage arts and finishers for the new weapons, Takashi's fight, story scenes, and painted backgrounds beyond a yellow sky with a sun. A new weapon behaves as Mumei does for the first (no art, no prompt), and kills with the mixed finishers that any weapon without its own falls back on.
 
 ## The map
 
@@ -32,7 +32,7 @@ Two chapters follow `act2`. "Checkpoint" is the owner's word for a **stretch** (
 
 Gonryu, Shizune, Moro, Soma and Takashi come from [the progression plan](power-scaling-and-progression-plan.md). Nagi is new: the act had four sub-bosses and the owner wants five.
 
-Location: `Location.Fortress`, for every Act III stage. It has no painter, so `LocationBackdrop` gives it the neutral fallback, tinted light yellow. The owner makes the scenes later.
+Location: `Location.Fortress`, for every Act III stage. Its background is small on purpose (the owner, 2026-12-31: not a plain yellow, something on it, perhaps just a sun, and not much work): a light yellow sky, one large pale sun, a band or two of haze and a low far ridge. The owner makes the real scenes later. Until that ticket lands, `LocationBackdrop` shows the neutral fallback.
 
 ## The sub-bosses
 
@@ -46,6 +46,18 @@ Two phases each, two stances, no attack clip shared between them, at least two c
 | `nagi` | A blind bell monk, very still, sleeves to the floor | A bronze bell without its clapper | Rings travel at three heights; a ring parried goes back. Phase 2 silences part of the arena: in it her tells are seen and not heard |
 | `soma` | The last student, slim, bareheaded, never speaks | An odachi | Few cuts, all of them final. One draw, one answer. Phase 2 draws the short sword as well |
 
+**They wear yellow** (the owner, 2026-12-31), each a shade of his own, and nobody else in the act does: that is how a sub-boss is known. The sky behind them is yellow too, so every dress is clearly darker or stronger than `#F4E6B0`, with black ink and a dark second colour.
+
+**Their movement comes from the Combat Library** (`D:/GAME DEV/Combat Library`, described in [act2-motion-library.md](act2-motion-library.md)). Take real takes, splice and re-aim them; don't pose attacks from nothing.
+
+| Id | Dress | Takes from |
+| --- | --- | --- |
+| `gonryu` | Ochre `#B8862B` under dark iron boards | Great Sword Pack, Pro Melee Axe Pack, `Bosses/Mutant Swiping` |
+| `shizune` | Straw gold `#D9B85C`, lined with umber | Pro Melee Axe Pack and Great Sword Pack re-aimed to a long haft, `Polearm/Bayonet Stab` |
+| `moro` | Amber `#D98E1F` cloth, sulphur `#E3C229` cable | Pro Magic Pack, `Bosses` |
+| `nagi` | Saffron `#E09A1A`, a monk's robe | Pro Magic Pack |
+| `soma` | Old gold `#9C7A22` with a lemon collar `#EAD46A` | Great Sword Pack, the draws of Pro Sword and Shield Pack |
+
 ## The checkpoints
 
 | | Act I and II | Act III |
@@ -56,14 +68,20 @@ Two phases each, two stances, no attack clip shared between them, at least two c
 | Foes on a road | 9 to 17 | 22 to 30 |
 | At once | 4 at most | 4 at most (memory, and the engagement rules) |
 
-Every wave has a mini-boss, and half of a road's foes or more are mini-bosses. The eight known ones return (Ironclad, Shieldbearer, Chainthrower, Shade, Flicker, Husk, Mimic, Ward) with four new ones:
+Every wave has a mini-boss, and half of a road's foes or more are mini-bosses. **None of them has been seen before** (the owner, 2026-12-31: other designs than in Acts I and II): no foe of the earlier acts stands on an Act III road. Their movement comes from the Combat Library as well. They wear black, iron and bone with one small mark in yellow, never a yellow dress.
 
-| Id | Name | What is new about it |
-| --- | --- | --- |
-| `order_halberdier` | Order Halberdier | The longest reach on the roads; its rising cut hits who stands on a ledge |
-| `order_stalker` | Eaves Stalker | Climbs, drops on Kage from above, throws knives from a ledge |
-| `order_powder` | Powder Bearer | Lobs powder kegs that Kage can pick up, or strike back, before they burst |
-| `order_mute` | Mute Twin | Comes in twos; the pair strike on alternate beats and give no cry |
+| Id | Name | What is new about it | Takes from |
+| --- | --- | --- | --- |
+| `order_mirror` | Mirror Guard | A round bronze mirror for a shield: it sends back what is thrown at it | Pro Sword and Shield Pack |
+| `order_stalker` | Eaves Stalker | Climbs, drops on Kage from above, throws knives from a ledge | Agile, Action Adventure Pack, `Bosses/Flip Kick` |
+| `order_halberdier` | Order Halberdier | The longest reach on the roads; its rising cut hits who stands on a ledge | Pro Melee Axe Pack, `Polearm/Bayonet Stab` |
+| `order_lamp` | Lamp Caster | A lamp on a pole; casts fire that lies on the floor and pushes Kage off a level | Pro Magic Pack |
+| `order_powder` | Powder Bearer | Lobs powder kegs that Kage can pick up, or strike back, before they burst | Pro Magic Pack (throws), Unarmed, `Bosses/Mutant Swiping` |
+| `order_dancer` | Vow Dancer | Barefoot, no weapon: kicks out of a swaying step that hides when they come | Capoeira |
+| `order_breaker` | Hall Breaker | A great axe that breaks ledges' planks and guards | Pro Melee Axe Pack |
+| `order_mute` | Mute Twin | Comes in twos; the pair strike on alternate beats and give no cry | Agile (`Sword Fight One`, `Thrust Slash`), Pro Sword and Shield Pack |
+
+The rank and file is new too: `order_guard`, the **Fortress Guard**, takes the place of footman and runner.
 
 ## The arenas
 
@@ -87,11 +105,11 @@ The source is [the owner's page](reference/final-act-weapons/index.html) with it
 | `yamaneko` | Yamaneko, wildcat claws | epic | `twin` | chasing a launch | 2600 | Claude Personal |
 | `shiranui` | Shiranui, twinblade staff | epic | `spear` | reversing the spin | 3000 | Claude Sanjay |
 | `kurokiba` | Kurokiba, bearded masakari | epic | `cleaver` | breaking a retreat | 3400 | Claude Fury ME |
-| `nisshoku` | Nisshoku, eclipse crescents | legendary | `twin` | alternating sun and moon | 4800 | Claude Personal |
-| `ryujin` | Ryūjin, dragon trident | legendary | `spear` | catching a landing | 5400 | Claude Fury ME |
-| `tenkai` | Tenkai, rift greatblade | legendary | `tachi` | choosing the second strike | 6200 | Claude Sanjay |
+| `nisshoku` | Nisshoku, eclipse crescents | legendary | `twin` | alternating sun and moon | 6000 | Claude Personal |
+| `ryujin` | Ryūjin, dragon trident | legendary | `spear` | catching a landing | 7000 | Claude Fury ME |
+| `tenkai` | Tenkai, rift greatblade | legendary | `tachi` | choosing the second strike | 8500 | Claude Sanjay |
 
-The page gives the six rare and epic ones to Act III and the three legendary ones to Act IV (The Core). So all nine are built, the merchant sells the first six, and the legendary ones stand in his catalogue locked, with the hint "The Core".
+The merchant sells all nine, and all nine can be used in Act III (the owner, 2026-12-31; his page had kept the legendary three for Act IV). The legendary ones are meant to be dear: a first clear of the act pays about 3,700 to 5,600 coins, so one of them takes savings.
 
 ## Two phases of weapons
 
@@ -120,7 +138,7 @@ The map has to hold 14 places where it held 9.
 
 ## Working rules
 
-- Nobody runs EditMode or PlayMode tests unless the owner asks. Check C# with `py Tools/kage_compile.py`.
+- **No EditMode and no PlayMode tests at all**, by the owner's order for this act. Check C# with `py Tools/kage_compile.py`.
 - The owner's Unity Editor may be open. Don't start a second one on this folder and don't close his.
 - Write only the files your ticket names. Shared registries belong to the foundation tickets.
 - Don't commit or push. The main agent reviews, commits and pushes.
