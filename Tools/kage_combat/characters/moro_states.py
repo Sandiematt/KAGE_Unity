@@ -76,7 +76,7 @@ CLIPS = {
     'Impaled': impaled(lash=LIMP, off_lash=HANG, lit=(.15,-1.), dies=57),
     'Impaled@circuit': dict(impaled(lash=LIMP, off_lash=LIMP, lit=(.8,-1.), dies=57),stance='circuit'),
     # The current comes home. It throws him up straight for the only time in the fight, the great arm held out by its own line, the small one flung up; then he hangs in it.
-    'moro.grounded': dict(source=MAGIC+'React Death Forward', frames=[1,8,13,17,22,26,30,34], kind='none', settle=True, enter=False, head='free', cancel=8, stance_yaw=[50,46,42,40,42,46,50,50], chest_yaw=[43,40,46,50,48,46,44,43],
+    'moro.grounded': dict(source=MAGIC+'React Death Forward', frames=[1,8,13,17,22,26,30,34], kind='none', strikes=[2], settle=True, enter=False, head='free', cancel=8, stance_yaw=[50,46,42,40,42,46,50,50], chest_yaw=[43,40,46,50,48,46,44,43],
                           stand=dict(front=[27,26,27,27,26,24,22,21],back=[27,26,26,26,26,24,22,22],reach=[.93,.98,.985,.985,.97,.94,.92,.955],flat=True), bend=dict(Spine=[10,-6,-10,-9,-2,12,20,4],Spine1=[10,-2,-6,-5,2,10,14,6]),
                           point=arms([(-26,-34),(-22,-20),(-20,-14),(-22,-16),(-40,-30),(-66,-60),(-74,-70),(-82,-50)],[(-70,-60),(40,80),(78,112),(70,120),(20,60),(-60,-40),(-80,-70),(-46,44)]),
                           lash=[[(1.7,.5),(2.1,.10),(2.5,.05),(2.92,.05)],[(1.9,.8),(2.2,.25),(2.5,.06),(2.90,.05)],[(1.95,.95),(2.25,.42),(2.55,.10),(2.9,.05)],[(1.95,.92),(2.25,.40),(2.55,.10),(2.9,.05)],
@@ -89,7 +89,7 @@ CLIPS = {
 }
 CLIPS['Kneel@circuit'] = dict(CLIPS['Kneel'],stance='circuit',off_lash=[(.50,.10),(.10,.05),(-.70,.05),(-1.40,.05)])
 G_ = CLIPS['moro.grounded']
-CLIPS['moro.grounded@circuit'] = dict(G_,stance='circuit',moves=[],chest_yaw=[56,50,52,56,58,60,64,72],stand=dict(G_['stand'],front=[27,26,27,27,26,26,28,31],back=[27,26,26,26,26,25,26,27],reach=[.93,.98,.985,.985,.97,.94,.92,.945]),
+CLIPS['moro.grounded.circuit'] = dict(G_,stance='circuit',chest_yaw=[56,50,52,56,58,60,64,72],stand=dict(G_['stand'],front=[27,26,27,27,26,26,28,31],back=[27,26,26,26,26,25,26,27],reach=[.93,.98,.985,.985,.97,.94,.92,.945]),
                                        bend=dict(Spine=[10,-6,-10,-9,-2,12,20,10],Spine1=[10,-2,-6,-5,2,10,14,6]),
                                        point=arms([(-24,-34),(-22,-20),(-20,-14),(-22,-16),(-40,-30),(-60,-60),(-60,-70),UP[0]],[(-10,-24),(50,84),(84,116),(76,124),(20,60),(-60,-40),(-70,-60),UP[1]]),lash=G_['lash'][:-1]+[REARED],
                                        off_lash=[[(1.7,.7),(2.2,.25),(2.75,.05)],[(1.2,2.2),(1.9,1.4),(2.7,.10)],[(1.0,2.5),(1.9,1.6),(2.75,.08)],[(1.0,2.5),(1.9,1.6),(2.75,.08)],[(1.2,1.4),(1.9,.6),(2.7,.05)],LIMP,LIMP,STING],lit=[1,1,1,1,.7,-.8,-1,.8])

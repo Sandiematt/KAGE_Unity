@@ -1,0 +1,582 @@
+fileFormatVersion: 2
+guid: 47bd7f7173504c5478aa569a3fe7d772
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Climb_00
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 2
+        width: 148
+        height: 244
+      alignment: 9
+      pivot: {x: 0.6925676, y: 0.051639345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933f84ed20af5ec41bddc45b1b18d7f0
+      internalID: 1030904115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_01
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 254
+        width: 144
+        height: 240
+      alignment: 9
+      pivot: {x: 0.7118056, y: 0.060833335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b70dbce9f6bcbb47890095105fe73f2
+      internalID: 1239191360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_02
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 742
+        width: 144
+        height: 232
+      alignment: 9
+      pivot: {x: 0.71875, y: 0.054310344}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb6c67ad317fa0c4881d7613d6594a8f
+      internalID: -566345079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_03
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1216
+        width: 144
+        height: 220
+      alignment: 9
+      pivot: {x: 0.7222222, y: 0.027727272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fc89a214594c5b40b758ec77e83cf66
+      internalID: -1889698994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1656
+        width: 144
+        height: 206
+      alignment: 9
+      pivot: {x: 0.7256944, y: -0.011650485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 282e9492e50fc7448a9bd20db789efd7
+      internalID: 1902254551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1866
+        width: 146
+        height: 194
+      alignment: 9
+      pivot: {x: 0.7191781, y: -0.071649484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2805299584524894a877a7235f7af7bb
+      internalID: 21624917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1444
+        width: 148
+        height: 208
+      alignment: 9
+      pivot: {x: 0.7060811, y: -0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eb9a9871e4715f49a5ec2ba9559c87c
+      internalID: -1329496702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 980
+        width: 148
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6993243, y: -0.024107143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6067da5811e982e43a10962e014308ab
+      internalID: -1514287840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 742
+        width: 148
+        height: 234
+      alignment: 9
+      pivot: {x: 0.6959459, y: -0.0017094017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff6e50e3ce0ed794092abb467b4f3ce7
+      internalID: -1324647152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 254
+        width: 148
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6891892, y: 0.017083334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6dca1019a60b1f44886d5b572d20c34
+      internalID: -521607306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 148
+        height: 248
+      alignment: 9
+      pivot: {x: 0.6891892, y: 0.062903225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecfb201b56ad32f40ae48d0668d06d3d
+      internalID: -1632652819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 498
+        width: 144
+        height: 240
+      alignment: 9
+      pivot: {x: 0.7152778, y: 0.060833335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1649546dab20148925f8c3cd7886f9
+      internalID: -2109136436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 980
+        width: 142
+        height: 232
+      alignment: 9
+      pivot: {x: 0.72887325, y: 0.054310344}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f1097ff70547694d8c25324de406c5e
+      internalID: -290124368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_13
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 1656
+        width: 144
+        height: 206
+      alignment: 9
+      pivot: {x: 0.71875, y: -0.011650485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9212e7c92d749d543a12fa3ca39d0e32
+      internalID: 830140514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_14
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1866
+        width: 144
+        height: 194
+      alignment: 9
+      pivot: {x: 0.7152778, y: -0.071649484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf834b01d45689a4fb612f9b0dd97dbc
+      internalID: 1433216673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2064
+        width: 146
+        height: 192
+      alignment: 9
+      pivot: {x: 0.70547944, y: -0.08541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21e260a8fb9c3fb4cae577d52c57ee31
+      internalID: -466258149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_16
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1444
+        width: 146
+        height: 208
+      alignment: 9
+      pivot: {x: 0.7020548, y: -0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf827b78a0a76554782bff5d5b82ae2b
+      internalID: -2255477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1216
+        width: 146
+        height: 224
+      alignment: 9
+      pivot: {x: 0.69863015, y: -0.024107143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a08c8b14a7bbfda42b55a1f9cace3bbf
+      internalID: 905124494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Climb_18
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 498
+        width: 148
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6925676, y: 0.021428572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b89ce7a7b3eea94e9e2263c0d65b74e
+      internalID: -72735754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3e47153d6929ed34ba54dd2b3fb27c58
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Climb_00: 1030904115
+      Climb_01: 1239191360
+      Climb_02: -566345079
+      Climb_03: -1889698994
+      Climb_04: 1902254551
+      Climb_05: 21624917
+      Climb_06: -1329496702
+      Climb_07: -1514287840
+      Climb_08: -1324647152
+      Climb_09: -521607306
+      Climb_10: -1632652819
+      Climb_11: -2109136436
+      Climb_12: -290124368
+      Climb_13: 830140514
+      Climb_14: 1433216673
+      Climb_15: -466258149
+      Climb_16: -2255477
+      Climb_17: 905124494
+      Climb_18: -72735754
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -39,6 +39,7 @@ namespace Kage
             Add(OrderHalberdier.Def());
             Add(OrderMute.Def());
             Add(OrderMirror.Def());
+            Add(OrderStalker.Def());
             Add(OrderBreaker.Def());
             Add(OrderRunner.Def());
             Add(OrderShieldbearer.Def());
@@ -78,6 +79,7 @@ namespace Kage
             Add(new OrderHalberdierPartSet());
             Add(new OrderMutePartSet());
             Add(new OrderMirrorPartSet());
+            Add(new OrderStalkerPartSet());
             Add(new OrderBreakerPartSet());
             Add(new OrderRunnerPartSet());
             Add(new OrderShieldbearerPartSet());

@@ -5,7 +5,7 @@ More clip fields than moves.py has, read here:
   lash, off_lash   where the line of his great hand (the small one's) runs: a list of (metres ahead of his hips, metres over the deck), from the fist to the copper
                    at its end, the last being the copper's point. One line, or one per exposure, eased between them by the way it points at every part of its length:
                    so it swings, and is never drawn through itself. dict(hand=[...]): the same, measured from the hand and not from the ground under him. It pays out of the pipe on his arm: it may be of another length in each exposure
-  over, off_over   whole turns to add to an exposure's line, when it has to go round the other way
+  way, off_way     'over' or 'under' for an exposure whose line has to come there over his head or under him. None: the shorter way round
   stir             how much a line at rest sways, 1 by default in a loop and 0 in a blow
   wound            1 the hank is on his back and his coat is shut (the default), 0 it is off him, his coat hangs from his belt and the pipes of his ribs are bare (the
                    default of every clip whose stance is 'circuit'). In between the hank is on its way into his hand
@@ -15,7 +15,7 @@ More clip fields than moves.py has, read here:
 
 How it is made is in moro_workshop.py: relief painted on skin and cloth, rigid models carried along, chains for what hangs.
 """
-from math import atan2, cos, exp, pi, radians, sin, tau
+from math import atan2, ceil, cos, exp, floor, pi, radians, sin, tau
 import numpy as np
 from mathutils import Matrix, Vector as V
 from costume import X, Y, Z, smooth, srgb
@@ -33,6 +33,7 @@ STEP, MOST = .8, 250    # and rings it is drawn with: one every so many mm, and 
 WARM, LIVE, OUT = ((250,190,84),(255,238,190),(255,255,240)), ((96,206,168),(190,250,224),(255,255,255)), ((40,34,34),(62,52,48),(92,78,68))        # the panes of his lantern: dark, middle, bright
 LAY = .34               # how strongly the strands of a cable are drawn: it is laid like a rope and bound in cloth, and nothing on him is smooth
 SIDE = 99.               # and how far his lines may be out to either side, mm, without the copper at their end
+TOP = 176.               # and how high
 BEHIND = 106.           # how far behind his hips a line may trail, mm: his canvas ends at 117
 HEAD = 13.              # from the end of the cable to the points of the copper
 
@@ -496,13 +497,13 @@ class MoroCostume(Workshop):
                 continue
             each = [line]*len(frames) if isinstance(line,dict) or isinstance(line[0],tuple) else line
             assert len(each)==len(frames), (field,'one line, or one per exposure',len(each),len(frames))
-            turns = clip.get(field.replace('lash','over')) or [0]*len(frames)
+            turns = clip.get(field.replace('lash','way')) or [None]*len(frames)
             keys = sorted({f:(e,o) for f,e,o in zip(frames,each,turns)}.items())
             i = max((i for i,(f,_) in enumerate(keys) if f<=frame),default=0)
             j = min(i+1,len(keys)-1)
             a, b = keys[i][0], keys[j][0]
             t = min(1,max(0,(frame-a)/(b-a))) if b>a else 0.
-            found[field] = [(keys[i][1],1-t),(keys[j][1],t)]
+            found[field] = [((keys[i][1][0],None),1-t),(keys[j][1],t)]
         return found
 
     def snapshot(self):
@@ -532,11 +533,12 @@ class MoroCostume(Workshop):
         total, way, long, first = 0., 0., 0., None
         for (points,turns),w in entries:
             a, l = self.ways((-hand.y,hand.z),points)
-            a = a+tau*turns
             if first is None:
                 first = a
-            elif not turns:
-                a = a+tau*round(float((first-a).mean()/tau))
+            else:
+                # The shorter way round, unless the exposure says which: over his head the angle falls, under him it rises.
+                by = float((first-a).mean()/tau)
+                a = a+tau*(round(by) if turns is None else floor(by) if turns=='over' else ceil(by))
             total, way, long = total+w, way+a*w, long+l*w
         way, long = way/total, long/total-HEAD
         s = (np.arange(NODES)+.5)/NODES
@@ -545,6 +547,9 @@ class MoroCostume(Workshop):
         far = np.abs(ends[:,0]).max()
         if far>SIDE:
             long *= max(.3,(SIDE-abs(hand.y))/max(1.,far-abs(hand.y)))
+        up = hand.z+(ends[:,1].max()-hand.z)*(min(1.,(SIDE-abs(hand.y))/max(1.,far-abs(hand.y))) if far>SIDE else 1.)
+        if up>TOP:
+            long *= max(.3,(TOP-hand.z)/max(1.,up-hand.z))
         phase = pi*(self.now-min(self.clip['frames']))/max(1,max(self.clip['frames'])-min(self.clip['frames'])) if self.clip.get('pendulum') else self.now*.35
         way = way+self.fields['stir']*.16*s**1.5*np.sin(5.2*s-1.6*np.cos(phase)+(1.3 if field=='off_lash' else 0))
         p = np.array((-hand.y,hand.z))+np.r_[np.zeros((1,2)),np.cumsum(np.stack([np.cos(way),np.sin(way)],1)*(long/NODES),0)]
@@ -905,7 +910,7 @@ class MoroCostume(Workshop):
                 up = (up-axis*up.dot(axis)).normalized()
                 place = V((place.x-10*u,place.y-4*u,place.z*(1-u)+7*u))
                 high = 21.5*max(0,1-axis.z*axis.z)**.5+12*abs(axis.z)*(1-.5*u)
-                place.z = max(place.z,high+.8)
+                place.z = max(place.z,high+.8)+8.5*max(0,sin(pi*u))**.8     # half turned over, its loose turns hang lowest
             self.rigid('Hank','Spine2',hank,place,(axis,up.cross(axis),up))
             if lying>0:
                 self.parts['Hank'].matrix_world = self.parts['Hank'].matrix_world@Matrix.Diagonal((1-.5*u,1,1,1))

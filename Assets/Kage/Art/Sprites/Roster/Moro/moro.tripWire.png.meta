@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 32026f91876d8a84081f879cb50be0a5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 56.640625
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moro.tripWire_00
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 2
+        width: 378
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49867725, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 935f93a436eaa8e4aad4a62df2d86fe8
+      internalID: -1925915717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_01
+      rect:
+        serializedVersion: 2
+        x: 3372
+        y: 2
+        width: 380
+        height: 278
+      alignment: 9
+      pivot: {x: 0.49605262, y: 0.008453238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2b55162f673caf42932a2d82edc9b5e
+      internalID: 1999605993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_02
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 286
+        width: 304
+        height: 268
+      alignment: 9
+      pivot: {x: 0.6332237, y: 0.016231343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92b88c4fae0bc09499b399f689d6187e
+      internalID: 833907962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_03
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 286
+        width: 312
+        height: 260
+      alignment: 9
+      pivot: {x: 0.63621795, y: 0.020576922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb2e6f8c04a516e48b966180f55e304d
+      internalID: -1625989892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_04
+      rect:
+        serializedVersion: 2
+        x: 2078
+        y: 286
+        width: 346
+        height: 250
+      alignment: 9
+      pivot: {x: 0.6632948, y: 0.0134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1ca9447935c653478d4a715ac5349e2
+      internalID: 278565102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_05
+      rect:
+        serializedVersion: 2
+        x: 2428
+        y: 286
+        width: 358
+        height: 248
+      alignment: 9
+      pivot: {x: 0.6634078, y: 0.009475807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5cf54cd1556c5a4a8c65a5e7d0ab08e
+      internalID: 2724576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_06
+      rect:
+        serializedVersion: 2
+        x: 2790
+        y: 286
+        width: 358
+        height: 248
+      alignment: 9
+      pivot: {x: 0.6522346, y: 0.009475807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ac6a3ea2633ee542b2a0de983aa454b
+      internalID: 1860453230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_07
+      rect:
+        serializedVersion: 2
+        x: 3512
+        y: 286
+        width: 354
+        height: 248
+      alignment: 9
+      pivot: {x: 0.6454802, y: 0.017540323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1e5251c58c6fc49aa7dc93703871bd
+      internalID: -373303256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 568
+        width: 352
+        height: 246
+      alignment: 9
+      pivot: {x: 0.6349432, y: 0.013617886}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e52164980087a942b5711c7d7e5e52d
+      internalID: 1395099237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_09
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 568
+        width: 356
+        height: 242
+      alignment: 9
+      pivot: {x: 0.63904494, y: 0.017975207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eeaab6c380b44e4c8354f17b06bebc2
+      internalID: 337776926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_10
+      rect:
+        serializedVersion: 2
+        x: 3152
+        y: 286
+        width: 356
+        height: 248
+      alignment: 9
+      pivot: {x: 0.6530899, y: 0.017540323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a455ce16d953d4a4f801dfa1da4e3517
+      internalID: 1867613825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_11
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 568
+        width: 394
+        height: 244
+      alignment: 9
+      pivot: {x: 0.7170051, y: 0.017827868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84234c195c8b47c438263b56e5fbca9f
+      internalID: -1842584228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_12
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 568
+        width: 404
+        height: 242
+      alignment: 9
+      pivot: {x: 0.7116337, y: 0.017975207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8877b4e83959cf488d3cffda666acbf
+      internalID: 643268940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 818
+        width: 516
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5261628, y: 0.02388393}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe48fa3f429926142b044b9520c6c25d
+      internalID: 360886615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_14
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 818
+        width: 534
+        height: 218
+      alignment: 9
+      pivot: {x: 0.54588014, y: 0.019954128}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa03fefdd0a08a49b78fdcf5ac9b6c3
+      internalID: 1528805071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_15
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 818
+        width: 534
+        height: 212
+      alignment: 9
+      pivot: {x: 0.54588014, y: 0.015801886}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc0adbe43447a944bb14cdd03771e57a
+      internalID: 1887445324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_16
+      rect:
+        serializedVersion: 2
+        x: 2642
+        y: 818
+        width: 534
+        height: 208
+      alignment: 9
+      pivot: {x: 0.54588014, y: 0.025721153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e6b5822f1868e54296381098079da07
+      internalID: -1017081942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_17
+      rect:
+        serializedVersion: 2
+        x: 3180
+        y: 818
+        width: 528
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5520833, y: 0.04014423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44cba5f0a399be84793409f7a923ddc3
+      internalID: -811052041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_18
+      rect:
+        serializedVersion: 2
+        x: 2118
+        y: 818
+        width: 520
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5605769, y: 0.04452381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52f1990b3a6c144c84850cb27db78b2
+      internalID: -1016218825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_19
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 818
+        width: 516
+        height: 218
+      alignment: 9
+      pivot: {x: 0.56492245, y: 0.042889908}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07dbddac98793a3408768c3ff9e92367
+      internalID: 115037118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_20
+      rect:
+        serializedVersion: 2
+        x: 3046
+        y: 568
+        width: 520
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5605769, y: 0.019247787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a116084d119f42045859d09b812ed560
+      internalID: -1214351390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_21
+      rect:
+        serializedVersion: 2
+        x: 2528
+        y: 568
+        width: 514
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5671206, y: 0.0144396555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2218b8e001512ab4bace2f3861952354
+      internalID: 1944277475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_22
+      rect:
+        serializedVersion: 2
+        x: 2020
+        y: 568
+        width: 504
+        height: 238
+      alignment: 9
+      pivot: {x: 0.578373, y: 0.01407563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67950667a61c0b049b41c93f7299ee67
+      internalID: -787505986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_23
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 568
+        width: 492
+        height: 242
+      alignment: 9
+      pivot: {x: 0.59247965, y: 0.013842975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85be69d0a09458741878c292fc81626b
+      internalID: -176912000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_24
+      rect:
+        serializedVersion: 2
+        x: 2656
+        y: 2
+        width: 360
+        height: 280
+      alignment: 9
+      pivot: {x: 0.4625, y: 0.015535714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3939ec113e15b3242953e89226e99e2f
+      internalID: -740632068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_25
+      rect:
+        serializedVersion: 2
+        x: 3020
+        y: 2
+        width: 348
+        height: 280
+      alignment: 9
+      pivot: {x: 0.44396552, y: 0.019107142}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9a02a2eb50b93141a6500782c796602
+      internalID: 1277537207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_26
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 286
+        width: 356
+        height: 278
+      alignment: 9
+      pivot: {x: 0.45926967, y: 0.019244604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8aefc0bfe00cdf44b03fd8e14cde8a3
+      internalID: -13211450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_27
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 286
+        width: 358
+        height: 278
+      alignment: 9
+      pivot: {x: 0.4622905, y: 0.019244604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0c57d1a1420f6141a44abf9bf45f2ff
+      internalID: -1187592253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_28
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 286
+        width: 360
+        height: 278
+      alignment: 9
+      pivot: {x: 0.4652778, y: 0.015647482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f37c5aebc81b44ab6bfc834f41d027
+      internalID: -13872420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 286
+        width: 362
+        height: 278
+      alignment: 9
+      pivot: {x: 0.46823204, y: 0.0120503595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96041330fd1bd1d47890d771ba6dae62
+      internalID: 184540266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_30
+      rect:
+        serializedVersion: 2
+        x: 2284
+        y: 2
+        width: 368
+        height: 280
+      alignment: 9
+      pivot: {x: 0.47418478, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2ce817ca13b19643be009a4eef43e5f
+      internalID: -1367969791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_31
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 2
+        width: 370
+        height: 280
+      alignment: 9
+      pivot: {x: 0.47702703, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31ad198f5c0b0ca4b80659f774bcd2ed
+      internalID: -631920566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_32
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 2
+        width: 374
+        height: 280
+      alignment: 9
+      pivot: {x: 0.48262033, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f162096dec8f0a48bcdd0ee545c8d40
+      internalID: -2043363379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_33
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2
+        width: 376
+        height: 280
+      alignment: 9
+      pivot: {x: 0.48537233, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681e92fd48df28c4c836bfc48471f5fe
+      internalID: 905589694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_34
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 2
+        width: 378
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49074075, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81129ed2c623ef3408e17f3755653a03
+      internalID: -965333599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.tripWire_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 382
+        height: 280
+      alignment: 9
+      pivot: {x: 0.4934555, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f3609e0f02acd946ae71d4472096256
+      internalID: -2075342666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8402ba18c12814c48981fe144ba9a68e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moro.tripWire_00: -1925915717
+      moro.tripWire_01: 1999605993
+      moro.tripWire_02: 833907962
+      moro.tripWire_03: -1625989892
+      moro.tripWire_04: 278565102
+      moro.tripWire_05: 2724576
+      moro.tripWire_06: 1860453230
+      moro.tripWire_07: -373303256
+      moro.tripWire_08: 1395099237
+      moro.tripWire_09: 337776926
+      moro.tripWire_10: 1867613825
+      moro.tripWire_11: -1842584228
+      moro.tripWire_12: 643268940
+      moro.tripWire_13: 360886615
+      moro.tripWire_14: 1528805071
+      moro.tripWire_15: 1887445324
+      moro.tripWire_16: -1017081942
+      moro.tripWire_17: -811052041
+      moro.tripWire_18: -1016218825
+      moro.tripWire_19: 115037118
+      moro.tripWire_20: -1214351390
+      moro.tripWire_21: 1944277475
+      moro.tripWire_22: -787505986
+      moro.tripWire_23: -176912000
+      moro.tripWire_24: -740632068
+      moro.tripWire_25: 1277537207
+      moro.tripWire_26: -13211450
+      moro.tripWire_27: -1187592253
+      moro.tripWire_28: -13872420
+      moro.tripWire_29: 184540266
+      moro.tripWire_30: -1367969791
+      moro.tripWire_31: -631920566
+      moro.tripWire_32: -2043363379
+      moro.tripWire_33: 905589694
+      moro.tripWire_34: -965333599
+      moro.tripWire_35: -2075342666
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -18,6 +18,9 @@ namespace Kage
         /// </summary>
         [System.NonSerialized] internal bool walksHisWay;
 
+        /// <summary>He waits on high ground: he sits at the end of a ledge, or hangs from a climb (the clips Perch and Hang). Set anew by his AI on every frame, like the above.</summary>
+        [System.NonSerialized] internal bool perches;
+
         readonly Dictionary<HitWindow, Rect> _strikeBox = new();
         (Vector2 tip, float reach, bool bare) _strikeBoxOf;
 

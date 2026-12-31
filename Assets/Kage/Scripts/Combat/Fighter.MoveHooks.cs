@@ -72,7 +72,7 @@ namespace Kage
         }
 
         // ---- SAN-105 (Hisame): the vault, a thrown projectile, move cues ----
-        float _vaultX0, _vaultY0, _vaultDest;
+        float _vaultX0, _vaultY0, _vaultDest, _vaultY1;
 
         /// <summary>
         /// After root motion: a move with a vault (<see cref="MoveDef.vaultFrom"/>, Kocho) drives the body along its arc over the target.
@@ -87,7 +87,7 @@ namespace Kage
             float u = Mathf.Clamp01((_moveTime - m.vaultFrom) / (m.vaultTo - m.vaultFrom));
             if (u >= 1f)
             {
-                var at = new Vector2(_vaultDest, _vaultY0);
+                var at = new Vector2(_vaultDest, _vaultY1);
                 rb.position = at;
                 transform.position = new Vector3(at.x, at.y, transform.position.z);
                 rb.linearVelocity = Vector2.zero;
@@ -96,6 +96,7 @@ namespace Kage
                 return true;
             }
             var want = new Vector2(Mathf.Lerp(_vaultX0, _vaultDest, KMath.Apply(Ease.InOutCubic, u)), _vaultY0 + Mathf.Sin(u * Mathf.PI) * m.vaultHeight);
+            if (m.vaultOnto) want.y += (_vaultY1 - _vaultY0) * u * u;       // down to the floor below, faster and faster
             float dt = Time.fixedDeltaTime;
             var v = (want - rb.position) / dt;
             v.y -= Physics2D.gravity.y * rb.gravityScale * dt;      // the step adds gravity before it moves the body
@@ -106,10 +107,22 @@ namespace Kage
         void BeginVault(MoveDef m)
         {
             _vaultX0 = Pos.x;
-            _vaultY0 = Pos.y;
+            _vaultY0 = _vaultY1 = Pos.y;
             _vaultDest = _vaultX0;
             var tgt = opponent;
             if (tgt == null) return;
+            if (m.vaultOnto)
+            {
+                (_vaultDest, _vaultY1) = Landing(m, tgt);
+                if (_ledge != null && _vaultY1 < _ledge.Top - OffFloor)     // through the ledge under him
+                {
+                    _dropping = _ledge;
+                    _held[_ledge.Index] = false;
+                    _ledge.Hold(body, false);
+                    Grounded = false;
+                }
+                return;
+            }
             float toward = Mathf.Sign(tgt.Pos.x - Pos.x);
             if (toward == 0f) toward = facing;
             float lo = StandMin + m.vaultMargin, hi = StandMax - m.vaultMargin;
@@ -117,6 +130,32 @@ namespace Kage
             // no room at his back (a wall): come down beside him, on her own side
             if (Mathf.Abs(dest - tgt.Pos.x) < m.vaultRoom) dest = Mathf.Clamp(tgt.Pos.x - toward * m.vaultPast, lo, hi);
             _vaultDest = dest;
+        }
+
+        /// <summary>
+        /// Where a vault onto the target's floor comes down when it leaves now: x, and the height of the floor there. Beside a target who stands lower it stays on his ledge.
+        /// </summary>
+        (float x, float y) Landing(MoveDef m, Fighter tgt)
+        {
+            bool below = tgt.Floor < Floor - OffFloor;
+            float lo = (below ? tgt.StandMin : StandMin) + m.vaultMargin, hi = (below ? tgt.StandMax : StandMax) - m.vaultMargin;
+            float toward = Mathf.Sign(tgt.Pos.x - Pos.x);
+            if (toward == 0f) toward = facing;
+            float x = Mathf.Clamp(tgt.Pos.x + toward * m.vaultPast, lo, hi);
+            if (Mathf.Abs(x - tgt.Pos.x) < m.vaultRoom) x = Mathf.Clamp(tgt.Pos.x - toward * m.vaultPast, lo, hi);
+            return (x, ctx?.Floors == null ? Pos.y : FloorAt(x, Mathf.Min(Floor, tgt.Floor) + OffFloor));
+        }
+
+        /// <summary>He is in a vault that comes down on another floor.</summary>
+        bool FallsOntoFloor => state == FState.Attack && move is { vaultOnto: true } && moveFrame >= move.vaultFrom && moveFrame <= move.vaultTo;
+
+        /// <summary>The same for its shadow on the floor (SAN-350): it follows the target until he leaves the ground, and stays where he will come down from then on.</summary>
+        internal Vector2 LandingOf(MoveDef m)
+        {
+            if (move == m && moveFrame >= m.vaultFrom) return new Vector2(_vaultDest, _vaultY1);
+            if (opponent == null) return Pos;
+            var (x, y) = Landing(m, opponent);
+            return new Vector2(x, y);
         }
 
         /// <summary>Throws the move's projectile (Smoke Bomb): a speed in the def's band from the fighter's own "throw/" stream.</summary>

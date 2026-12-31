@@ -163,7 +163,7 @@ namespace Kage
         {
             _deadUntil = Now + Dead;
             _bareUntil = Now + Mathf.CeilToInt(Holds / Mathf.Max(0.05f, _f.PlaybackRate));
-            _f.StartMove(MoroAbilities.Grounded);
+            _f.StartMove(_f.Phases != null && _f.Phases.Index > 0 ? MoroAbilities.GroundedInCircuit : MoroAbilities.Grounded);
         }
 
         public void LateTick()

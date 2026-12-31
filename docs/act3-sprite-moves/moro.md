@@ -110,7 +110,7 @@ He keeps the pipes that feed the Echo System under the Fortress. He has kept the
 | **Between My Hands**, close<br>`moro.betweenHands` | 82 | 20–24 Mid 4<br>46–52 High 7 | 20 | 0.8, 1.1<br>0.9, 1.55 | A knee. Then both hands open wide with a copper in each. | Guard the knee, **duck the clap**: he stands blinded by it for 30 frames. |
 | **Kick the Breaker**, close, his answer to a spent string<br>`moro.breaker` | 72 | 19–24 Low 5 | 19 | 1.23, 0.45 | The knee comes up and the clog's teeth flash. | Hop it, or guard low. |
 | **Surge**, shove<br>`moro.surge` | 70 | 20–26 Mid 4, 1.4 m all round, pushes him 2.8 m | 20 | 1.4, 1.0 | He folds up small round the lantern and it goes out. | Step back past 1.6 m, or guard. It strikes on both sides of him. |
-| **Everything On**, ultimate ⏚ (the third)<br>`moro.everythingOn` | 152 | 50–55 High 6<br>84–90 Low 6<br>130–138 Overhead 11, then the deck from 1.05 to 2.85 | 50 | 2.8, 1.6<br>2.8, 0.2<br>2.9, 3.4 → 0.1 | The lantern goes white. Cues name each height. For the third both lines stand over him in one arch, from 106. | Duck, jump, then come in to his feet: under the arch is the only safe place. It grounds him whether or not Kage has laid anything for it: **`moro.grounded`, 120 frames.** |
+| **Everything On**, ultimate ⏚ (the third)<br>`moro.everythingOn` | 170 | 50–55 High 6<br>84–90 Low 6<br>130–138 Overhead 11, then the deck from 1.05 to 2.85 | 50 | 2.8, 1.6<br>2.8, 0.2<br>2.9, 3.4 → 0.1 | The lantern goes white. Cues name each height. For the third both lines stand over him in one arch, from 106. | Duck, jump, then come in to his feet: under the arch is the only safe place. It grounds him whether or not Kage has laid anything for it: **`moro.grounded`, 120 frames.** |
 
 The ultimate opens at 34 % of his health, from 1.4 to 3.4 m, and again after 26 seconds at the earliest.
 
@@ -179,7 +179,7 @@ A linked blow never lands sooner than 22 frames after the one before it. Short C
 | `Kneel`, `Kneel@circuit` | `Pro Magic Pack/Crouch To Standing Idle` f26–2, played back: on one knee, the great arm the only thing that holds him, the lantern out | **drawn** |
 | `Walk`, `Run`, `Block`, `HitRecoil`, `BackStep`, `Parry` and their `@circuit` | *GS* walk, *Magic* Run Forward, *Magic* Block Start, *Magic* React Large From Front | drawn |
 | `Death`, `Launched`, `GetUp`, `KnockOutLoser`, `Impaled` and their `@circuit` | `falls.py`, the lines limp beside him | drawn |
-| `moro.grounded@circuit` | the same take, both lines | drawn |
+| `moro.grounded.circuit` (a move of its own: a move has no stances) | the same take, both lines | drawn |
 
 He has no `Jump` and no `Roll`. He guards with the pipe of the great arm across him.
 
@@ -190,4 +190,25 @@ He has no `Jump` and no `Roll`. He guards with the pipe of the great arm across 
 - **A line is drawn from a short list of points per exposure** (`lash`, `off_lash`), from the fist to the copper, in metres. Between two exposures it is the *direction* of each part that is eased, not its place, so a line swings and never shrinks through itself. It pays out of his arm, so its length may change.
 - **Paints:** amber `#D98E1F` cloth, sulphur `#E3C229` cable, black lacquer, dark bronze, copper. The one cool colour is the celadon glaze `#92B6A0` of insulators and clogs. The current takes it over as white green, because nothing yellow can be seen to glow on a yellow deck.
 - **No take is mirrored.** Where the other arm had to do it, the arm is aimed by hand over the take's trunk and feet (`moro_poses.py`). `render.py` is unchanged.
-- **Memory:** a canvas of 2.1 and long thin lines. Measure after the first ten clips, as for Shizune.
+
+## Rendering and packing
+
+```
+KAGE_OUT=<renders> KAGE_SAMPLES=8  blender -b --factory-startup -P Tools/kage_combat/render.py -- --character Moro [Clip ...]
+KAGE_OUT=<renders> KAGE_DEST=<stage> KAGE_SHEET=12288  py Tools/kage_combat/pack.py --character Moro --export
+cp <stage>/moro_anims.json <stage>/gonryu_anims.json
+py Tools/kage_combat/gonryu_sheets.py <renders> <stage> <out> 290
+```
+
+All three folders lie outside Assets. `gonryu_sheets.py` reads and writes a manifest of that name, so his is lent it and gets its own name back in `<out>`. `shizune_sheets.py` can't take him: at half scale one of his clips needs a sheet larger than 4096.
+
+A full render is about 2,550 pictures and takes 40 minutes. The set has 55 clips and 1,954 pictures. His lines make the pictures wide: only 28 % of what the sheets hold is drawn, the rest is air. So his scale decides what he costs:
+
+| Cell | Pixels a metre | BC7 | ASTC 6×6 |
+| --- | --- | --- | --- |
+| 384, the usual half | 118 | about 420 MiB (reckoned) | |
+| 316, Gonryu's | 97 | 286.5 MiB | 127.5 MiB |
+| **290, in the game** | 89 | **241.3 MiB** | 107.4 MiB |
+| 262 | 80 | 196.7 MiB | 87.6 MiB |
+
+`characters/moro_timing.py` and `moro_reach.json` hold how long the game shows each exposure and how far each blow gets. They were measured from the C# outside Unity and have to be written again after a change to a move, before his clips are rendered.

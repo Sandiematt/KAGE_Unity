@@ -1,0 +1,1525 @@
+fileFormatVersion: 2
+guid: 0b280816b46c89c428aebc37f4810bb6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 56.640625
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moro.grounded.circuit_00
+      rect:
+        serializedVersion: 2
+        x: 3310
+        y: 2030
+        width: 564
+        height: 228
+      alignment: 9
+      pivot: {x: 0.516844, y: 0.010307018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933684e76e0e5304c9d058a68dcc1c61
+      internalID: 299611175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_01
+      rect:
+        serializedVersion: 2
+        x: 3294
+        y: 1764
+        width: 514
+        height: 248
+      alignment: 9
+      pivot: {x: 0.45428017, y: 0.017540323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ab44a0b7a7e8cc41bed9a4d2f80aeb4
+      internalID: 1198277904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_02
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 2030
+        width: 480
+        height: 244
+      alignment: 9
+      pivot: {x: 0.415625, y: 0.013729508}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee9c6e8b6a620c54e80475b0fbb2a88f
+      internalID: -291374887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_03
+      rect:
+        serializedVersion: 2
+        x: 2846
+        y: 2030
+        width: 460
+        height: 238
+      alignment: 9
+      pivot: {x: 0.41195652, y: 0.00987395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80a4159d705c8d64d9e5e5a0d7c05018
+      internalID: 723209179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_04
+      rect:
+        serializedVersion: 2
+        x: 2362
+        y: 1764
+        width: 486
+        height: 250
+      alignment: 9
+      pivot: {x: 0.44341564, y: 0.0134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c8c28fc6d773b748a58a9b84c2a434b
+      internalID: -607249874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_05
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 1764
+        width: 514
+        height: 258
+      alignment: 9
+      pivot: {x: 0.47568095, y: 0.009108528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7efcfe6b7039ca5498aa0c2b9a7cfbf3
+      internalID: -283481880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_06
+      rect:
+        serializedVersion: 2
+        x: 2728
+        y: 360
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca841bbcda943e44e8e40cb1985d7a74
+      internalID: -876337218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_07
+      rect:
+        serializedVersion: 2
+        x: 3322
+        y: 954
+        width: 558
+        height: 266
+      alignment: 9
+      pivot: {x: 0.52240145, y: 0.0088345865}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62c7158d6dd3dc448a4a37dbc48d87f2
+      internalID: 1098625788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_08
+      rect:
+        serializedVersion: 2
+        x: 3244
+        y: 1226
+        width: 560
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.008901515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 584c1833a8d731f4b932c89ca432031b
+      internalID: -1033872626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_09
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 954
+        width: 560
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.012593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3fdc61d8874f9a46954e11037f4a181
+      internalID: 2079398951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_10
+      rect:
+        serializedVersion: 2
+        x: 3292
+        y: 360
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d49295c67c32894394b324619c00d2a
+      internalID: 1430754312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 682
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c72bf815ef26cf4fb8913f1ac68c65b
+      internalID: 691520641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_12
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 360
+        width: 560
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.019814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1a0db0419dbebb488ece86ef695006b
+      internalID: -671005492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_13
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 360
+        width: 560
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.019814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67213aeff5a92b74fa88fae6a082bf76
+      internalID: -1628790256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_14
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 682
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016231343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15a395ea0fe5e64fa68a017c9f0222e
+      internalID: 170346251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_15
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 682
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016231343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 427cfc6d1d238e74790941b925b36462
+      internalID: 574073612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_16
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 682
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.019962687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0013bb46b2945b42b6b8ac5305182aa
+      internalID: -1628640028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_17
+      rect:
+        serializedVersion: 2
+        x: 2258
+        y: 682
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.019962687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5d9a79bc87f58343b5d5e9eba64db11
+      internalID: -566052021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_18
+      rect:
+        serializedVersion: 2
+        x: 2822
+        y: 682
+        width: 560
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.019962687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01de3a02207d6d743b9e775660e0a42d
+      internalID: -1285503293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_19
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 954
+        width: 560
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016353384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec66a23c1fa41c742b07402a8a3252ce
+      internalID: 166090493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_20
+      rect:
+        serializedVersion: 2
+        x: 2194
+        y: 954
+        width: 560
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016353384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a7911ce0d21372498f3909da31397ca
+      internalID: -1691913309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_21
+      rect:
+        serializedVersion: 2
+        x: 2758
+        y: 954
+        width: 560
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.020112783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f3347fd9cb850418f2e608a68959ce
+      internalID: 534919306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1496
+        width: 560
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016477272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3e9e5fc00301764a8f8af3968b53172
+      internalID: 407209106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_23
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1496
+        width: 560
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016477272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d70b2a9f68fd69f43933967c746ddcf5
+      internalID: 1772072327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_24
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 1496
+        width: 560
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016477272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33b526397d7c14540adfa38253acf2e0
+      internalID: 507392469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_25
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1496
+        width: 560
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.016477272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4db52b51380e6943b95f3ae0e7e3563
+      internalID: 1279502085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_26
+      rect:
+        serializedVersion: 2
+        x: 2258
+        y: 1496
+        width: 560
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.02026515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fafb854fcd2ac7f4b9d00e1ab1c25398
+      internalID: 452290963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_27
+      rect:
+        serializedVersion: 2
+        x: 3384
+        y: 1496
+        width: 560
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5205357, y: 0.020419847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a66ecd8b8594d47866201d8ec90c9a
+      internalID: 1258782817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_28
+      rect:
+        serializedVersion: 2
+        x: 2822
+        y: 1496
+        width: 558
+        height: 264
+      alignment: 9
+      pivot: {x: 0.52240145, y: 0.02026515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d31d66cb723a9d4aa17c73dbb724974
+      internalID: -1052238348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1226
+        width: 558
+        height: 266
+      alignment: 9
+      pivot: {x: 0.52240145, y: 0.02387218}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97493e69a41b5084b945de02db20b071
+      internalID: 673456229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_30
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1226
+        width: 558
+        height: 266
+      alignment: 9
+      pivot: {x: 0.52240145, y: 0.016353384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5322fb5ab5d9a9b4d921420b4de72f8a
+      internalID: -1160053593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_31
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 1226
+        width: 556
+        height: 266
+      alignment: 9
+      pivot: {x: 0.52428055, y: 0.012593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fd55e0f2c07885439fe7d03b6c8e893
+      internalID: 1206315238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_32
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 1226
+        width: 554
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5243682, y: 0.012593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b4b80b563ec8ee49b148963b4b589be
+      internalID: 692047229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_33
+      rect:
+        serializedVersion: 2
+        x: 3386
+        y: 682
+        width: 548
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5173358, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6792ae89b7038c34d8d9d8b39867aa65
+      internalID: -1560511787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_34
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 954
+        width: 544
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5137868, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f51c043228606b4fba2ad3bd493abf7
+      internalID: 335347868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_35
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 360
+        width: 540
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5083333, y: 0.016111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34a8d399a4bab47429faa2e10b039c1b
+      internalID: -1192708049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_36
+      rect:
+        serializedVersion: 2
+        x: 2196
+        y: 360
+        width: 528
+        height: 270
+      alignment: 9
+      pivot: {x: 0.50284094, y: 0.019814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a793ad42c9192d48ac0386b5f859995
+      internalID: -1382919046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_37
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 954
+        width: 512
+        height: 268
+      alignment: 9
+      pivot: {x: 0.4970703, y: 0.019962687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dad4e581bc74fb845905e06e415cde17
+      internalID: 1178106711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_38
+      rect:
+        serializedVersion: 2
+        x: 2244
+        y: 1226
+        width: 502
+        height: 266
+      alignment: 9
+      pivot: {x: 0.4930279, y: 0.016353384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2aefeb3d98e2ae439b4892ad130358b
+      internalID: -1022064835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_39
+      rect:
+        serializedVersion: 2
+        x: 2750
+        y: 1226
+        width: 490
+        height: 266
+      alignment: 9
+      pivot: {x: 0.49081632, y: 0.020112783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b23e75bf886a1f745a9e3f58d84de074
+      internalID: -1089551669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1764
+        width: 470
+        height: 262
+      alignment: 9
+      pivot: {x: 0.4819149, y: 0.016603053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa895833e8c3723429caad337a112e76
+      internalID: -179350920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_41
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 1764
+        width: 464
+        height: 260
+      alignment: 9
+      pivot: {x: 0.47521552, y: 0.016730769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a2711adfc36e2b42880d648638d5b6a
+      internalID: 1732895192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_42
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 1764
+        width: 450
+        height: 256
+      alignment: 9
+      pivot: {x: 0.46333334, y: 0.016992187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd3f570c721518e4ea32b0569a11108d
+      internalID: -1354645756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_43
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 1764
+        width: 442
+        height: 252
+      alignment: 9
+      pivot: {x: 0.45588234, y: 0.017261906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2e2e984bf91d5f4a9bbebbef1d796bc
+      internalID: -2007596711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_44
+      rect:
+        serializedVersion: 2
+        x: 2852
+        y: 1764
+        width: 438
+        height: 250
+      alignment: 9
+      pivot: {x: 0.45547944, y: 0.0214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07cf984db1242b8459858f6be81f3271
+      internalID: -1077526020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_45
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 2030
+        width: 436
+        height: 246
+      alignment: 9
+      pivot: {x: 0.4575688, y: 0.021747967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c1fe7de90c8f504d884266c08d7fd3f
+      internalID: 1907150501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_46
+      rect:
+        serializedVersion: 2
+        x: 2406
+        y: 2030
+        width: 436
+        height: 244
+      alignment: 9
+      pivot: {x: 0.45986238, y: 0.02192623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7069083f56bef8843b4c032deec0766f
+      internalID: 1927076223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_47
+      rect:
+        serializedVersion: 2
+        x: 1952
+        y: 2030
+        width: 450
+        height: 244
+      alignment: 9
+      pivot: {x: 0.45222223, y: 0.017827868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8392fe737cff4ac4b830d046ca57362e
+      internalID: -2095758572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_48
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 2030
+        width: 502
+        height: 246
+      alignment: 9
+      pivot: {x: 0.41135457, y: 0.021747967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42aef2bdeadf9584da6b4a5b4d5a8ae5
+      internalID: -1663790009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_49
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2030
+        width: 516
+        height: 246
+      alignment: 9
+      pivot: {x: 0.43313953, y: 0.017682927}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13d69540f71a0974a9e5a46eee2d6e79
+      internalID: -556841234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_50
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 360
+        width: 518
+        height: 318
+      alignment: 9
+      pivot: {x: 0.4411197, y: 0.007389937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6da4a942f7d1e74facec1b063d3b5a4
+      internalID: -1992025787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_51
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 438
+        height: 354
+      alignment: 9
+      pivot: {x: 0.54223746, y: 0.006638418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 859eda980b9743049b258144d137ff5f
+      internalID: -1805669440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_52
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 2
+        width: 442
+        height: 334
+      alignment: 9
+      pivot: {x: 0.5418552, y: 0.01002994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db1281651ee8a7408bd2c22e4bf4595
+      internalID: -1568339488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_53
+      rect:
+        serializedVersion: 2
+        x: 3458
+        y: 2
+        width: 442
+        height: 326
+      alignment: 9
+      pivot: {x: 0.5418552, y: 0.010276074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de9219443ffa20642a2e5988d5a8e7d5
+      internalID: 1460150029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_54
+      rect:
+        serializedVersion: 2
+        x: 3016
+        y: 2
+        width: 438
+        height: 328
+      alignment: 9
+      pivot: {x: 0.5376712, y: 0.0071646343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 970afe032ef9a584fb3867d212f5617b
+      internalID: 37827701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_55
+      rect:
+        serializedVersion: 2
+        x: 2578
+        y: 2
+        width: 434
+        height: 330
+      alignment: 9
+      pivot: {x: 0.53571427, y: 0.010151515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6842140df5689a4bbe348589cc321ac
+      internalID: 1702644624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_56
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 2
+        width: 426
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5269953, y: 0.010090361}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35bcba66b3299cb479890c85fa15e5f7
+      internalID: -33028064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_57
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 2
+        width: 422
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5201422, y: 0.0070783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1d0b11013fffbc4b992dbb7b320d174
+      internalID: 195739670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_58
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 2
+        width: 416
+        height: 332
+      alignment: 9
+      pivot: {x: 0.51322114, y: 0.0070783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e260493faac705742836e62f63a03d85
+      internalID: 1096145600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.grounded.circuit_59
+      rect:
+        serializedVersion: 2
+        x: 2166
+        y: 2
+        width: 408
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5061275, y: 0.0070783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a48d716fcbcca40868e0a511f70b21
+      internalID: 1587874215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 64cbaee3fbbbf9646825147bb9528bfb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moro.grounded.circuit_00: 299611175
+      moro.grounded.circuit_01: 1198277904
+      moro.grounded.circuit_02: -291374887
+      moro.grounded.circuit_03: 723209179
+      moro.grounded.circuit_04: -607249874
+      moro.grounded.circuit_05: -283481880
+      moro.grounded.circuit_06: -876337218
+      moro.grounded.circuit_07: 1098625788
+      moro.grounded.circuit_08: -1033872626
+      moro.grounded.circuit_09: 2079398951
+      moro.grounded.circuit_10: 1430754312
+      moro.grounded.circuit_11: 691520641
+      moro.grounded.circuit_12: -671005492
+      moro.grounded.circuit_13: -1628790256
+      moro.grounded.circuit_14: 170346251
+      moro.grounded.circuit_15: 574073612
+      moro.grounded.circuit_16: -1628640028
+      moro.grounded.circuit_17: -566052021
+      moro.grounded.circuit_18: -1285503293
+      moro.grounded.circuit_19: 166090493
+      moro.grounded.circuit_20: -1691913309
+      moro.grounded.circuit_21: 534919306
+      moro.grounded.circuit_22: 407209106
+      moro.grounded.circuit_23: 1772072327
+      moro.grounded.circuit_24: 507392469
+      moro.grounded.circuit_25: 1279502085
+      moro.grounded.circuit_26: 452290963
+      moro.grounded.circuit_27: 1258782817
+      moro.grounded.circuit_28: -1052238348
+      moro.grounded.circuit_29: 673456229
+      moro.grounded.circuit_30: -1160053593
+      moro.grounded.circuit_31: 1206315238
+      moro.grounded.circuit_32: 692047229
+      moro.grounded.circuit_33: -1560511787
+      moro.grounded.circuit_34: 335347868
+      moro.grounded.circuit_35: -1192708049
+      moro.grounded.circuit_36: -1382919046
+      moro.grounded.circuit_37: 1178106711
+      moro.grounded.circuit_38: -1022064835
+      moro.grounded.circuit_39: -1089551669
+      moro.grounded.circuit_40: -179350920
+      moro.grounded.circuit_41: 1732895192
+      moro.grounded.circuit_42: -1354645756
+      moro.grounded.circuit_43: -2007596711
+      moro.grounded.circuit_44: -1077526020
+      moro.grounded.circuit_45: 1907150501
+      moro.grounded.circuit_46: 1927076223
+      moro.grounded.circuit_47: -2095758572
+      moro.grounded.circuit_48: -1663790009
+      moro.grounded.circuit_49: -556841234
+      moro.grounded.circuit_50: -1992025787
+      moro.grounded.circuit_51: -1805669440
+      moro.grounded.circuit_52: -1568339488
+      moro.grounded.circuit_53: 1460150029
+      moro.grounded.circuit_54: 37827701
+      moro.grounded.circuit_55: 1702644624
+      moro.grounded.circuit_56: -33028064
+      moro.grounded.circuit_57: 195739670
+      moro.grounded.circuit_58: 1096145600
+      moro.grounded.circuit_59: 1587874215
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

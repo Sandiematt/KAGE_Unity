@@ -50,6 +50,7 @@ namespace Kage.Tests
             if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, (One("-who") ?? OrderGuard.Id + "," + OrderGuard.Id).Split(','), folder));
             if (One("-melee") is { } melee) Try("melee " + melee, () => Melee(melee, One("-on") ?? "act3.stretch8", folder));
             if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, (One("-who") ?? OrderGuard.Id).Split(',')[0], folder));
+            if (One("-below") is { } lows) foreach (string id in lows.Split(',')) Try("below " + id, () => Below(id, (One("-who") ?? OrderGuard.Id).Split(',')[0], folder));
             if (One("-knife") is { } knives) Try("knife " + knives, () => Knife(knives));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
@@ -268,6 +269,56 @@ namespace Kage.Tests
             Debug.Log($"{Tag}melee {who}: {string.Join(", ", blows.OrderByDescending(b => b.Value).Select(b => b.Key + " x" + b.Value))}; struck Kage {struck} times; two at once on {both} of {frames} frames");
             Debug.Log($"{Tag}melee order: {log}");
             Save(sheet, Path.Combine(folder, "melee-" + who.Replace(',', '-') + ".png"));
+        }
+
+        /// <summary>
+        /// Kage stands on the floor in the middle of the arena, and one foe (<c>-who</c>) has a minute with him. For who comes from above: the log has the longest time the foe's feet were
+        /// out of Kage's reach, and what each blow from up there did; the pictures show the first ones.
+        /// </summary>
+        static void Below(string id, string who, string folder)
+        {
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var kage = stage.Hero;
+                On(stage, kage, stage.X, 0f, 1f, new ScriptedInput());
+                var f = stage.Enter(who);
+                var mind = new AIInputSource { level = .64f, chapter = "act3" };
+                mind.Configure(f.Character);
+                On(stage, f, stage.X + 4f, 0f, -1f, mind);
+                const int w = 640, h = 360, columns = 4, rows = 4, frames = 3600;
+                var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
+                int aloft = 0, longest = 0, visits = 0, shots = 0;
+                string was = null;
+                var blows = new System.Collections.Generic.Dictionary<string, int>();
+                var log = new System.Text.StringBuilder();
+                stage.Met += (by, whom, result) => { if (whom == kage && by == f) log.Append(result).Append(' '); };
+                for (int frame = 0; frame < frames; frame++)
+                {
+                    stage.Step();
+                    bool high = f.Pos.y - kage.Floor > 1.2f;
+                    if (high && aloft == 0) visits++;
+                    aloft = high ? aloft + 1 : 0;
+                    longest = Mathf.Max(longest, aloft);
+                    string now = f.IsAttacking ? f.move.id : null;
+                    if (now != null && now != was)
+                    {
+                        blows[now] = (blows.TryGetValue(now, out int n) ? n : 0) + 1;
+                        if (f.FloorLedge != null) log.Append($"| {frame}: {now} from {f.Floor:0.0} m ");
+                    }
+                    was = now;
+                    bool shoot = f.state == FState.Climb && frame % 30 == 0 || f.FloorLedge != null && (now == null ? frame % 40 == 0 : f.moveFrame is 12 or 24 or 38) || f.move is { vaultOnto: true } && f.moveFrame is 24 or 38 or 46;
+                    if (!shoot || shots >= columns * rows) continue;
+                    var shot = stage.Shoot(W, H);
+                    int column = shots % columns, row = rows - 1 - shots / columns;
+                    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) sheet.SetPixel(column * w + x, row * h + y, shot.GetPixelBilinear((x + .5f) / w, (y + .5f) / h));
+                    Object.DestroyImmediate(shot);
+                    shots++;
+                }
+                Debug.Log($"{Tag}below {id}, {who}: up there {visits} times in {frames / 60} s, the longest {longest / 60f:0.0} s out of reach; {string.Join(", ", blows.OrderByDescending(b => b.Value).Select(b => b.Key + " x" + b.Value))}");
+                Debug.Log($"{Tag}below {id}, from above: {log}");
+                Save(sheet, Path.Combine(folder, "below-" + id + "-" + who + ".png"));
+            }
         }
 
         /// <summary>

@@ -1180,7 +1180,7 @@ for key in wanted:
                  activeStartFrame=strikes[0] if strikes else -1,
                  activeEndFrame=min(count-1,strikes[-1]+1) if strikes else -1,
                  cancelFrame=spec.get('cancel',count),drawings=drawings,images=images,
-                 travel=[round(r-carried[0],4) for r in carried],moves=list(spec.get('moves',())),stride=round(ground_by,4) if loop else 0,
+                 travel=[0 if spec.get('planted') else round(r-carried[0],4) for r in carried],moves=list(spec.get('moves',())),stride=round(ground_by,4) if loop else 0,
                  frames=exposures)
     if pace:
         entry['starts'] = starts

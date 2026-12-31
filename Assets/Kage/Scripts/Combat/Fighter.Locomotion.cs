@@ -43,8 +43,8 @@ namespace Kage
                 else g = v.y < 0f ? t.fallGravity : t.riseGravity;
             }
             rb.gravityScale = g;
-            // a finisher's flight (Fighter.Finisher.cs) dives faster than anything falls: it has its own path
-            if (v.y < -t.maxFall && !FinisherFlying) rb.linearVelocity = new Vector2(v.x, -t.maxFall);
+            // a finisher's flight (Fighter.Finisher.cs) dives faster than anything falls: it has its own path. So has a fall from a ledge onto somebody (MoveDef.vaultOnto)
+            if (v.y < -t.maxFall && !FinisherFlying && !FallsOntoFloor) rb.linearVelocity = new Vector2(v.x, -t.maxFall);
         }
 
         /// <summary>Advances the walk/run cycle by distance covered, so planted feet match the ground speed.</summary>

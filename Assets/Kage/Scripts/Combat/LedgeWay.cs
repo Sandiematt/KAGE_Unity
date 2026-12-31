@@ -17,5 +17,10 @@ namespace Kage
         Throws,
         /// <summary>Stays below and breaks the ledge. That comes with SAN-339 too (<c>AIInputSource.BreaksDeck</c>); until then he does as <see cref="Knocks"/>.</summary>
         Breaks,
+        /// <summary>
+        /// Lives up there (SAN-350, the Eaves Stalker; AIInputSource.Hunts.cs): goes after Kage as <see cref="Climbs"/> does, and goes up over him as well when he stands
+        /// below, to throw at him and to fall on him. Never out of his reach for three seconds.
+        /// </summary>
+        Hunts,
     }
 }

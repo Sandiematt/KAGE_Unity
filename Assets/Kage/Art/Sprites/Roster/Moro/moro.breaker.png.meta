@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 4ddbb7bc1f146414ab6f0dfb0b983bb2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 56.640625
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moro.breaker_00
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 1148
+        width: 404
+        height: 336
+      alignment: 9
+      pivot: {x: 0.50123763, y: 0.0069940477}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fcb4cc34d14a4b428982c7f6cbdf1c1
+      internalID: 729919021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_01
+      rect:
+        serializedVersion: 2
+        x: 2818
+        y: 772
+        width: 390
+        height: 350
+      alignment: 9
+      pivot: {x: 0.50641024, y: 0.006714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 792d6858bab26a54e83ff1be4dbfcda9
+      internalID: 772041826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_02
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 1148
+        width: 394
+        height: 344
+      alignment: 9
+      pivot: {x: 0.47335026, y: 0.009738372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a1c6b539800cf40a8800675eeea16f
+      internalID: -942407882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_03
+      rect:
+        serializedVersion: 2
+        x: 3212
+        y: 772
+        width: 392
+        height: 348
+      alignment: 9
+      pivot: {x: 0.47831634, y: 0.009626437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56418ee834930784c93efd10c0323a5c
+      internalID: 164726690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_04
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 772
+        width: 390
+        height: 356
+      alignment: 9
+      pivot: {x: 0.48846152, y: 0.012219101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82a8f68868a76834eb62edf85a2dc3dd
+      internalID: -983349171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_05
+      rect:
+        serializedVersion: 2
+        x: 2028
+        y: 772
+        width: 390
+        height: 356
+      alignment: 9
+      pivot: {x: 0.48846152, y: 0.012219101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94fca4d696cb13f4fab6b4d2042d23f6
+      internalID: -1495830553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_06
+      rect:
+        serializedVersion: 2
+        x: 2422
+        y: 772
+        width: 392
+        height: 354
+      alignment: 9
+      pivot: {x: 0.49107143, y: 0.006638418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8beb20c17c85df49b8805f6cd7db34b
+      internalID: 1342351377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_07
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 772
+        width: 378
+        height: 370
+      alignment: 9
+      pivot: {x: 0.5119048, y: 0.0090540545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 837f1f49992a56746b8f04ef6e65b128
+      internalID: -2051177639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_08
+      rect:
+        serializedVersion: 2
+        x: 3202
+        y: 2
+        width: 334
+        height: 380
+      alignment: 9
+      pivot: {x: 0.58832335, y: 0.0061842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 452fb24e0a0f07642a67a0f6ee15dded
+      internalID: 1890935632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 388
+        width: 332
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5948795, y: 0.0061842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c909d9c899e29aa4ca3886898ecb1299
+      internalID: -2070689455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_10
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 388
+        width: 332
+        height: 380
+      alignment: 9
+      pivot: {x: 0.59789157, y: 0.0061842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53808dfe54845d447a119bc768fa98a5
+      internalID: -524366751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_11
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 388
+        width: 332
+        height: 380
+      alignment: 9
+      pivot: {x: 0.60090363, y: 0.0061842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 853bc58cd23130344b51d8f757eb22f2
+      internalID: -1329880876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_12
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 2
+        width: 346
+        height: 382
+      alignment: 9
+      pivot: {x: 0.5823699, y: 0.008769633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: addce27af731bf04bad58a3e49b8a5b7
+      internalID: -1327465298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_13
+      rect:
+        serializedVersion: 2
+        x: 2830
+        y: 2
+        width: 368
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5557065, y: 0.00881579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 450b446bde1ed494e96b9cfe34654904
+      internalID: 1080193228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 772
+        width: 390
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5346154, y: 0.0063172043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e114c4b82721c8c45b95ec938066a691
+      internalID: 1161528341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_15
+      rect:
+        serializedVersion: 2
+        x: 2632
+        y: 388
+        width: 390
+        height: 376
+      alignment: 9
+      pivot: {x: 0.53717947, y: 0.014228723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0e8ab50fcbd90043aff02d272ee26cf
+      internalID: 1786479465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_16
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 2
+        width: 390
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5423077, y: 0.019342106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d8269b4a3822e4a8e7d7853d7f3e2f
+      internalID: -1785810651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_17
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 388
+        width: 390
+        height: 378
+      alignment: 9
+      pivot: {x: 0.5474359, y: 0.011507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6667d6707c7f6b942b16b18b10b61316
+      internalID: 1070506042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_18
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 388
+        width: 392
+        height: 378
+      alignment: 9
+      pivot: {x: 0.5497449, y: 0.006216931}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c1624b8fb0d6894d9623fcf00353601
+      internalID: 264748128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_19
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 388
+        width: 398
+        height: 378
+      alignment: 9
+      pivot: {x: 0.54396987, y: 0.006216931}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dc7b684326505446be90c9c4277d396
+      internalID: 736517538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_20
+      rect:
+        serializedVersion: 2
+        x: 2034
+        y: 2
+        width: 398
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5464824, y: 0.00881579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d4f6d56bd664f46a0898d20fb7aaeb
+      internalID: -1435153634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_21
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 2
+        width: 408
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5355392, y: 0.0061842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 813f3eab712053c4f9881569c57123db
+      internalID: -1211549424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_22
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 2
+        width: 412
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5303398, y: 0.0061842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6d561568000e944db958fc609714150
+      internalID: -1498506685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_23
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 2
+        width: 422
+        height: 382
+      alignment: 9
+      pivot: {x: 0.5201422, y: 0.008769633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6585398d55f72419a5984deaf81d41
+      internalID: 371377337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 424
+        height: 382
+      alignment: 9
+      pivot: {x: 0.5176887, y: 0.008769633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5cb5aa80730cb1488d5aece2dd93e36
+      internalID: 467357181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_25
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 388
+        width: 426
+        height: 378
+      alignment: 9
+      pivot: {x: 0.5152582, y: 0.006216931}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e20635664147ed458641010b6522b38
+      internalID: -1149591416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_26
+      rect:
+        serializedVersion: 2
+        x: 3026
+        y: 388
+        width: 426
+        height: 374
+      alignment: 9
+      pivot: {x: 0.5152582, y: 0.0062834225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aae1b6a2e46c3b47a93be7ecfe978f8
+      internalID: -1209871620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_27
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 772
+        width: 424
+        height: 364
+      alignment: 9
+      pivot: {x: 0.5153302, y: 0.006456044}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be41d556ee90c6a439f9b46d61c9813d
+      internalID: 1325310736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_28
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 772
+        width: 424
+        height: 358
+      alignment: 9
+      pivot: {x: 0.5153302, y: 0.006564246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47cf57be2825ca8419d6e844ba446d93
+      internalID: 814935704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1148
+        width: 422
+        height: 346
+      alignment: 9
+      pivot: {x: 0.51303315, y: 0.0067919074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b7e1caf5f7fa5140a6d9a370af4cc75
+      internalID: 1240801646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_30
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1148
+        width: 420
+        height: 342
+      alignment: 9
+      pivot: {x: 0.5107143, y: 0.009795322}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1ef1709b001a3b4586ca8b0e7ac1d01
+      internalID: 1008867251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_31
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 1148
+        width: 416
+        height: 334
+      alignment: 9
+      pivot: {x: 0.50600964, y: 0.01002994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc49f050064703844ab36a9a80f6e4b7
+      internalID: -1461388909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_32
+      rect:
+        serializedVersion: 2
+        x: 2078
+        y: 1148
+        width: 414
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5036232, y: 0.010090361}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca3eb4a6b3f94ca4297bc68022ce2ce2
+      internalID: 1083820951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_33
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 1148
+        width: 412
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5036408, y: 0.010151515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0ee05c6a8ee0949b31c7deef50df2c
+      internalID: 497057899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.breaker_34
+      rect:
+        serializedVersion: 2
+        x: 2912
+        y: 1148
+        width: 410
+        height: 328
+      alignment: 9
+      pivot: {x: 0.5012195, y: 0.0071646343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 537aba53afc9ad942991212fce6ccc8d
+      internalID: -1522515755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3369590211e1be84cb95b300289cd04c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moro.breaker_00: 729919021
+      moro.breaker_01: 772041826
+      moro.breaker_02: -942407882
+      moro.breaker_03: 164726690
+      moro.breaker_04: -983349171
+      moro.breaker_05: -1495830553
+      moro.breaker_06: 1342351377
+      moro.breaker_07: -2051177639
+      moro.breaker_08: 1890935632
+      moro.breaker_09: -2070689455
+      moro.breaker_10: -524366751
+      moro.breaker_11: -1329880876
+      moro.breaker_12: -1327465298
+      moro.breaker_13: 1080193228
+      moro.breaker_14: 1161528341
+      moro.breaker_15: 1786479465
+      moro.breaker_16: -1785810651
+      moro.breaker_17: 1070506042
+      moro.breaker_18: 264748128
+      moro.breaker_19: 736517538
+      moro.breaker_20: -1435153634
+      moro.breaker_21: -1211549424
+      moro.breaker_22: -1498506685
+      moro.breaker_23: 371377337
+      moro.breaker_24: 467357181
+      moro.breaker_25: -1149591416
+      moro.breaker_26: -1209871620
+      moro.breaker_27: 1325310736
+      moro.breaker_28: 814935704
+      moro.breaker_29: 1240801646
+      moro.breaker_30: 1008867251
+      moro.breaker_31: -1461388909
+      moro.breaker_32: 1083820951
+      moro.breaker_33: 497057899
+      moro.breaker_34: -1522515755
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

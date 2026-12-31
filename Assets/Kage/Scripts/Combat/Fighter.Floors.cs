@@ -136,7 +136,7 @@ namespace Kage
                 if (FinisherFlying) return _finisherDeck;
                 if (_carried > 0) return _carriedDeck;
                 if (state != FState.Attack || move == null) return float.MaxValue;
-                if (move.vaultTo > move.vaultFrom && moveFrame >= move.vaultFrom && moveFrame <= move.vaultTo) return _vaultY0;
+                if (move.vaultTo > move.vaultFrom && moveFrame >= move.vaultFrom && moveFrame <= move.vaultTo) return Mathf.Min(_vaultY0, _vaultY1);
                 return move.id is HammerMoves.MeteorVaultId or HammerMoves.PiledriverId ? _tookOff.y : float.MaxValue;
             }
         }

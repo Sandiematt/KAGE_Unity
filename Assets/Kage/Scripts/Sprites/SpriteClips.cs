@@ -29,7 +29,7 @@ namespace Kage.CombatLab
         public const string Intro = "Intro";
         /// <summary>Clips a fighter may have that are not attacks.</summary>
         public static readonly string[] Optional = { "Crouch", "Jump", "Roll", WalkBack, Intro, "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled, DropWeapon,
-            "Climb", "ClimbTop", "DropThrough", "PickUp", "CarryIdle", "CarryWalk", "CarryJump", "ThrowObject", "ThrowUp", "ThrowDown" };
+            "Climb", "ClimbTop", "DropThrough", "PickUp", "CarryIdle", "CarryWalk", "CarryJump", "ThrowObject", "ThrowUp", "ThrowDown", "Hang", "Perch" };
         /// <summary>
         /// Kage's knockout finishers (<see cref="Kage.Finishers"/>): attacks, so no set needs them. Mini-bosses get the first three, sub-bosses the
         /// others, by the weapon in his hand: the blade cut with a katana, and the punches with empty hands or where his set has no drawing.

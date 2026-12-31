@@ -25,7 +25,7 @@ namespace Kage
         public const string ShortCircuit = "moro.shortCircuit", HighLow = "moro.highLow", TwoCircuits = "moro.twoCircuits", OverTheHump = "moro.overTheHump", Backlash = "moro.backlash",
             BothWays = "moro.bothWays", ReelIn = "moro.reelIn", EverythingOn = "moro.everythingOn";
         /// <summary>The phase change, the current that comes home, and what bites on the deck.</summary>
-        public const string HeUnwinds = "moro.unwinds", GroundedId = "moro.grounded", LiveDeck = "moro.liveDeck", UnwindShock = "moro.unwinds.shock";
+        public const string HeUnwinds = "moro.unwinds", GroundedId = "moro.grounded", GroundedOpen = "moro.grounded.circuit", LiveDeck = "moro.liveDeck", UnwindShock = "moro.unwinds.shock";
 
         /// <summary>The stance of the second phase (<see cref="PhaseDef.stance"/>): the hank off his back, the second line over him.</summary>
         public const string Circuit = "circuit";
@@ -145,13 +145,16 @@ namespace Kage
         // ================================================================ his weakness
         /// <summary>
         /// The current has gone home through him. It throws him up straight for the only time in the fight, then he hangs there with the lantern out. He strikes at nothing and nothing covers him.
+        /// The second is the same with the hank off his back, and he comes out of it with both lines up: a move of its own, because a clip shows a move in one stance only.
         /// </summary>
-        public static readonly MoveDef Grounded = new MoveDef(GroundedId, "Grounded", 120)
+        public static readonly MoveDef Grounded = Hangs(GroundedId, Slack()), GroundedInCircuit = Hangs(GroundedOpen, Reared());
+
+        static MoveDef Hangs(string id, Pose after) => new MoveDef(id, "Grounded", 120)
             .Cast(3, Tall().Chest(16f).Head(-16f), 0.60f, 1.00f, 2.90f, 0.20f, 0.22f, 1.60f, Ease.OutExpo)
             .Cast(38, Tall().Chest(18f).Head(-18f), 0.62f, 1.02f, 2.90f, 0.20f, 0.20f, 1.64f)
             .Cast(56, Low().Chest(-34f).Head(26f), 0.44f, 0.36f, 2.60f, 0.10f, 0.30f, 0.50f, Ease.InOutQuad)
             .Cast(100, Low().Chest(-36f).Head(28f), 0.42f, 0.34f, 2.50f, 0.10f, 0.30f, 0.46f)
-            .Home(120, Slack())
+            .Home(120, after)
             .SelfPosture(2, 0.22f)
             .Mark(1, MoroCues.Struck).Mark(48, MoroCues.Dark).Mark(104, MoroCues.LitAgain)
             .Gust(1, new Vector2(1f, 9f), 0.30f).Fx(2, 2, FxKind.Dust).Sword();

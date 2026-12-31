@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: ee9257f1a9355e64b8ee6c24c579e90b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 56.640625
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moro.standClear_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 382
+        height: 280
+      alignment: 9
+      pivot: {x: 0.4934555, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bd43a438bb2514499255f0d8af70853
+      internalID: -382584765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_01
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 570
+        width: 362
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5290055, y: 0.012316177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae74f3b621586944a3f4d946a43be8a
+      internalID: -1834015723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_02
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 1120
+        width: 360
+        height: 258
+      alignment: 9
+      pivot: {x: 0.7291667, y: 0.016860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc459d849b9cdd4aad4ee207e83d341
+      internalID: -2008944810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_03
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1120
+        width: 380
+        height: 258
+      alignment: 9
+      pivot: {x: 0.7434211, y: 0.016860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73878621376eb3e439e503c627e8b6a5
+      internalID: 1020656957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1120
+        width: 390
+        height: 258
+      alignment: 9
+      pivot: {x: 0.74743587, y: 0.012984497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab71207a73dc384d920a8747b07da78
+      internalID: 2119352295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_05
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1120
+        width: 390
+        height: 258
+      alignment: 9
+      pivot: {x: 0.74743587, y: 0.012984497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d304e705a5893488e6e91e4cd9d714
+      internalID: 1406294681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_06
+      rect:
+        serializedVersion: 2
+        x: 1900
+        y: 1120
+        width: 388
+        height: 254
+      alignment: 9
+      pivot: {x: 0.74613404, y: 0.009251969}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12d804b513205714297ba9c4b93b63fd
+      internalID: -233364355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1382
+        width: 388
+        height: 252
+      alignment: 9
+      pivot: {x: 0.74871135, y: 0.017261906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: becc3622023878c4da72e42e88659646
+      internalID: 409668574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_08
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1382
+        width: 394
+        height: 250
+      alignment: 9
+      pivot: {x: 0.7398477, y: 0.0174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b4b2abc29853e24cb8bb2c3e23f4043
+      internalID: 1082866705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_09
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 852
+        width: 412
+        height: 258
+      alignment: 9
+      pivot: {x: 0.6371359, y: 0.012984497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86057913035ee2e42ad0d003a775cf63
+      internalID: 1020764168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_10
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 1120
+        width: 358
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49301675, y: 0.009179687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c80bf12ac3f1ab499070ff8b60b4705
+      internalID: -103872075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_11
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 1382
+        width: 474
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6128692, y: 0.010491071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94d90a568335ba9458e350da3facbd11
+      internalID: 1515679567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_12
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 1382
+        width: 476
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6123949, y: 0.010491071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62fa40b546e9a134e8531fd3813be0da
+      internalID: 245445124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_13
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1382
+        width: 476
+        height: 226
+      alignment: 9
+      pivot: {x: 0.6123949, y: 0.023672566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c093f6250fdc04f95c7c89a87a600c
+      internalID: -1971174984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_14
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 852
+        width: 322
+        height: 260
+      alignment: 9
+      pivot: {x: 0.44254658, y: 0.020576922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7147c2371b4688042bdea3bf7ad77a6d
+      internalID: -950941497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_15
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 852
+        width: 332
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4503012, y: 0.012884615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70640f74421d48439401f023be57f05
+      internalID: -1396777798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_16
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 852
+        width: 382
+        height: 262
+      alignment: 9
+      pivot: {x: 0.53272253, y: 0.016603053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e34b3e56536aa649b6b168267e69f5a
+      internalID: -961108307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_17
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 852
+        width: 392
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5369898, y: 0.01278626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7104f87552d6334687b8668cae71761
+      internalID: 123913854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 852
+        width: 400
+        height: 264
+      alignment: 9
+      pivot: {x: 0.51875, y: 0.008901515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89f323e62b858ca4388bbcadaeba49a4
+      internalID: -1949349529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_19
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 570
+        width: 390
+        height: 270
+      alignment: 9
+      pivot: {x: 0.50128204, y: 0.016111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc6ea638c15cc0245aaf4fbc85275bd5
+      internalID: -1879096548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_20
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 570
+        width: 378
+        height: 272
+      alignment: 9
+      pivot: {x: 0.50396824, y: 0.015992647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b29343d8b6c83074f8557895bb6041bc
+      internalID: 1606503172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_21
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 570
+        width: 362
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5069061, y: 0.015875913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96e3060ea4175a94eb3562c5e2802cd1
+      internalID: 1187194343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_22
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 570
+        width: 360
+        height: 276
+      alignment: 9
+      pivot: {x: 0.5069444, y: 0.019384058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 920d269a3b9cbb04db01df1c1ee22e1b
+      internalID: 1842550358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 570
+        width: 370
+        height: 278
+      alignment: 9
+      pivot: {x: 0.50135136, y: 0.015647482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e03d7d4d9134bdd45aced0fc6c1a7407
+      internalID: 1052801224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_24
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 286
+        width: 374
+        height: 278
+      alignment: 9
+      pivot: {x: 0.4986631, y: 0.0120503595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2cfaeebb86bbb947b4b277a0d76e8cf
+      internalID: -728315485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_25
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 2
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49342105, y: 0.015535714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18ffaccdf4ff6614d86c5d64fb3129b2
+      internalID: -1670501676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_26
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 2
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49342105, y: 0.015535714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4b2b9c02a367d84e87ec79d12f64b6f
+      internalID: 1076944378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_27
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 2
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49342105, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7c114d517acabb4bbf28303e7398d98
+      internalID: -2048793517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_28
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 2
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49342105, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27d3a5729ef38e74e9fd440d9789f9c5
+      internalID: 1893345276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_29
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 286
+        width: 378
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49603173, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c400ae25c8594349a72456583056201
+      internalID: 717350785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_30
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 2
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49605262, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c66df0acb7e00314082aca8aab05956d
+      internalID: -141337435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 286
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49605262, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0eecb5a90290994ba2f2463a1d737b4
+      internalID: -652135832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_32
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 286
+        width: 380
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49605262, y: 0.008392857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05c8dbc85b5d12d4fa766ffadc88de37
+      internalID: 368128827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_33
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 286
+        width: 378
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49867725, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9acfb165a691e641acbe180e3e4dc5f
+      internalID: -186534761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moro.standClear_34
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 286
+        width: 378
+        height: 280
+      alignment: 9
+      pivot: {x: 0.49867725, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 186db861a14ca3149862e8ab90396caa
+      internalID: -777248589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a649be52f2251954492ba446dd1f28f9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moro.standClear_00: -382584765
+      moro.standClear_01: -1834015723
+      moro.standClear_02: -2008944810
+      moro.standClear_03: 1020656957
+      moro.standClear_04: 2119352295
+      moro.standClear_05: 1406294681
+      moro.standClear_06: -233364355
+      moro.standClear_07: 409668574
+      moro.standClear_08: 1082866705
+      moro.standClear_09: 1020764168
+      moro.standClear_10: -103872075
+      moro.standClear_11: 1515679567
+      moro.standClear_12: 245445124
+      moro.standClear_13: -1971174984
+      moro.standClear_14: -950941497
+      moro.standClear_15: -1396777798
+      moro.standClear_16: -961108307
+      moro.standClear_17: 123913854
+      moro.standClear_18: -1949349529
+      moro.standClear_19: -1879096548
+      moro.standClear_20: 1606503172
+      moro.standClear_21: 1187194343
+      moro.standClear_22: 1842550358
+      moro.standClear_23: 1052801224
+      moro.standClear_24: -728315485
+      moro.standClear_25: -1670501676
+      moro.standClear_26: 1076944378
+      moro.standClear_27: -2048793517
+      moro.standClear_28: 1893345276
+      moro.standClear_29: 717350785
+      moro.standClear_30: -141337435
+      moro.standClear_31: -652135832
+      moro.standClear_32: 368128827
+      moro.standClear_33: -186534761
+      moro.standClear_34: -777248589
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

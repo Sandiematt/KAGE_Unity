@@ -46,9 +46,7 @@ namespace Kage.Rules
         /// <summary>The character to spawn and preload. Remove one line as each Act III fighter joins the catalog (SAN-314).</summary>
         public static string StageCharacterId(string chapter, string foe) => chapter != "act3" && chapter != "interlude2" ? foe : foe switch
         {
-            "moro" => "kasane",
             "soma" => "sayo",
-            "order_stalker" => "hollow_flicker",
             "order_powder" => "order_chainthrower",
             "order_lamp" => "order_chainthrower",
             "order_dancer" => "hollow_flicker",

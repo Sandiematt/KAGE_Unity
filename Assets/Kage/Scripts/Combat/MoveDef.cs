@@ -195,6 +195,8 @@ namespace Kage
         /// </summary>
         public int vaultFrom = -1, vaultTo = -1;
         public float vaultPast, vaultHeight, vaultRoom, vaultMargin;
+        /// <summary>The vault comes down on the floor its target stands on, through the ledge it began on (SAN-350, the Eaves Stalker). Off: on the height it left from.</summary>
+        public bool vaultOnto;
         /// <summary>What the move throws on <see cref="projectileFrame"/> (Smoke Bomb), from <see cref="projectileFrom"/> (metres ahead, up). Null: the kunai or the Crescent.</summary>
         public ProjectileDef projectile;
         public Vector2 projectileFrom;
@@ -469,6 +471,8 @@ namespace Kage
             vaultFrom = from; vaultTo = to; vaultPast = past; vaultHeight = height; vaultRoom = room; vaultMargin = margin;
             return this;
         }
+        /// <summary>The vault ends on the target's floor (SAN-350; see <see cref="vaultOnto"/>).</summary>
+        public MoveDef Onto() { vaultOnto = true; return this; }
         /// <summary>Throws <paramref name="def"/> on <paramref name="frame"/> from <paramref name="from"/> (metres ahead, up) (SAN-105).</summary>
         public MoveDef Throw(int frame, ProjectileDef def, Vector2 from) { projectileFrame = frame; projectile = def; projectileFrom = from; return this; }
         /// <summary>Plays effect cue <paramref name="id"/> on <paramref name="frame"/> (SAN-105).</summary>

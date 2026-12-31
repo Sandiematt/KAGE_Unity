@@ -55,7 +55,7 @@ namespace Kage
         {
             _now++;
             _ledgeRng ??= StyleStream(self, "ledges/");
-            self.walksHisWay = self.wantsThing = false;
+            self.walksHisWay = self.wantsThing = self.perches = false;
             if (self.state != FState.Climb) self.climbs = false;        // only while he reaches for one, or a stray jump would hang him on it
             var opp = self.opponent;
             if (opp == null || !EngagementManager.Limits(self)) { CutOff = _otherFloor = false; return; }
@@ -66,6 +66,7 @@ namespace Kage
             else if (++_news >= Mathf.RoundToInt(Mathf.Lerp(L.noticeEasy, L.noticeHard, Mathf.Clamp01(Level))) || (self.Grounded && opp.Grounded && seen == self.FloorLedge)) (_his, _news) = (seen, 0);
 
             Tumbles(self);
+            WatchHunt(self, opp);
             _otherFloor = self.state == FState.Climb || self.FloorLedge != _his;
             if (!_otherFloor)
             {
@@ -81,6 +82,7 @@ namespace Kage
             if (!somebody)
                 foreach (var f in self.ctx.Fighters)
                     if (f != null && f != self && f.team == self.team && f.isActiveAndEnabled && f.state != FState.KO && f.input is AIInputSource { CutOff: false }) { somebody = true; break; }
+            if (_hunting) CutOff = false;                           // he is on his way down to him
             _shutOut = somebody ? 0 : _shutOut + 1;
         }
 
@@ -103,7 +105,7 @@ namespace Kage
             _falls = Mathf.Min(_falls + 1, 3);
             _restUntil = _now + _falls * L.restAfterFall;
             _way = null;
-            _headsFor = _airTo = null;
+            _headsFor = _airTo = _huntUp = null;
         }
 
         // ---------------------------------------------------------------- Kage on another floor
@@ -122,16 +124,7 @@ namespace Kage
                 _coverLeft = _think = 0;
                 return false;
             }
-            if (!_acrossFloors)
-            {
-                _acrossFloors = true;
-                DropGuard();
-                DropPattern();
-                DropChain();
-                _plan.Clear();
-                _curLeft = _comboLeft = _coverLeft = 0;
-                _walked = _crouched = 0;
-            }
+            TakesOver();
             _why = "another floor";
             if (self.state == FState.Climb) { OnTheClimb(self, ref o); return true; }
             if (air) { InTheAir(self, opp, waiting, ref o); return true; }
@@ -139,17 +132,33 @@ namespace Kage
             _deckHop = false;
             if (Covers(self, opp, ref o) || self.Busy || !self.Grounded) return true;
             if (!waiting && MeetsHim(self, opp, ref o)) return true;
-            if (TopOf(_his) < self.Floor - .1f) { TakesTheWay(self, opp, climbs: ledgeWay == LedgeWay.Climbs, ref o); return true; }
+            if (TopOf(_his) < self.Floor - .1f) { TakesTheWay(self, opp, climbs: ClimbsToo, ref o); return true; }
 
             // whoever stays below, or finds nothing to jump to, comes up all the same when nobody gets at Kage for long (LedgeTuning.comesUpAfter)
-            if (ledgeWay != LedgeWay.Climbs && L.comesUpAfter > 0 && _shutOut >= L.comesUpAfter) _comesUp = true;
+            if (!ClimbsToo && L.comesUpAfter > 0 && _shutOut >= L.comesUpAfter) _comesUp = true;
             bool level = TopOf(_his) < self.Floor + .5f;            // no higher than a step: across to him is a way for anybody
-            bool goes = _comesUp || level || ledgeWay is LedgeWay.Climbs or LedgeWay.Leaps;
-            if (goes && _now >= _restUntil && RoomAbove(self) && TakesTheWay(self, opp, climbs: _comesUp || ledgeWay == LedgeWay.Climbs, ref o)) return true;
+            bool goes = _comesUp || level || ClimbsToo || ledgeWay == LedgeWay.Leaps;
+            if (goes && _now >= _restUntil && RoomAbove(self) && TakesTheWay(self, opp, climbs: _comesUp || ClimbsToo, ref o)) return true;
             _headsFor = null;
             StaysBelow(self, opp, waiting, ref o);
             return true;
         }
+
+        /// <summary>This file has the say from here on: what the shared AI had in mind is off.</summary>
+        void TakesOver()
+        {
+            if (_acrossFloors) return;
+            _acrossFloors = true;
+            DropGuard();
+            DropPattern();
+            DropChain();
+            _plan.Clear();
+            _curLeft = _comboLeft = _coverLeft = 0;
+            _walked = _crouched = 0;
+        }
+
+        /// <summary>He takes hold of a climb after Kage.</summary>
+        bool ClimbsToo => ledgeWay is LedgeWay.Climbs or LedgeWay.Hunts;
 
         /// <summary>No more go up to Kage than may strike at him. The others wait where he would come down.</summary>
         bool RoomAbove(Fighter self)
@@ -168,18 +177,18 @@ namespace Kage
         bool TakesTheWay(Fighter self, Fighter opp, bool climbs, ref FrameInput o)
         {
             float x = self.Pos.x, kage = opp.Pos.x;
-            var mine = self.FloorLedge;
-            if (_way == null || _wayFrom != mine || _wayTo != _his || _way.To is { Out: true } || (_way.Climb != null && !climbs))
+            ArenaFloors.Ledge mine = self.FloorLedge, goal = _huntUp ?? _his;         // over his head, or to him
+            if (_way == null || _wayFrom != mine || _wayTo != goal || _way.To is { Out: true } || (_way.Climb != null && !climbs))
             {
                 var ways = self.ctx.Floors.Ways;
-                _way = ways.Next(mine, _his, x, kage, climbs);
-                if (_way == null && TopOf(_his) < self.Floor - .1f) _way = ways.Next(mine, null, x, kage, climbs);      // no way to that one: off this one, at least
-                (_wayFrom, _wayTo, _wayFor, _crouched) = (mine, _his, 0, 0);
+                _way = ways.Next(mine, goal, x, kage, climbs);
+                if (_way == null && TopOf(goal) < self.Floor - .1f) _way = ways.Next(mine, null, x, kage, climbs);      // no way to that one: off this one, at least
+                (_wayFrom, _wayTo, _wayFor, _crouched) = (mine, goal, 0, 0);
                 if (_way == null) return false;
-                _wayAt = BeginsAt(_way, _his, x, kage);
+                _wayAt = BeginsAt(_way, goal, x, kage);
             }
             if (++_wayFor > L.wayLimit) { Rests(); return false; }
-            _headsFor = TopOf(_his) > self.Floor + .1f ? _his : null;
+            _headsFor = TopOf(goal) > self.Floor + .1f ? goal : null;
             _why = "goes to his floor";
             self.walksHisWay = true;
             if (_crouched == 0 && !WalksTo(self, _wayAt, _way.Kind == ArenaWays.Kind.Climb ? .25f : .15f, ref o)) return true;
@@ -427,7 +436,7 @@ namespace Kage
             var blow = !strikes || self.IsAttacking || !self.Grounded ? null
                 : o.ability > 0 ? self.AbilityMove(o.ability <= self.AbilityIds.Count ? self.AbilityIds[o.ability - 1] : null)
                 : self.moves.Select(o.p ? Btn.P : o.k ? Btn.K : Btn.S, o.dx * (int)self.facing, o.dy, false, self);
-            if (blow != null && blow.hits.Count > 0 && !blow.isThrow && !blow.HasProjectile && blow.hazard == null && blow.counterFrom < 0 &&
+            if (blow != null && blow.hits.Count > 0 && !blow.isThrow && !blow.HasProjectile && !blow.vaultOnto && blow.hazard == null && blow.counterFrom < 0 &&
                 Mathf.Abs(opp.Pos.y - self.Pos.y) > .5f && !self.WouldTouch(blow, opp)) { HoldsBack(ref o); return; }
 
             if (_acrossFloors || self.FloorLedge is not { } l || !self.Grounded) return;

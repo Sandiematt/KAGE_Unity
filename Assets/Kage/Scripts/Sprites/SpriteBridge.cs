@@ -495,6 +495,7 @@ namespace Kage
         /// </summary>
         (SpriteClip, float) Stand(float seconds)
         {
+            if (_f.perches && Has(Perch, out var sits)) return Once(sits, seconds);
             var idle = Set.Clips[SpriteClips.Idle];
             if (IdleAt != null) return (idle, IdleAt(idle, seconds));
             return Kage ? (idle, 0f) : Once(idle, seconds);
@@ -601,7 +602,7 @@ namespace Kage
         }
 
         /// <summary>The clips of an arena with ledges (SAN-317): up and down a climb, over the top of it, and through a ledge. A set without them has a stand-in.</summary>
-        internal const string Climb = "Climb", ClimbTop = "ClimbTop", DropThrough = "DropThrough";
+        internal const string Climb = "Climb", ClimbTop = "ClimbTop", DropThrough = "DropThrough", Hang = "Hang", Perch = "Perch";
 
         /// <summary>
         /// On a climb. His drawings go by the metres he has climbed, up and down again, so he hangs still when he does not move; and over the top by the way he has made.
@@ -611,6 +612,7 @@ namespace Kage
         {
             float top = _f.ClimbTopPart;
             if (top > 0f && Has(ClimbTop, out var over)) return Part(over, top);
+            if (_f.perches && Has(Hang, out var hangs)) return Once(hangs, _clock);
             if (Has(Climb, out var climb))
                 return (climb, Mathf.Min(Mathf.Repeat(_f.Climbed / (climb.stride > 0f ? climb.stride * Scale : Fighter.ClimbCycle), 1f) * climb.frameCount, climb.frameCount - .001f));
             if (!Has("Jump", out var jump)) return (Set.Clips[SpriteClips.Run], 0f);

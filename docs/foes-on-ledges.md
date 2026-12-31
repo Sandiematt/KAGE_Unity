@@ -17,8 +17,9 @@ d.ledgeWay = LedgeWay.Climbs;
 | `Knocks` (no line) | goes under him and strikes up, if a blow of his reaches so high; else waits to the side of him | the same |
 | `Throws` | fetches a thing that lies about, or takes his own, and throws it up at him from further off; with neither as `Knocks` | the same |
 | `Breaks` | goes under his ledge and strikes it out, if a blow of his reaches it; else as `Knocks` | the same |
+| `Hunts` | as `Climbs` | goes down on his head: sits over him, throws or falls, and is back in his reach within three seconds. It goes up over a Kage on its own floor too (`AIInputSource.Hunts.cs`, SAN-350) |
 
-- `order_guard` climbs. The contract gives four more: `order_stalker` `Climbs`, `order_halberdier` `Knocks`, `order_powder` `Throws`, `order_breaker` `Breaks`. Those characters don't exist yet, so their tickets write the line. The contract is silent on the mirror, the lamp, the dancer and the twins.
+- `order_guard` climbs and `order_stalker` hunts. The contract gives more: `order_halberdier` `Knocks`, `order_powder` `Throws`, `order_breaker` `Breaks`. Those characters don't exist yet, so their tickets write the line. The contract is silent on the mirror, the lamp, the dancer and the twins.
 - A rising blow needs no line. Every blow of a foe's move set, and every ability that is ready and is no reaction, is measured once: how far, how high, how low. The one that touches Kage where he stands is found by that.
 
 ## The rules

@@ -22,6 +22,10 @@ namespace Kage.CombatLab
             t.Clip(OrderMuteMoves.Inside).Cut("mute.cut", 0, 7).Cut("mute.low", 3, 11).Strikes(4, 10).As("slash");
             t.Clip(OrderMuteMoves.Vault).Cut("Jump", 0, 6);
 
+            t.For("OrderStalker");
+            t.Clip(OrderStalkerMoves.Inside).Cut("stalker.claws", 0, 6).Cut("stalker.rake", 2, 10).Strikes(4, 10).As("slash");
+            t.Clip(OrderStalkerMoves.Drop).Cut(OrderStalkerMoves.Leap, 0, 12).Strikes(7).As("slash");
+
             t.For("OrderBreaker");
             t.Clip(OrderBreakerMoves.Inside).Cut("breaker.kick", 0, 11).Cut("breaker.cut", 1, 13).Strikes(6, 17).As("slash");
             t.Clip("breaker.wrench").Cut("breaker.chop", 8, 9).Cut("breaker.chop", 11, 17);

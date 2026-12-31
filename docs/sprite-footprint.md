@@ -49,6 +49,7 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 | hollow_ward | 310.52 | 60.91 | 27.12 | 1.37 |
 | kasane | 826.86 | 161.84 | 72.10 | 1.94 |
 | kuroe | 393.60 | 78.70 | 35.06 | 2.01 |
+| moro (2026-12-31) | – | 241.3 | 107.4 | – |
 | nagi (2026-12-31) | – | 189.6 | 84.5 | – |
 | order_chainthrower | 69.35 | 13.84 | 6.18 | 0.58 |
 | order_footman | 87.35 | 17.27 | 7.71 | 0.87 |

@@ -34,5 +34,18 @@ namespace Kage
         public float fetches = 6f;
         /// <summary>Metres he keeps from the end of a ledge he fights on.</summary>
         public float edgeRoom = 0.3f;
+
+        // ---- who hunts from above (LedgeWay.Hunts, SAN-350) ----
+        /// <summary>His feet are out of Kage's reach this far over Kage's floor. After <see cref="huntAloft"/> frames of that he comes down, which takes him less than a second.</summary>
+        public float huntReach = 1.2f;
+        public int huntAloft = 115;
+        /// <summary>Frames he fights below between two climbs: the least, and how many more at most.</summary>
+        public int huntRest = 170, huntRestMore = 130;
+        /// <summary>Frames he hangs at the height of Kage's head on the way up, and sits at the end of the ledge before he does anything.</summary>
+        public int huntHangs = 24, huntSits = 20;
+        /// <summary>Metres to the side he falls on Kage from, and the highest ledge over his floor he goes up to.</summary>
+        public float huntFalls = 3.4f, huntHighest = 4.6f;
+        /// <summary>He gives up a way up that has taken this many frames.</summary>
+        public int huntLimit = 170;
     }
 }
