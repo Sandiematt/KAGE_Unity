@@ -166,7 +166,7 @@ namespace Kage
                     Kanji = st.Kanji ?? "",
                     FoeName = st.Foe ?? "",
                     FoeTitle = st.FoeTitle ?? "",
-                    Glyph = st.Kind == StageKind.Boss ? (st.ComingSoon && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
+                    Glyph = st.Kind == StageKind.Boss ? (string.IsNullOrEmpty(open.BossArt) && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
                         : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
                 };
             }
@@ -207,6 +207,7 @@ namespace Kage
             int dl = (int)Math.Max(0, Math.Min(4, lit));
             var reward = GameRules.StageRewardPreview(save, sel.Id);
             string bossArt = boss && !string.IsNullOrEmpty(ch.BossArt) ? ch.BossArt : null;
+            bool stands = sub || boss && bossArt == null && !comingSoon;        // a boss without a painted title card stands on his card himself, as a sub-boss does (Takashi)
             return new StageCard
             {
                 StageId = sel.Id,
@@ -226,10 +227,10 @@ namespace Kage
                 BossArt = bossArt,
                 BossCardArt = boss ? PaintedCard(ch) : null,
                 Kanji = sel.Kanji ?? "",
-                PortraitFoe = sub ? sel.Enemy : null,
+                PortraitFoe = stands ? sel.Enemy : null,
                 FoeName = sub || boss ? (sel.Foe ?? (foe != null ? foe.Name : sel.Name)) : "",
                 FoeTitle = sub || boss ? (sel.FoeTitle ?? (foe != null ? foe.Title : null)) ?? "" : "",
-                Taunt = sub && foe != null && !string.IsNullOrEmpty(foe.Taunt) ? foe.Taunt : "",
+                Taunt = stands && foe != null && !string.IsNullOrEmpty(foe.Taunt) ? foe.Taunt : "",
                 Spoils = SpoilsOf(save, sel),
             };
         }

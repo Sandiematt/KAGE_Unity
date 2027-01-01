@@ -5,7 +5,7 @@ The hakama is one bell and not two legs: simulated cords hang all round him from
 his feet stand wide. The knife pleats are folded into the sheet that lies on those cords: each has a pressed edge toward the front, lies over the next one, and leaves a strip of shadow
 where it goes under. Its drawing (takashi_robe_hakama.png) is made by takashi_robe_cloth.py. A dark second skin inside it closes it below, and the legs stand in that.
 """
-from math import atan2, cos, exp, hypot, pi, radians, sin, tau
+from math import acos, atan2, cos, degrees, exp, hypot, pi, radians, sin, tau
 import bpy
 import numpy as np
 from mathutils import Vector as V
@@ -20,6 +20,7 @@ from characters.soma_parts import over, rounded
 HUNG = .98                      # the height on his trunk the hakama hangs from, under the obi
 OBI = 1.08, 2.05                # the obi, from and to
 LONG = 39.                      # mm of hakama from the obi to the hem
+HEM = 3.2                       # and how near the hem comes to the deck
 CORDS, LINKS, ROWS = 24, 6, 26
 CORD = .17                      # where on the obi the gold cord goes round, 0 its lower edge to 1 its upper one
 SEAM = 5.                       # degrees on each side of the middle of his front (and back) that the deep middle fold takes
@@ -137,25 +138,52 @@ class Robe:
             limbs += [(top.lerp(knee,.15),knee,size*1.0),(knee,knee.lerp(ankle,.45),size*.95),(knee.lerp(ankle,.4),knee.lerp(ankle,.9),size*.86)]
             low.append(knee.lerp(ankle,.62))
         apart = low[1]-low[0]
-        apart.z = 0
-        on = apart.normalized() if apart.length>4 else (q@X)
-        over_ = Z.cross(on).normalized()
         middle = (low[0]+low[1])/2
-        middle = middle.lerp(hip,.35)
-        a = apart.length/2+8.2
+        # Down is where the legs go. That is straight down as long as both feet are near the deck. Round a raised leg, or on his back, the bell opens that way.
+        # It opens along the picture: nobody looks into it.
+        to = V((0,middle.y-hip.y,middle.z-hip.z-1e-3)).normalized()
+        # Near a split, and with the one leg tucked up, that would be the way of the longer leg alone. Then it opens across both of them.
+        ways_ = [V((0,p.y-hip.y,p.z-hip.z)).normalized() for p in low]
+        wide = float(ease((degrees(ways_[0].angle(ways_[1],0))-95)/40))
+        if wide>0:
+            across = V((0,-apart.z,apart.y)).normalized()
+            across = across if across.dot(ways_[0]+ways_[1])>0 else -across
+            to = to.lerp(across,wide).normalized()
+        tips = max(ease((degrees(acos(max(-1,min(1,-to.z))))-20)/25),ease((abs(apart.z)-9)/14))
+        down = (-Z).lerp(to,float(tips)).normalized()
+        apart = apart-down*apart.dot(down)
+        apart.x *= 1-.6*float(tips)
+        on = apart.normalized() if apart.length>4 else (q@X-down*(q@X).dot(down)).normalized()
+        over_ = (-down).cross(on).normalized()
+        middle = middle.lerp(hip,.35*(1-float(tips)))
+        # Cords that reach far across are short: pulled over to our side by a leg, the near ones would end above the far ones, and show the inside.
+        middle.x += (hip.x-middle.x)*float(tips)
+        a = apart.length/2+8.2-3.6*float(tips)            # a foot that goes out comes out of it
         b = max(13.5,.60*a)
         t = np.linspace(0,1,LINKS+1)
         lines, ways = [], []
+        # Bent double his thighs go past his belly. The bell is turned with them, or it would be inside out.
+        bent = (q@Z).rotation_difference(-down)
+        ring = q if bent.angle<.6 else bent@q
+        belt = (self.at(HUNG,0,.9)+self.at(HUNG,180,.9)+self.at(HUNG,90,.9)+self.at(HUNG,-90,.9))/4
         for c in range(CORDS):
             deg = 360*c/CORDS-180
-            out = q@radial(radians(deg))
-            out = V((out.x,out.y,0)).normalized()
+            out = ring@radial(radians(deg))
+            out = (out-down*out.dot(down)).normalized()
             root = self.at(HUNG,deg,.9)
+            if bent.angle>.8:
+                # With his hips on end we would look into the belt: the cloth begins round the same place, turned as the bell is.
+                root = root.lerp(belt+out*5.6,float(ease((bent.angle-.8)/.4)))
             end = middle+on*(a*out.dot(on))+over_*(b*out.dot(over_))
-            flat = hypot(end.x-root.x,end.y-root.y)
-            end.z = root.z-max(20.,LONG*LONG-flat*flat)**.5
+            far = end-root
+            flat = (far-down*far.dot(down)).length
+            reach = max(20.,LONG*LONG-flat*flat)**.5
+            if down.z<-.5 and not aloft:
+                # Low over the deck it is gathered up under him and does not lie round him in a flat ring.
+                reach = min(reach,max(4.,(root.z-HEM)/-down.z))
+            end += down*(reach-far.dot(down))
             line = np.array(tuple(root))*(1-t[:,None])+np.array(tuple(end))*t[:,None]
-            line[:,2] += .05*flat*4*t*(1-t)                 # it springs out from the obi and then falls
+            line -= np.array(tuple(down))[None,:]*(.05*flat*4*t*(1-t))[:,None]                 # it springs out from the obi and then falls
             gust = (.3+1.3*min(1.,abs(blow)))*(self.wave(frame,.21,c*.5)+.4*self.wave(frame,.37,c*1.0))
             line[:,1] += t**1.6*(2.2*blow*max(.25,.5+.5*out.y)+4.*speed+gust)
             line += np.array(tuple(out))[None,:]*(t**1.6*7.*spin)[:,None]
@@ -184,9 +212,11 @@ class Robe:
             self.weights['fall'] = catmull(LINKS+1,ROWS)
         read = lambda w, rows: np.tensordot(rows,np.tensordot(w,p,axes=(1,0)),axes=(1,1)).transpose(1,0,2)
         def outward(grid):
+            # Every cord hangs on its own side of him. However the bell lies, that is its outside.
             n = np.cross(np.roll(grid,-1,0)-np.roll(grid,1,0),np.gradient(grid,axis=1))
             n /= np.maximum(1e-6,np.linalg.norm(n,axis=2,keepdims=True))
-            return n if ((grid-grid.mean(0,keepdims=True))*n).sum()>0 else -n
+            off = np.array([way[0] for way in ways])[np.round(np.arange(len(grid))*CORDS/len(grid)).astype(int)%CORDS]
+            return n if (off[:,None,:]*n)[:,ROWS//2:].sum()>0 else -n
         even = read(self.weights['bell smooth'],self.weights['fall'])
         self.bell = even, outward(even)
         # The way off the cloth is read from the smooth bell, so that a fold does not turn it.

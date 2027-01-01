@@ -240,8 +240,28 @@ namespace Kage.Tests
                 At(TakashiAbilities.Erasure, 37), At(TakashiAbilities.VerdictBroken, 1, 3, 7, 14, 24, 50, 100)));
             yield return ("rage-catch", () => Strip("rage-catch", 4, () => { Stage(3.0f, 1); T.StartMove(TakashiAbilities.RageCatchMove); }, At(TakashiAbilities.RageCatch, 4, 11, 19, 24, 28), Art(5, 17, 31)));
             yield return ("rage-echoes", () => Strip("rage-echoes", 4, () => { Stage(2.4f, 1); T.StartMove(TakashiAbilities.RageCatchMove); }, Art(55, 67, 99, 101, 114, 128, 141, 153, 163, 167, 180, 205)));
+            yield return Reel("fight-hands", 0, (TakashiAbilities.Flurry, 1.2f), (TakashiAbilities.Collarbone, .9f), (TakashiAbilities.GateKicker, 1.4f), (TakashiAbilities.Whirlwind, 2.4f), (TakashiAbilities.Crescent, 1.2f), (TakashiAbilities.Grip, 1.1f));
+            yield return Reel("fight-hands-two", 0, (TakashiAbilities.Clinch, .9f), (TakashiAbilities.Headbutt, 1.0f), (TakashiAbilities.Reaping, 1.1f), (TakashiAbilities.FlyingKnee, 2.6f), (TakashiAbilities.BackFlip, 1.0f), (TakashiAbilities.Shoulder, 1.6f));
+            yield return Reel("fight-sword", 1, (TakashiAbilities.Unsheathe, 1.8f), (TakashiAbilities.MasterCut, 2.2f), (TakashiAbilities.IaiFlash, 3.6f), (TakashiAbilities.Zanshin, 2.0f), (TakashiAbilities.EclipseCleave, 2.6f), (TakashiAbilities.KickDraw, 1.4f));
+            yield return Reel("fight-sword-two", 1, (TakashiAbilities.ElbowTurn, 1.0f), (TakashiAbilities.ReapAndFall, 1.1f), (TakashiAbilities.WhirlwindFall, 2.6f), (TakashiAbilities.LowCut, 2.8f), (TakashiAbilities.LungeThrust, 2.9f), (TakashiAbilities.LeapExecution, 3.8f));
+            yield return Reel("fight-domain", 3, (TakashiAbilities.SolarCuts, 2.2f), (TakashiAbilities.SolarCleave, 2.6f), (TakashiAbilities.Sunfall, 4.0f), (TakashiAbilities.VoidHeel, 1.1f), (TakashiAbilities.LastClick, 2.0f), (TakashiAbilities.Palm, 1.0f));
             yield return ("rage-pillar", () => Strip("rage-pillar", 4, () => { Stage(2.4f, 3); T.StartMove(TakashiAbilities.RageCatchMove); }, Art(190, 226, 262, 266, 267, 270, 276, 284, 292, 299)));
         }
+
+        /// <summary>Moves of one phase as they are in the fight, a row each: wound up, the first blow, the last one, and after it. For one without blows, four moments of it.</summary>
+        static (string, Action) Reel(string name, int phase, params (string id, float apart)[] moves) => (name, () =>
+        {
+            var moments = new List<IEnumerable<Func<string>>>();
+            foreach (var (id, apart) in moves)
+            {
+                var m = M(id) ?? (id == TakashiAbilities.Unsheathe ? TakashiAbilities.UnsheatheMove : id == TakashiAbilities.Awakening ? TakashiAbilities.AwakeningMove : null);
+                if (m == null) { Say($"{name}: no {id}"); continue; }
+                moments.Add(Then(() => { Stage(apart, phase); T.StartMove(m); }));
+                int first = m.hits.Count > 0 ? m.hits[0].from : m.isThrow ? m.grabFrame : m.total / 4, last = m.hits.Count > 0 ? m.hits[^1].from : m.isThrow ? (m.grabTo + m.releaseFrame) / 2 : m.total / 2;
+                moments.Add(At(id, Mathf.Max(2, first - 5), first + 1, m.hits.Count == 1 ? last + 4 : last + 1, m.hits.Count > 0 ? m.hits[^1].to + 7 : m.isThrow ? m.releaseFrame + 4 : m.total * 3 / 4));
+            }
+            Strip(name, 4, () => { }, moments.ToArray());
+        });
 
         /// <summary>He and Kage in place, with the place they fight in round them.</summary>
         static void Stage(float apart, int phase, bool open = true)

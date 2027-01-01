@@ -49,7 +49,7 @@ Phase 1 is no phase of its own on the bar (`PhaseDef.sameBar`). He never goes ba
 | `takashi.grip`<br>**The Sovereign's Grip** | 132 | none of his own | – | – | +0.40 | **10** the red and gold glint, his open hand out; **22** his hand closes on a throat .72 m ahead and 1.45 m up, until 27; **52** Kage held over his head at arm's length; **92** down with him; **98** he strikes the deck | Takashi/Superhuman Choke Lift |
 | `takashi.oldHeel`<br>**Old Master's Heel** | 66 | Foot 24–29 High 9 | 1.25, 1.58 | 22 | +0.40 | – | Capoeira/meia lua de compasso, Capoeira/martelo 2 |
 | `takashi.flyingKnee`<br>**The Long Knee** | 74 | Knee 25–29 Mid 8<br>FistF 42–46 High 6 | 0.60, 1.20<br>0.82, 1.40 | 23 | +1.90, +0.25 | – | Unarmed/Flying Knee Punch Combo |
-| `takashi.backFlip`<br>**Over and Under** | 88 | FistF 44–49 Mid 10 | 0.68, 1.90 | 40 | -1.10, +0.95 | **5** he goes over backwards; **26** he lands and is low | Unarmed/Back Flip To Uppercut |
+| `takashi.backFlip`<br>**Over and Under** | 88 | FistF 44–49 Mid 10 | 0.68, 1.90 | 40 | -1.10, +1.25 | **5** he goes over backwards; **26** he lands and is low | Unarmed/Back Flip To Uppercut |
 | `takashi.openHand`<br>**The Open Hand** | 62 | none of his own | – | – | 0 | **5** both open hands up before him: a counter stance until 36 | SS block idle, Takashi/Body Block |
 | `takashi.shoulderThrow`<br>**Whose Son** | 96 | none of his own | – | – | +0.25 | **8** his hands are on Kage .7 m ahead; **26** Kage over his shoulder; **36** he strikes the deck .8 m ahead | Bosses/Flying Shoulder Throw |
 
@@ -136,18 +136,17 @@ What he goes straight into from what is in `TakashiAbilities.Flow.cs` (`Register
 
 What the click of the scabbard opens are **echoes**: up to three of his last cuts within 200 frames, each where the blade went, 14 frames after the click and 6 apart, Mid 4.
 
-## Who keeps which file
-
-Everybody works in the same checkout on `main`. Write only your own files. Whatever you need in somebody else's, or in a shared one, you ask for in your report. Nobody but the main agent commits.
+## Where what is
 
 | Part | Files |
 | --- | --- |
-| The whole, phase I's fight, how he chooses, registration | `TakashiAbilities.cs`, `.Martial.cs`, `.Flow.cs`, `TakashiMoves.cs`, `TakashiStyle.cs`, `TakashiCues.cs`, `Roster/Takashi.cs`, `takashi_contract.py`, this page, every catalog and table |
-| Drawings: states in all stances, phase I-A | `characters/takashi.py`, `takashi_parts.py` and the other parts, `takashi_states.py`, `takashi_martial.py` |
-| Drawings: phases I-B, II, III, the verdict, the rage art | `characters/takashi_sword.py`, `takashi_susanoo.py`, `takashi_domain.py` |
-| The Susanoo: its fight, its body, its effects and sounds | `TakashiAbilities.Susanoo.cs`, `TakashiCues.Susanoo.cs`, `VFX/SubBoss/TakashiSusanoo.cs`, `TakashiSusanooView*.cs`, `Vfx.TakashiSusanoo*.cs`, `Stage/CameraRig.cs`, `Tools/sfx/foley/takashi_susanoo.py` |
-| Phase III's fight, the verdict, the rage art, their effects and sounds | `TakashiAbilities.Domain.cs`, `.Verdict.cs`, `.RageArt.cs`, `TakashiCues.Domain.cs`, `Combat/RageArts/` where his art needs it, `VFX/SubBoss/Vfx.TakashiPhases*.cs`, `Tools/sfx/foley/takashi_domain.py` |
-| The domain as a place, the screen, the look of every blow, phase I's effects and sounds | `Stage/ArtScenes/TakashiDomain*.cs`, `UI/Hud.Takashi*.cs`, `VFX/SubBoss/Vfx.Takashi.cs`, `Vfx.TakashiFlow.cs`, `Tools/sfx/foley/takashi_one.py` |
+| The whole, phase I's fight, how he chooses | `TakashiAbilities.cs`, `.Martial.cs`, `.Flow.cs`, `TakashiMoves.cs`, `TakashiStyle.cs`, `TakashiCues.cs`, `Roster/Takashi.cs`, `takashi_contract.py` |
+| The Susanoo | `TakashiAbilities.Susanoo.cs`, `TakashiCues.Susanoo.cs`, `VFX/SubBoss/TakashiSusanoo.cs`, `TakashiSusanooView*.cs`, `Vfx.TakashiSusanoo*.cs`, `CameraRig.HoldBack` |
+| Phase III, the verdict, the rage art | `TakashiAbilities.Domain.cs`, `.Verdict.cs`, `.RageArt.cs`, `TakashiCues.Domain.cs`, `RageArts/TakashiRageArt.cs`, `Vfx.TakashiPhases*.cs` |
+| The domain as a place, the screen, the look of his blows | `Stage/ArtScenes/TakashiDomain*.cs`, `UI/Hud.Takashi*.cs`, `Vfx.Takashi.cs`, `Vfx.TakashiFlow.cs` |
+| Drawings | `characters/takashi*.py` and `takashi_pack.py`. Three clips are cut from others: `takashi.erasure`, `takashi.colossalTrap` and the grip that missed (`SpriteSplices.ActThree.cs`) |
+| Sounds | `Tools/sfx/foley/takashi_one.py`, `takashi_susanoo.py`, `takashi_domain.py` |
+| Pictures | `TakashiPhasesReview`, `TakashiSusanooReview` and `TakashiStageReview`, through `Tools/kage_unity.py`, into `Screenshots/review/act3-takashi` |
 
 ## Cues
 
@@ -166,4 +165,8 @@ Hard-edged flat shapes, ink and gold. No bloom that muddies, no second camera, n
 
 ## Size
 
-The whole set may take **135 MiB in ASTC 6x6** (Kage with his largest weapon has 108, and a phone's budget is 256). States and phase I-A together 70, the rest 65.
+99 clips, **157.3 MiB in ASTC 6x6**, no sheet longer than 4024. A phone's budget is 256. His stage has no ledges and lets only the nine weapons of Act III in, so beside him Kage takes 82 at the most: Tenkai 51, his bare hands 13, and about 18 of what those borrow. The Susanoo's atlas takes 2.
+
+## Not known yet
+
+Nobody has played him. His damage was set beside Soma's and Akari's against a machine's player who never parries on purpose. Open are whether the verdict is fair, how the sounds come across, and the frame rate of the domain on a phone.

@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: c851a64efe878a147a414d5241711073
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: takashi.flashStep_00
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 290
+        width: 288
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6015625, y: 0.009116542}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d3b856df9322454786a1bf5da55b2db
+      internalID: -1328286573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_01
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 290
+        width: 294
+        height: 258
+      alignment: 9
+      pivot: {x: 0.5909864, y: 0.0113372095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14dd05608fa2991429a52be7a9ad921d
+      internalID: -830255779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_02
+      rect:
+        serializedVersion: 2
+        x: 2578
+        y: 290
+        width: 294
+        height: 258
+      alignment: 9
+      pivot: {x: 0.5909864, y: 0.013275194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ea76f29658ff444bea6c4827fe77b0
+      internalID: -1721033456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 568
+        width: 294
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5909864, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bf496e39d8693c4094957d9093d81a9
+      internalID: -285828760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_04
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 568
+        width: 292
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5933219, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d57ffb7b10671584a9eb2e66b084734d
+      internalID: -1590846639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_05
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 568
+        width: 292
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5933219, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 765d9d2b78022254abe117afe26649a3
+      internalID: -2021681392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_06
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 568
+        width: 292
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5933219, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6e8d11a35568754caced76e56bc294b
+      internalID: 428635715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_07
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 568
+        width: 292
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5933219, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13132fa926577c84b91c3e6bd36634ab
+      internalID: 114254933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_08
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 290
+        width: 296
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6072635, y: 0.01099624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d988d85df9216094e8d92534bf2df0e0
+      internalID: -885115045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_09
+      rect:
+        serializedVersion: 2
+        x: 2516
+        y: 2
+        width: 298
+        height: 276
+      alignment: 9
+      pivot: {x: 0.636745, y: 0.014221014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e165e2c4baca1e244951113bc5489d33
+      internalID: 19350629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_10
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 2
+        width: 312
+        height: 280
+      alignment: 9
+      pivot: {x: 0.64022434, y: 0.024732143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac1d2f252ab36d643bf7ca227dff3ece
+      internalID: -63841824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_11
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 2
+        width: 308
+        height: 282
+      alignment: 9
+      pivot: {x: 0.64691556, y: 0.01214539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43cb2400a0511c6439eefec8c115e9d2
+      internalID: -697436643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_12
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 2
+        width: 294
+        height: 282
+      alignment: 9
+      pivot: {x: 0.62840134, y: 0.006826241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879f9fe0535837245952c6e53d23b5f2
+      internalID: -1159337345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_13
+      rect:
+        serializedVersion: 2
+        x: 2306
+        y: 1086
+        width: 438
+        height: 252
+      alignment: 9
+      pivot: {x: 0.43664384, y: 0.01359127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6b2fd23fd4ab04bbbbc8c8adbf638a
+      internalID: -1431178093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_14
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 1086
+        width: 466
+        height: 252
+      alignment: 9
+      pivot: {x: 0.4114807, y: 0.01359127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae6e497a4ef6d114ea86dbf8ba91688b
+      internalID: 745029323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_15
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 1086
+        width: 484
+        height: 252
+      alignment: 9
+      pivot: {x: 0.39721075, y: 0.01359127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05608c85a4547c445bb25fd4c4e54261
+      internalID: -644512969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_16
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1086
+        width: 490
+        height: 252
+      alignment: 9
+      pivot: {x: 0.39234695, y: 0.011607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60eb1822759ad954193fc9c8a3370808
+      internalID: 322481790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_17
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 568
+        width: 486
+        height: 254
+      alignment: 9
+      pivot: {x: 0.3945473, y: 0.015452756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7dd1814fdbdd0d4db50d699a9325a50
+      internalID: 2139636387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_18
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 568
+        width: 478
+        height: 254
+      alignment: 9
+      pivot: {x: 0.39801255, y: 0.013484252}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83c6c5850394c1a4ea892117a97f39cb
+      internalID: 324244404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_19
+      rect:
+        serializedVersion: 2
+        x: 2456
+        y: 568
+        width: 464
+        height: 254
+      alignment: 9
+      pivot: {x: 0.4046336, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec2f75d01b14bf6448c1cc6a0fabbd16
+      internalID: -1301165341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 828
+        width: 434
+        height: 254
+      alignment: 9
+      pivot: {x: 0.422235, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9870ef04d92912c4b8104cf5893baa8d
+      internalID: -1542502529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_21
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 828
+        width: 424
+        height: 254
+      alignment: 9
+      pivot: {x: 0.4251179, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcd92c2a159169842a2fcf45809d984e
+      internalID: 2086684252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_22
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 828
+        width: 424
+        height: 254
+      alignment: 9
+      pivot: {x: 0.4251179, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cb16df0f871d864b98805d9c14ab0aa
+      internalID: 1707580617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_23
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 828
+        width: 424
+        height: 254
+      alignment: 9
+      pivot: {x: 0.4251179, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 461f259dff228104bb23beb90f81ea59
+      internalID: -1463083980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_24
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 828
+        width: 422
+        height: 254
+      alignment: 9
+      pivot: {x: 0.42594787, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 809df6afb65bce644940e5c2cf3089ca
+      internalID: -1119782677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_25
+      rect:
+        serializedVersion: 2
+        x: 2150
+        y: 828
+        width: 422
+        height: 254
+      alignment: 9
+      pivot: {x: 0.42594787, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a5d7b6345cd514eb838639abb916fb
+      internalID: -982534918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1086
+        width: 422
+        height: 254
+      alignment: 9
+      pivot: {x: 0.42594787, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfb1d743a9df96a41a4b1b2fb35b6bd4
+      internalID: 1450631733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_27
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 1086
+        width: 422
+        height: 254
+      alignment: 9
+      pivot: {x: 0.42594787, y: 0.011515748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79e662d1d14be2b44b8f5babc8cd842e
+      internalID: 1554353678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_28
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 290
+        width: 424
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4145047, y: 0.015096154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ffd444311bc794a897b6869bb481bf
+      internalID: -438764290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_29
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 290
+        width: 424
+        height: 262
+      alignment: 9
+      pivot: {x: 0.41332546, y: 0.014980916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b93c6d425c3efa54497b88e3bbe9425a
+      internalID: 204919605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_30
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 290
+        width: 424
+        height: 266
+      alignment: 9
+      pivot: {x: 0.41214624, y: 0.01099624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0bb9db52036aff408552ba0104588d5
+      internalID: -327776767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 290
+        width: 398
+        height: 274
+      alignment: 9
+      pivot: {x: 0.43781406, y: 0.014324818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df9b4c26d3390c54c9c6e7d18c061708
+      internalID: 613497632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_32
+      rect:
+        serializedVersion: 2
+        x: 2116
+        y: 2
+        width: 396
+        height: 276
+      alignment: 9
+      pivot: {x: 0.44002524, y: 0.012409421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffeaa0f2d623b744eb58423600a5e8db
+      internalID: -2085786408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 392
+        height: 284
+      alignment: 9
+      pivot: {x: 0.43941328, y: 0.013820423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0b9fe89bc0bb34f93336dcaa98549d
+      internalID: 1544412047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_34
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 2
+        width: 392
+        height: 284
+      alignment: 9
+      pivot: {x: 0.43813777, y: 0.008538732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c8e17bcd956394fa7079df3e4fdbcb
+      internalID: -260854665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.flashStep_35
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 2
+        width: 392
+        height: 284
+      alignment: 9
+      pivot: {x: 0.43813777, y: 0.010299296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef55fd62b5eff743bc243d9fab011ba
+      internalID: -68356740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 036a766c4d7c5c649833199aa6fe0128
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      takashi.flashStep_00: -1328286573
+      takashi.flashStep_01: -830255779
+      takashi.flashStep_02: -1721033456
+      takashi.flashStep_03: -285828760
+      takashi.flashStep_04: -1590846639
+      takashi.flashStep_05: -2021681392
+      takashi.flashStep_06: 428635715
+      takashi.flashStep_07: 114254933
+      takashi.flashStep_08: -885115045
+      takashi.flashStep_09: 19350629
+      takashi.flashStep_10: -63841824
+      takashi.flashStep_11: -697436643
+      takashi.flashStep_12: -1159337345
+      takashi.flashStep_13: -1431178093
+      takashi.flashStep_14: 745029323
+      takashi.flashStep_15: -644512969
+      takashi.flashStep_16: 322481790
+      takashi.flashStep_17: 2139636387
+      takashi.flashStep_18: 324244404
+      takashi.flashStep_19: -1301165341
+      takashi.flashStep_20: -1542502529
+      takashi.flashStep_21: 2086684252
+      takashi.flashStep_22: 1707580617
+      takashi.flashStep_23: -1463083980
+      takashi.flashStep_24: -1119782677
+      takashi.flashStep_25: -982534918
+      takashi.flashStep_26: 1450631733
+      takashi.flashStep_27: 1554353678
+      takashi.flashStep_28: -438764290
+      takashi.flashStep_29: 204919605
+      takashi.flashStep_30: -327776767
+      takashi.flashStep_31: 613497632
+      takashi.flashStep_32: -2085786408
+      takashi.flashStep_33: 1544412047
+      takashi.flashStep_34: -260854665
+      takashi.flashStep_35: -68356740
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

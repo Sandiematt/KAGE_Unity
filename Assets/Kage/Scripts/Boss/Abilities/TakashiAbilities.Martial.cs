@@ -172,7 +172,7 @@ namespace Kage
             .Key(26, Hands(Deep().Hip(-.04f, -.48f, 2f), -.16f, .64f, .30f, .72f), Ease.InQuad).Key(38, Hands(Deep().Hip(-.02f, -.50f, 2f), -.18f, .60f, .32f, .70f))
             .Key(45, Hands(Tall().Hip(.14f, .04f, -4f).Chest(8f).Head(-16f), .46f, 1.56f, .06f, 1.06f), Ease.OutExpo).Key(56, Hands(Tall().Chest(10f).Head(-16f), .38f, 1.60f, .06f, 1.04f))
             .Key(88, Ready, Ease.InOutQuad)
-            .Travel(5, 26, -1.10f).Travel(32, 44, .95f).Travel(66, 78, -.12f)
+            .Travel(5, 26, -1.10f).Travel(32, 44, 1.25f).Travel(66, 78, -.12f)
             .Invuln(3, 24).NoPush(3, 24)
             .Blow(44, 49, HitLevel.Mid, 10, .68f, 1.90f, StrikeVector.Upward, launch: true, posture: 1.6f, push: 1.4f, radius: .16f)
             .Armour(30, 49).Fx(5, 5, FxKind.Dust).Fx(28, 28, FxKind.Glint).Fx(26, 26, FxKind.Dust).Fx(43, 51, FxKind.TrailFist).Gust(44, new Vector2(2f, 10f), .2f);

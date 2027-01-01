@@ -7,9 +7,15 @@ Clip fields over those of moves.py. One value for the clip, or one per exposure:
   stance   None (sheathed), 'drawn', 'susanoo' or 'domain': see takashi.py
   blade    the sword in his right hand. A clip without blade has it in its scabbard at his left hip
   hands    'right', or 'both': the left hand takes the grip where it can reach it
-  left, right   what an empty hand does: 'fist', 'open' or 'loose'
-  toes     (right, left): where each foot points, degrees from straight ahead toward the camera
-  wind     how hard it blows from ahead of him (raikon_parts.py)
+  left, right   what an empty hand does: 'fist', 'open', 'loose' or 'point' (a fist with its first finger out)
+           right 'grip': it is on the grip of the sword in the scabbard. left 'saya': it is round the mouth of the scabbard
+  stuck    1: the sword stands in the deck. What of it is below is not drawn
+  look     the stance he looks like, where it is not the clip's own all through: 'susanoo', and from some exposure on 'domain'
+  bared    mm the sword in the scabbard has come out of it. His hand goes with it
+  toes     (right, left): where each foot points, degrees from straight ahead toward the camera. Each may be a list
+  wind     how hard it blows from ahead of him (raikon_parts.py). Over .65 it tears the cloak up behind him, below -.15 the cloak swings in past his legs
+  stream   1: the cloak streams out behind him as in the owner's picture, 0: it hangs. By itself it streams, but for the turnaround sheet
+  nod      degrees his head is bowed. Use it through a flip or a fall and not head='free', which turns the black inside of the hat to us. It may go on round: -360 is once over backwards
 
 A drawing (step) goes in this order. Every hook ending in _cloth is run on every simulated step and may only solve chains unless draw is set; the others run once, for the picture.
   robe_legs    the hakama. Returns the points it covers: with his trunk they make self.front, the depth map (Screen, shizune_parts.py) that says what lies before what
@@ -32,13 +38,13 @@ from characters.shizune_parts import INNER, Screen, ShizuneCostume
 from characters.soma_parts import SomaCostume
 from characters.takashi import BUTT, COLLAR, PAINT, RING, RING_R, TIP, TONES, UNLIT
 from characters.takashi_head import Head, face, on_face
-from characters.takashi_cloak import Cloak
+from characters.takashi_cloak import Cloak, ease
 from characters.takashi_robe import Robe, waraji
 from characters.takashi_weapons import burning, flames, ribbons, ribbons_sheathed, saya, sword, wave_blade
 
 # What the models of the others are painted with: Raikon's hand, and Soma's cloth where his own is still to come.
 DYE = dict(red='glove',plate='glove',rose='glovelit',knuckle='glovelit',hakama='plum',kosode='plum',plain='plum',soot='plumline',lemon='gold',wood='gold')
-NUMBERS = dict(sheath=0.,kick=0.,laid=0.,slide=0.,roll=0.,air=0.,tied=0.,saya_aim=200.)
+NUMBERS = dict(bared=0.,stuck=0.,sheath=0.,kick=0.,laid=0.,slide=0.,roll=0.,air=0.,tied=0.,saya_aim=200.)
 
 
 class TakashiCostume(Head, Cloak, Robe, SomaCostume):
@@ -89,13 +95,38 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
         found.update(hands=self.read(clip,'hands','right',frame),left=self.read(clip,'left','fist',frame),right=self.read(clip,'right','fist',frame),saya='hip')
         return found
 
+    def settle_fields(self, frame):
+        super().settle_fields(frame)
+        if 'bared' not in self.fields:          # between two poses Soma's fields are all that was mixed
+            before, after, t = self.tween
+            for name in ('bared','stuck'):
+                a, b = (state.get('fields',{}).get(name,0.) for state in (before,after))
+                self.fields[name] = a+(b-a)*t
+
     @property
     def phase(self):
-        return dict(susanoo=2,domain=3).get(self.clip.get('stance'),1)
+        look = self.read(self.clip,'look',None,self.now) if self.clip.get('look') else self.clip.get('stance')
+        return dict(susanoo=2,domain=3).get(look,1)
 
     @property
     def toes(self):
-        return dict(zip(SIDES,self.clip.get('toes',(0,0))))
+        return {side:self.read({**self.clip,'toes':way},'toes',0,self.now) for side,way in zip(SIDES,self.clip.get('toes',(0,0)))}
+
+    # ---- a hand that points ----
+    def at_frame(self, name, default, frame):
+        found = super().at_frame(name,default,frame)
+        return 'fist' if found=='point' else found
+
+    def gloved(self, side):
+        word = self.fields[side.lower()]
+        self.pointing = word=='point'
+        if self.pointing:
+            self.fields[side.lower()] = 'fist'
+        super().gloved(side)
+        self.fields[side.lower()], self.pointing = word, False
+
+    def finger(self, solid, k, root, along, inward, across, bends, apart):
+        super().finger(solid,k,root,along,inward,across,(3,5,4) if self.pointing and k==0 else bends,apart)
 
     # ---- a drawing ----
     def step(self, frame, travel, cuffs, draw):
@@ -153,6 +184,11 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
         q, hip = self.frame('Hips'), self.position('Hips')
         along = (q@V((.20,.93,-.27))).normalized()
         mouth = hip+q@V((7.4,-4.6,3.4))
+        # Whoever lies on his back has it beside him on the deck, along his legs, and not under him.
+        flat = ease((.55-abs((q@Z).z))/.45)*ease((-(q@Y).z-.25)/.4)
+        if flat>0:
+            along = along.lerp(V((.12,(q@-Z).y,.06)).normalized(),flat).normalized()          # it bends down toward its end
+            mouth = mouth.lerp(V((mouth.x+3,mouth.y,max(5.2,hip.z*.6))),flat)
         for _ in range(60):
             if (mouth+along*(TIP[0]+3-RING)).z>2.4:
                 break
@@ -164,9 +200,14 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
 
     def put_away(self, draw):
         held, = self.held
-        at, turn = self.saya_now = self.carried()
+        at, turn = self.carried()
+        if -130<self.heading()<-8:
+            # With his back half turned to us it is all beyond him. Its end would come through the cloth like a lost coin.
+            at = at+X*max(26.,14-(at+turn@X*(TIP[0]+4)).x)
+        self.saya_now = at, turn
+        self.sword_now = at-turn@X*self.fields['bared'], turn
         if held.at!='hand':
-            held.world = Matrix.LocRotScale(at/1000,turn.to_quaternion(),self.rig.matrix_world.to_scale())
+            held.world = Matrix.LocRotScale(self.sword_now[0]/1000,turn.to_quaternion(),self.rig.matrix_world.to_scale())
             self.turns['Right'] = self.turn_now = turn
         if draw:
             self.rigid('Scabbard','Hips',lambda: saya(worn=True),at,turn)
@@ -177,13 +218,48 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
         if len(held)==1:
             self.held = [held[0],type('None_',(),dict(at='none',side='Left',world=None))()]
         try:
-            return super().reach_arms(frame)
+            out = super().reach_arms(frame)
         finally:
             self.held = held
+        # The sword that is still in the scabbard: his right hand on its grip, his left round the mouth of the scabbard.
+        at, turn = self.carried()
+        along = turn@X
+        spots = {}
+        if held[0].at!='hand' and self.fields['right']=='grip':
+            spots['Right'] = at-along*self.fields['bared']
+        if self.fields['left']=='saya':
+            spots['Left'] = at+along*(RING+RING_R+4.5)
+        for side,spot in spots.items():
+            joint, bend, hand = self.position(side+'Arm'), self.position(side+'ForeArm'), self.grip(side)
+            shoulder = out[side][0]
+            out[side] = shoulder, self.bent(shoulder,bend,spot,(bend-joint).length*1.09,(hand-bend).length*1.07), spot, along
+        return out
+
+    def cleared(self, name, points, aim, yaw, height, slide=0., roll=0.):
+        if self.fields['stuck']>.02:
+            return self.turned_to(aim,yaw,roll), 0.
+        return super().cleared(name,points,aim,yaw,height,slide,roll)
+
+    def below_deck(self):
+        """A sheet before the camera that leaves nothing of what is under the deck in the picture, for a sword that stands in it."""
+        if 'Under the deck' not in self.parts:
+            mesh = bpy.data.meshes.new('Under the deck')
+            mesh.from_pydata([(-.3,y,z) for y,z in ((-.5,-.4),(.5,-.4),(.5,-.0006),(-.5,-.0006))],[],[(0,1,2,3)])
+            paint = bpy.data.materials.new('Under the deck')
+            paint.use_nodes = True
+            nodes = paint.node_tree.nodes
+            nodes.clear()
+            paint.node_tree.links.new(nodes.new('ShaderNodeHoldout').outputs[0],nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])
+            mesh.materials.append(paint)
+            ob = self.parts['Under the deck'] = bpy.data.objects.new('Under the deck',mesh)
+            bpy.context.scene.collection.objects.link(ob)
+        self.parts['Under the deck'].hide_render = self.fields['stuck']<=.02
 
     def armed(self):
         """The sword where it is: the ring-guard sword of phase I, or the same one on fire."""
         held, ob = self.held[0], self.parts['Held weapon']
+        if self.fields['stuck']>.02 or 'Under the deck' in self.parts:
+            self.below_deck()
         hull = ob.modifiers['Ink contour']
         if not ob.get('dressed'):
             ob['dressed'] = True
@@ -194,7 +270,7 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
         hull.thickness = -INNER*self.ink
         self.contour('Held weapon',self.turns['Right'].transposed()@X)
         ob.hide_render = held.at=='none' or self.phase==3
-        at, turn = (self.arms_now['Right'][2], self.turn_now) if held.at=='hand' else self.saya_now
+        at, turn = (self.arms_now['Right'][2], self.turn_now) if held.at=='hand' else self.sword_now
         if self.phase==3:
             self.rigid('Burning sword','RightHand',burning,at,turn)
             self.rigid('Blade flames','RightHand',flames,at+X*.6,turn)
@@ -205,7 +281,7 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
             # With his back to us the ring is beyond him, and so are they.
             beyond = 14. if tied=='Sheathed ribbons' and (self.frame('Hips')@-Y).x>.3 else 0.
             self.rigid(tied,'RightHand',models[tied],at+X*beyond,turn)
-        for name,shown in (('Burning sword',self.phase==3),('Blade flames',self.phase==3),*((name,name==tied) for name in models)):
+        for name,shown in (('Burning sword',self.phase==3),('Blade flames',self.phase==3 and held.at=='hand'),*((name,name==tied) for name in models)):
             if name in self.parts:
                 self.parts[name].hide_render = not shown
 

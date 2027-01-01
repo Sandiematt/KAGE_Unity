@@ -7,7 +7,7 @@ The capelet is a shell of layers in the axes of his chest: EDGES are the lower e
 """
 import json
 import os
-from math import atan2, cos, pi, radians, sin, tau
+from math import acos, atan2, cos, degrees, pi, radians, sin, tau
 from pathlib import Path
 import bpy
 import numpy as np
@@ -20,6 +20,8 @@ from characters.takashi_cloak_shape import BEHIND_HIM, CAPELET, CLOTH, DECK, HIP
 
 LIES = Path(__file__).with_name('takashi_cloak_lies.json')
 ROUND = np.array([s[0] for s in STREAMS])
+WAYS = np.array([[s[1],*(v for p in s[2:] for v in p)] for s in STREAMS],float)     # of each cord: how near, and the places on its way, x and y in turn
+STANDS = 44.2                           # mm from the deck to his hips in his stances, in which STREAMS was drawn
 LINKS, FINE, UPPER, LOWER = 8, 10, 20, 40
 HUNG = 2.7                              # the section of his trunk the cords hang from
 FOOT = 34                                # degrees from ahead its front corners hang at
@@ -103,7 +105,36 @@ class Cloak:
     # ---- the cloak ----
     def streaming(self):
         """1 in his stances, where the cloak streams out behind him, 0 where he stands upright for the turnaround sheet (feet together) and it hangs."""
-        return float((self.clip.get('stand') or {}).get('front',0)>=10)
+        front = (self.clip.get('stand') or {}).get('front',24)
+        return float(self.read(self.clip,'stream',float(isinstance(front,list) or front>=10),self.now))
+
+    def heading(self):
+        """How far his hips are turned to us, degrees: 50 in his stance, 180 and more with his back to us."""
+        q = self.frame('Hips')
+        side, ahead = q@X, q@-Y
+        # Leaning far over, one of the two stands on end and says nothing: both count by how level they lie.
+        y, x = -side.y-ahead.x, side.x-ahead.y
+        return degrees(atan2(y,x)) if abs(x)+abs(y)>1e-6 else 50.
+
+    def lying(self):
+        """0 as long as he stands on a leg, 1 when his trunk and both his legs are far from upright: on his back, or in the air."""
+        up = (self.position('Neck')-self.position('Hips')).normalized()
+        legs = max((self.legs_now[side][0]-self.legs_now[side][2]).normalized().z for side in SIDES)
+        return ease((degrees(acos(max(-1,min(1,max(up.z,legs)))))-42)/30), up
+
+    def led(self, deg, edge):
+        """The way a cord streams that hangs so many degrees round from ahead: of the one that hangs there when he stands as in the picture, however he is turned now. Before him, where the
+        cloak is open, it goes from the one edge to the other on our side of him."""
+        turn = (self.heading()-50+180)%360-180
+        # As long as he does not show us his back or his breast, it streams as it does in the picture.
+        turn = 0. if abs(turn)<60 else (abs(turn)-60)*1.5*(1 if turn>0 else -1)
+        u = ((-deg+turn-edge)%360)/(360-2*edge)
+        if u<=1:
+            return [np.interp(u,ROUND,WAYS[:,k]) for k in range(WAYS.shape[1])], float(np.interp(u,ROUND,np.arange(len(STREAMS))))
+        t = (u-1)/(360/(360-2*edge)-1)
+        way = WAYS[-1]*(1-t)+WAYS[0]*t
+        way[0] = np.interp(t,[0,.25,1],[WAYS[-1][0],-12,WAYS[0][0]])
+        return way, 0. if t>.12 else float(len(STREAMS)-1)
 
     def brink(self, k, s):
         """How many degrees from ahead its front edges are at a section of his trunk."""
@@ -115,10 +146,14 @@ class Cloak:
         s, hip = self.streaming(), self.position('Hips')
         blow = self.strength*(.25+.75*s)
         q = self.frame('Hips')
+        down, up = self.lying()
+        rise = hip.z-STANDS
+        level = lambda z: z+rise if rise>0 else z*max(.2,hip.z/STANDS)      # the cloak goes up with him, and lies down on the deck when he sinks
+        self.led_by = []
         stride = abs(self.legs_now['Right'][2].y-self.legs_now['Left'][2].y)
         edge = float(self.brink(HUNG,s))
         chains = []
-        for c,(u,near,*way) in enumerate(STREAMS):
+        for c,(u,*_) in enumerate(STREAMS):
             deg = -(edge+(360-2*edge)*u)
             root = np.array(tuple(self.at(HUNG,deg,1.6)))
             t = np.linspace(0,1,LINKS+1)
@@ -127,19 +162,30 @@ class Cloak:
             turn = radians(-(FOOT+(360-2*FOOT)*u))
             low = q@V((sin(turn),-cos(turn),0))
             foot = np.array((hip.x+low.x*24,hip.y+low.y*max(24,stride*.5+9)+2.5*blow,float(np.interp(abs(deg) if abs(deg)<180 else 360-abs(deg),[44,90,140,180],[15.2,10.2,6.6,5.4]))))
+            foot[2] = level(foot[2])
+            way, led = self.led(deg,edge)
+            self.led_by.append(led)
             hangs = root+(foot-root)*np.stack([t**1.05,t**1.05,t],1)
             # Streaming: the way it goes in the picture.
-            path = np.array([root]+[(hip.x+near*min(1,.35+.22*i),hip.y+(HIPS-x)*PX,(DECK-z)*PX) for i,(x,z) in enumerate(way)])
+            path = np.array([root]+[(hip.x+way[0]*min(1,.35+.22*i),hip.y+(HIPS-way[1+2*i])*PX,level((DECK-way[2+2*i])*PX)) for i in range(4)])
             line = catmull(len(path),60)@path
             far = np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(line,axis=0),axis=1))])
             streams = np.stack([np.interp(t*far[-1],far,line[:,k]) for k in range(3)],1)
             g = hangs*(1-s)+streams*s
+            if down>0:
+                # Off his feet it goes along his body, and sinks on the deck where there is one.
+                along = root+np.array(tuple(-up*36+out*14))*t[:,None]
+                along[:,2] -= t**1.3*(along[:,2]-1.5)*.85*max(0,1-max(0,hip.z-14)/20)
+                g = g*(1-down)+along*down
             # The near front moves as one, so that its hem stays one curve.
             beat = c if s<.5 else .5*max(0,c-3)+.06*c
             gust = (.5+1.9*blow)*(1-.5*s)*(self.wave(frame,.21,beat*.55)+.4*self.wave(frame,.37,beat*1.1-1))
             free = t**1.6
-            g[:,1] += free*(gust*(.35+.65*s)+4*speed)
-            g[:,2] += free*(.45*gust*s+1.4*spin)
+            # In a run and in a blow (wind over .65, more than any stance has) it is torn up behind him.
+            # Thrown back (wind below -.15) he leaves it behind: it swings in under him and past his legs.
+            torn, swung = s*max(0.,min(1.1,self.strength-.65)), s*max(0.,min(1.,-.15-self.strength))
+            g[:,1] += free*(gust*(.35+.65*s)+4*speed+9*torn-20*swung)
+            g[:,2] += free*(.45*gust*s+1.4*spin+22*torn*(1-.45*led/len(STREAMS))+3*swung)
             g[:,2] = np.maximum(g[:,2],.9)
             chains.append(self.solve(f'Cloak {c}',[V(p)+travel for p in g],V((0,.01+.1*speed,-.02)),.34,.72,(),.8,leash=3.5))
         if draw:
@@ -174,7 +220,9 @@ class Cloak:
         round_ = np.radians((e+(360-2*e)*u[:,None])*(1-low)+(FOOT+(360-2*FOOT)*u[:,None])*low)
         side, ahead = (np.array(tuple(q@w)) for w in (X,-Y))
         hangs = -np.sin(round_)*side[0]+np.cos(round_)*ahead[0]
-        before = np.repeat((index<BEHIND_HIM)[:,None],rows,1) if s>.5 else hangs<-.09
+        # Which cord of the picture leads each of them now: in his stance its own.
+        drawn = a@np.array(self.led_by) if np.abs(np.diff(self.led_by)).max()<8 else np.interp(index,np.arange(len(STREAMS)),self.led_by)
+        before = np.repeat((drawn<BEHIND_HIM)[:,None],rows,1) if s>.5 else hangs<-.09
         cloud = self.cover()
         body = self.body_now = Screen(cloud)
         lit_way = np.cross(np.gradient(outer,axis=0),np.gradient(outer,axis=1))
@@ -195,8 +243,8 @@ class Cloak:
         outer[...,0] = laid
         if s>.5:
             # Streaming, its far side hangs well behind all of him, fold beside fold.
-            far = np.interp(index,range(len(STREAMS)),[c[1] for c in STREAMS])[:,None]+float(cloud[:,0].max())-2+1.2*relief
-            part = np.clip((v-WAIST)/.2,0,1)[None,:]*np.clip((index[:,None]-BEHIND_HIM)/1.2,0,1)
+            far = np.interp(drawn,range(len(STREAMS)),[c[1] for c in STREAMS])[:,None]+float(cloud[:,0].max())-2+1.2*relief
+            part = np.clip((v-WAIST)/.2,0,1)[None,:]*np.clip((drawn[:,None]-BEHIND_HIM)/1.2,0,1)
             outer[...,0] = np.where(before,outer[...,0],outer[...,0]*(1-part)+np.maximum(far,outer[...,0])*part)
         if s>.5 and os.environ.get('KAGE_TRACE'):
             self.lies(outer,u,v,index)
@@ -444,7 +492,12 @@ class Cloak:
         lift += 1.0*sin(pi*max(0,min(1,r-3)))*min(1,a/60)
         x, z = x+(z0-z1)/long*lift, z+(x1-x0)/long*lift
         w = radians(a)
-        p = at+q@V((sign*x*sin(w),5.3-x*cos(w)*(1 if a<90 else .92),z))
+        p = q@V((sign*x*sin(w),5.3-x*cos(w)*(1 if a<90 else .92),z))
+        # Where he leans far over it does not stand off his breast like a board: its hem falls on him.
+        leans = (q@Z).angle(Z)
+        if leans>.45:
+            p = Matrix.Rotation(min(.9,.65*(leans-.45))*min(1,max(0,r/4)),3,(q@Z).cross(Z).normalized())@p
+        p = at+p
         # The hem moves with its chains.
         side = self.flap[-90 if deg<0 else 90]
         move = side.lerp(self.flap[180],max(0,(a-90)/90)) if a>90 else side*(a/90)

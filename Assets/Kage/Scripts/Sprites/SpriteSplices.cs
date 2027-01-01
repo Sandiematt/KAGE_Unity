@@ -143,6 +143,7 @@ namespace Kage.CombatLab
         static partial void OfKage(Table t);          // SpriteSplices.Kage.cs: his parries and finishers
         static partial void OfActOne(Table t);        // SpriteSplices.ActOne.cs: Kuroe, Garan, Hisame, Shiden
         static partial void OfActTwo(Table t);        // SpriteSplices.ActTwo.cs: Tsugumi, Sayo, Utsushi, Kasane
+        static partial void OfActThree(Table t);      // SpriteSplices.ActThree.cs: Takashi
         static partial void OfMiniBosses(Table t);    // SpriteSplices.MiniBosses.cs: the Order's elites and the Hollows
 
         /// <summary>The sets that have any.</summary>
@@ -158,6 +159,7 @@ namespace Kage.CombatLab
                 OfKage(t);
                 OfActOne(t);
                 OfActTwo(t);
+                OfActThree(t);
                 OfMiniBosses(t);
                 return _table = t;
             }

@@ -4,9 +4,9 @@ The contract for Act III's tickets: names, ids, order and scope. A ticket that n
 
 ## Scope
 
-**In:** the nine weapons of the final acts and their combat, a prelude in which Kage loses his weapons and meets a merchant, an Armory in two phases, eight checkpoints with climbing arenas, eight new mini-bosses and a new rank and file, five sub-bosses, a light yellow look, and a "Coming soon" place for Takashi.
+**In:** the nine weapons of the final acts and their combat, a prelude in which Kage loses his weapons and meets a merchant, an Armory in two phases, eight checkpoints with climbing arenas, eight new mini-bosses and a new rank and file, five sub-bosses, a light yellow look, and Takashi, the boss (his fight since 2027-01-01, by the owner's order of that day).
 
-**Not now, by the owner's order:** finishers for the new weapons, Takashi's fight, story scenes, and painted backgrounds beyond a yellow sky with a sun. A new weapon kills with the mixed finishers that any weapon without its own falls back on. Their rage arts came on 2027-01-01 ([below](#their-rage-arts)).
+**Not now, by the owner's order:** finishers for the new weapons, story scenes, and painted backgrounds beyond a yellow sky with a sun. A new weapon kills with the mixed finishers that any weapon without its own falls back on. Their rage arts came on 2027-01-01 ([below](#their-rage-arts)).
 
 ## The map
 
@@ -28,7 +28,7 @@ Two chapters follow `act2`. "Checkpoint" is the owner's word for a **stretch** (
 | 11 | `act3.stretch7` | stretch | The Lord's Barracks |
 | 12 | `act3.stretch8` | stretch | The Last Stair |
 | 13 | `act3.sub5` | sub-boss | **Soma**, the Silent Blademaster |
-| 14 | `act3.boss` | boss | **Takashi**, the Master's Flow (`ComingSoon = true`) |
+| 14 | `act3.boss` | boss | **Takashi**, the Master's Flow ([his move sheet](act3-sprite-moves/takashi.md)) |
 
 Gonryu, Shizune, Moro, Soma and Takashi come from [the progression plan](power-scaling-and-progression-plan.md). Nagi is new: the act had four sub-bosses and the owner wants five.
 

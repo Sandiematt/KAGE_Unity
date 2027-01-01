@@ -44,7 +44,7 @@ MOVES = dict(
                           takes=[T+'Superhuman Choke Lift']),
         'takashi.oldHeel': M("Old Master's Heel",66,[(24,29,'High',9,'Foot',1.25,1.58)],[(8,24,.40)],takes=['Capoeira/meia lua de compasso','Capoeira/martelo 2']),
         'takashi.flyingKnee': M('The Long Knee',74,[(25,29,'Mid',8,'Knee',.60,1.20),(42,46,'High',6,'FistF',.82,1.40)],[(10,29,1.90),(36,43,.25)],takes=['Unarmed/Flying Knee Punch Combo']),
-        'takashi.backFlip': M('Over and Under',88,[(44,49,'Mid',10,'FistF',.68,1.90)],[(5,26,-1.10),(32,44,.95)],beats={5:'he goes over backwards',26:'he lands and is low'},takes=['Unarmed/Back Flip To Uppercut']),
+        'takashi.backFlip': M('Over and Under',88,[(44,49,'Mid',10,'FistF',.68,1.90)],[(5,26,-1.10),(32,44,1.25)],beats={5:'he goes over backwards',26:'he lands and is low'},takes=['Unarmed/Back Flip To Uppercut']),
         'takashi.openHand': M('The Open Hand',62,beats={5:'both open hands up before him: a counter stance until 36'},takes=[SS+'block idle',T+'Body Block']),
         'takashi.shoulderThrow': M('Whose Son',96,step=[(3,9,.25)],beats={8:'his hands are on Kage .7 m ahead',26:'Kage over his shoulder',36:'he strikes the deck .8 m ahead'},takes=['Bosses/Flying Shoulder Throw']),
     },

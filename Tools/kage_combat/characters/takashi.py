@@ -1,5 +1,5 @@
 """Takashi, the Master's Flow, the boss of Act III: a wide kasa with gold ribs, white hair, moustache and goatee on a face that is all shadow, a plum cloak lined with
-crimson, and the ring-guard sword. Design only: he has his stances and no moves.
+crimson, and the ring-guard sword. His moves are in takashi_contract.py, and their clips in the modules of TABLES: a table later in the list wins.
 
 Four stances, one for each way he is seen in the fight:
   Idle             phase I, its start: the sword in its scabbard at his left hip, both hands free
@@ -13,8 +13,16 @@ printed on his cloth is drawn by takashi_cloth.py. This file holds his proportio
 
 His height is the owner's (2027-01-01): nine tenths of Raikon's, from the deck to the tip of the hat. Raikon's stance is 307.7 px tall in a cell of 384, so his is 277.
 """
+import importlib
+import os
+from pathlib import Path
 from characters import breath
 from stance import KAGE
+from characters.takashi_timing import TIMING
+
+TABLES = ('takashi_states', 'takashi_martial', 'takashi_sword', 'takashi_susanoo', 'takashi_domain')
+# KAGE_TABLES=takashi_states,takashi_martial draws with those alone, while somebody else is in the middle of his.
+TABLES = tuple(n for n in TABLES if n in os.environ.get('KAGE_TABLES',','.join(TABLES)).split(','))
 
 BODY = 1.24                             # his body scale in the game
 METRE = 172/(5.12*1.9/2.98*1.07)        # 49.24: a metre of the game's skeleton (raikon.py works it out)
@@ -68,6 +76,9 @@ def standing(pose, **more):
 
 
 CLIPS = {'Idle': standing(SHEATHED), 'Idle@drawn': standing(DRAWN), 'Idle@susanoo': standing(SUSANOO), 'Idle@domain': standing(DOMAIN)}
+for name in TABLES:
+    if Path(__file__).with_name(name+'.py').exists():
+        CLIPS.update(importlib.import_module('characters.'+name).CLIPS)
 
 CHARACTER = dict(
     id='Takashi',
@@ -76,6 +87,9 @@ CHARACTER = dict(
     rate=45,
     anchors=True,
     stance=KAGE,
+    game='takashi',
+    sub_boss=True,
+    played=TIMING,
     out='takashi-render',
     dest='Roster/Takashi',
     manifest='takashi_anims.json',
@@ -87,4 +101,5 @@ CHARACTER = dict(
     head=dict(face='face', offset=(0,-.4,-.3)),
     limbs=dict(boot='waraji', thigh=5.2, shin=3.7),
     pads=dict(Hips=8, Spine1=7, Spine2=8, Head=8.5, HeadTop_End=5, RightLeg=4.5, LeftLeg=4.5),
+    lying=dict(Hips=8.5, Spine1=8.5, Spine2=10.5, Head=14, HeadTop_End=10),
 )

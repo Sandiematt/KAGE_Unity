@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 6680d3309105999478daf10c5482ad76
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: takashi.oldHeel_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 282
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6143617, y: 0.008538732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac0109e9410894c4ab55a187cf900bf9
+      internalID: 959303016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2
+        width: 280
+        height: 284
+      alignment: 9
+      pivot: {x: 0.59910715, y: 0.012059859}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57191b7a6adfaef458b95f3e81cf8c85
+      internalID: 1284054030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_02
+      rect:
+        serializedVersion: 2
+        x: 2028
+        y: 2
+        width: 304
+        height: 264
+      alignment: 9
+      pivot: {x: 0.60773027, y: 0.012973485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5037f07b53c0d44bbca2f1b863b9624
+      internalID: 8548318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_03
+      rect:
+        serializedVersion: 2
+        x: 2668
+        y: 2
+        width: 304
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5962171, y: 0.014980916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a0c5d28bd9fe1d458527818359b3fe4
+      internalID: 2085888283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_04
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 290
+        width: 298
+        height: 250
+      alignment: 9
+      pivot: {x: 0.6434564, y: 0.0157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8edd15b0f98b2cc40968e16d2632e2f7
+      internalID: -828557859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_05
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 290
+        width: 292
+        height: 252
+      alignment: 9
+      pivot: {x: 0.66523975, y: 0.009623016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 973d96c15cdce964c9cfa514511dcbc2
+      internalID: 472673881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_06
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 290
+        width: 296
+        height: 246
+      alignment: 9
+      pivot: {x: 0.629223, y: 0.0098577235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e048fc350e943684f833926ca3839124
+      internalID: -487704025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_07
+      rect:
+        serializedVersion: 2
+        x: 2972
+        y: 290
+        width: 292
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6395548, y: 0.016354166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460c0a7259d4e6f4c80bb7f70149b0a8
+      internalID: 438612509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_08
+      rect:
+        serializedVersion: 2
+        x: 2336
+        y: 2
+        width: 328
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6272866, y: 0.013072519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb4acee39e9854f41b948b7fbb548c43
+      internalID: 1648381912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_09
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 2
+        width: 304
+        height: 266
+      alignment: 9
+      pivot: {x: 0.7080592, y: 0.009116542}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77a591f2de6f6d7489f80abd7149567d
+      internalID: 1840672553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_10
+      rect:
+        serializedVersion: 2
+        x: 3266
+        y: 2
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.7271959, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31b4b84f41b88b043b4310340ccc8664
+      internalID: -1643676572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_11
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 550
+        width: 314
+        height: 228
+      alignment: 9
+      pivot: {x: 0.5851911, y: 0.012828947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62e7694406cef264c985fb473c8e04c1
+      internalID: -1730965663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_12
+      rect:
+        serializedVersion: 2
+        x: 2722
+        y: 550
+        width: 362
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5435083, y: 0.016004672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e61360cb068018347931a0cbdd74c7bb
+      internalID: 870778760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_13
+      rect:
+        serializedVersion: 2
+        x: 2350
+        y: 550
+        width: 368
+        height: 214
+      alignment: 9
+      pivot: {x: 0.51970106, y: 0.016004672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c56d8707f1a72841a3ca9a78b9f71a2
+      internalID: -679999743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_14
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 550
+        width: 370
+        height: 220
+      alignment: 9
+      pivot: {x: 0.5141892, y: 0.015568182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40ef29851b32e134d8cecc5b2b2f26f5
+      internalID: 1573857262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_15
+      rect:
+        serializedVersion: 2
+        x: 3088
+        y: 550
+        width: 352
+        height: 214
+      alignment: 9
+      pivot: {x: 0.53053975, y: 0.013668224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c77847d303b2f6641a87c96541c4847e
+      internalID: -1945805923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_16
+      rect:
+        serializedVersion: 2
+        x: 3444
+        y: 550
+        width: 304
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5978618, y: 0.016626213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cec829d51bb7f3945865d8be7a34a94b
+      internalID: -529474725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_17
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 550
+        width: 264
+        height: 228
+      alignment: 9
+      pivot: {x: 0.69034094, y: 0.017214913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2e8aa807225364892ed35b17ccfe69
+      internalID: 1915333134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_18
+      rect:
+        serializedVersion: 2
+        x: 3268
+        y: 290
+        width: 268
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6277985, y: 0.014270834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25df9ae2c2c0479498b891063c69562f
+      internalID: 1900303448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 550
+        width: 270
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6064815, y: 0.016491598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99619a26042acc54ea1ab773eea654ce
+      internalID: -2033733683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_20
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 550
+        width: 272
+        height: 228
+      alignment: 9
+      pivot: {x: 0.58547795, y: 0.012828947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73c19c76db261b142a0760805902c2c4
+      internalID: -1595483719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_21
+      rect:
+        serializedVersion: 2
+        x: 2072
+        y: 550
+        width: 274
+        height: 218
+      alignment: 9
+      pivot: {x: 0.5739051, y: 0.018004587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5f111f042c90f64784e9ad6726df2bc
+      internalID: -158025468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_22
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 550
+        width: 274
+        height: 228
+      alignment: 9
+      pivot: {x: 0.56843066, y: 0.010635965}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2603b3712da36624284537331251f03a
+      internalID: -592451549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_23
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 550
+        width: 278
+        height: 236
+      alignment: 9
+      pivot: {x: 0.55305755, y: 0.012394068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6973c471b77bd748891747d2a09fa01
+      internalID: -2105528014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_24
+      rect:
+        serializedVersion: 2
+        x: 2676
+        y: 290
+        width: 292
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5744863, y: 0.015955284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90485599861a10c439785f40d307a0c5
+      internalID: -1553080609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_25
+      rect:
+        serializedVersion: 2
+        x: 2072
+        y: 290
+        width: 300
+        height: 248
+      alignment: 9
+      pivot: {x: 0.57916665, y: 0.011794355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 405997b605ed7394c850709e8756a328
+      internalID: -1395729984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_26
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 290
+        width: 294
+        height: 250
+      alignment: 9
+      pivot: {x: 0.60119045, y: 0.0117}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34cabe70899d02044a8963e27373940e
+      internalID: 844671964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_27
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 290
+        width: 292
+        height: 252
+      alignment: 9
+      pivot: {x: 0.6001712, y: 0.011607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c7b68e2296657747aa794625e41a874
+      internalID: -393232470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_28
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 290
+        width: 290
+        height: 254
+      alignment: 9
+      pivot: {x: 0.59568965, y: 0.013484252}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09fde0883489f174baed03a3fb06a921
+      internalID: -82304365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_29
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 290
+        width: 288
+        height: 254
+      alignment: 9
+      pivot: {x: 0.5980903, y: 0.009547244}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea44ffd602ce9f7459cee1523f1224a2
+      internalID: 2110255004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 290
+        width: 288
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5998264, y: 0.009472656}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3fcedf648ba9d249a4863844648bd8f
+      internalID: -1845765516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_31
+      rect:
+        serializedVersion: 2
+        x: 2976
+        y: 2
+        width: 286
+        height: 260
+      alignment: 9
+      pivot: {x: 0.60402095, y: 0.01125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16f0e07348278b849a870df49b97ffbc
+      internalID: 208969589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_32
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 2
+        width: 288
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6015625, y: 0.010597826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1eeb7b35a990f41b35bd3fbafecad0
+      internalID: 871452093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_33
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 2
+        width: 288
+        height: 282
+      alignment: 9
+      pivot: {x: 0.6015625, y: 0.010372341}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8946fc037e2f242b2a0e6008350dea
+      internalID: -86776596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_34
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 2
+        width: 280
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6169643, y: 0.008538732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47a8042418e161848b4f02b9b6480863
+      internalID: -445227602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.oldHeel_35
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 2
+        width: 276
+        height: 282
+      alignment: 9
+      pivot: {x: 0.6240942, y: 0.008599291}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e29c7034bb6bd034c93a64d835c5b452
+      internalID: 1348785858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 326f5deca7067204d88f56b0acd12f3b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      takashi.oldHeel_00: 959303016
+      takashi.oldHeel_01: 1284054030
+      takashi.oldHeel_02: 8548318
+      takashi.oldHeel_03: 2085888283
+      takashi.oldHeel_04: -828557859
+      takashi.oldHeel_05: 472673881
+      takashi.oldHeel_06: -487704025
+      takashi.oldHeel_07: 438612509
+      takashi.oldHeel_08: 1648381912
+      takashi.oldHeel_09: 1840672553
+      takashi.oldHeel_10: -1643676572
+      takashi.oldHeel_11: -1730965663
+      takashi.oldHeel_12: 870778760
+      takashi.oldHeel_13: -679999743
+      takashi.oldHeel_14: 1573857262
+      takashi.oldHeel_15: -1945805923
+      takashi.oldHeel_16: -529474725
+      takashi.oldHeel_17: 1915333134
+      takashi.oldHeel_18: 1900303448
+      takashi.oldHeel_19: -2033733683
+      takashi.oldHeel_20: -1595483719
+      takashi.oldHeel_21: -158025468
+      takashi.oldHeel_22: -592451549
+      takashi.oldHeel_23: -2105528014
+      takashi.oldHeel_24: -1553080609
+      takashi.oldHeel_25: -1395729984
+      takashi.oldHeel_26: 844671964
+      takashi.oldHeel_27: -393232470
+      takashi.oldHeel_28: -82304365
+      takashi.oldHeel_29: 2110255004
+      takashi.oldHeel_30: -1845765516
+      takashi.oldHeel_31: 208969589
+      takashi.oldHeel_32: 871452093
+      takashi.oldHeel_33: -86776596
+      takashi.oldHeel_34: -445227602
+      takashi.oldHeel_35: 1348785858
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

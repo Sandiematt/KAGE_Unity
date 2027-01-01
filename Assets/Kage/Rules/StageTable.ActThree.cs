@@ -87,7 +87,7 @@ namespace Kage.Rules
                 new CampaignStage
                 {
                     Id = "act3.boss", Kind = StageKind.Boss, Name = "Takashi, the Master's Flow", Location = Location.Fortress,
-                    Enemy = "takashi", Foe = "Takashi", FoeTitle = "the Master's Flow", Kanji = "父", ComingSoon = true,
+                    Enemy = "takashi", Foe = "Takashi", FoeTitle = "the Master's Flow", Kanji = "父",
                 },
             },
         };

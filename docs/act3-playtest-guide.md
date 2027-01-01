@@ -51,7 +51,7 @@ These match the **Controls** screen inside the Pause menu (**Esc** or **P**, gam
 These parts are still being made. Do not look for them in this build yet:
 
 - Weapon finishers for the nine new weapons: knock-outs use Kage's mixed unarmed finishers.
-- **Takashi's** fight (Stage 14) — shown as Coming Soon on the map.
+- A painted title card, music and story scenes of his own for **Takashi** (Stage 14). His fight is there.
 
 ---
 
@@ -223,7 +223,25 @@ Takashi's last student: a long sword on the back, a short one tied shut in the b
 
 **Look at:** do you notice the feet? Is the feint fair? Does one-button play lose here?
 
-*(Stage 14 — **Takashi** is still coming.)*
+### Stage 14 — Takashi, the Master's Flow
+Kage's father, and the end of Act III. Four fights in one; the boss bar shows three phases.
+
+- **Phase I, bare hands (100 to 80 %):** the sword stays at his hip. Fists, elbows, knees and kicks, very close and very fast.
+  - **The Open Hand:** both palms up and nothing else. Stop striking, or you go over his shoulder.
+  - **The Sovereign's Grip:** a crimson and gold glint, then a hand at your throat. No guard helps. Step back, jump, or strike first.
+- **Phase I, the sword (80 to 66 %):** he draws, and every kick or elbow now ends in steel.
+  - **Flash-Draw** (crimson and gold at his hip) goes through a guard: parry it, or don't be there.
+  - **Zanshin:** he puts the sword away. On the click his last cuts open in the air, and then he waits for you to strike. Don't.
+- **Phase II, the Susanoo (66 to 33 %):** a giant stands round him and strikes late and huge. Every blow of the giant is marked on the ground first.
+  - Gold marks can be parried. Three parried great blows make the giant stagger.
+  - **The leap** ignores a guard: roll out of it, then jump the cracks. **The beam:** roll through it or jump it. **The great hand:** roll or jump.
+- **Phase III, his domain (33 % to the end):** the whole background breaks and is gone. He walks, and then he is suddenly there.
+  - **Infinite Cuts:** lines of gold hang across you before they tear. Dash out, guard or parry; walking is too slow.
+  - **Fractured Horizon:** the stomp. Jump when the cracks are under you.
+- **The verdict (at 16 %, and again if you stay passive for 25 s and the thin ring round the eclipse fills):** the world goes black and white. Five cuts come, always in the same rhythm, then one last draw across the whole screen. **If the last one lands, you are dead, whatever your health.** Parry it or dodge it at the last moment and he is on one knee for more than a second.
+- **His Rage Art (once at most):** a blazing ring and 父・日蝕 on the screen, then he dashes. Jump over it, dodge it or parry it.
+
+**Look at:** is each of the four parts a different fight? Can you read the giant's blows in time? Is the rhythm of the verdict learnable after two or three deaths? Is the last draw fair? How do the sounds come across? Does it hold 60 fps on a phone in the domain?
 
 ---
 

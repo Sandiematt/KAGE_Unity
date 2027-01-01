@@ -99,7 +99,7 @@ namespace Kage
             .Key(32, Point(Driven(), 2.45f, 1.10f, 2f), Ease.OutExpo).Key(38, Point(Driven(), 2.40f, 1.20f, 10f)).Key(62, Point(Driven(), 2.36f, 1.22f, 12f)).Key(96, Out, Ease.InOutQuad)
             .Travel(24, 35, 3.40f).NoPush(22, 42)
             .Cut(32, 37, HitLevel.Mid, 12, 2.45f, 1.10f, StrikeVector.Mid, down: true, posture: 1.8f, push: 3.6f, inside: .05f, radius: .14f).NoGuard()
-            .Remembers().Armour(6, 37).Mark(6, TakashiCues.RingGlint).Mark(20, TakashiCues.RingGlint).Shine(32, 37).Fx(25, 25, FxKind.Dust).Fx(25, 36, FxKind.AfterImage).Gust(26, new Vector2(14f, 1f), .3f).Sword();
+            .Remembers().Armour(6, 37).Mark(6, TakashiCues.RingGlint).Mark(20, TakashiCues.RingGlint).Fx(33, 38, FxKind.TrailBlade).Fx(25, 25, FxKind.Dust).Fx(25, 36, FxKind.AfterImage).Gust(26, new Vector2(14f, 1f), .3f).Sword();
 
         /// <summary>Zanshin: the back of the blade over the mouth of the scabbard, and home. On the click his last cuts open in the air. Then he waits with his hand on the grip for somebody to come and ask.</summary>
         static MoveDef Home()

@@ -228,7 +228,7 @@ namespace Kage
             ["shiden"] = (114, 51),
             ["shizune"] = (197, 88),
             ["soma"] = (188, 84),
-            ["takashi"] = (300, 135),
+            ["takashi"] = (355, 158),
             ["tsugumi"] = (131, 59),
             ["utsushi"] = (116, 52),
             ["young_kage"] = (42, 19),

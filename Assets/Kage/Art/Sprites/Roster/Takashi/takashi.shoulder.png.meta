@@ -1,0 +1,881 @@
+fileFormatVersion: 2
+guid: f7052d6bd71923a43b5291beee600265
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: takashi.shoulder_00
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 902
+        width: 274
+        height: 284
+      alignment: 9
+      pivot: {x: 0.62864965, y: 0.010299296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e8b21c94d9c304449e340f7d09e7415
+      internalID: 1413113175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_01
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 316
+        width: 274
+        height: 288
+      alignment: 9
+      pivot: {x: 0.63229924, y: 0.01015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba9e4499206be924db6f11043a69e88b
+      internalID: -773561273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 902
+        width: 290
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6525862, y: 0.008538732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e6e577e65616848863d00345355682
+      internalID: 1961325797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_03
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1190
+        width: 272
+        height: 274
+      alignment: 9
+      pivot: {x: 0.671875, y: 0.010675183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e2a108b902e9b246ad9a482758d3728
+      internalID: 1292616426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_04
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 2
+        width: 252
+        height: 306
+      alignment: 9
+      pivot: {x: 0.70535713, y: 0.012826798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d80c1170d3033064ba4cfd78f13fda81
+      internalID: -1824334596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 256
+        height: 310
+      alignment: 9
+      pivot: {x: 0.6826172, y: 0.01266129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f247c110b146a94499a5ff0432585abf
+      internalID: 1790529198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 316
+        width: 272
+        height: 290
+      alignment: 9
+      pivot: {x: 0.6351103, y: 0.008362069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 117331e7b58717c40a7c2fc4892fb047
+      internalID: 1482489998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_07
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 2
+        width: 272
+        height: 296
+      alignment: 9
+      pivot: {x: 0.671875, y: 0.008192567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46842ee2a3238b04aaf4f8ae6c05f04b
+      internalID: -812317430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_08
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 610
+        width: 268
+        height: 288
+      alignment: 9
+      pivot: {x: 0.70615673, y: 0.01015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9daa5b1f6103d544587bc61021d642ac
+      internalID: 1065181144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1992
+        width: 294
+        height: 224
+      alignment: 9
+      pivot: {x: 0.67261904, y: 0.010825893}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c257d614caf650740bb21c4666dda537
+      internalID: 670674950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_10
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1750
+        width: 302
+        height: 224
+      alignment: 9
+      pivot: {x: 0.64983445, y: 0.013058036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d531e5fa5510674db154fff1cd8389a
+      internalID: -1985536053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_11
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1992
+        width: 294
+        height: 224
+      alignment: 9
+      pivot: {x: 0.64540815, y: 0.017522322}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c019260244039468227b366e4bc28e
+      internalID: -1802151196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_12
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1992
+        width: 288
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6449653, y: 0.010923424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 426d46a0d607edb48a148680d4db2409
+      internalID: -461643740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_13
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1992
+        width: 282
+        height: 222
+      alignment: 9
+      pivot: {x: 0.64804965, y: 0.013175676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eee07f25f3605b4f9d08e09d2212d0b
+      internalID: -1594101986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_14
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 1750
+        width: 276
+        height: 226
+      alignment: 9
+      pivot: {x: 0.6458333, y: 0.015154867}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbe7f98a4103862498c6b48b89aa4a13
+      internalID: -311475784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_15
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 1750
+        width: 272
+        height: 230
+      alignment: 9
+      pivot: {x: 0.640625, y: 0.014891304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbf4c83cbc752084384bde99c9e10636
+      internalID: 922693095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1750
+        width: 272
+        height: 238
+      alignment: 9
+      pivot: {x: 0.63327205, y: 0.010189076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24072f6adcdb6204c8c5baa461628e2f
+      internalID: -951900691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_17
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 1476
+        width: 272
+        height: 246
+      alignment: 9
+      pivot: {x: 0.63143384, y: 0.013922764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93991ea79181c53498bee19cd2d1614e
+      internalID: 159714988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_18
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1476
+        width: 272
+        height: 252
+      alignment: 9
+      pivot: {x: 0.6295956, y: 0.011607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08696b437c92e6045888d64e92763030
+      internalID: 685911855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_19
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1476
+        width: 274
+        height: 258
+      alignment: 9
+      pivot: {x: 0.62135035, y: 0.0113372095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a02602d6631536944a26ba5883f05f9e
+      internalID: 1507999928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1476
+        width: 278
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6088129, y: 0.014537037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5213eb9fc6374b341a8493b46dc925c2
+      internalID: -1862035650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_21
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1190
+        width: 280
+        height: 274
+      alignment: 9
+      pivot: {x: 0.60803574, y: 0.010675183}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148ca3c8347b11c49b103ca6ed9bb07d
+      internalID: -877799907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1190
+        width: 282
+        height: 282
+      alignment: 9
+      pivot: {x: 0.625, y: 0.008599291}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3b384025650b194cb0826d5e1d438ad
+      internalID: 1406656228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_23
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 316
+        width: 278
+        height: 288
+      alignment: 9
+      pivot: {x: 0.6321942, y: 0.013628473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77bc558fd01c26f4a985a8024111edea
+      internalID: 1805865552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_24
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 902
+        width: 276
+        height: 284
+      alignment: 9
+      pivot: {x: 0.63134056, y: 0.012059859}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec5e5863caa4f714597428e23aa46057
+      internalID: -1188322568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_25
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 902
+        width: 276
+        height: 284
+      alignment: 9
+      pivot: {x: 0.63134056, y: 0.010299296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 030f8aa6046b93b4191a5ab9eef2e4af
+      internalID: -334882813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_26
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 610
+        width: 274
+        height: 286
+      alignment: 9
+      pivot: {x: 0.6359489, y: 0.008479021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2c670360a1303947a087d621dbbbee8
+      internalID: 1621872724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_27
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 316
+        width: 274
+        height: 288
+      alignment: 9
+      pivot: {x: 0.6359489, y: 0.008420139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cf006665c8c9ba4b8107047eb9a7adf
+      internalID: 748809024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_28
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 2
+        width: 274
+        height: 290
+      alignment: 9
+      pivot: {x: 0.63229924, y: 0.013534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d63fee09938aa7468e5368ee77de302
+      internalID: -725250031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 610
+        width: 274
+        height: 288
+      alignment: 9
+      pivot: {x: 0.63229924, y: 0.01015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86bdcaaaaf77a843be4152da3b5ea52
+      internalID: 1000288069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_30
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 610
+        width: 274
+        height: 286
+      alignment: 9
+      pivot: {x: 0.63047445, y: 0.010227272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94814e09d2c10284cbcd6954fb2afd3d
+      internalID: 1258351627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.shoulder_31
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1190
+        width: 274
+        height: 282
+      alignment: 9
+      pivot: {x: 0.62864965, y: 0.010372341}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0df739f7681b3ca4d9d3caf4c9a74cd7
+      internalID: -1112063813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f4f0bdb4c3e414a48adc8436e6b840d3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      takashi.shoulder_00: 1413113175
+      takashi.shoulder_01: -773561273
+      takashi.shoulder_02: 1961325797
+      takashi.shoulder_03: 1292616426
+      takashi.shoulder_04: -1824334596
+      takashi.shoulder_05: 1790529198
+      takashi.shoulder_06: 1482489998
+      takashi.shoulder_07: -812317430
+      takashi.shoulder_08: 1065181144
+      takashi.shoulder_09: 670674950
+      takashi.shoulder_10: -1985536053
+      takashi.shoulder_11: -1802151196
+      takashi.shoulder_12: -461643740
+      takashi.shoulder_13: -1594101986
+      takashi.shoulder_14: -311475784
+      takashi.shoulder_15: 922693095
+      takashi.shoulder_16: -951900691
+      takashi.shoulder_17: 159714988
+      takashi.shoulder_18: 685911855
+      takashi.shoulder_19: 1507999928
+      takashi.shoulder_20: -1862035650
+      takashi.shoulder_21: -877799907
+      takashi.shoulder_22: 1406656228
+      takashi.shoulder_23: 1805865552
+      takashi.shoulder_24: -1188322568
+      takashi.shoulder_25: -334882813
+      takashi.shoulder_26: 1621872724
+      takashi.shoulder_27: 748809024
+      takashi.shoulder_28: -725250031
+      takashi.shoulder_29: 1000288069
+      takashi.shoulder_30: 1258351627
+      takashi.shoulder_31: -1112063813
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

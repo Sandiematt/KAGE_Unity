@@ -110,7 +110,9 @@ namespace Kage
             float back = push >= 0f ? push : last ? 2.8f : .5f;
             m.Hit(from, to, Body, dmg, level, new Vector2(back, launch ? 5.6f : down ? 1.4f : last ? .3f : 0f), stun: last ? 25 : 21, hitstop: last ? 9 : 5, shake: last ? .24f : .12f, knockdown: down,
                 launch: launch, heavy: last, radius: radius, postureMul: posture).Vector(way);
-            Vector2 root = new(.08f, Mathf.Lerp(1.15f, height, .7f)), end = new(reach, height);
+            Vector2 end = new(reach, height);
+            // a fist or a knee that goes up strikes all the way: from the belly of whoever stands against him, and not only where it ends, which for an uppercut is over Kage's head
+            Vector2 root = way == StrikeVector.Upward ? new(reach * .8f, Mathf.Clamp(height - 1f, .55f, 1f)) : new(.08f, Mathf.Lerp(1.15f, height, .7f));
             Last(m).line = _ => (root, end);
             return m;
         }

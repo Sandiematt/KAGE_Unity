@@ -1,6 +1,6 @@
 # Takashi, the Master's Flow: the design
 
-The boss of Act III (`act3.boss`), as he looks. **Design only** (the owner, 2027-01-01): there are no moves, hits, AI, phase logic or effects of his yet, no sprite sheets, and nothing in the game loads him. His place on the map still says `ComingSoon`.
+The boss of Act III (`act3.boss`), as he looks. This page is his look alone. How he fights is in [his move sheet](act3-sprite-moves/takashi.md).
 
 Pictures: `Screenshots/review/act3-sprites/takashi-design.png` (everybody at the scale of the game, his height against Raikon's, his states large), `takashi-turnaround.png`, `takashi-weapons.png` and `takashi-susanoo-parts.png`.
 
@@ -61,7 +61,7 @@ Pictures: `Screenshots/review/act3-sprites/takashi-design.png` (everybody at the
 
 ## The Susanoo
 
-It is no part of his sprite sheets. Baked into them, he would shrink inside his cell and the set would break the texture budget. It is a puppet of separate pieces out of one atlas of 2048 x 2048 (`Assets/Kage/Art/Sprites/Susanoo/`), put together round his sprite by `TakashiSusanooView.cs`, which only assembles the picture: nothing in the game calls it, and it has not been seen running in Unity yet.
+It is no part of his sprite sheets. Baked into them, he would shrink inside his cell and the set would break the texture budget. It is a puppet of separate pieces out of one atlas of 2048 x 2048 (`Assets/Kage/Art/Sprites/Susanoo/`), put together round his sprite by `TakashiSusanooView.cs`, and moves it in the fight (`TakashiSusanooView.Motion.cs`).
 
 - It is 2.7 times as tall as he is, from its flames to the tip of its hat: about 6.4 m.
 - Its back, head and far arm sort 5 below his sprite, its breast, flames and near arm 4 above. The lacquer before him is drawn at .45 (`frontFill`); its gold stays at full strength.

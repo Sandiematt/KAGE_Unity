@@ -35,6 +35,16 @@ namespace Kage
                 int phase = Phase(owner);
                 bool flame = phase == A.InfiniteSilence;
                 float age = secs[^1].age, left = 1 - age;
+                if (blade && _last.line != null && owner.move?.id is A.IaiFlash or A.FlashStep or A.Erasure)
+                {
+                    // Out of the scabbard and three metres on in the same breath: the way its point went dives under the deck. What is seen of such a cut is one line at the height it was made at.
+                    var tip = secs[0].b;
+                    foreach (var s in secs) if ((s.b.x - tip.x) * owner.facing > 0f) tip = s.b;
+                    tip.y = owner.Pos.y + _last.line(_last.to).Item2.y;
+                    Brush.Straight(tip, tip - Vector2.right * (owner.facing * 3.4f), -.05f * owner.facing);
+                    Draw(ribs[0], true, flame, phase, left, secs[^1].t);
+                    return;
+                }
                 if (!Brush.Way(_path, HandR(owner), blade ? 4.6f : 1.35f, Floor(owner))) return;
                 if (blade && (_last.strikeVector == StrikeVector.Thrust || Brush.Length < .45f))
                     Brush.Straight(secs[^1].b, secs[0].a, -.065f * owner.facing);

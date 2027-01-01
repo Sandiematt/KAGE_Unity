@@ -64,6 +64,12 @@ ROLLS = {'raikon': {
     'RightShoulder': (0.9659,-0.2482,0.0466,-0.0562), 'RightArm': (0.9989,-0,0.046,0), 'RightForeArm': (0.9983,-0,0.0577,-0), 'RightHand': (0.9983,0,0.0577,-0),
     'LeftUpLeg': (1,0,0.0013,-0), 'LeftLeg': (0.9842,0,-0.1771,0), 'LeftFoot': (0.9822,0.1036,-0.0227,-0.1549), 'LeftToeBase': (0.9846,0.1139,0.1108,0.0725), 'LeftToe_End': (0.952,0.038,0.0701,-0.2955),
     'RightUpLeg': (1,0,0.0015,-0), 'RightLeg': (0.9982,-0,-0.0598,-0), 'RightFoot': (0.9803,0.0722,-0.0777,0.1665), 'RightToeBase': (0.9349,0.3356,-0.1141,0.0177), 'RightToe_End': (0.9677,0.0307,-0.0295,0.2484),
+}, 'takashi': {   # Combat Library/Takashi, a third skeleton: nearly Akari's. From the rest poses of 'great sword slash' and 'Withdrawing Sword' by the same sum, and Raikon's table on top of it
+    'Hips': (.7071,-.7071,0,0), 'Neck': (.7071,-.7071,0,0), 'Head': (.7071,-.7071,0,0), 'HeadTop_End': (.7071,-.7071,0,0), **dict.fromkeys(('Spine','Spine1','Spine2'),(.9981,-.062,0,0)),
+    'LeftShoulder': (.9937,.0666,-.0889,-.0135), 'LeftArm': (.9964,0,-.0848,0), 'LeftForeArm': (.9963,0,-.0855,0), 'LeftHand': (.9963,0,-.0855,0),
+    'RightShoulder': (.9942,.0677,.0831,.0056), 'RightArm': (.9969,0,.0791,0), 'RightForeArm': (.9968,0,.0799,0), 'RightHand': (.9968,0,.0799,0),
+    'LeftLeg': (.9996,0,.0282,0), 'LeftFoot': (.9969,-.0554,-.0489,.0283), **dict.fromkeys(('LeftToeBase','LeftToe_End'),(.9992,-.0146,.0265,.0261)),
+    'RightLeg': (.9984,0,-.0562,0), 'RightFoot': (.9966,-.0582,.0539,-.0219), **dict.fromkeys(('RightToeBase','RightToe_End'),(.9991,-.0258,-.0257,-.0228)),
 }}
 FPS = 30       # what a source frame counts in every clip table: frame 1 is the start of a take, frame 31 a second later
 master = 'Standing Melee Attack Horizontal'  # Same mesh as Front Facing, in the bind pose dynamics.py measures
@@ -179,7 +185,7 @@ def load(name):
     new = [o for o in bpy.data.objects if o not in before]
     armature = next(o for o in new if o.type == 'ARMATURE')
     FIT.pop(armature.name,None)     # Blender gives the name of a take that is gone to the next one
-    whose = name.split(':')[0] if ':' in name else AGAIN if source!=OLD else None
+    whose = name.split(':')[0] if ':' in name else 'takashi' if name.startswith('Takashi/') else AGAIN if source!=OLD else None
     if whose:
         # These come with a skinned model, which only costs time and memory: the take is all that is wanted.
         for o in new:
@@ -453,6 +459,12 @@ def shaped(spec, grabbed, frame):
     The source keeps driving the trunk, the arms and the breathing. Returns the turns, the hip position and
     how far any hip socket is moved.
     """
+    firm = (spec.get('stand') or {}).get('firm')
+    if firm is not None:
+        # A clip that plants its feet only for a part of itself: 1 as stand has them, 0 as the take has them.
+        w = eased(spec,firm,frame)
+        loose, held = spec.setdefault('_firm',({**spec,'stand':None},{**spec,'stand':{f:v for f,v in spec['stand'].items() if f!='firm'}}))
+        return shaped(held,grabbed,frame) if w>=1 else shaped(loose,grabbed,frame) if w<=0 else blend(shaped(loose,grabbed,frame),shaped(held,grabbed,frame),w)
     turns, root = dict(grabbed[0]), grabbed[1].copy()
     bone = lambda name: 'mixamorig:'+name
     bent(spec,turns,frame)

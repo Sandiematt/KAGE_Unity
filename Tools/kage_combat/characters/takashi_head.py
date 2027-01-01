@@ -447,7 +447,20 @@ class Head:
         whole = Matrix.Rotation(radians(near),3,'Y')@turn@Matrix.Rotation(radians(LEAN),3,'X')
         # The tip stays where it is, whichever way the hat leans.
         tip = at+turn@(SEAT+Matrix.Rotation(radians(LEAN),3,'X')@(Z*PEAK*cos(radians(UNDER))))
-        return tip-whole@(Z*PEAK), whole
+        middle = tip-whole@(Z*PEAK)
+        # It never goes through the deck. Under a man who lies on his back it is pushed over his face.
+        crown, skull = whole@Z, at+turn@(SEAT*.6)
+        across = crown.cross(Z)
+        if across.length>.05:
+            across.normalize()
+            low = lambda m, n: min(m.z-BRIM*sqrt(max(0,1-n.z*n.z)),(m+n*PEAK).z)
+            for step in range(0,61):
+                for way in ((1,-1) if step else (1,)):
+                    r = Matrix.Rotation(radians(2.5*step*way),3,across)
+                    m = skull+r@(middle-skull)
+                    if low(m,r@crown)>.7 or self.fields and self.fields['air']>.5:
+                        return m, r@whole
+        return middle, whole
 
     @staticmethod
     def hat_edges(axes):

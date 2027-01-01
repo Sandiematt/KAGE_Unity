@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 12d77f6315d348549a055e422cb96211
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: takashi.headbutt_00
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 308
+        width: 274
+        height: 284
+      alignment: 9
+      pivot: {x: 0.62864965, y: 0.010299296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7827a49292dad28409981dc56c0d4f81
+      internalID: 1791039060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_01
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 308
+        width: 272
+        height: 286
+      alignment: 9
+      pivot: {x: 0.6461397, y: 0.008479021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfbf8cd21990cad4b97e813387f4ddd2
+      internalID: 75995921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_02
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 308
+        width: 276
+        height: 282
+      alignment: 9
+      pivot: {x: 0.6458333, y: 0.010372341}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daedd40f33d792d429bc49092d4cc447
+      internalID: 1236149234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_03
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 308
+        width: 290
+        height: 280
+      alignment: 9
+      pivot: {x: 0.63017243, y: 0.0122321425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30d458d8fcfe0ab409ffc04c825e22ac
+      internalID: 1590011856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_04
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 602
+        width: 298
+        height: 276
+      alignment: 9
+      pivot: {x: 0.60989934, y: 0.010597826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66a01cbfa793a8846b7231efde61daab
+      internalID: 1460552103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_05
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 602
+        width: 298
+        height: 274
+      alignment: 9
+      pivot: {x: 0.6031879, y: 0.014324818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4771cec8ae1c244bb38c6415cd62849
+      internalID: 184956224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_06
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 602
+        width: 296
+        height: 272
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.008915441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad8fc870b243f344c8bca3f19618284f
+      internalID: -2020623556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_07
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 602
+        width: 292
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5916096, y: 0.0125919115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b81d2ac07a7a2fe47becb53e345d04fb
+      internalID: -944278928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_08
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 602
+        width: 292
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5830479, y: 0.014430147}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e95c3cc3607209541bb61195cd3d3e34
+      internalID: 669402017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_09
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 602
+        width: 300
+        height: 272
+      alignment: 9
+      pivot: {x: 0.58916664, y: 0.014430147}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c602abe331a2b947b58c7e490397b77
+      internalID: 1044485471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_10
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 882
+        width: 300
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5925, y: 0.009255725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5caacc81eca0c9a40b9a2f575fbad070
+      internalID: -220592414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_11
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 882
+        width: 310
+        height: 230
+      alignment: 9
+      pivot: {x: 0.6024194, y: 0.014891304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da0e10ce7282d974c8976d75d3c0f45d
+      internalID: -1223102609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_12
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1156
+        width: 316
+        height: 210
+      alignment: 9
+      pivot: {x: 0.6052215, y: 0.018690476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c3cf401a3b2e35408679ad0fd62ee2d
+      internalID: -1718415349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_13
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1156
+        width: 312
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5953526, y: 0.016626213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459a34e4c73129a4da80f6737ce76a06
+      internalID: -1782533706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_14
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 1156
+        width: 312
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5905449, y: 0.019240197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 176b5bec38e56c649b009a12d1674597
+      internalID: 563560206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_15
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 1156
+        width: 310
+        height: 202
+      alignment: 9
+      pivot: {x: 0.591129, y: 0.016955446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 394201bedcbe70e409bc96da0acc4b04
+      internalID: 1267450202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_16
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 1156
+        width: 306
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5874183, y: 0.014338235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddb014994330a84eab63fc684d6d646
+      internalID: -249030391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_17
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1156
+        width: 300
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5825, y: 0.0140625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df9b7a3cec729154685a6a834a71bbdf
+      internalID: 1376065261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1156
+        width: 294
+        height: 214
+      alignment: 9
+      pivot: {x: 0.57568026, y: 0.016004672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a6b028ee3629cf4486fc47cb685fc0a
+      internalID: 888858863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_19
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 882
+        width: 294
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5671769, y: 0.017065218}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56bcb6e2f7dc5cf41ab220d615a7d620
+      internalID: -704211606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_20
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 882
+        width: 296
+        height: 236
+      alignment: 9
+      pivot: {x: 0.5650338, y: 0.012394068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97e9899bd4377c144ba7ce6f39b0f46c
+      internalID: 1363133663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_21
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 882
+        width: 298
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5645973, y: 0.014036885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19fae866328a6b742a4680a386a4d027
+      internalID: -1525801188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_22
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 882
+        width: 302
+        height: 258
+      alignment: 9
+      pivot: {x: 0.56705296, y: 0.009399225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba95e0919c01bc243b1025fc1c9e555c
+      internalID: -1683590600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 882
+        width: 302
+        height: 270
+      alignment: 9
+      pivot: {x: 0.57698673, y: 0.010833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83d7bc618c753f94fa1ccddc8f912045
+      internalID: -675506165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 602
+        width: 302
+        height: 276
+      alignment: 9
+      pivot: {x: 0.58195364, y: 0.014221014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d8c2ca8f07f9154895536b72029e27d
+      internalID: 749787344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_25
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 308
+        width: 296
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6055743, y: 0.010299296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 987365bbc4e939a40bff6bde262eb21a
+      internalID: -473235917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_26
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 2
+        width: 292
+        height: 290
+      alignment: 9
+      pivot: {x: 0.6190069, y: 0.013534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a2cad9dff7ec0f46bea2f0ab3e44c1f
+      internalID: -261499689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_27
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 2
+        width: 286
+        height: 296
+      alignment: 9
+      pivot: {x: 0.6354895, y: 0.013260135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f09299caf78122469ddccb25b97e12a
+      internalID: -1562017819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_28
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 2
+        width: 276
+        height: 300
+      alignment: 9
+      pivot: {x: 0.6621377, y: 0.011416666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 242935458c90ab44485fd951bca40eca
+      internalID: 155488733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 262
+        height: 302
+      alignment: 9
+      pivot: {x: 0.6784351, y: 0.01134106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2788889efcce64d4b8d80812efedb14a
+      internalID: 1285652028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_30
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 2
+        width: 262
+        height: 298
+      alignment: 9
+      pivot: {x: 0.6708015, y: 0.008137584}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d21e5bf4ff584d46973300a1d43d69a
+      internalID: -1567459220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_31
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 2
+        width: 262
+        height: 296
+      alignment: 9
+      pivot: {x: 0.66698474, y: 0.013260135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39f781f830c88584bbb64c93d4ddbf21
+      internalID: -541537890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_32
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 2
+        width: 262
+        height: 294
+      alignment: 9
+      pivot: {x: 0.66316795, y: 0.009948979}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aee2c2d688f99394196cb7a215b6a59c
+      internalID: 1843535494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_33
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 2
+        width: 264
+        height: 292
+      alignment: 9
+      pivot: {x: 0.65625, y: 0.010017123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8968e1823cd82c47a7f1f8d7e89d005
+      internalID: 1807851404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_34
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 308
+        width: 268
+        height: 290
+      alignment: 9
+      pivot: {x: 0.64458954, y: 0.013534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be2cbf382eb1c984f9db72faccc158f7
+      internalID: 73807218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.headbutt_35
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 308
+        width: 274
+        height: 282
+      alignment: 9
+      pivot: {x: 0.62864965, y: 0.008599291}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bee6aec95e4c6a46bddb0a07d84146f
+      internalID: 247234138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 153cb3f5a48ad55479a775410ae2c75f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      takashi.headbutt_00: 1791039060
+      takashi.headbutt_01: 75995921
+      takashi.headbutt_02: 1236149234
+      takashi.headbutt_03: 1590011856
+      takashi.headbutt_04: 1460552103
+      takashi.headbutt_05: 184956224
+      takashi.headbutt_06: -2020623556
+      takashi.headbutt_07: -944278928
+      takashi.headbutt_08: 669402017
+      takashi.headbutt_09: 1044485471
+      takashi.headbutt_10: -220592414
+      takashi.headbutt_11: -1223102609
+      takashi.headbutt_12: -1718415349
+      takashi.headbutt_13: -1782533706
+      takashi.headbutt_14: 563560206
+      takashi.headbutt_15: 1267450202
+      takashi.headbutt_16: -249030391
+      takashi.headbutt_17: 1376065261
+      takashi.headbutt_18: 888858863
+      takashi.headbutt_19: -704211606
+      takashi.headbutt_20: 1363133663
+      takashi.headbutt_21: -1525801188
+      takashi.headbutt_22: -1683590600
+      takashi.headbutt_23: -675506165
+      takashi.headbutt_24: 749787344
+      takashi.headbutt_25: -473235917
+      takashi.headbutt_26: -261499689
+      takashi.headbutt_27: -1562017819
+      takashi.headbutt_28: 155488733
+      takashi.headbutt_29: 1285652028
+      takashi.headbutt_30: -1567459220
+      takashi.headbutt_31: -541537890
+      takashi.headbutt_32: 1843535494
+      takashi.headbutt_33: 1807851404
+      takashi.headbutt_34: 73807218
+      takashi.headbutt_35: 247234138
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1047,7 +1047,7 @@ namespace Kage
                 Ui.Grad(port, 0, 0, w, 84, Ui.A(look.SkyLow, .85f), Color.clear, false, Ui.A(look.SkyLow, .7f));
 
             // The sub-boss mark sits on the sky below the location.
-            Ui.Label(port, "鬼", UiFont.Mincho, 48, fortress && !c.Locked ? ActLook.SkyInkSoft : Ui.A(CardInk, .9f), 16, 52, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
+            Ui.Label(port, (c.Kanji != "" ? c.Kanji : "鬼"), UiFont.Mincho, 48, fortress && !c.Locked ? ActLook.SkyInkSoft : Ui.A(CardInk, .9f), 16, 52, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
 
             // the nameplate: a dark fade, an accent tick, his name and title
             NamePlate(port, w, h);

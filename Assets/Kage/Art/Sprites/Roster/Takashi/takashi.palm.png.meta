@@ -1,0 +1,789 @@
+fileFormatVersion: 2
+guid: 5d8aeb6d49c7382419eea50e18f99cda
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: takashi.palm_00
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 2
+        width: 394
+        height: 284
+      alignment: 9
+      pivot: {x: 0.44098985, y: 0.012059859}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a445214829b27540bb894d50d3b785b
+      internalID: -2073786003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_01
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2
+        width: 398
+        height: 282
+      alignment: 9
+      pivot: {x: 0.43907034, y: 0.008599291}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f36fa4ba345b67479c95e377d89905f
+      internalID: -423025269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_02
+      rect:
+        serializedVersion: 2
+        x: 1998
+        y: 2
+        width: 344
+        height: 280
+      alignment: 9
+      pivot: {x: 0.5094477, y: 0.010446428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a1faf3128883aa4eb44d8947045e2b7
+      internalID: 883940701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_03
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 290
+        width: 372
+        height: 276
+      alignment: 9
+      pivot: {x: 0.734543, y: 0.010597826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34212c4b7b6c654ebbe19ce57c88bcf
+      internalID: -611738751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_04
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 290
+        width: 414
+        height: 272
+      alignment: 9
+      pivot: {x: 0.7626812, y: 0.008915441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b886ab43dc022489132b51445f5d02
+      internalID: 729905820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_05
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 290
+        width: 426
+        height: 272
+      alignment: 9
+      pivot: {x: 0.7576291, y: 0.0125919115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b151f9599a2fe4448a1c0aeccc9c185a
+      internalID: -179449454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_06
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 572
+        width: 446
+        height: 268
+      alignment: 9
+      pivot: {x: 0.7494395, y: 0.014645522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e71222bcf00b59a4d8267c98bf67ed69
+      internalID: -997359997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_07
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 572
+        width: 446
+        height: 268
+      alignment: 9
+      pivot: {x: 0.7404708, y: 0.0109141795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8c2f73c2fd3b3c41aeb8c96611d7d6c
+      internalID: -1005001525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_08
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 572
+        width: 454
+        height: 266
+      alignment: 9
+      pivot: {x: 0.73513216, y: 0.014755639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32aede66d671a57469b185eed084a181
+      internalID: 2108875305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 848
+        width: 454
+        height: 264
+      alignment: 9
+      pivot: {x: 0.73513216, y: 0.009185606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff35c0b48d9bb4c4ba5f8412d71801ab
+      internalID: 1495819465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 848
+        width: 454
+        height: 264
+      alignment: 9
+      pivot: {x: 0.7362335, y: 0.012973485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff808ad48c8a1194e97e6cb4cbf2e8b3
+      internalID: -1808154927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_11
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 848
+        width: 454
+        height: 264
+      alignment: 9
+      pivot: {x: 0.7362335, y: 0.014867424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec3c88bed309754b85821a37ad20c8a
+      internalID: 231456273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_12
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 848
+        width: 454
+        height: 262
+      alignment: 9
+      pivot: {x: 0.7362335, y: 0.009255725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4a97b32c5f717d47b46dc6851d5641b
+      internalID: -1098793112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1116
+        width: 454
+        height: 262
+      alignment: 9
+      pivot: {x: 0.7373348, y: 0.013072519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fffc7e57fee1e54459e34ae6930c4d2d
+      internalID: -432509284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_14
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 1116
+        width: 454
+        height: 262
+      alignment: 9
+      pivot: {x: 0.7373348, y: 0.014980916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d1b5f4af1d2d5f48a2bca4ee8dbcf47
+      internalID: 973876065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_15
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 1116
+        width: 454
+        height: 260
+      alignment: 9
+      pivot: {x: 0.73513216, y: 0.009326923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0939183347a0c4b4dacd667bc194a6a7
+      internalID: 2096801721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_16
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 1116
+        width: 452
+        height: 260
+      alignment: 9
+      pivot: {x: 0.73727876, y: 0.009326923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b503aeadbce178e43b1e0ad61b8af8e9
+      internalID: -1175378374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_17
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 1116
+        width: 442
+        height: 262
+      alignment: 9
+      pivot: {x: 0.7302036, y: 0.014980916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e8f1db1f9be3d442b55c4653565258c
+      internalID: 1543257187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_18
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 848
+        width: 416
+        height: 264
+      alignment: 9
+      pivot: {x: 0.7109375, y: 0.011079545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b80810516d19d8a4695cf7a3e6a00fae
+      internalID: -606333287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_19
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 572
+        width: 308
+        height: 270
+      alignment: 9
+      pivot: {x: 0.54626626, y: 0.008981481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9740c69605996054faf9f681ddd1a158
+      internalID: -1391058405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_20
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 572
+        width: 314
+        height: 272
+      alignment: 9
+      pivot: {x: 0.54060507, y: 0.010753676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f58347326c91aa44b6cec592768974e
+      internalID: 1129248799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 572
+        width: 318
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5400943, y: 0.010753676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64f3ea4d9eb56db428447868fed9310a
+      internalID: -613294454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_22
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 290
+        width: 326
+        height: 274
+      alignment: 9
+      pivot: {x: 0.5360429, y: 0.014324818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b27290ae22468a4a9094a1fecddd57b
+      internalID: -1949012234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_23
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 290
+        width: 338
+        height: 276
+      alignment: 9
+      pivot: {x: 0.51849115, y: 0.014221014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c7b0331990de34daa9f7e5a023d86d
+      internalID: -2006828855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 290
+        width: 372
+        height: 278
+      alignment: 9
+      pivot: {x: 0.46975806, y: 0.012320144}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e80ca6cd0b2b89544af03ce35a8188ee
+      internalID: -1181950265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_25
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 2
+        width: 396
+        height: 280
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.0122321425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f66ad1b76060b4549bdda0882b6c1653
+      internalID: -998662070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 396
+        height: 284
+      alignment: 9
+      pivot: {x: 0.43371212, y: 0.013820423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0421311962a37074aad2d9a221ba7da3
+      internalID: 1945152422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takashi.palm_27
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 2
+        width: 392
+        height: 282
+      alignment: 9
+      pivot: {x: 0.43813777, y: 0.008599291}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 347fd0cdd160ec048a6cd24800102604
+      internalID: -485632942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aa2570e6e59879a4aaac59ab6bc71100
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      takashi.palm_00: -2073786003
+      takashi.palm_01: -423025269
+      takashi.palm_02: 883940701
+      takashi.palm_03: -611738751
+      takashi.palm_04: 729905820
+      takashi.palm_05: -179449454
+      takashi.palm_06: -997359997
+      takashi.palm_07: -1005001525
+      takashi.palm_08: 2108875305
+      takashi.palm_09: 1495819465
+      takashi.palm_10: -1808154927
+      takashi.palm_11: 231456273
+      takashi.palm_12: -1098793112
+      takashi.palm_13: -432509284
+      takashi.palm_14: 973876065
+      takashi.palm_15: 2096801721
+      takashi.palm_16: -1175378374
+      takashi.palm_17: 1543257187
+      takashi.palm_18: -606333287
+      takashi.palm_19: -1391058405
+      takashi.palm_20: 1129248799
+      takashi.palm_21: -613294454
+      takashi.palm_22: -1949012234
+      takashi.palm_23: -2006828855
+      takashi.palm_24: -1181950265
+      takashi.palm_25: -998662070
+      takashi.palm_26: 1945152422
+      takashi.palm_27: -485632942
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
