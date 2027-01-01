@@ -200,6 +200,7 @@ namespace Kage
             // the weapon's attack pattern (docs/weapon-styles.md): the player's own equipped weapon only. A foe with no weapon of its own is
             // handed its family's reference weapon (a Footman's "kagetsu") and must keep fighting exactly as its family does.
             Style = chosen && isPlayer ? WeaponStyles.Of(weaponId) : null;
+            WeighLevels();                               // a slow weapon's levels go into its weight, not its speed (Fighter.HeldBlows.cs)
             ResetStyleState();
             var buttons = (weaponId == "iwakudaki" || weaponId == "nichirin") && input is AIInputSource ai && ai.UsesPatterns ? WeaponStyles.Of(weaponId) : Style;
             if (weaponId == "bokken") buttons = BokkenMoves.Buttons;
@@ -309,6 +310,7 @@ namespace Kage
         bool _fxDone;                       // it ended as it was meant to, short of its last frame: on landing
         MoveDef _fxStrokeOf;                // the move OwnsStroke was last asked for, and the answer
         bool _fxStroke;
+        Vfx.ThrownFx _thrownFx;             // his trident or his moon, while it is out there
         bool _fxShown, _fxParried;          // the weapon has drawn the contact being resolved; the last parry
         int _fxQuakeEntry, _fxQuakeTick = -1;
         bool _fxQuake;
@@ -337,6 +339,7 @@ namespace Kage
         /// <summary>He lets go of the weapon's effects: another weapon, a new round, or he is gone. Asked for again (<see cref="Fx"/>), they start afresh.</summary>
         internal void DropFx()
         {
+            _thrownFx?.Drop();
             if (_fx != null && Vfx.I != null)       // with the stage gone, what they made goes with it
             {
                 EndFxMove(null);
@@ -352,6 +355,7 @@ namespace Kage
         /// <summary>After his picture is drawn: <paramref name="dt"/> is his own time since the last one, <paramref name="real"/> the real time.</summary>
         internal void DrawFx(float dt, float real)
         {
+            if (PresentsCombat && Vfx.I != null && moves is RyujinMoves or NisshokuMoves) (_thrownFx ??= new Vfx.ThrownFx()).Tick(this, real);      // what is out of his hands, whatever is in them
             if (Fx is not { } fx) return;
             WatchFxMove();                          // a knock-out ends his frames before StyleTick sees it
             fx.TryTick(dt, real, _fxMove != null);
@@ -608,11 +612,17 @@ namespace Kage
 
         bool OwnsMoveFx(FxKind kind, MoveDef m, int frame, Vector2 at) => Fx is { } fx && fx.TryMoveFx(kind, m, frame, at);
 
+        /// <summary>His own weapon struck it, out of his hands: Ryūjin's trident and the lightning round it, the moon of Nisshoku.</summary>
+        static bool FromOutThere(in HitInfo info) => info.origin == HitOrigin.Projectile && (ReferenceEquals(info.w, RyujinMoves.Skewer) || ReferenceEquals(info.w, RyujinMoves.Spark) ||
+            ReferenceEquals(info.w, RyujinMoves.Drag) || ReferenceEquals(info.w, NisshokuMoves.OrbitCut) || ReferenceEquals(info.w, NisshokuMoves.Implosion));
+
         /// <summary>A blow of the move he is in landed or met a guard: not a kunai, a wave or a throw.</summary>
         bool OwnsContact(in HitInfo info, bool guarded, Vector2 at, bool counter)
         {
-            if (Fx is not { } fx || state != FState.Attack || move == null || move.isThrow || info.origin != HitOrigin.Melee || !move.hits.Contains(info.w)) return false;
-            Vector2 dir = ImpactDirection(info, facing);
+            if (ReferenceEquals(info.w, EclipseWave)) return Fx != null;          // the wave of a Total Eclipse is its own picture (Fighter.Nisshoku.cs)
+            bool thrown = FromOutThere(info);
+            if (Fx is not { } fx || !thrown && (state != FState.Attack || move == null || move.isThrow || info.origin != HitOrigin.Melee || !move.hits.Contains(info.w))) return false;
+            Vector2 dir = ImpactDirection(info, thrown && info.kb.x != 0f ? Mathf.Sign(info.kb.x) : facing);
             return guarded ? fx.TryGuarded(info, at, dir) : fx.TryHit(info, at, dir, info.w.heavy || info.w.launch || info.crit || counter);
         }
 

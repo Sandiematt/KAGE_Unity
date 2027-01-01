@@ -1,87 +1,155 @@
 # Hibari, the jitte: the move sheet
 
-The contract between its fight, its drawings and its effects (SAN-319). The fight is `Combat/Styles/HibariMoves.cs` and `HibariStyle.cs`, the drawings are `Tools/kage_combat/characters/kage_hibari.py` and `kage_hibari_parts.py`, the sheets `Art/Sprites/KageHibari`. If the numbers here and the code differ, the code is right.
+Made again on 2027-01-01 after [the overhaul of Act III's weapons](../act3-weapon-overhaul.md); what it was before is in git. The fight is `Combat/Styles/HibariMoves.cs`, `HibariStyle.cs` and `Combat/Fighter.Hibari.cs`, the drawings are `Tools/kage_combat/characters/kage_hibari.py`, the model is `kage_hibari_parts.py`, the sheets are in `Assets/Kage/Art/Sprites/KageHibari`, the effects are [their own page](../weapon-vfx/hibari.md). Where this page and the code differ, the code is right.
 
-## Who he is with it
+**How it wins:** he fences. In on a step, a tap, and out, or past you. Any button follows any blow that landed. Whatever you answer with, the fork is up again before it comes, and what the fork takes he goes round.
 
-Upright and close. The right fist is just behind the fork before his ribs, the rod rises ahead of him at 26 degrees with the prong up, and the left hand is open ahead of his chin. He gives no ground: in every blow but two his feet do not move. Nothing is a two-handed cut. The rod taps, pokes, hooks and hammers, and the free palm does as much of the work.
+## In the hand
 
-He wins by waiting for a high blow. The fork takes it, turns it down, and the next thrust comes from the other side.
+- A forked iron rod, 0.50 m from the bottom of the fork to the cap, in his right hand. The left palm is open and works as hard as the rod.
+- **Reach:** the cap is 0.67 m from the middle of his fist. It strikes from the bottom of the fork to the cap.
+- **Stance:** low on both knees, the rod out at the foe's eyes, the open hand by his breastbone. The cap draws a small circle.
 
-## How to read the numbers
+## The moves
 
-- Frames are the move's, 60 a second. "9 / 3 / 14" is startup, active and recovery.
-- Metres are the game's, from the middle of his feet at that moment. Reach is where the end of the rod is when it lands, without the radius of the blow. It strikes from the bottom of the fork to the cap, which is 0.50 m.
-- Every clip is drawn 45 times a second as the game plays it at its slowest. The sheets are stored at half scale (384 px a cell) as his other sets are, with no drawing left out.
-- "Gap" is the hit point less the drawn one, as `SpriteBridge.Gap` counts it. The limit is 0.45 m.
+Frames are the game's, 60 a second. *Links* is the first frame the next blow may start on once this one has landed; on a guard, or when it met nobody, it is one to three later. *Ahead, up* is where the drawn blow lands, metres from where his hips are then. *Step* is how far he has come by the first live frame, and where he is when it is all over.
 
-## The blows
+| Press | Move | Id | Startup / live / total | Links | Level, damage | Ahead, up | Step |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Weapon | **Wrist Check** | `check` | 6 / 6-7 / 19 | 9 | Mid 4 | 1.33, 0.95 | +0.32, then +0.01 |
+| ... Weapon | **Rib Thrust** | `thrust` | 6 / 6-7 / 21 | 9 | Mid 6 | 1.27, 1.00 | +0.45, then +0.37 |
+| ... ... Weapon | **Backhand** | `backhand` | 9 / 9-11 / 30 | 14 | Mid 10 | 1.23, 1.17 | +0.45, then +0.70 |
+| Forward + Weapon, or Weapon out of a dash | **Long Step Thrust** | `lunge` | 9 / 9-10 / 30 | 12 | Mid 8 | 1.28, 0.76 | +1.10, then +1.19 |
+| ... Weapon, with Forward or without | **Gavel** | `gavel` | 9 / 9-11 / 30 | 14 | Overhead 9, into the deck | 1.28, 0.90 | +0.35, then +0.27 |
+| Down + Weapon | **Ankle Tap** | `tap` | 8 / 8-9 / 23 | 11 | Low 5, hits a man on the floor too | 1.13, 0.26 | +0.38, then +0.25 |
+| Up + Weapon, or Weapon after the Ankle Tap | **Scoop Under the Guard** | `scoop` | 8 / 8-10 / 29 | 13 | Mid 8, launches | 1.26, 1.12 | +0.35, then +0.03 |
+| Back + Weapon | **Fork Catch** | `catch` | – / 2-20 / 32 | 21 |  | | |
+| by itself, when the fork has caught a blow | **Fork Bind** | `bind` | – / 1 / 20 | 5 | 6 | | |
+| Weapon, Forward + Weapon or Special after a catch | **Side Switch** | `turn` | 10 / 10-12 / 30 | 14 | Mid 11, from behind him | 1.30, 0.98 | +0.12, then -0.01 |
+| Special, 25 Rage | **Skylark** | `lark` | 8 / 8-10, 19-21 / 38 | 24 | Mid 7 + 13, launches, then slams him into a bounce | 1.09, 1.04 and 0.93, 0.95 | +0.28, then +0.50 |
+| Weapon in the air | **Descending Butt Strike** | `drop` | 8 / 8-18 / 30 | – | Overhead 9 | 0.56, 1.18 |  |
+| Punch in the air | **Hammer Fist** | `swat` | 5 / 5-14 / 18 | – | Overhead 4 | 0.63, 1.33 |  |
+| Kick in the air | **Flying Kick** | `airKick` | 6 / 6-15 / 26 | – | Overhead 5 | 0.87, 1.09 |  |
+| Punch | **Palm Check** | `palm` | 5 / 5-6 / 15 | 8 | High 3 | 0.71, 0.98 | +0.32, then +0.01 |
+| ... Punch | **Butt Strike** | `butt` | 6 / 6-7 / 18 | 9 | High 4 | 0.61, 1.01 | +0.35, then +0.26 |
+| Forward + Punch | **Bar Shove** | `bar` | 7 / 7-8 / 22 | 10 | Mid 5 | 0.73, 0.89 | +0.45, then +0.52 |
+| Down + Punch | **Low Palm** | `low` | 6 / 6-7 / 16 | 9 | Mid 3 | 0.63, 0.87 | +0.30, then +0.07 |
+| Kick | **Shin Kick** | `shin` | 6 / 6-7 / 19 | 9 | Mid 3 | 1.07, 0.62 | +0.32, then -0.11 |
+| ... Kick | **Temple Kick** | `temple` | 7 / 7-8 / 23 | 10 | High 5 | 0.98, 1.43 | +0.40, then -0.09 |
+| Forward + Kick | **Shove Kick** | `shove` | 7 / 7-8 / 22 | 10 | Mid 4, pushes off | 1.01, 1.19 | +0.32, then +0.15 |
+| Back + Kick | **Parting Kick** | `part` | 8 / 8-10 / 30 | 20 | Mid 4, and he is out of reach | 1.05, 0.57 | +0.15, then -1.22 |
+| Down + Kick | **Low Reap** | `reap` | 8 / 8-9 / 23 | 11 | Low 3, trips | 0.72, 0.20 | +0.30, then +0.63 |
 
-| Press | Move | Clip | Frames | Hits | Level | Damage | Lands (ahead, up) | Gap | Steps |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Weapon | `hibari.check`<br>Wrist Check | same | 9 / 3 / 14 | 9–11 | Mid | 5 | 1.22, 1.22 | -0.03 | – |
-| Weapon x2 | `hibari.thrust`<br>Rib Thrust | same | 8 / 3 / 17 | 8–10 | Mid | 7 | 1.11, 1.04 | +0.02 | – |
-| Weapon x3 | `hibari.backhand`<br>Backhand | same | 11 / 4 / 21 | 11–14 | Mid, heavy | 10 | 1.26, 1.02 | +0.00 | hips +0.16 on 9–11, back on 16–25, over standing feet |
-| Forward + Weapon, or Weapon out of a dash | `hibari.lunge`<br>Long Step Thrust | same | 13 / 4 / 24 | 13–16 | Mid, heavy | 9 | 1.25, 0.98 | -0.03 | +0.25 on 1–6, +0.35 on 7–13, +0.10 on 21–31 |
-| Down + Weapon | `hibari.tap`<br>Ankle Tap | same | 10 / 3 / 17 | 10–12 | Low, hits a lying foe | 5 | 1.08, 0.20 | +0.02 | – |
-| Up + Weapon | `hibari.scoop`<br>Scoop Under the Guard | same | 11 / 5 / 25 | 11–15 | Mid, launches | 9 | 1.18, 1.32 | +0.01 | – |
-| Weapon in the air | `hibari.drop`<br>Descending Butt Strike | same | 9 / 7 / 18 | 9–15 | Overhead, heavy | 10 | 0.61, 1.01 | -0.08 | the jump's |
-| Back + Weapon | `hibari.catch`<br>Fork Catch | `IronGuard` | open 4–22 of 36 | none | – | – | – | – | – |
-| the catch, by itself | `hibari.bind`<br>Fork Bind | `Parry` | 24, a press from 5 | none | – | – | – | – | – |
-| Weapon or Forward + Weapon after a catch | `hibari.turn`<br>Side Switch | same | 20 / 4 / 20 | 20–23 | Mid, heavy | 12 | 1.10, 1.11 | -0.00 | past the foe on 2–10, then 0.42 back into the stance on 11–18 |
+The ids are written without their `hibari.`. The throw, the roll, the back step, the kunai (Down + Special) and Kage's three great kicks are as with every weapon; the kicks have links of this one.
 
-The opener's 9 / 3 / 14 is the owner's target as it stands. Its reach from the fork is his 0.50 m.
+### What follows what
 
-**Links.** Wrist Check, Rib Thrust, Backhand (from frame 12 of the first two). Ankle Tap, then Weapon: Scoop, low and then up. Scoop landed: jump from 17. After Wrist Check, Kick is the Turning Side Kick; after Rib Thrust, Punch is the Rising Fist. The hands and kicks are the katana's own (Kage's techniques too), and wherever one of them led into a cut it leads to the rod: Punch, Weapon to Wrist Check; Punch, Punch, Weapon and Forward + Punch, Weapon to Rib Thrust; Down + Punch, Weapon to Ankle Tap; Kick, Kick, Weapon and Four Gates, Weapon to Backhand; Crescent Hook, Compass Heel and Turning Side Kick, Weapon to Long Step Thrust. Back + Punch is the butt of the rod (`cross`). There is no Crescent (Special) and no rage art.
+| After | Weapon | Punch | Kick |
+| --- | --- | --- | --- |
+| Wrist Check | Rib Thrust | Butt Strike | Shin Kick |
+| Rib Thrust | Backhand | Palm Check | Temple Kick |
+| Backhand | Long Step Thrust | Bar Shove | Shove Kick |
+| Long Step Thrust | Gavel | Butt Strike | Shin Kick |
+| Gavel | Ankle Tap | Ankle Tap | Low Reap |
+| Ankle Tap | Scoop Under the Guard | Butt Strike | Low Reap |
+| Scoop Under the Guard | Backhand | Bar Shove | Temple Kick |
+| Fork Catch | Rib Thrust | Palm Check | Shin Kick |
+| Fork Bind | Side Switch | Butt Strike | Shove Kick |
+| Side Switch | Backhand | Butt Strike | Shove Kick |
+| Skylark | Ankle Tap | Ankle Tap | Low Reap |
+| Palm Check | Rib Thrust | Butt Strike | Shin Kick |
+| Butt Strike | Wrist Check | Bar Shove | Temple Kick |
+| Bar Shove | Rib Thrust | Palm Check | Shin Kick |
+| Low Palm | Scoop Under the Guard | Butt Strike | Low Reap |
+| Shin Kick | Wrist Check | Butt Strike | Temple Kick |
+| Temple Kick | Long Step Thrust | Bar Shove | Turning Side Kick |
+| Shove Kick | Long Step Thrust | Bar Shove | Temple Kick |
+| Parting Kick | Long Step Thrust | Bar Shove | Shove Kick |
+| Low Reap | Ankle Tap | Ankle Tap | Gavel |
 
-## The catch and the Side Switch
+With a direction held the next blow is that direction's own, as with every weapon. A direction that would begin the same blow over again gives its Weapon, Punch or Kick link instead, so Forward + Weapon twice is the lunge and the Gavel. Special goes out of any blow that landed, a dash out of any rod blow that landed, a jump out of the Scoop.
 
-1. **Fork Catch.** From frame 4 to 22 the fork takes a blow from the front if it is a **weapon's** and its level is **High or Overhead**, or **Mid and it comes in 0.95 m above the floor or higher**, at the ribs (`HibariMoves.High`, asked by `MoveDef.counterWhen`). Everything else lands as if he stood there: lower Mid cuts and Low ones, kicks, fists, knees, thrown things, unblockable blows, and a blow from behind. A grab beats it as it beats every counter stance. Missed, he is open for 14 frames.
-2. **Fork Bind.** The foe reels as from a parry and loses posture by its role. A foe whose string would go on, or who reels for less, is held for 34 frames. The bind has no blow of its own, so the opening (the counter hit, half as much damage again) is spent on the thrust.
-3. **Side Switch.** For 75 frames from the catch the next thrust, on Weapon alone or with Forward, is the Side Switch, if that foe is still before him within 2.2 m. In the bind Back may still be held. Pressed at once it lands while the foe still reels. Pressed later it meets him as he is then. One catch, one switch.
-4. **Where he ends.** He goes past the foe to 0.62 m behind it, turns to it on frame 10, steps back into his stance and thrusts. With less than 0.60 m between that place and the edge of the stage he comes down on the side he started from, 0.62 m from the foe, still facing it. He stops 0.50 m inside the edge and his steps back take 0.42 of them, so he is never outside. He faces the foe he went past, whoever else has come nearer.
-5. He cannot be hit on 1–13 of the Side Switch and passes through bodies on 1–15.
+## The trait: Fork Catch and Side Switch
 
-## The drawings
+| | |
+| --- | --- |
+| **The catch** | Back + Weapon. The fork is open on frames 2 to 20: any melee blow from in front of him, a weapon's or the body's, at any height but Low |
+| **What beats it** | A Low blow, a grab, a blow that cannot be blocked, a thing thrown, a blow from behind |
+| **Missed** | From frame 21 any button goes on out of it; by itself it is over at 32 |
+| **Out of a blow** | Back + Weapon also cuts short any blow of his that has met somebody, landed or guarded, from the frame it links on. Lunge, fork, lunge is one rhythm |
+| **The bind** | At once: the foe reels and loses posture as from a parry, takes 6 (half as much again, because it is a counter hit) and posture × 1.5, and is held for 34 frames. It needs no reach: he holds the other end of what is in the fork |
+| **The sign** | A gold eye opens in the fork, and stays for as long as the switch is his |
+| **The Side Switch** | Within 75 frames, up to 2.6 m off: Weapon, Forward + Weapon or Special (it costs no Rage), in the bind with Back still held as well. Under the foe's arm, untouchable on 1 to 9, 0.95 m past him, round on frame 6, and the thrust lands on 10 |
+| **At a wall** | With less than 0.75 m behind the foe he comes down on the side he started from, and thrusts from there |
+| **Used up** | One catch, one switch |
 
-All takes are from the Combat Library. `sword and shield` is the Pro Sword and Shield Pack. Arms and rod are aimed over each take, and where the feet stand still they are planted where `Idle` has them.
+In code: `HibariMoves.Takes` says what the fork takes, `Bite` is the bind's blow (`Fighter.BindBlow`), `SwitchReady` is the window, `Flows` with `Fighter.IntoFork` brings the fork up out of a blow.
 
-| Clip | Takes | What is seen |
+## Drawings and takes
+
+The takes' own feet, hips and shoulders carry him. No two blows show the same stretch of a take. He hops into a blow (`ground`), the foot he lands on stands and bears him, one that has to change its place is lifted there (`steps`), and at the contact his hips sink over the front knee (`sink`). `Way` in the C# is worked out from the foot that bears him, so it does not slide.
+
+| Clip | Take, source frames |
+| --- | --- |
+| `check` | `Pro Sword and Shield Pack/sword and shield attack (4)` 7 to 31 |
+| `thrust` | `Agile/Thrust Slash` 14 to 34 |
+| `backhand` | `Pro Melee Axe Pack/standing melee attack backhand` 20 to 46 |
+| `lunge` | `Pro Sword and Shield Pack/sword and shield attack (2)` 4 to 20 |
+| `gavel` | `Pro Sword and Shield Pack/sword and shield casting` 36 to 86 |
+| `tap` | `Pro Sword and Shield Pack/sword and shield slash (5)` 6 to 35 |
+| `scoop` | `Pro Magic Pack/Standing 1H Magic Attack 03` 13 to 50 |
+| `catch` | `Agile/Dodging Back` 19 to 43 |
+| `bind` | `Agile/Dodging Back` 22 to 23, then `Pro Sword and Shield Pack/sword and shield slash` 19 to 46 |
+| `turn` | `Capoeira/troca 1` 3 to 15, then `Unarmed/Cross Punch` 24 to 47 |
+| `lark` | `Pro Sword and Shield Pack/sword and shield slash (2)` 50 to 99 |
+| `drop` | `Pro Sword and Shield Pack/sword and shield attack` 19 to 38 |
+| `palm` | `Pro Sword and Shield Pack/sword and shield casting (2)` 1 to 31 |
+| `butt` | `Pro Magic Pack/Standing 1H Magic Attack 02` 7 to 45 |
+| `bar` | `Pro Magic Pack/Standing 2H Magic Attack 01` 24 to 62 |
+| `low` | `Unarmed/Uppercut` 5 to 34 |
+| `shin` | `Bosses/Mma Kick(2)` 8 to 38 |
+| `temple` | `Bosses/Mma Kick(4)` 6 to 38 |
+| `shove` | `Unarmed/Kicking` 15 to 50 |
+| `part` | `Agile/Dodging Back` 14 to 57 |
+| `reap` | `Capoeira/rasteira 1` 5 to 38 |
+
+`swat` and `airKick` are his approved Hammer Fist and Flying Kick with the rod in his hand. `BackStep`, `Death`, `Launched`, `GetUp`, `Kunai`, the three great kicks and the rest are the takes every weapon of his has. The clips also carry the names of the katana's moves, because the game's set test plays the family's moves on every set of the family; with Hibari in hand no button plays one of them.
+
+**The mirrored exit.** The game turns him on frame 6 of the Side Switch, and the picture is mirrored there: he is low, his feet pass each other and an afterimage stands where he was.
+
+The poses of the C# are solved from the finished drawings, so hit and picture agree:
+
+| Move | Apart on average | At most |
 | --- | --- | --- |
-| `Idle` | Agile/Stabbing f1–7 | Upright, the rod before his ribs, the open palm ahead |
-| `hibari.check` | sword and shield attack (4) f1–31 | The rod goes up beside his cheek and drops on the wrist; the palm draws back past it |
-| `hibari.thrust` | Agile/Stabbing f14–78 | The palm out, the rod back at the ribs, then the right side goes through |
-| `hibari.backhand` | Agile/Stabbing f3, sword and shield slash f26–46 | He coils with the rod behind his far shoulder and his back half turned; it opens level |
-| `hibari.lunge` | Agile/Thrust Slash f5–15, Polearm/Bayonet Stab f22–33, Thrust Slash f10–14, Stabbing f78 | The back foot comes up, the front one goes out, the arm is straight as it lands; the back foot follows him in |
-| `hibari.tap` | sword and shield slash (5) f8–41 | Down over both knees, the end of the rod at the ankle |
-| `hibari.scoop` | Pro Melee Axe Pack/crouch to standing idle f12–3 and up again f3–14 | From between his knees up past his head, both legs under it |
-| `hibari.drop` | Great Sword Pack/great sword jump attack f17–41 | The fist behind his ear, then down, the butt first and the rod over his shoulder |
-| `IronGuard` | sword and shield block (2) f12–20 | The fork high ahead of his brow, the prong turned to the foe |
-| `Parry` | sword and shield impact f1–24 | The rod turned over and down |
-| `hibari.turn` | Agile/Thrust Slash f8–17 and f71–78, Agile/Stabbing f22–78 | A low spring past, feet together, the rod upright before his chest as he turns through the camera; the right foot goes back, the arm goes out |
-| `PalmCheck`, `LowPalm` | sword and shield casting (2) f1–31 | The open left hand (`jab`, `crouchPunch`) |
-| `StepPalm` | Polearm/Bayonet Stab f22–31, Agile/Thrust Slash f10–14 | The same with a step (`lunge`). His copy of that move travels 0.17 m on 1–8 and 0.04 m on 14–23, where the katana's glides |
-| `ButtStrike` | Pro Magic Pack/Standing 1H Magic Attack 02 f9–46 | The rod turned back along his arm, the butt in the face (`cross`) |
+| Wrist Check | 0.03 | 0.03 |
+| Rib Thrust | 0.03 | 0.04 |
+| Backhand | 0.03 | 0.03 |
+| Long Step Thrust | 0.03 | 0.03 |
+| Gavel | 0.05 | 0.06 |
+| Ankle Tap | 0.03 | 0.05 |
+| Scoop Under the Guard | 0.03 | 0.04 |
+| Side Switch | 0.02 | 0.02 |
+| Skylark (1) | 0.03 | 0.08 |
+| Skylark (2) | 0.04 | 0.06 |
+| Descending Butt Strike | 0.10 | 0.13 |
+| Hammer Fist | 0.10 | 0.12 |
+| Flying Kick | 0.02 | 0.04 |
+| Palm Check | 0.01 | 0.02 |
+| Butt Strike | 0.09 | 0.09 |
+| Bar Shove | 0.09 | 0.09 |
+| Low Palm | 0.08 | 0.14 |
+| Shin Kick | 0.01 | 0.01 |
+| Temple Kick | 0.03 | 0.04 |
+| Shove Kick | 0.14 | 0.18 |
+| Parting Kick | 0.03 | 0.06 |
+| Low Reap | 0.16 | 0.17 |
 
-`Walk`, `Run`, `Crouch`, `Jump`, `Block`, `HitRecoil`, `BackStep`, `Death`, `Launched`, `GetUp`, `Kunai` and his other kicks and punches are drawn with the rod in his right hand. `Throw`, `Grab`, `Roll` and the four unarmed finishers are borrowed from `KageCombat`.
+## Checked
 
-**The mirrored exit.** The game turns him on frame 10 of the Side Switch, and the picture is mirrored there. On that drawing his feet are together, his chest is to the camera and the rod stands upright before it, so its mirror picture nearly is the same.
-
-## Cues for the effects
-
-`HibariFx` hears each move by its id (`MoveStart`, `Swing`, `Hit`, `Trait`). The moments, by frame:
-
-| Move | Windup | Release | Contact | Fade | What it wants |
-| --- | --- | --- | --- | --- | --- |
-| `hibari.check` | 1, cocked on 5–7 | 8 | 9 | 12 | A short tick of blue steel, down over a quarter turn. No crescent |
-| `hibari.thrust` | 1, drawn back on 4 | 6 | 8 | 11 | A straight line out of the cap, no wider than the rod |
-| `hibari.backhand` | 1, coiled on 7 | 9 | 11 | 16 | The one broad stroke of the string, level at the chest |
-| `hibari.lunge` | 1, feet together on 6 | 9 | 13 | 17 | A long thin line; dust on 3 and 13 |
-| `hibari.tap` | 1, raised on 6 | 8 | 10 | 13 | A small spark at the deck, dust on 11 |
-| `hibari.scoop` | 1, lowest on 7 | 9 | 11 | 17 | A rising hook, prong side first |
-| `hibari.drop` | 1, highest on 5 | 7 | 9 | 16 | A blunt ring at the butt, not at the cap |
-| `hibari.catch` | 1 | 4: the fork is open (glint) | – | 23: it is shut | The fork glints while it is open, and stops when it shuts |
-| `hibari.bind` | – | 0: steel in the fork | 4–9: turned down | 14 | The biggest spark of the weapon, in the fork (the `guard` point, `Blade_Hilt`). While the switch is ready (`HibariMoves.SwitchReady`) a small light stays there |
-| `hibari.turn` | 0 | 2: he springs | 10: he turns, 20: the thrust | 24 | A thin arc round the foe from side to side, then a brighter thrust than the plain one |
-
-Colours: `#5f86c9`, core `#e6f1ff`, dark `#10142c` (`HibariStyle.look`). `Blade_Hilt` is the bottom of the fork and `Blade_Tip` the cap, so a trail between them follows the part that strikes.
+- **Feel** (`WeaponFeelReport`, real time with hit-stop): first contact on 6, then a blow every 13.9 frames (longest wait 17), none of 68 presses met nobody, 27 frames helpless at the longest. Before: 9, 20.7 (50), 18 of 68, 62. Every string lands whole from 0.9 and from 1.25 m.
+- **Trait** (`WeaponTrickCheck`): all eighteen hold: a cut, a lunge and a kick are caught and hurt at once; Weapon, Forward + Weapon, Special without Rage and Back + Weapon still held are each the Side Switch, which lands from his other side, or from his own with a wall behind the foe; one catch gives one; a low cut goes under the fork; a stance that met nothing goes on into a blow; the fork comes up out of a lunge that landed and out of one that was guarded; a dash goes out of a blow that landed; after Skylark, the Gavel and the Low Reap the next press finds the man on the floor. That a grab beats the catch is the game's rule for every counter stance and was not played here
+- **Drawing and hit** are as far apart as the table above says; in no frame of a hit window more than 0.18 m.
+- **Feet.** The foot that bears him does not slide in a blow (0 cm on the way in, 1 cm at the most after it; of two feet on the deck the one that moves less). In the Side Switch he is carried past the foe in five frames and no foot could keep up.
+- **Hips at contact** are at 64 to 91 % of the stance's height in every blow with the rod or the hand but the Special, which is a leap; a kick stands on one bent leg.
+- The sheets keep every drawing on the way into a strike and 30 to 34 a second elsewhere, half scale, 3512 px at the most: 38 MB as BC7.
+- No EditMode or PlayMode test has been run.

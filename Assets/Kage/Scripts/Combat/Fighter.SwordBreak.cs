@@ -52,6 +52,7 @@ namespace Kage
         /// </summary>
         MoveDef Armed(MoveDef m)
         {
+            if (_moonOut && moves is NisshokuMoves sun) m = sun.WithoutMoon(m);         // his moon is out there (NisshokuMoves.Moon.cs)
             if (m == null || !BareHanded) return m;
             var bare = moves.BareHanded(m);
             if (bare != null) return bare;

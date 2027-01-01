@@ -5,6 +5,9 @@ He must not read as Yamaneko, who is low and claws from above, as Tsubame, who t
 blow of the hand runs along an arc over a chest that turns through it (chest_yaw), and the crescent wheels in the fist as it goes (wrist). The eclipse spins him once round, the
 shoulder cut wheels the sun over his head on a long step, and the launcher opens the two of them away from each other like a pair of scales.
 
+Moon and sun do not go at one pace. The moon's blows are as quick as he is and he is never where he was; the sun's are hauled (kage_hauled.py), held at the top, and fall. And the moon leaves his hand: off_carry
+says on which exposures he has it, and the clips that end in @sun are those he fights with while it wheels out there (SpriteRoster.SunAlone).
+
 The crescents lie along his forearms by themselves (kage_nisshoku_parts.py), so a clip aims the arms and says how far each is turned. off_ is the left hand, the moon. The moves,
 their frames and their cues: docs/weapon-moves/nisshoku.md.
 """
@@ -12,18 +15,21 @@ import json
 from math import cos, tau
 from pathlib import Path
 import played
+from characters.kage_hauled import SEVEN, SIX, hauled
 from characters.kage_heavy import BASE, BORROWS, SHIELD, approved, techniques
 from moves_body import laid
 
-ELBOW, COMBO, SCOOP, SPIN, OPEN = 'Unarmed/Elbow Uppercut Combo','Unarmed/Combo Punch','Pro Magic Pack/Standing 1H Magic Attack 03','Pro Melee Axe Pack/standing melee attack 360 high',SHIELD+'slash (3)'
-LUNGE, AWAY, DUCK, WHIRL, STAB, PUSH = 'Agile/Thrust Slash','Agile/Standing Dodge Backward','Pro Magic Pack/Standing 1H Magic Attack 02',SHIELD+'slash (4)','Agile/Stabbing','Pro Magic Pack/Standing 2H Magic Attack 02'
+CAPO = 'Capoeira/'
+CRESCENT, QUEIXADA, ROCK, SLIP, COMPASS = CAPO+'meia lua de frente',CAPO+'queshada 2',CAPO+'ginga variation 2',CAPO+'armada to esquiva',CAPO+'meia lua de compasso back'
+TROCA, KNEEL, SOAR = CAPO+'troca 1','Pro Magic Pack/Standing 2H Magic Attack 05',SHIELD+'attack'
+RISE, FLIP, WHIRL, WHEEL, SURGE = 'Unarmed/Back Flip To Uppercut','akari:Standing Backflip',SHIELD+'slash (2)',SHIELD+'attack (2)',SHIELD+'attack (3)'      # the takes of the hands
+CLAP = 'Pro Magic Pack/Standing 2H Magic Attack 03'
+OVERHEAD, PUSH, BURST, ORBIT = 'Pro Magic Pack/Standing 2H Magic Attack 01','Pro Magic Pack/Standing 2H Magic Attack 02','Pro Magic Pack/Standing 2H Magic Area Attack 02','akari:Hurricane Kick'
 
-FRONT, BACK, KNEES = 27, 27, .975       # mm from his hips to each foot, and how far his legs are bent: 1 is straight
+FRONT, BACK, KNEES = 30, 30, .93        # mm from his hips to each foot, and how far his legs are bent: 1 is straight
 STAND = dict(front=FRONT, back=BACK, reach=KNEES, flat=True)
-# The arms at rest (upper arm, forearm): the sun by his rear ribs with the elbow drawn back, the moon out before his chest.
-R, L = (-158,-8), (-34,30)
-# The same after the sun has gone once round, down behind him and over his head. Angles run on through a turn: 150 after -150 would swing the arm back the long way.
-ROUND = (-518,-368)
+# The arms at rest (upper arm, forearm): the sun low behind his rear hip, the moon high before his face, as a dancer opens them.
+R, L = (-142,-122), (-20,52)
 # How far each crescent is turned in the fist there: the arcs look at the foe.
 SUN, MOON = 6, -18
 
@@ -48,13 +54,29 @@ def held(count, sun=None, moon=None, **more):
     return dict(blade=[0]*count, off_blade=[0]*count, wrist=sun or SUN, off_wrist=moon or MOON, **more)
 
 
-def planted(sway, reach=KNEES, front=FRONT, back=BACK, **more):
-    """Both feet stand still where the stance has them, and his hips go over them by sway, mm. The take gives the trunk."""
-    return dict(centre='still', stand=dict(front=front,back=back,reach=reach,sway=sway,flat=True), **more)
-
-
 def lean(*degrees):
     return dict(Spine=list(degrees))
+
+
+def off_the_deck(moon, sun):
+    """In capoeira a hand stands on the deck. His has a crescent round it, which would go .2 m into it: that forearm is laid level, so far at each exposure."""
+    return dict(LeftForeArm=(-8,moon),RightForeArm=(-8,sun))
+
+
+HOP = 5         # mm: he comes into a blow off the deck, 10 cm of it, and stands from the contact on
+
+
+def cut(source, frames, strike, sun, moon, kind='slash', **more):
+    """A blow that is the take's own from the hips to the fists. sun, moon: how far each crescent is wheeled in the fist, by exposure.
+
+    No foot slides: he hops into the blow (ground), the one that stands stays where it came down and carries him (Way in the C# goes by it), and a foot that has to travel is lifted (steps)."""
+    count = len(frames)
+    return dict(source=source, kind=kind, frames=frames, strikes=[strike], cancel=strike+2, steps=True, **{'canvas':1.35, 'ground':[HOP]*strike+['foot']*(count-strike), **held(count,sun,moon,**more)})
+
+
+def low(front, back, reach):
+    """How far each foot is from his hips and how deep he sinks between them, by exposure (stand)."""
+    return dict(front=front,back=back,reach=reach)
 
 
 FALLS, OFF_FALLS = laid(0,2,fling=-20), laid(20,4,fling=30)
@@ -82,8 +104,11 @@ def legwork(key, count, right=R, left=L, sun=None, moon=None, **more):
 
 CLIPS = {
     # ---------------------------------------------------------------- between the blows
-    'Idle': dict(source=SHIELD+'idle', frames=[1,4,8,13,101,95,90,84], loop=True, fps=12, cancel=0, blend=[3,7], stand=STAND, bend=dict(Spine=4), point=GUARD, **held(8)),
-    'Walk': dict(source=SHIELD+'walk', frames=[1,4,7,10,13,16,19,22,25,28,31], period=33, loop=True, fps=12, cancel=0, bend=dict(Spine=2), point=GUARD, **held(11)),
+    # He is never still: his weight goes forward over the front foot and back, a step of the ginga that has not been taken yet.
+    'Idle': dict(source=SHIELD+'idle', frames=[1,3,5,7,9,11,13,101,98,95,92,89,86,84], loop=True, fps=12, cancel=0, blend=[6,13],
+                 stand=dict(front=FRONT, back=BACK, reach=[.93,.926,.92,.914,.91,.914,.92,.926,.93,.934,.938,.94,.938,.934], sway=[0,1.5,3,4,4.5,4,3,1.5,0,-1.5,-2.5,-3,-2.5,-1.5], flat=True),
+                 bend=dict(Spine=10), point=GUARD, **held(14)),
+    'Walk': dict(source=SHIELD+'walk', frames=[1,4,7,10,13,16,19,22,25,28,31], period=33, loop=True, fps=12, cancel=0, bend=dict(Spine=9), point=GUARD, **held(11)),
     'Run': dict(source=SHIELD+'run', frames=[2,5,7,10,13,15,18,21], loop=True, cancel=0, bend=dict(Spine=8), point=arms([a for a,_ in RUNS],[b for _,b in RUNS]), **held(8)),
     'Crouch': dict(source=SHIELD+'crouch idle', frames=[1,10,19,28,37,46,55,64], loop=True, fps=12, cancel=0, point=arms((-150,-4),(-40,28)), **held(8)),
     'Jump': dict(source=SHIELD+'jump', frames=[3,5,8,12,18,22,25], cancel=1, point=arms([None,(-140,-40),(-120,-50),(-130,-40),(-146,-20),(-156,-10),None],[None,(-10,50),(14,60),(6,50),(-14,34),(-28,30),None]),
@@ -101,70 +126,74 @@ CLIPS = {
     'Kunai': approved('Kunai',[0]*5,dict(RightArm=(R[0],.95),RightForeArm=(R[1],.95)),moves=['kunai'],stand=STAND,off_blade=[0]*5,wrist=SUN,off_wrist=MOON),
 
     # ---------------------------------------------------------------- the string (Weapon x3)
-    # The moon round from behind his shoulder and over, wheeling as it comes. The sun goes home.
-    'nisshoku.hook': dict(source=ELBOW, kind='slash', frames=[7,11,15,20,22,27,33], strikes=[3], cancel=4, blow='off', chest_yaw=[43,14,2,62,74,66,43], bend=lean(4,-4,-6,8,10,8,4),
-                          point=arms([None,(-140,10),(-120,20),(-164,-30),(-168,-40),(-164,-20),None],[None,(-150,120),(-176,96),(4,10),(-16,-22),(-34,-10),None],1),
-                          **planted([0,-6,-6,7,9,5,0],[KNEES,.95,.95,.97,.97,.97,KNEES]), **held(7,[SUN,20,30,-10,-20,-6,SUN],[MOON,40,70,14,-46,-50,MOON])),
-    # The sun out of the bent back knee and up under his chin, turned over so that its horn hooks. The moon comes home.
-    'nisshoku.upper': dict(source=SCOOP, kind='slash', frames=[6,12,18,26,28.5,32,42,52], strikes=[3], cancel=5, canvas=1.3, chest_yaw=[43,70,84,14,-8,-18,8,43], bend=lean(4,14,20,12,0,-6,0,4),
-                           point=arms([None,(-160,-120),(-142,-96),(-26,8),(10,46),(38,84),(-40,40),None],[None,(-14,40),(-6,30),(-60,30),(-104,10),(-122,-4),(-70,16),None],1),
-                           **planted([0,-4,-5,9,11,8,4,0],[KNEES,.88,.85,.95,.98,.985,.98,KNEES]), **held(8,[SUN,-10,-20,6,24,40,20,SUN],[MOON,-10,-4,-30,-40,-40,-30,MOON])),
-    # Once round on his feet with both arms wide, and the two close into one black disc.
-    'nisshoku.eclipse': dict(moves=['twin.fang1','twin.fang2','twin.fang3','twin.fang4'], source=SPIN, kind='slash', frames=[7,13,18,23,28,32,35,46,51,57,63,70,78], blend=[6], strikes=[5], cancel=7, blow='both', canvas=1.35,
-                             bend=dict(lean(4,0,0,0,2,12,14,10,6,4,4,4,4),RightLeg=[0]*8+[10,30,24,0,0]),
-                             point=arms([None,(-168,-184),(-188,-192),(-210,-220),(-300,-300),(-374,-356),(-394,-384),(-400,-390),(-440,-386),(-480,-378),(-510,-370),ROUND,ROUND],[None,(-10,14),(-6,0),(-30,-30),(-70,-60),(-20,14),(-2,22),(4,26),(-12,28),(-24,30),(-32,30),None,None],[1,.5,.3,.3,.5,1,1,1,1,1,1,1,1]),
-                             **held(13,[SUN,0,0,0,20,8,-30,-36,-20,-6,SUN,SUN,SUN],[MOON,0,0,0,-30,-10,24,30,10,-10,MOON,MOON,MOON])),
+    # He steps through and the moon goes round with his whole left side, from behind his hip to over the foe's face.
+    'nisshoku.hook': cut(CRESCENT,[5,11,17.5,20,22,24],2,[SUN,0,-10,-20,-6,SUN],[MOON,60,-10,-50,-30,MOON],blow='off',bend=lean(0,4,12,14,10,4)),
+    # Out of that step into the next: the sun comes from behind his knee, under and up through the foe on a flying stride.
+    'nisshoku.upper': cut(RISE,[78,81.5,88.5,90,92.5,96],2,[-10,-40,-6,30,20,SUN],[MOON,-10,-20,-30,-20,MOON],enter=False,bend=lean(8,16,14,10,6,4),
+                          stand=dict(low([22,24,30,32,32,30],[20,22,32,34,33,30],[.84,.74,.9,.91,.91,.93]),flat=True)),
+    # One turn in the air with both arms over him, and both crescents come down through the same place.
+    'nisshoku.eclipse': cut(WHIRL,[47,55,64,74.5,77,82,92,103],3,[0,20,60,10,-20,-20,0,SUN],[0,10,50,0,-30,-20,-10,MOON],bend=lean(0,-6,-12,14,16,8,4,0),blow='both',enter=False,head_yaw=None,moves=['twin.fang1','twin.fang2','twin.fang3','twin.fang4']),
 
     # ---------------------------------------------------------------- Weapon and a direction
-    # A long step in and the sun over his shoulder like a wheel, down at the height of the foe's own. The back foot never leaves its place, and he steps back over it.
-    'nisshoku.shoulder': dict(moves=['twin.dashThrough'], source=[(3,LUNGE,3),(32,LUNGE,32),(61,LUNGE,3)], kind='slash', frames=[3,9,14,19,24,28,32,40,46,53,61], strikes=[4], cancel=7, canvas=1.35, bend=lean(4,0,-6,-6,10,14,12,4,4,4,4),
-                              point=arms([None,(-176,-150),(-184,-210),(-240,-260),(-344,-362),(-386,-400),(-400,-410),(-430,-390),(-480,-380),(-510,-370),ROUND],[None,(-10,20),(-4,10),(-20,6),(-100,-20),(-128,-40),(-126,-30),(-80,10),(-50,26),(-36,30),None],1),
-                              **held(11,[SUN,-10,0,40,20,-26,-34,-20,0,SUN,SUN],[MOON,-10,0,-10,-30,-30,-30,-20,MOON,MOON,MOON])),
-    # The moon opens outward across whoever is there, and he is gone behind it: one long flat skip.
-    'nisshoku.retreat': dict(moves=['twin.crossSlash'], source=[(0,AWAY,2),(12,AWAY,3),(14,AWAY,5),(42,AWAY,33)], kind='slash', frames=[0,3,6,9,11,14,21,26,31,36,42], strikes=[3], cancel=8, blow='off', chest_yaw=[43,72,78,30,12,16,24,34,40,43,43], bend=dict(lean(4,10,12,4,0,2,4,4,4,4,4),LeftUpLeg=[0]*5+[-14,-8,0,0,0,0],LeftLeg=[0]*5+[18,8,0,0,0,0]),
-                             point=arms([None,(-140,10),(-130,16),(-166,-30),(-172,-50),(-170,-50),(-166,-40),(-162,-24),None,None,None],[None,(-70,120),(-84,146),(-6,20),(10,-8),(6,-14),(0,10),(-10,40),(-22,42),(-30,34),None],1),
-                             **held(11,[SUN,20,24,0,-10,-10,0,SUN,SUN,SUN,SUN],[MOON,60,84,16,-40,-50,-40,-30,-24,MOON,MOON])),
-    # Down beside his own knee, and the moon goes round flat over the deck.
-    'nisshoku.ankle': dict(moves=['twin.lowSlice'], source=DUCK, kind='low', frames=[4,8,12,17,20,24,40,56], strikes=[3], cancel=5, blow='off', canvas=1.2, chest_yaw=[43,8,-4,58,72,70,56,43], bend=lean(4,20,28,38,40,38,18,4),
-                           point=arms([None,(-150,-10),(-150,-20),(-188,-200),(-202,-220),(-198,-210),(-168,-40),None],[None,(-140,-90),(-150,-120),(-76,-36),(-54,-18),(-48,-13),(-44,10),None],1),
-                           **planted([0,-3,-4,1,2,2,1,0],[KNEES,.88,.83,.8,.8,.81,.9,KNEES]), **held(8,[SUN,0,0,20,30,24,0,SUN],[MOON,30,50,10,-30,-40,-20,MOON])),
-    # Out of a coil with his back half turned: the sun opens up over his head as the moon sinks behind him, like scales.
-    'nisshoku.launch': dict(source=OPEN, kind='slash', frames=[3,8,13,18,25,28,31,36,41,46], strikes=[4], cancel=7, canvas=1.35, bend=lean(4,14,20,16,-2,-6,-4,0,2,4),
-                            point=arms([None,(-120,-60),(-100,-60),(-104,-60),(-40,-8),(2,42),(52,84),(40,70),(-110,10),None],[None,(-20,30),(-20,50),(-40,70),(-130,-120),(-150,-150),(-156,-160),(-120,-90),(-50,10),None],1),
-                            **held(10,[SUN,0,-20,-30,-4,24,44,30,10,SUN],[MOON,-10,0,0,-20,-30,-30,-20,MOON,MOON])),
+    'nisshoku.shoulder': cut(WHEEL,[5,11.5,17,19,20,21],2,[SUN,50,10,-30,-10,SUN],[MOON,0,-20,-30,-20,MOON],moves=['twin.dashThrough']),
+    'nisshoku.retreat': cut(FLIP,[3,11,18,21,26,31,36,41,50,64],2,[SUN,0,0,20,20,10,0,0,0,SUN],[MOON,30,0,-30,-20,-10,0,0,-10,MOON],blow='off',head='free',ground=[HOP,'foot','foot',3,24,34,20]+['foot']*3,moves=['twin.crossSlash']),
+    # Flat out over the deck on one hand, and the moon goes from behind him all the way past the foe's shins. That arm is aimed low: the take's goes over his head.
+    'nisshoku.ankle': cut(TROCA,[13,21,36,39,41,42],2,[SUN,0,0,0,0,SUN],[MOON,60,0,-40,-30,MOON],'low',blow='off',canvas=1.5,ground=[HOP]+['foot']*5,
+                          point=dict(LeftArm=([-60,-168,-34,-16,-12,-12],[0,.7,.8,.8,.8,.7]),LeftForeArm=([-60,-176,-22,-4,2,4],[0,.7,.8,.8,.8,.7]),RightForeArm=(-10,[0,.4,.8,.8,.8,.7])),moves=['twin.lowSlice']),
+    'nisshoku.launch': cut(RISE,[106,114,119.5,121.5,123.5,140,158],2,[SUN,-40,-10,30,20,0,SUN],[MOON,0,-20,-30,-20,0,MOON],ground=[HOP,'foot',2,10,9,'foot','foot']),
 
     # ---------------------------------------------------------------- in the air
-    # He turns over the top of his jump and comes down behind both, one laid over the other.
-    'nisshoku.dive': dict(moves=['twin.airSpin'], source=WHIRL, kind='slash', frames=[21,24,27,30,34,37,39,42,45], strikes=[4], cancel=7, settle=False, ground='body', blow='both', canvas=1.35, bend=lean(0,-4,-8,-6,18,30,34,30,20),
-                          point={**arms([None,(-170,-190),(-240,-230),(-268,-248),(-374,-386),(-390,-402),(-394,-406),(-420,-400),(-470,-380)],[None,(0,30),(60,80),(86,118),(-6,-34),(-22,-50),(-26,-54),(-36,-30),(-34,10)],1),
-                                 **dict(RightUpLeg=([-60,-60,-60,-40,-128,-140,-142,-130,-110],[0,0,0,0,.9,1,1,.8,.5]), RightLeg=([-100,-100,-100,-70,-150,-166,-170,-150,-120],[0,0,0,0,.9,1,1,.8,.5]),
-                                        LeftUpLeg=([-60,-60,-60,-70,-52,-40,-38,-46,-56],[0,0,0,0,.9,1,1,.8,.5]), LeftLeg=([-100,-100,-100,-110,-128,-134,-134,-124,-112],[0,0,0,0,.9,1,1,.8,.5]))},
-                          **held(9,[SUN,0,20,40,14,-10,-16,-8,SUN],[MOON,0,10,30,-6,-26,-30,-24,MOON])),
-    # The moon flicked out and down, elbow first.
-    'nisshoku.swat': legwork('AirPunch',8,[None,(-150,-10),(-164,-40),(-170,-50),(-170,-46),(-164,-30),None,None],[None,(20,130),(8,10),(-14,-24),(-20,-32),(-30,-6),None,None],None,[MOON,50,20,-30,-40,-30,MOON,MOON],moves=['twin.airJab','twin.dive'],limb=None,blow='off'),
+    'nisshoku.dive': cut(OVERHEAD,[20,27,36,38,41,44],2,[SUN,40,0,-20,-20,-10],[MOON,30,-10,-30,-30,-20],blow='both',settle=False,ground='body',bend=lean(0,-14,28,38,36,26),moves=['twin.airSpin'],
+                         point=dict(RightUpLeg=([-60,-40,-120,-130,-130,-110],[0,.8,1,1,.9,.6]),RightLeg=([-100,-120,-150,-160,-160,-130],[0,.8,1,1,.9,.6]),LeftUpLeg=([-60,-10,-30,-30,-36,-50],[0,.8,1,1,.9,.6]),LeftLeg=([-100,-110,-120,-124,-120,-110],[0,.8,1,1,.9,.6]))),
+    'nisshoku.swat': cut(ROCK,[35,39.5,46,48.5,51,54],2,[SUN]*6,[MOON,40,0,-40,-20,MOON],blow='off',bend=dict(lean(0,6,30,34,24,10),LeftArm=[0,0,-14,-12,-6,0]),settle=False,ground='body',moves=['twin.airJab','twin.dive'],
+                         point=dict(RightUpLeg=(-52,[.3,.8,.9,.9,.8,.6]),RightLeg=(-150,[.3,.8,.8,.8,.8,.6]),LeftUpLeg=(-80,[.3,.7,.8,.8,.7,.5]),LeftLeg=(-160,[.3,.7,.8,.8,.7,.5]))),
 
-    # ---------------------------------------------------------------- Punch: the small arcs, moon and sun in turn
-    'nisshoku.tap': dict(moves=['twin.jab'], source=COMBO, kind='palm', frames=[2,6,10,13,15,19,24], strikes=[2], cancel=4, blow='off', chest_yaw=[43,66,30,22,24,36,43], bend=lean(4,6,4,2,2,4,4),
-                         point=arms([None,(-150,0),(-164,-20),(-166,-24),(-164,-20),None,None],[None,(-50,122),(-4,12),(0,-4),(-6,0),(-26,26),None],1), **planted([0,-3,6,7,7,3,0]), **held(7,None,[MOON,50,14,-26,-34,-26,MOON])),
-    'nisshoku.flare': dict(moves=['twin.hook'], source=COMBO, kind='palm', frames=[20,23,25,28,31,38,45], strikes=[3], cancel=4, chest_yaw=[43,74,82,-6,-22,0,43], bend=lean(4,0,-2,6,8,6,4),
-                           point=arms([None,(-168,-150),(-184,-210),(-366,-342),(-380,-372),(-420,-380),ROUND],[None,(-10,30),(-4,24),(-84,24),(-104,10),(-60,24),None],1), **planted([0,-5,-5,7,9,5,0]), **held(7,[SUN,10,40,16,-34,-30,SUN],[MOON,-10,-6,-30,-36,-30,MOON])),
-    'nisshoku.dip': dict(moves=['twin.crouchJab'], source=COMBO, kind='palm', frames=[44,47,49.5,51,53,58,64], strikes=[2], cancel=4, blow='off', chest_yaw=[43,14,56,66,64,52,43], bend=lean(4,18,20,20,20,14,4),
-                         point=arms([None,(-150,-6),(-164,-20),(-166,-24),(-164,-20),None,None],[None,(-140,-40),(-40,2),(-30,12),(-34,10),(-38,26),None],1), **planted([0,-2,5,6,6,3,0],[KNEES,.86,.84,.84,.85,.9,KNEES]), **held(7,None,[MOON,-40,-6,26,30,0,MOON])),
-    'nisshoku.press': dict(moves=['twin.lunge'], source=STAB, kind='thrust', frames=[10,14,18,23,26,30,48,58], strikes=[3], cancel=5, chest_yaw=[43,72,80,-10,-20,-14,10,43], bend=lean(4,2,0,18,22,20,10,4),
-                           point=arms([None,(-168,-30),(-172,-20),(-4,2),(2,4),(-4,0),(-90,-10),None],[None,(-8,26),(-2,20),(-96,14),(-116,-4),(-112,0),(-60,24),None],1), **planted([0,-4,-5,11,13,12,5,0],[KNEES,.95,.95,.96,.965,.965,.97,KNEES]),
-                           **held(8,[SUN,30,40,10,-14,-20,0,SUN],[MOON,-10,-6,-34,-40,-36,-24,MOON])),
-    # Both down into a man on the floor, one laid over the other.
-    'nisshoku.pin': dict(moves=['twin.groundStab'], source=PUSH, kind='slash', frames=[6,14,24,36,40,46,58,70], strikes=[3], cancel=6, blow='both', chest_yaw=[43,60,66,34,30,32,38,43], bend=lean(4,8,10,38,40,40,24,4),
-                         point=arms([None,(-184,-210),(-240,-226),(-404,-398),(-402,-394),(-402,-394),(-470,-390),ROUND],[None,(20,80),(80,110),(-32,-44),(-32,-42),(-32,-42),(-40,0),None],1),
-                         **planted([0,-2,-3,5,6,6,3,0],[KNEES,.96,.97,.9,.88,.88,.93,KNEES]), **held(8,[SUN,0,20,6,-6,-6,0,SUN],[MOON,0,10,-6,-14,-14,-16,MOON])),
+    # ---------------------------------------------------------------- Punch: the small arcs
+    'nisshoku.tap': cut(QUEIXADA,[28,33,39.5,40.5,37,33],2,[SUN]*6,[MOON,40,0,-30,-20,MOON],blow='off',bend=dict(lean(0,8,18,18,10,0),LeftArm=[0,0,14,18,8,0]),
+                        stand=low([28,26,27,28,29,30],[26,24,32,33,32,30],[.9,.78,.84,.85,.88,.93]),moves=['twin.jab']),
+    'nisshoku.flare': cut(WHIRL,[8,14,21,23.5,25,26],2,[SUN,40,10,-30,-20,SUN],[MOON]*6,moves=['twin.hook']),
+    'nisshoku.dip': cut(COMPASS,[15,20,28.5,31,25,14],2,[SUN]*6,[MOON,50,0,-40,-20,MOON],blow='off',bend=lean(0,14,20,18,10,0),moves=['twin.crouchJab']),
+    'nisshoku.press': cut(SURGE,[9,16,24,26,27,28],2,[SUN,50,10,-20,-10,SUN],[MOON]*6,moves=['twin.lunge']),
+    'nisshoku.pin': cut(PUSH,[15,25,41,44,49,62,76],2,[SUN,20,0,-20,-10,0,SUN],[MOON,20,-10,-30,-20,-10,MOON],blow='both',bend=dict(lean(0,-8,56,64,50,20,0)),moves=['twin.groundStab']),
+    # The Special. Down on one knee with his back half turned and both crescents crossed behind his hip, and out of it he goes up, turning open to the light: one knee driven at the foe, the other
+    # leg straight out behind him, the moon through the foe's chest and the sun flung out behind, every limb a ray. Nothing else of his is as large. The limbs are aimed: the star is the blow.
+    'nisshoku.corona': cut([(0,KNEEL,20),(5,KNEEL,27),(9,SOAR,17),(12,SOAR,22),(16,SOAR,26),(22,SOAR,37),(30,SOAR,40)],[0,5,9,12,16,22,30],2,[SUN,-30,0,10,6,0,SUN],[MOON,40,0,-14,-10,0,MOON],
+                           blow='both',canvas=1.7,ground=[HOP,'foot',6,17,19,'foot','foot'],bend=lean(4,14,-2,-8,-6,6,4),stance_yaw=[50,10,50,66,66,50,50],chest_yaw=[43,-40,66,88,86,50,43],
+                           point=dict(RightArm=([-130,-140,-186,-204,-206,-160,R[0]],[.5,.8,.95,.95,.9,.5,.7]),RightForeArm=([-110,-110,-182,-208,-210,-140,R[1]],[.5,.8,.95,.95,.9,.5,.7]),
+                                      LeftArm=([-60,-112,-10,20,24,-10,L[0]],[.5,.8,.95,.95,.9,.5,.7]),LeftForeArm=([-60,-165,-2,26,30,0,L[1]],[.5,.8,.95,.95,.9,.5,.7]),
+                                      LeftUpLeg=([0,0,-8,6,-10,0,0],[0,0,.9,1,.8,0,0]),LeftLeg=([0,0,-92,-80,-96,0,0],[0,0,.9,1,.8,0,0]),
+                                      RightUpLeg=([0,0,-134,-150,-140,0,0],[0,0,.9,1,.8,0,0]),RightLeg=([0,0,-140,-160,-154,0,0],[0,0,.9,1,.8,0,0]))),
 
-    # ---------------------------------------------------------------- Kick: his own legs, the crescents kept up over them
-    'nisshoku.snap': legwork('HighKick',7,moves=['nisshoku.heel','twin.kick1','twin.backKick']),
-    'nisshoku.turn': legwork('SpinKick',8,moves=['twin.kick2']),
-    'nisshoku.shove': legwork('FrontKick',7,moves=['twin.pushKick']),
-    'nisshoku.sweep': legwork('Sweep',8,(-150,-20),(-30,30),moves=['twin.sweep']),
-    'nisshoku.airKick': legwork('DropKick',9,moves=['twin.airKick']),
+    # ---------------------------------------------------------------- the moon out of his hand
+    # Orbiting Crescent: bent back, and the moon sent off level from his open hand. From the fourth exposure on it is out there
+    'nisshoku.orbit': dict(cut(PUSH,[22,31,38,40,44,52,64,78],2,[SUN,20,0,0,0,0,0,SUN],[MOON,40,0,0,0,0,0,MOON],blow='off',bend=lean(0,-10,16,20,16,8,4,2)),off_carry=['hand']*3+['none']*5,ground=['foot',HOP]+['foot']*6),
+    # Total Eclipse: his arms as wide as they go, the sun behind him and the empty hand out to the moon; and the two are clapped shut before his chest, with everything that was between them
+    'nisshoku.implode': dict(cut(CLAP,[7,14,21,27,34,37,44,60,100,118],4,[SUN,-20,-30,-30,0,0,0,0,0,SUN],[MOON,0,0,0,0,0,0,0,-10,MOON],blow='both',canvas=1.5,bend=lean(0,-8,-16,-18,20,26,24,14,6,4)),off_carry=['none']*4+['hand']*6,ground=['foot']*10,
+                             stand=low([30,31,32,32,32,32,31,30,30,30],[30,31,33,33,33,33,32,31,30,30],[.93,.9,.87,.86,.87,.86,.87,.9,.92,.93]),
+                             point=dict(RightArm=([R[0],-170,-186,-188,-20,-14,-14,-60,-120,R[0]],[.9,.9,.95,.95,.6,.6,.5,.4,.7,.95]),RightForeArm=([R[1],-178,-196,-200,0,4,4,-40,-110,R[1]],[.9,.9,.95,.95,.6,.6,.5,.4,.7,.95]),
+                                        LeftArm=([L[0],0,12,14,-10,-12,-12,-20,-20,L[0]],[.9,.9,.95,.95,.6,.6,.5,.4,.7,.95]),LeftForeArm=([L[1],6,18,20,0,-4,-4,20,40,L[1]],[.9,.9,.95,.95,.6,.6,.5,.4,.7,.95]))),
+    # Moon Cartwheel: in over both hands, and the moon goes round level as he comes up out of it
+    'nisshoku.au': cut(CAPO+'au to role',[17,27,36,46,55,64,66,69,74],5,[SUN,0,0,0,0,0,0,0,SUN],[MOON,0,0,0,10,0,-30,-20,MOON],blow='off',head_yaw=None,canvas=1.5,ground=['foot']*3+[14]+['foot']*5,point=off_the_deck([0,.3,.8,.85,.5,0,0,0,0],[0,.2,.7,.85,.85,.7,.4,0,0])),
+
+    # ---------------------------------------------------------------- Kick: capoeira
+    'nisshoku.snap': cut(CRESCENT,[18,23,28,30,34,41,47],2,None,None,'kick',limb=('LeftFoot',.84),moves=['twin.kick1']),
+    'nisshoku.turn': cut(CAPO+'martelo do chau sem mao',[22,28,36,38.5,43,48,53],2,None,None,'kick',limb=('RightFoot',.84),head_yaw=None,moves=['twin.kick2']),
+    'nisshoku.heel': cut(SLIP,[24,31,38,40,45,52,90],2,None,None,'kick',limb=('LeftFoot',.84),head_yaw=None,blend=[5],point=off_the_deck([0,0,0,0,.2,.8,.2],[0]*7),moves=['twin.backKick']),
+    'nisshoku.shove': cut(CAPO+'pontera',[9,14,17.5,21,25,29],2,None,None,'kick',limb=('RightFoot',.84),moves=['twin.pushKick']),
+    'nisshoku.sweep': cut(CAPO+'chapaeu de couro',[11,17,24,28,30,31],2,None,None,'low',limb=('RightFoot',.84),point=off_the_deck([0,0,.8,.85,.8,.3],[0]*6),moves=['twin.sweep']),
+    'nisshoku.airKick': cut(ORBIT,[4,9,13,15,20,25,27,28.5,30,33],2,None,None,'kick',limb=('LeftFoot',.84),head_yaw=None,settle=False,ground='body',moves=['twin.airKick']),
 }
+CLIPS['nisshoku.airKick']['strikes'] = [2,6]
+# The sun's blows, and those of both: lifted, held, and let fall
+DOWN = ['foot','foot',HOP,HOP]+['foot']*6
+for _k, _at, _ground in (('upper',SIX,DOWN), ('shoulder',SIX,['foot',HOP,HOP,HOP]+['foot']*6), ('flare',SIX,DOWN), ('press',SIX,['foot',HOP,HOP,HOP]+['foot']*6), ('pin',SEVEN,DOWN), ('launch',SEVEN,['foot']*4+[2,10,10,9,'foot','foot']),
+                         ('corona',SEVEN,['foot']*4+[6,17,19,19,'foot','foot']), ('eclipse',[0,1,1.93,2,3,4,4.5,5,6,7],[HOP]*4+['foot']*2+['body']*2+['foot']*2)):
+    CLIPS['nisshoku.'+_k] = hauled(CLIPS['nisshoku.'+_k],_at,_ground)
+# The flight home: the back flip of the Moon Retreat, his left hand empty until he is over
+CLIPS['nisshoku.home'] = dict(CLIPS['nisshoku.retreat'],moves=[],blow='main',off_carry=['none']*7+['hand']*3)
+# What he does while the moon is out there, with that hand empty
+ALONE = ('Idle','Walk','Run','Crouch','Jump','Block','Parry','HitRecoil','BackStep',*('nisshoku.'+k for k in 'flare press shoulder launch upper snap turn heel shove sweep airKick'.split()))
+CLIPS.update({k+'@sun':dict(CLIPS[k],moves=[],off_carry='none') for k in ALONE})
 # The three kicks he has with every weapon (KageArts.cs)
 _no = [0]*13, [0]*13, [0]*11
 CLIPS.update(techniques(*_no,hands=None,off_blade=[list(v) for v in _no]))
@@ -172,9 +201,11 @@ CLIPS.update(techniques(*_no,hands=None,off_blade=[list(v) for v in _no]))
 # How long each move of NisshokuMoves.cs is, and its hit windows. Change them there and here together, then draw the clip again: a clip gets its drawings where the time
 # goes. Once played_kage.json has an entry KageNisshoku (the exporter's), that one is taken and this table is not read.
 MOVES = {'nisshoku.'+k:v for k,v in dict(
-    hook=[23,[[8,10]]], upper=[29,[[9,12]]], eclipse=[40,[[13,17]]], shoulder=[42,[[14,17]]], retreat=[40,[[9,12]]], ankle=[29,[[9,12]]], launch=[36,[[10,14]]], dive=[37,[[10,25]]], swat=[18,[[6,9]]],
-    tap=[18,[[6,8]]], flare=[23,[[8,11]]], dip=[18,[[6,8]]], press=[26,[[9,12]]], pin=[26,[[10,14]]],
-    snap=[19,[[6,10]]], heel=[24,[[7,11]]], turn=[21,[[8,12]]], shove=[20,[[6,10]]], sweep=[22,[[6,10]]], airKick=[31,[[6,21]]]).items()}
+    hook=[20,[[6,7]]], retreat=[33,[[8,9]]], ankle=[23,[[8,9]]], tap=[16,[[5,6]]], dip=[17,[[6,7]]], swat=[19,[[5,9]]], au=[28,[[13,15]]],
+    upper=[38,[[14,16]]], shoulder=[42,[[16,19]]], launch=[42,[[15,17]]], flare=[32,[[12,14]]], press=[38,[[14,16]]],
+    eclipse=[46,[[17,20]]], corona=[48,[[18,21]]], pin=[36,[[14,17]]], dive=[38,[[10,26]]],
+    orbit=[26,[]], implode=[46,[[17,19]]], home=[33,[]],
+    snap=[20,[[6,7]]], turn=[28,[[10,12]]], heel=[30,[[8,9]]], shove=[22,[[7,8]]], sweep=[24,[[7,8]]], airKick=[30,[[5,8],[13,16]]]).items()}
 
 
 def timed():
@@ -183,6 +214,10 @@ def timed():
     found = {k:shared[k] for k in ('Walk','Run','BackStep','GetUp','HitRecoil','Kunai','CompassHeel','ReturningHeel','TurningSideKick')}
     him = dict(moves=MOVES,speed=1.)
     for key,clip in CLIPS.items():
+        key, full = key.partition('@')[0], key
+        if full!=key and key in found:
+            found[full] = found[key]
+            continue
         names = [m for m in (key,*clip.get('moves',())) if m in MOVES]
         if names:
             found[key] = [round(v,3) for v in played.stays(him,key,len(clip['frames']),clip.get('strikes',[]),names,0)]

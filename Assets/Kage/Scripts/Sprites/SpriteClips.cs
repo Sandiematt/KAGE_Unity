@@ -109,7 +109,7 @@ namespace Kage.CombatLab
                 string plain = Base(c.id);
                 if (plain is Idle or Walk or Run or WalkBack && !c.loop) found.Add(c.id + " must loop");
                 if (plain is Launched or GetUp or Kneel or KnockOutLoser && c.loop) found.Add(c.id + " must not loop");
-                if (Stance(c.id) != null && (IsAttack(c.id) || !ids.ContainsKey(plain))) found.Add(c.id + " is a stance of no clip");
+                if (Stance(c.id) != null && !ids.ContainsKey(plain)) found.Add(c.id + " is a stance of no clip");
             }
             var shown = new Dictionary<string, string>();
             foreach (var clip in library.clips)

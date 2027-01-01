@@ -7,6 +7,9 @@ namespace Kage
         static readonly Color Ink = KMath.Hex("#160A22"), Mid = KMath.Hex("#5A1F96"),
             Silver = KMath.Hex("#E6ECF8"), EyeGold = KMath.Hex("#F2B830"), EyeHi = KMath.Hex("#FFF2AD");
 
+        static readonly Color Violet = KMath.Hex("#9A3CF0"), Core = KMath.Hex("#F4E8FF");
+        static float Hot => GameFeel.reduceFlash ? .5f : 1f;
+
         readonly Vector2[] _claw = new Vector2[57];
 
         static Color Alpha(Color c, float a) => new(c.r, c.g, c.b, c.a * Mathf.Clamp01(a));
@@ -56,73 +59,116 @@ namespace Kage
             r.Break();
         }
 
-        void TrackClaws(Ribbon r, bool lead, int from, int to, int claws, float width, float flipEdge = 1f, bool extraReach = false)
+        /// <summary>Where his shoulders were for each sample of <see cref="Vfx.RareWeaponFx.path"/>, newest first.</summary>
+        readonly Vector2[] _pivot = new Vector2[8];
+        int _pivots, _seen;
+        /// <summary>Metres round his eyes a stroke keeps out of.</summary>
+        const float FaceRoom = .3f;
+        MoveDef _of;
+
+        void NotePivot(MoveDef move, int frame)
         {
-            int f = path[0].frame;
-            if (f < from || f > to) return;
-            float tailFade = Mathf.Clamp01((to - f + 1) / 3.5f);
-            float closeTail = Mathf.Clamp01((f - (to - 3)) / 4f) * .45f;
-            int n = Swept(from - 1, lead);
+            if (move != _of || frame < _seen) (_of, _pivots) = (move, 0);
+            if (_pivots == 0 || frame != _seen)
+            {
+                _pivots = Mathf.Min(_pivot.Length, _pivots + 1);
+                for (int i = _pivots - 1; i > 0; i--) _pivot[i] = _pivot[i - 1];
+                _seen = frame;
+            }
+            _pivot[0] = Kage.SeenHips + Vector2.up * .44f;
+        }
+
+        Vector2 End(int i, int limb) => limb == 0 ? path[i].tip : limb == 1 ? path[i].lead : path[i].contact;
+
+        /// <summary>
+        /// The way a glove's points (0 the right, 1 the left) or a boot (2) have come since frame <paramref name="from"/>, into <see cref="Vfx.RareWeaponFx.arc"/>, newest first. Between two
+        /// pictures it swings round his shoulders and not straight across: a rake from behind him goes over his head and never through his face. No longer than
+        /// <paramref name="longest"/> metres: a somersault is no stroke.
+        /// </summary>
+        int Round(int from, int limb, float longest)
+        {
+            float far = 0f;
+            Vector2 face = At(global::Kage.CombatLab.SpritePoint.Eyes, Kage.SeenHips + Vector2.up * .75f);
+            bool clear = true;
+            int n = 0, have = Mathf.Min(count, _pivots);
+            for (int i = 0; i < have && path[i].frame >= from && far < longest && clear; i++)
+            {
+                Vector2 p = End(i, limb);
+                if (i == 0) { arc[n++] = p; continue; }
+                Vector2 q = End(i - 1, limb);
+                if ((p - q).sqrMagnitude < .0003f) continue;
+                Vector2 a = q - _pivot[i - 1], b = p - _pivot[i];
+                float start = KMath.Ang(a), turn = Mathf.DeltaAngle(start, KMath.Ang(b));
+                int steps = Mathf.Clamp(Mathf.CeilToInt(Mathf.Abs(turn) / 12f), 3, 14);
+                for (int k = 1; k <= steps && n < arc.Length && far < longest && clear; k++)
+                {
+                    float u = k / (float)steps;
+                    arc[n] = Vector2.Lerp(_pivot[i - 1], _pivot[i], u) + KMath.Dir(start + turn * u) * Mathf.Lerp(a.magnitude, b.magnitude, u);
+                    far += (arc[n] - arc[n - 1]).magnitude;
+                    n++;
+                    clear = n < 4 || (arc[n - 1] - face).sqrMagnitude > FaceRoom * FaceRoom;       // the rest of it would be over his face
+                }
+            }
+            for (int pass = 0; pass < 3; pass++)
+            {
+                Vector2 before = arc[0];
+                for (int i = 1; i < n - 1; i++)
+                {
+                    Vector2 here = arc[i];
+                    arc[i] = (before + 2f * here + arc[i + 1]) / 4f;
+                    before = here;
+                }
+            }
+            return n;
+        }
+
+        /// <summary>
+        /// The three claws of a glove along the way their points have come since frame <paramref name="from"/>: each a dark stroke with a violet face and one hot line on its leading side,
+        /// full at the points and thin where it began.
+        /// </summary>
+        void Claws(Ribbon r, bool lead, int from, float strength, float life, float flip)
+        {
+            int n = Round(from, lead ? 1 : 0, 1.55f * strength);
             if (n < 4)
             {
-                // First live frame before two distinct samples exist: short curved claw swipe along the drawn 0.20 m claw.
-                Vector2 g = lead ? path[0].leadGrip : path[0].grip;
-                Vector2 t = lead ? path[0].lead : path[0].tip;
+                // nothing swept yet: a short pull behind the points, so that the first live frame is never bare
+                Vector2 g = lead ? path[0].leadGrip : path[0].grip, t = lead ? path[0].lead : path[0].tip;
                 Vector2 d = Axis(t - g), side = Across(d);
-                float len = extraReach ? .42f : .26f;
-                for (int i = 0; i < 6; i++)
-                {
-                    float u = i / 5f;
-                    arc[i] = t - d * (u * len) + side * (Mathf.Sin(u * Mathf.PI) * .035f * flipEdge);
-                }
                 n = 6;
+                for (int i = 0; i < n; i++)
+                {
+                    float u = i / (n - 1f);
+                    arc[i] = t - d * (u * .3f * strength) + side * (Mathf.Sin(u * Mathf.PI) * .035f * flip);
+                }
             }
-            float spread = extraReach ? .045f : .042f;
-            for (int k = 0; k < claws; k++)
+            float spread = .078f * strength, width = .054f * strength * (.35f + .65f * life);
+            // it closes from the end where it began
+            float tail = Mathf.Lerp(.3f, 1f, life);
+            for (int k = -1; k <= 1; k++)
             {
-                float rank = k - (claws - 1) * .5f;
-                bool outer = Mathf.Abs(rank) > (claws == 3 ? .6f : 1f);
-                float reachShift = (extraReach ? .075f : .032f) * (outer ? -.45f : 1f);
-                float tailTrim = 1f - .09f * Mathf.Abs(rank);
-                float latBase = rank * spread;
                 for (int i = 0; i < n; i++)
                 {
                     float t = i / (n - 1f);
-                    Vector2 tang = Axis(arc[Mathf.Max(0, i - 1)] - arc[Mathf.Min(n - 1, i + 1)]);
-                    Vector2 sd = Across(tang);
-                    float splay = latBase * (.80f + .48f * t);
-                    float along = reachShift * (1f - t);
-                    _claw[i] = arc[i] + sd * splay + tang * along;
+                    Vector2 along = Axis(arc[Mathf.Max(0, i - 1)] - arc[Mathf.Min(n - 1, i + 1)]);
+                    _claw[i] = arc[i] + Across(along) * (k * spread * (1.15f - .5f * t)) + along * ((k == 0 ? .05f : 0f) * strength * (1f - t));
                 }
-                float w = width * (outer ? .86f : 1.08f) * tailFade;
-                float cutEnd = Mathf.Max(.2f, tailTrim * (1f - closeTail));
-                ClawBand(r, n, w, Ink, 0f, 0f, cutEnd, tailFade);
-                ClawBand(r, n, w * .48f, Mid, .22f * flipEdge, .02f, cutEnd * .88f, tailFade);
-                ClawBand(r, n, w * .19f, Silver, .58f * flipEdge, .01f, cutEnd * .72f, tailFade);
+                float w = width * (k == 0 ? 1.1f : .86f), end = tail * (k == 0 ? 1f : .88f);
+                ClawBand(r, n, w, Ink, 0f, 0f, end, life);
+                ClawBand(r, n, w * .62f, Violet, .16f * flip, .01f, end * .86f, life);
+                ClawBand(r, n, w * .22f, Core, .7f * flip, 0f, end * .66f, life * Hot);
             }
         }
 
-        void ClawThrust(Ribbon r, Vector2 grip, Vector2 tip, int frame, int from, int to)
+        /// <summary>One broad stroke behind a boot: as dark and as short as the claws', and no claws in it.</summary>
+        void BootStroke(Ribbon r, int from, float strength, float life)
         {
-            if (frame < from || frame > to) return;
-            float u = (frame - from) / Mathf.Max(1f, (float)(to - from));
-            float fade = 1f - Smooth(.65f, 1f, u);
-            Vector2 d = Axis(tip - grip), n = Across(d);
-            float open = Out(Mathf.Clamp01(u / .35f));
-            float close = Smooth(.25f, 1f, u);
-            float reach = .28f;
-            for (int k = 0; k < 3; k++)
-            {
-                float rank = k - 1f;
-                float len = reach * (1.08f - .12f * Mathf.Abs(rank));
-                Vector2 root = tip - d * (len * (.45f - .45f * close)) + n * (rank * .038f);
-                Vector2 head = tip + d * (len * .55f * open) + n * (rank * .044f);
-                float bow = .012f * rank;
-                float w = .019f * (1f - .25f * u) * (rank == 0f ? 1.08f : .88f);
-                CurvedTaper(r, root, head, bow, w, Alpha(Ink, fade), 6);
-                CurvedTaper(r, Vector2.Lerp(root, head, .06f), Vector2.Lerp(root, head, .92f), bow, w * .46f, Alpha(Mid, fade), 6);
-                CurvedTaper(r, Vector2.Lerp(root, head, .10f), Vector2.Lerp(root, head, .88f), bow + .005f, w * .19f, Alpha(Silver, fade), 6);
-            }
+            int n = Round(from, 2, 1.5f * strength);
+            if (n < 4) return;
+            for (int i = 0; i < n; i++) _claw[i] = arc[i];
+            float w = .085f * strength * (.35f + .65f * life), tail = Mathf.Lerp(.3f, 1f, life);
+            ClawBand(r, n, w, Ink, 0f, 0f, tail, life * .92f);
+            ClawBand(r, n, w * .5f, Violet, .3f, .01f, tail * .84f, life);
+            ClawBand(r, n, w * .14f, Core, 1.6f, 0f, tail * .6f, life * Hot);
         }
 
         void GuardEdge(Ribbon r, Vector2 grip, Vector2 tip)
@@ -144,44 +190,7 @@ namespace Kage
                 Vector2 dir = KMath.Rot(Vector2.right * Facing, s * 38f);
                 Vector2 a = at - dir * (.24f * life), b = at + dir * (.28f * life);
                 CurvedTaper(r, a, b, .022f * s, .018f * life, Alpha(Ink, life), 6);
-                CurvedTaper(r, Vector2.Lerp(a, b, .12f), Vector2.Lerp(a, b, .9f), .024f * s, .006f * life, Alpha(Silver, life), 6);
-            }
-        }
-
-        void PounceWake(Ribbon r, Vector2 ground, float u)
-        {
-            float fade = 1f - u * .6f;
-            for (int k = 0; k < 3; k++)
-            {
-                float y = .12f + k * .06f;
-                int segs = 10;
-                for (int i = 0; i <= segs; i++)
-                {
-                    float t = i / (float)segs;
-                    float x = -Facing * (.16f + t * (.52f + .18f * u));
-                    float cy = y + Mathf.Sin(t * Mathf.PI) * (.032f - .007f * k);
-                    _claw[i] = ground + new Vector2(x, cy);
-                }
-                float w = .018f * (1f - .12f * k);
-                ClawBand(r, segs + 1, w, Ink, 0f, 0f, 1f - .08f * k, fade);
-                ClawBand(r, segs + 1, w * .45f, Mid, .22f, .02f, .86f - .08f * k, fade);
-                ClawBand(r, segs + 1, w * .18f, Silver, .56f, 0f, .68f - .08f * k, fade);
-            }
-        }
-
-        void SlipLines(Ribbon r, Vector2 rear, Vector2 lead, float u)
-        {
-            float fade = 1f - u * .75f;
-            Vector2 mid = (rear + lead) * .5f;
-            for (int k = 0; k < 3; k++)
-            {
-                float rank = k - 1f;
-                Vector2 p0 = mid + new Vector2(Facing * (.18f + .16f * u), rank * .075f);
-                Vector2 p1 = p0 + new Vector2(Facing * (.34f * (1f - .15f * Mathf.Abs(rank))), rank * .02f);
-                float bow = .024f * (rank == 0f ? 1f : rank);
-                CurvedTaper(r, p0, p1, bow, .016f * fade, Alpha(Ink, fade), 6);
-                CurvedTaper(r, Vector2.Lerp(p0, p1, .08f), Vector2.Lerp(p0, p1, .88f), bow, .007f * fade, Alpha(Mid, fade), 6);
-                CurvedTaper(r, Vector2.Lerp(p0, p1, .12f), Vector2.Lerp(p0, p1, .80f), bow + .004f, .003f * fade, Alpha(Silver, fade), 6);
+                CurvedTaper(r, Vector2.Lerp(a, b, .12f), Vector2.Lerp(a, b, .9f), .024f * s, .007f * life, Alpha(Core, life * Hot), 6);
             }
         }
 
@@ -249,8 +258,8 @@ namespace Kage
             float entryT = Smooth(.15f, .96f, u);
             if (exitT <= entryT + .02f) return;
             float fade = 1f - Smooth(.78f, 1f, u);
-            float spread = .056f * size;
-            float length = (claws == 3 ? .58f : .76f) * size;
+            float spread = .08f * size;
+            float length = (claws == 3 ? .86f : 1.02f) * size;
             const int segs = 12;
             for (int k = 0; k < claws; k++)
             {
@@ -268,10 +277,10 @@ namespace Kage
                     _claw[i] = at + d * along + n * lat;
                 }
                 float headCut = 1f - exitT, tailCut = 1f - entryT;
-                float w = .027f * size * (1.08f - .08f * Mathf.Abs(rank)) * (1f - .32f * u);
+                float w = .05f * size * (1.08f - .08f * Mathf.Abs(rank)) * (1f - .32f * u);
                 ClawBand(r, segs + 1, w, Ink, 0f, headCut, tailCut, fade);
-                ClawBand(r, segs + 1, w * .46f, Mid, .22f, headCut + .01f, tailCut, fade);
-                ClawBand(r, segs + 1, w * .20f, Silver, .56f, headCut, Mathf.Min(tailCut, headCut + (tailCut - headCut) * .76f), fade);
+                ClawBand(r, segs + 1, w * .6f, Violet, .16f, headCut + .01f, tailCut, fade);
+                ClawBand(r, segs + 1, w * .24f, Core, .5f, headCut, Mathf.Min(tailCut, headCut + (tailCut - headCut) * .76f), fade * Hot);
             }
             if (!flicks || u <= .06f) return;
             float fu = Mathf.Clamp01((u - .06f) / .94f), fl = 1f - fu * fu;
@@ -340,23 +349,59 @@ namespace Kage
                 if (u >= .40f) return;
                 float lu = 1f - u / .40f;
                 CurvedTaper(r, at - n * (.24f * size * lu), at + n * (.24f * size * lu), .018f * size, .024f * size * lu, Ink, 6);
-                CurvedTaper(r, at - n * (.18f * size * lu), at + n * (.18f * size * lu), .018f * size, .009f * size * lu, EyeHi, 6);
+                CurvedTaper(r, at - n * (.18f * size * lu), at + n * (.18f * size * lu), .018f * size, .009f * size * lu, Alpha(EyeHi, Hot), 6);
             });
         }
 
-        void KickCut(Vector2 at, Vector2 dir, float size)
+        /// <summary>A boot meets him: one wedge the way it went and a short bar across it, where claws leave cuts.</summary>
+        void KickBurst(Vector2 at, Vector2 dir, float size)
         {
             Vector2 d = Axis(dir), n = Across(d);
-            Beat("Yamaneko kick", 6, (r, u) =>
+            Beat("Yamaneko kick", 7, (r, u) =>
             {
                 float l = 1f - u * u, t = Out(u);
-                for (int k = 0; k < 2; k++)
+                Vector2 a = at - d * (.16f * size * (1f - t)), b = at + d * (.52f * size * (.4f + .6f * t));
+                CurvedTaper(r, a, b, .02f * size, .07f * size * l, Alpha(Ink, l), 8);
+                CurvedTaper(r, a, Vector2.Lerp(a, b, .9f), .02f * size, .036f * size * l, Alpha(Violet, l), 8);
+                CurvedTaper(r, a, Vector2.Lerp(a, b, .7f), .02f * size, .012f * size * l, Alpha(Core, l * Hot), 8);
+                float wide = .27f * size * (.5f + .5f * t);
+                CurvedTaper(r, at - n * wide, at + n * wide, -.07f * size, .026f * size * l, Alpha(Ink, l), 8);
+                CurvedTaper(r, at - n * (wide * .86f), at + n * (wide * .86f), -.07f * size, .008f * size * l, Alpha(Core, l * Hot), 8);
+            });
+        }
+
+        /// <summary>The hooks have him by the legs: three lines that close on the hand that pulls.</summary>
+        void DragLines(Vector2 at, Vector2 dir)
+        {
+            Vector2 d = Axis(dir), n = Across(d);
+            Beat("Yamaneko drag", 8, (r, u) =>
+            {
+                float l = 1f - u * u, t = Out(u);
+                for (int k = -1; k <= 1; k++)
                 {
-                    float s = k == 0 ? 1f : -1f;
-                    Vector2 p0 = at - d * (.18f * size * (1f - t * .5f)) + n * (s * .034f * size);
-                    Vector2 p1 = at + d * (.22f * size * (.5f + .5f * t)) + n * (s * .044f * size);
-                    CurvedTaper(r, p0, p1, .032f * size * s, .016f * size * l, Alpha(Ink, l), 6);
-                    CurvedTaper(r, Vector2.Lerp(p0, p1, .12f), p1, .035f * size * s, .005f * size * l, Alpha(Silver, l), 6);
+                    Vector2 far = at - d * (.3f * (1f - t)) + n * (k * .1f), near = at + d * (.2f + .36f * t) + n * (k * .03f);
+                    CurvedTaper(r, far, near, k * .03f, .024f * l, Alpha(Ink, l), 6);
+                    CurvedTaper(r, far, Vector2.Lerp(far, near, .9f), k * .03f, .013f * l, Alpha(Violet, l), 6);
+                    CurvedTaper(r, far, Vector2.Lerp(far, near, .8f), k * .03f, .004f * l, Alpha(Core, l * Hot), 6);
+                }
+            });
+        }
+
+        /// <summary>He met the wall: a flat ring against it and five cracks out of the middle.</summary>
+        void WallBurst(Vector2 at, Vector2 off)
+        {
+            Vector2 d = Axis(off), n = Across(d);
+            Beat("Yamaneko wall", 8, (r, u) =>
+            {
+                float l = 1f - u * u, t = Out(u), wide = .2f + .5f * t;
+                CurvedTaper(r, at - n * wide, at + n * wide, .1f, .05f * l, Alpha(Ink, l), 10);
+                CurvedTaper(r, at - n * (wide * .9f), at + n * (wide * .9f), .1f, .016f * l, Alpha(Core, l * Hot), 10);
+                for (int k = -2; k <= 2; k++)
+                {
+                    Vector2 way = KMath.Rot(d, k * 34f);
+                    Vector2 a = at + way * (.1f + .2f * t), b = a + way * (.3f * l * (k % 2 == 0 ? 1f : .7f));
+                    CurvedTaper(r, a, b, .015f * k, .02f * l, Alpha(Ink, l), 5);
+                    CurvedTaper(r, a, Vector2.Lerp(a, b, .85f), .015f * k, .008f * l, Alpha(Violet, l), 5);
                 }
             });
         }

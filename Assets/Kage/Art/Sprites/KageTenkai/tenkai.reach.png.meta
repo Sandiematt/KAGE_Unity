@@ -1,0 +1,835 @@
+fileFormatVersion: 2
+guid: 7d68de1d01a24bc45884afd85beacd4f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.reach_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 280
+        height: 260
+      alignment: 9
+      pivot: {x: 0.43928573, y: 0.012692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cac598e22a240c44e83911d52454437f
+      internalID: 1321262122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 266
+        width: 274
+        height: 238
+      alignment: 9
+      pivot: {x: 0.47262773, y: 0.013865546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f03b02dc09706454cb1d9f580f8c41ce
+      internalID: 1128417407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 508
+        width: 274
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5620438, y: 0.015714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd0df41b829713a43ae1f6afbaf335c0
+      internalID: 1440871373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_03
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 508
+        width: 280
+        height: 200
+      alignment: 9
+      pivot: {x: 0.56785715, y: 0.0115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77cb33f94b113594f9b5eb8fea2a631a
+      internalID: 291224466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_04
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 722
+        width: 282
+        height: 192
+      alignment: 9
+      pivot: {x: 0.57092196, y: 0.0171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37ffa323880aee7498e37497c8113fcb
+      internalID: -1400517090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 918
+        width: 282
+        height: 190
+      alignment: 9
+      pivot: {x: 0.572695, y: 0.009473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ac7d5cc12ec7b41af33d60d307facf
+      internalID: -821349993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_06
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 722
+        width: 282
+        height: 192
+      alignment: 9
+      pivot: {x: 0.56914896, y: 0.011979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f712c1076a4141488f06fefcbe9fd90
+      internalID: -1035088289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 722
+        width: 284
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5633803, y: 0.011979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68730804060b43a46bb2bccdedbc264a
+      internalID: 157319998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_08
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 508
+        width: 296
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5168919, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 124cffc85aabe2a4dac29e907a17dfb6
+      internalID: 192501670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1112
+        width: 306
+        height: 166
+      alignment: 9
+      pivot: {x: 0.33496732, y: 0.010843374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9bea56978fb4ad4a9e6fb0015df41a6
+      internalID: 522106199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_10
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1112
+        width: 306
+        height: 158
+      alignment: 9
+      pivot: {x: 0.34640524, y: 0.017721519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 773ff3c626a7ef1419cd7c6438fd2d2b
+      internalID: -639491465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1282
+        width: 304
+        height: 150
+      alignment: 9
+      pivot: {x: 0.3569079, y: 0.012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 965a43661c479f047a6ba8918194a826
+      internalID: -436821537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_12
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1282
+        width: 300
+        height: 144
+      alignment: 9
+      pivot: {x: 0.36666667, y: 0.015972223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb060b18dca90a4ba0d3d5f3d15e8a6
+      internalID: 1557715202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_13
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1436
+        width: 296
+        height: 140
+      alignment: 9
+      pivot: {x: 0.375, y: 0.012857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4df68db1ed69de9408fe77cb0bd48fae
+      internalID: 1413387802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_14
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1436
+        width: 292
+        height: 138
+      alignment: 9
+      pivot: {x: 0.38184932, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c98f2b383add4442856c85354df1d8c
+      internalID: 1783303683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1582
+        width: 290
+        height: 138
+      alignment: 9
+      pivot: {x: 0.3862069, y: 0.020289855}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eed2fb8deca68448bf8426923f03fe3
+      internalID: -1930783803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_16
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 1582
+        width: 288
+        height: 136
+      alignment: 9
+      pivot: {x: 0.390625, y: 0.016911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b461aa632644f94fac84739b8a6270b
+      internalID: -739380389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1724
+        width: 288
+        height: 134
+      alignment: 9
+      pivot: {x: 0.3923611, y: 0.013432836}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ec1eac470bda4440aa52f2449d01b49
+      internalID: -544041435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_18
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1724
+        width: 284
+        height: 134
+      alignment: 9
+      pivot: {x: 0.3996479, y: 0.013432836}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc9df21cc97edb429bd7981283ed127
+      internalID: -1555558199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1724
+        width: 282
+        height: 136
+      alignment: 9
+      pivot: {x: 0.40425533, y: 0.024264706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8a19dbea1ffd3540b5b81c5153553e9
+      internalID: -1845235017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_20
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1582
+        width: 282
+        height: 138
+      alignment: 9
+      pivot: {x: 0.40425533, y: 0.023913043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a9cd0d9a21c0443b58645030b67076
+      internalID: 578294205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1436
+        width: 286
+        height: 142
+      alignment: 9
+      pivot: {x: 0.42132866, y: 0.016197182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a1c3993b6c4c84bbef1fc10548f15b
+      internalID: 1419014469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_22
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1282
+        width: 290
+        height: 142
+      alignment: 9
+      pivot: {x: 0.4275862, y: 0.023239437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f41abf5c5d5b7e241a63bd1c1fbf1f8d
+      internalID: 30993282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_23
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 1112
+        width: 298
+        height: 152
+      alignment: 9
+      pivot: {x: 0.42114094, y: 0.015131579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 230efc9a5b342544da12d5ec51c44635
+      internalID: 787595411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_24
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 918
+        width: 312
+        height: 178
+      alignment: 9
+      pivot: {x: 0.3974359, y: 0.015730336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0cbba43027d66d45a6d265210521e85
+      internalID: 1796884155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_25
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 918
+        width: 314
+        height: 182
+      alignment: 9
+      pivot: {x: 0.38535032, y: 0.012637363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e3dffe043444ac4987619ea55a0a6cb
+      internalID: 11006282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_26
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 266
+        width: 292
+        height: 232
+      alignment: 9
+      pivot: {x: 0.41267124, y: 0.0034482758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23d31bba6de036d4e9ccce756b53876b
+      internalID: 2018716220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_27
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 2
+        width: 288
+        height: 242
+      alignment: 9
+      pivot: {x: 0.4201389, y: 0.0053719007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6af34e1dccb1ddd4ab14c0e63d752fd8
+      internalID: 875925075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 266
+        width: 300
+        height: 230
+      alignment: 9
+      pivot: {x: 0.405, y: 0.005652174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e40cfffbdf6535e4d8bbe777fb8bb0a7
+      internalID: -369521371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.reach_29
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 2
+        width: 284
+        height: 258
+      alignment: 9
+      pivot: {x: 0.42957747, y: 0.006976744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd45ec8f3e4d51489b18fe8bca943dc
+      internalID: -1924295888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b355e668ed1a3b04198e31f70f9128a2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.reach_00: 1321262122
+      tenkai.reach_01: 1128417407
+      tenkai.reach_02: 1440871373
+      tenkai.reach_03: 291224466
+      tenkai.reach_04: -1400517090
+      tenkai.reach_05: -821349993
+      tenkai.reach_06: -1035088289
+      tenkai.reach_07: 157319998
+      tenkai.reach_08: 192501670
+      tenkai.reach_09: 522106199
+      tenkai.reach_10: -639491465
+      tenkai.reach_11: -436821537
+      tenkai.reach_12: 1557715202
+      tenkai.reach_13: 1413387802
+      tenkai.reach_14: 1783303683
+      tenkai.reach_15: -1930783803
+      tenkai.reach_16: -739380389
+      tenkai.reach_17: -544041435
+      tenkai.reach_18: -1555558199
+      tenkai.reach_19: -1845235017
+      tenkai.reach_20: 578294205
+      tenkai.reach_21: 1419014469
+      tenkai.reach_22: 30993282
+      tenkai.reach_23: 787595411
+      tenkai.reach_24: 1796884155
+      tenkai.reach_25: 11006282
+      tenkai.reach_26: 2018716220
+      tenkai.reach_27: 875925075
+      tenkai.reach_28: -369521371
+      tenkai.reach_29: -1924295888
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

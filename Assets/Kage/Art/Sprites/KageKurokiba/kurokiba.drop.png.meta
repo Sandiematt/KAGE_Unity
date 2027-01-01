@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: e90f490cc5e769e4db80d9238b38a477
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kurokiba.drop_00
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 666
+        width: 218
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5619266, y: 0.0060869567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1be193764e7031e418caaf6f21324ac3
+      internalID: 1634289894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_01
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 904
+        width: 248
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5302419, y: 0.010714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a91ddc728dc24fb489382b816d42da97
+      internalID: 1215773060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 666
+        width: 228
+        height: 234
+      alignment: 9
+      pivot: {x: 0.5767544, y: 0.005982906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb71b40c29301d4ab44a2ddd7141a48
+      internalID: -1535052329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 378
+        width: 214
+        height: 284
+      alignment: 9
+      pivot: {x: 0.62616825, y: -0.017957747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7069b043e16b294fab57327d05f17f9
+      internalID: 102984702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_04
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 2
+        width: 200
+        height: 322
+      alignment: 9
+      pivot: {x: 0.725, y: -0.03757764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efa86c6611bcc124cbb926beb446dcb1
+      internalID: 1030392704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_05
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 2
+        width: 194
+        height: 304
+      alignment: 9
+      pivot: {x: 0.8015464, y: -0.06118421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3783ed48aa4875140a76d3efa97376e5
+      internalID: 435728575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_06
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 378
+        width: 244
+        height: 234
+      alignment: 9
+      pivot: {x: 0.8606557, y: -0.13504274}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d5c7031130fad43ae0bd0ff31fb8a4
+      internalID: -1988797110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_07
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 666
+        width: 254
+        height: 230
+      alignment: 9
+      pivot: {x: 0.87598425, y: -0.15913044}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e25a56e4ddc413e4590f605eab148094
+      internalID: 29050600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_08
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 666
+        width: 258
+        height: 232
+      alignment: 9
+      pivot: {x: 0.8895349, y: -0.17715517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eb07cfcb8076c24aaf31a6642a4c640
+      internalID: 761408449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 904
+        width: 264
+        height: 224
+      alignment: 9
+      pivot: {x: 0.88825756, y: -0.17455357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 839e03401b1f9874f9f1e0f84a765b66
+      internalID: -417839514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_10
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 378
+        width: 266
+        height: 236
+      alignment: 9
+      pivot: {x: 0.88533837, y: -0.15508474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59da77ee5fafd0449bfbd63582f12d76
+      internalID: 1758179041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 2
+        width: 228
+        height: 310
+      alignment: 9
+      pivot: {x: 0.8552632, y: -0.08419355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c6b6548368eabd43b3e863ae48a02f6
+      internalID: 1528333935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 198
+        height: 372
+      alignment: 9
+      pivot: {x: 0.82575756, y: -0.04327957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6124af66b36f2b42bdb04f0f93f4353
+      internalID: -1443594668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_13
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 2
+        width: 292
+        height: 314
+      alignment: 9
+      pivot: {x: 0.44520548, y: -0.022611465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb4658d67fcd3f40abf7efbeb234629
+      internalID: -229274332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_14
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 904
+        width: 306
+        height: 204
+      alignment: 9
+      pivot: {x: 0.24836601, y: -0.02254902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e9dc75261abbf428ac582101fca55e
+      internalID: 2020627727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1324
+        width: 288
+        height: 166
+      alignment: 9
+      pivot: {x: 0.2534722, y: 0.008433735}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e20cf119d7e48d49ac241a28977fdcf
+      internalID: 1894439768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1800
+        width: 278
+        height: 134
+      alignment: 9
+      pivot: {x: 0.26258993, y: 0.014179105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7345648ff7480e47adb0cfbfbe17d79
+      internalID: 1922193540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_17
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1800
+        width: 276
+        height: 132
+      alignment: 9
+      pivot: {x: 0.26449275, y: 0.018181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17d1bcfea50091e418ae0087400e6f13
+      internalID: -1294294282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_18
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1800
+        width: 276
+        height: 132
+      alignment: 9
+      pivot: {x: 0.26449275, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be91080aecf953499f79e98f6e6d42b
+      internalID: -2024541866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_19
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1652
+        width: 274
+        height: 138
+      alignment: 9
+      pivot: {x: 0.26642334, y: 0.021014493}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbbdae61c57370d459876aac215af75e
+      internalID: -354421805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1652
+        width: 274
+        height: 138
+      alignment: 9
+      pivot: {x: 0.26642334, y: 0.010144928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bd447ef7c7dd5d40a936dd5b29ed78f
+      internalID: 556922398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 1652
+        width: 276
+        height: 140
+      alignment: 9
+      pivot: {x: 0.26449275, y: 0.013571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1764de4cedcc3cb459e40e949064e6cc
+      internalID: -1773674653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1652
+        width: 276
+        height: 144
+      alignment: 9
+      pivot: {x: 0.26449275, y: 0.02013889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff26074761df7146ab48983639d264d
+      internalID: 2080971300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_23
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1494
+        width: 276
+        height: 146
+      alignment: 9
+      pivot: {x: 0.26449275, y: 0.019863013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe37c4b9b22118047b6a154135c229df
+      internalID: 1744753152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_24
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 1494
+        width: 276
+        height: 148
+      alignment: 9
+      pivot: {x: 0.26449275, y: 0.019594595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402a339aedfea104ab111dd59d00b8e1
+      internalID: 14791841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_25
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1494
+        width: 280
+        height: 150
+      alignment: 9
+      pivot: {x: 0.2767857, y: 0.016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff376dcfd816504b802c86367ab9517
+      internalID: -101153035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_26
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1324
+        width: 284
+        height: 154
+      alignment: 9
+      pivot: {x: 0.28521127, y: 0.01883117}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df5a9586ffa39b64a86803cefdba6e48
+      internalID: -1695339445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1494
+        width: 282
+        height: 154
+      alignment: 9
+      pivot: {x: 0.27659574, y: 0.009090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8af41b079a72ddc41955992da5b1fd15
+      internalID: 840264406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1324
+        width: 278
+        height: 158
+      alignment: 9
+      pivot: {x: 0.27877697, y: 0.015189873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ff2a2fd478266c449031dc7220e94b1
+      internalID: 1443837762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_29
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1324
+        width: 278
+        height: 162
+      alignment: 9
+      pivot: {x: 0.2913669, y: 0.017901234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a94ee93e1b4eb7418d15c9e3413cc13
+      internalID: 920664437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_30
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 1132
+        width: 288
+        height: 170
+      alignment: 9
+      pivot: {x: 0.30555555, y: 0.014117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b61424ca54151104b9f266fdd85ade2c
+      internalID: -748134168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_31
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1132
+        width: 284
+        height: 184
+      alignment: 9
+      pivot: {x: 0.32570422, y: 0.013043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a297d7e7399b90344942be3ff5dd3150
+      internalID: 805825290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_32
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 1132
+        width: 282
+        height: 182
+      alignment: 9
+      pivot: {x: 0.34219858, y: -0.008791209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d916c4c8541f52d4998dbbead26b6903
+      internalID: -377104580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1132
+        width: 266
+        height: 188
+      alignment: 9
+      pivot: {x: 0.37969926, y: -0.02180851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0737248852d83f342ac5ba230d090435
+      internalID: 1334936903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_34
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 904
+        width: 234
+        height: 216
+      alignment: 9
+      pivot: {x: 0.4594017, y: -0.02824074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c5208dd9484dd4880420aa18f750ee
+      internalID: 463623040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.drop_35
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 378
+        width: 210
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5619048, y: 0.009917355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afee643cd77e69647b02663b358fdef9
+      internalID: 569084535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1306bce5292390248a87f64f92ce7cff
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kurokiba.drop_00: 1634289894
+      kurokiba.drop_01: 1215773060
+      kurokiba.drop_02: -1535052329
+      kurokiba.drop_03: 102984702
+      kurokiba.drop_04: 1030392704
+      kurokiba.drop_05: 435728575
+      kurokiba.drop_06: -1988797110
+      kurokiba.drop_07: 29050600
+      kurokiba.drop_08: 761408449
+      kurokiba.drop_09: -417839514
+      kurokiba.drop_10: 1758179041
+      kurokiba.drop_11: 1528333935
+      kurokiba.drop_12: -1443594668
+      kurokiba.drop_13: -229274332
+      kurokiba.drop_14: 2020627727
+      kurokiba.drop_15: 1894439768
+      kurokiba.drop_16: 1922193540
+      kurokiba.drop_17: -1294294282
+      kurokiba.drop_18: -2024541866
+      kurokiba.drop_19: -354421805
+      kurokiba.drop_20: 556922398
+      kurokiba.drop_21: -1773674653
+      kurokiba.drop_22: 2080971300
+      kurokiba.drop_23: 1744753152
+      kurokiba.drop_24: 14791841
+      kurokiba.drop_25: -101153035
+      kurokiba.drop_26: -1695339445
+      kurokiba.drop_27: 840264406
+      kurokiba.drop_28: 1443837762
+      kurokiba.drop_29: 920664437
+      kurokiba.drop_30: -748134168
+      kurokiba.drop_31: 805825290
+      kurokiba.drop_32: -377104580
+      kurokiba.drop_33: 1334936903
+      kurokiba.drop_34: 463623040
+      kurokiba.drop_35: 569084535
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

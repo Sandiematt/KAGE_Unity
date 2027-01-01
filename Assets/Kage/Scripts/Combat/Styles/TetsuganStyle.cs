@@ -1,28 +1,32 @@
 namespace Kage
 {
     /// <summary>
-    /// Tetsugan, the basalt kanabo (docs/weapon-moves/tetsugan.md): it wins by checking a rush. Heavy feet and a heavy hand on the guard; in the brace the first two swings end in, and in the
-    /// one he holds (<see cref="TetsuganMoves.brace"/>), a foe that rushes in is shoved away. One that waits gets his opening.
+    /// Tetsugan, the basalt kanabo (docs/weapon-moves/tetsugan.md): a juggernaut, and the slowest weapon of the nine. Nothing stops a heavy swing once it is on
+    /// its way, the three of the string may be held back to land harder, a stone that lands crushes through a guard and staggers whoever stands near, and a brace (<see cref="TetsuganMoves.brace"/>)
+    /// turns into whatever he likes. The brace itself is <c>Fighter.HoldBrace</c>, the deck <c>Fighter.Tremor</c>, the blow held back <c>Fighter.HoldTick</c>.
     /// </summary>
     public static class TetsuganStyle
     {
         public static WeaponStyle Build() => new()
         {
-            weaponId = "tetsugan", name = "Stone Brace", summary = "Check the rush: pause early in the club's string to brace and shove chargers back, or risk the recovery.",
+            weaponId = "tetsugan", name = "Stone Brace",
+            summary = "Slow, and nothing stops it: hold Weapon to wind a swing up further. Hold Back and Weapon to stand behind the stone, then let go to shove, go forward to ram, or press again to bring it down.",
             grip = GripPose.HeavyTwoHand, bladeLength = TetsuganMoves.BladeLength, soundsLike = "iwakudaki",
-            moveMul = 0.86f, dashMul = 0.86f, footwork = Footwork.Earth, heavyStep = true,
-            postureMul = 1.3f,
-            parryPosture = 1.15f, parryStagger = 6, parryPush = 1.35f,      // a parry throws the foe back out, where he has to come in again
-            look = new WeaponLook("#ff6a24", "#ffd7a0", "#241a20"),
-            braces = new[]
+            moveMul = 0.80f, dashMul = 0.82f, footwork = Footwork.Earth, heavyStep = true,
+            postureMul = 1.45f, guardCrushChip = 0.35f, guardCrushPush = 0.8f,
+            parryPosture = 1.3f, parryStagger = 10, parryPush = 0.7f,            // a parry holds the foe where the slowest blow of all still finds him
+            levelSpeed = 0.2f, committed = true,
+            look = new WeaponLook("#ff4a2a", "#ffb79a", "#1a1418"),
+            // a rush is met from further off than one who only stands there
+            braces = new[] { new RushBrace { moveId = TetsuganMoves.BraceId, from = TetsuganMoves.BraceSet, to = TetsuganMoves.BraceTo, reach = TetsuganMoves.RushReach, shove = TetsuganMoves.Shove } },
+            // held for all of it, a swing is worth one and a half, and the drop more
+            holds = new[]
             {
-                Brace("tetsugan.check", TetsuganMoves.CheckBraceFrom, TetsuganMoves.CheckBraceTo),
-                Brace("tetsugan.sweep", TetsuganMoves.SweepBraceFrom, TetsuganMoves.SweepBraceTo),
-                Brace("tetsugan.brace", TetsuganMoves.BraceSet, TetsuganMoves.BraceOpens - 1),
+                new HoldBlow { moveId = TetsuganMoves.CheckId, at = 12, most = 30, stop = 2, damage = 1.5f, posture = 1.7f },
+                new HoldBlow { moveId = TetsuganMoves.SweepId, at = 13, most = 34, stop = 3, damage = 1.55f, posture = 1.8f },
+                new HoldBlow { moveId = TetsuganMoves.DropId, at = 16, most = 40, stop = 3, damage = 1.65f, posture = 2f },
             },
             buildMoves = cleaver => new TetsuganMoves((CleaverMoves)cleaver),
         };
-
-        static RushBrace Brace(string move, int from, int to) => new() { moveId = move, from = from, to = to, reach = TetsuganMoves.BraceReach, shove = TetsuganMoves.Shove };
     }
 }

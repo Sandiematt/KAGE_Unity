@@ -80,6 +80,7 @@ namespace Kage
         {
             if (!_moveContact || !Grounded || m.airborne || m.isThrow || m.then != null || _victim != null) return false;
             if (m.hits.Count == 0 || moveFrame <= LastActionFrame(m)) return false;
+            if (Style is { committed: true } && moveFrame < Committed(m)) return false;
             var t = FlowT;
             if (t.dashCancelOnContact && (!FairT.hitOnlyDashCancel || moveHit) && TakeDash(fwd, out int dir))
             {
@@ -95,6 +96,9 @@ namespace Kage
             }
             return false;
         }
+
+        /// <summary>The frame on which a committed blow lets him go: the one its next blow opens on, or, where it has none, a dozen after the last live one.</summary>
+        static int Committed(MoveDef m) => m.cancelOnHitFrom >= 0 ? m.cancelOnHitFrom : m.cancelFrom < m.total ? m.cancelFrom : LastActiveFrame(m) + 12;
 
         void PlayCancel(float dir)
         {

@@ -31,7 +31,7 @@ namespace Kage
             }
             else
                 foreach (var (w, t) in _hitLog)
-                    if (w == beard && t is Fighter foe && foe._absorbedHit && foe.health > 0f && SameFloor(foe) && foe.Retreats(this)) { rooted = foe; break; }
+                    if (w == beard && t is Fighter foe && foe._absorbedHit && foe.health > 0f && SameFloor(foe)) { rooted = foe; break; }
             if (rooted == null || !Grounded) return;
             if (RoomTo(rooted) < 0.1f) return;                          // he stands at arm's length already
             SetFacing(rooted.Pos.x - Pos.x, true);
@@ -41,18 +41,35 @@ namespace Kage
         }
 
         /// <summary>
-        /// Each frame of the way home until the inside of the beard has him: a foe who was backing away when the edge met him comes along with the axe. The edge reaches 0.4 m further
-        /// than the beard, and at that distance the beard is behind him already. Without this it passed in front of him and dragged nobody.
+        /// Each frame of the way home until the inside of the beard has him: whoever the head met on the way out (<paramref name="edge"/>), standing or running, comes along with the axe.
+        /// The head reaches 0.7 m further than the beard, and at that distance the beard is behind him already. Without this it passed in front of him and dragged nobody.
         /// </summary>
-        internal void BringAlong()
+        internal void BringAlong(HitWindow edge)
         {
-            if (_fled == null || _pullLeft > 0 || ctx.Clock.Frame - _fledAt > 45 || _fled.state != FState.Hitstun || _fled.health <= 0f || !SameFloor(_fled)) return;
-            float comes = ReferenceMass / _fled.rb.mass * _fled.KnockbackTaken;
-            if (comes < KurokibaMoves.MovedAtLeast) return;
-            // quick enough that he is where the beard bites (KurokibaMoves.BeardReach) while it is still there
-            float gap = Mathf.Abs(_fled.Pos.x - Pos.x) - KurokibaMoves.BeardReach;
-            float step = Mathf.Max(KurokibaMoves.PullMetres / KurokibaMoves.PullFrames, gap / Mathf.Max(1, KurokibaMoves.HookBack + 4 - moveFrame));
-            DrawIn(_fled, step * Mathf.Min(1f, comes), KurokibaMoves.PullStop);
+            if (_pullLeft > 0) return;
+            foreach (var (w, t) in _hitLog)
+            {
+                if (w != edge || t is not Fighter foe || foe._absorbedHit || foe.state != FState.Hitstun || foe.health <= 0f || !SameFloor(foe)) continue;
+                float comes = ReferenceMass / foe.rb.mass * foe.KnockbackTaken;
+                if (comes < KurokibaMoves.MovedAtLeast) continue;
+                // quick enough that he is where the beard bites (KurokibaMoves.BeardReach) while it is still there
+                float gap = Mathf.Abs(foe.Pos.x - Pos.x) - KurokibaMoves.BeardReach;
+                if (gap <= 0f) continue;
+                DrawIn(foe, gap / Mathf.Max(1, KurokibaMoves.HookBack + 3 - moveFrame) * Mathf.Min(1f, comes), KurokibaMoves.PullStop);
+            }
+        }
+
+        /// <summary>
+        /// One frame of a step of his, after the move's own travel: it ends <paramref name="stop"/> metres from the foe he is on, foot to foot, where the head of the axe (or the boot) meets
+        /// him. Pressed close, he strikes from where he stands and does not walk into the foe's chest, where only the haft would reach.
+        /// </summary>
+        internal void KeepAtAxe(float stop)
+        {
+            if (opponent == null || opponent.health <= 0f || !Grounded || !SameFloor(opponent)) return;
+            float ahead = (opponent.Pos.x - Pos.x) * facing;
+            var v = rb.linearVelocity;
+            if (ahead <= 0f || v.x * facing <= 0f) return;
+            rb.linearVelocity = new Vector2(Mathf.Min(v.x * facing, Mathf.Max(0f, ahead - stop) / Time.fixedDeltaTime) * facing, v.y);
         }
 
         /// <summary>The beard is home. With nobody on it the weight drops: the sound of the opening he leaves (the picture is KurokibaFx's).</summary>

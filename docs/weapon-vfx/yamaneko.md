@@ -1,22 +1,21 @@
 # Yamaneko, wildcat claws
 
-Three parallel curved scratches tear open at once and close from the entry end. Each scratch is violet-black (`#160A22`) with a deep violet face (`#5A1F96`) on one side and a thin silver cutting edge (`#E6ECF8`) along its outer rim so it reads on Act III's pale yellow sky, on red hit-flash and on dark stages without covering Kage's face or body. `YamanekoFx` replaces the shared 0.42 m dual trail and samples the drawn 0.20 m claws directly (`Weapon` rear, `OffWeapon` lead).
+Three claws side by side for a glove, one stroke for a boot, along the way the drawing really went. Each claw is violet-black at the rim (`#160A22`), violet in the body (`#9A3CF0`) and hot along one thin line (`#F4E8FF`), so it reads on Act III's pale yellow sky and in the dark. `YamanekoFx` says when, `YamanekoFx.Drawing` paints.
 
-The [move sheet](../weapon-moves/yamaneko.md) gives the timing and hands. `YamanekoFx` selects the beat; `YamanekoFx.Drawing` paints the scratches, the cat's-eye chase sign and the pounce wake.
+**Nothing here has frame numbers of its own.** A stroke belongs to the hit window he is in: it begins three frames before the window opens, swells to the contact, stands while the blow is live (and through the hit-stop), and is gone four frames after. Which hand draws it is read from the window's hit points. Between two pictures it swings round his shoulders and not straight across, it is 1.55 m long at most, and it ends where it comes within 0.3 m of his eyes, so no blow hides his face. A blow that is `heavy` draws 1.22 times as wide, one that launches or knocks down 1.4 times. Change the move table and the picture follows.
 
-| Cue | Picture | Sound |
-| --- | --- | --- |
-| Lead Rake, Body Cross, Gut Slash, Claw Hook, Air Swat | Three parallel curved scratches swept round the drawn 0.20 m claw (`OffWeapon` on Lead Rake, `Weapon` on rear swings). | Three tightly staggered high claw rips over a sharp air pull (`swing_yamaneko_light` / `heavy`). |
-| Scissoring Rip, Claw Dive, Pinning Claws | Both gauntlets draw three claws each — six crossing scratches, with a short scissor flash where Rip crosses on 10–13. | Heavy triple-claw rip (`swing_yamaneko_heavy`). |
-| Low Pounce | Three low curved ground-skimming streaks trail behind the crouched leap on 6–14, scuffs on 6 and 17, then six claw-drags down on 12–20. | Boot push-off into a rushing leap and twin-claw snap (`swing_yamaneko_pounce`). |
-| Slip and Rake | Three receding violet-black slip lines behind the retreating gauntlets on 2–8, a scuff on 9, then three overhead claws on 12–19. | Heavy claw rip on the overhead rake (`swing_yamaneko_heavy`). |
-| Rising Rake | The tallest three-claw arc, swept on the lead gauntlet from frame 7 to 17. | Heavy claw rip (`swing_yamaneko_heavy`). |
-| Chase ready | On a clean Rising Rake, inked almond cat's eyes with golden irises and vertical black slit pupils light on both gauntlet plates (with a crisp 6-frame corner flare on opening) and stay lit until the extra air strike is spent or Kage lands. | Taut rising feline steel whistle over the clean hit (`wpn_yamaneko_chase_ready`). |
-| Chasing Rake | A **fourth, longer** set of curved claws sweeps further ahead on the rear gauntlet (frames 4–13). | Rising reversed edge into a fierce four-claw rip (`swing_yamaneko_chase`). |
-| Claw Jab, Low Claw, Reaching Stab | Three short, slightly arched tapered scratches forward — nothing round. | Light claw rip (`swing_yamaneko_light`). |
-| Hit | Three curved scratches tear open from entry to exit and zip closed from the entry end with curved silver-ink flicks; four longer claws on Chasing Rake, crossed 3+3 on heavy dual blows. | Sharp triple-claw rend over a tight body thump (`wpn_yamaneko_hit_light` / `heavy`). |
-| Guard & Guarded | Holding guard traces a subtle curved violet-black and silver edge along both raised bracers. A guarded blow stops on a curved deflection crescent while three claws curl back off it. | Claws skittering off steel (`def_block_yamaneko`). |
-| Parry | Crossed X of wildcat claws (4+3 on perfect) with a curved feline slit glint at the clash and four curved flicks toward the attacker. | Crossed gauntlet steel snap and scrape (`def_parry_yamaneko`, plus chime on perfect). |
-| Dash | Three quick curved claw-scrape marks kick back on frames 0 and 5. | The game's dash. |
+| Cue | Picture |
+| --- | --- |
+| Any claw blow | Three claws on the way of the glove's points (`Weapon` right, `OffWeapon` left), widest at the points |
+| Both gloves | Six claws; a blow that knocks down adds one spark where they cross |
+| Any kick | One broad stroke behind the boot |
+| Fast moves (`FxKind.AfterImage`) and a dash | Two violet after-images, five frames apart at most, gone in eight. A dash scrapes the deck with three claws |
+| **The rave** | The eyes on both gauntlets are alight for as long as he has a strike left in the air, and shrink with each. They flare as they open |
+| Hit, claws | One set of three cuts through the middle of the foe (not where the points first touched him), 0.9 for a quick blow, 1.12 for a heavy one. A launcher or an ender: four long ones, or two sets crossed for both gloves |
+| Hit, boot | One wedge the way it went and a short bar across it |
+| Gut Hooks | Three lines that close on the hand that pulls (trait `pull`) |
+| Wall Hurl | A flat ring on the wall and five cracks out of it (trait `wall`) |
+| The leap | A scuff on the deck (trait `leap`) |
+| Guard, guarded, parry | The edge along both bracers; a deflection with three claws curling back; an X of claws with a slit of light |
 
-`Vfx.RareWeaponFx.MoveEnd` clears sampled paths immediately; all detached rends, flares, scuffs and scrapes end within eight real frames. Foley recipes live in `Tools/sfx/foley/epic_weapons.py`.
+`GameFeel.reduceFlash` halves the hot lines and the light of the after-images. Everything detached ends within eight real frames. Sounds are as they were; new moves take the light or the heavy claw sound of their weight.

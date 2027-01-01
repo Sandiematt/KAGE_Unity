@@ -11,61 +11,85 @@ namespace Kage
     {
         public override string WeaponId => "nisshoku";
 
-        /// <summary>The light the moon lent, on the sun crescent: how much of it is to be seen, 0 to 1.</summary>
-        float _lent;
+        /// <summary>The light the moon lent: how much of the first charge is to be seen on the sun crescent, and of the second round both, 0 to 1.</summary>
+        float _lent, _full;
         bool _shut;                 // the disc is out on the foe: the one between his hands is gone
+        bool _total;                // the blow he is in is a Total Eclipse: its disc is the largest
 
-        protected override void Forget() { base.Forget(); _shut = false; }
+        bool _crowned;              // Corona has opened
 
-        public override void Equip() { base.Equip(); _lent = 0f; }
+        protected override void Forget() { base.Forget(); _shut = _total = _crowned = false; }
+
+        public override void Equip() { base.Equip(); _lent = _full = 0f; }
 
         public override void Tick(float dt, float real)
         {
             // It comes on as the light arrives there (Lend), and is gone at once when it is spent or lost: those have a picture of their own.
             _lent = Kage.StyleCharge > 0 ? Mathf.Min(1f, _lent + real / .1f) : 0f;
+            _full = Kage.StyleCharge > 1 ? Mathf.Min(1f, _full + real / .12f) : 0f;
             base.Tick(dt, real);
         }
 
-        static bool OfTheMoon(string id) => Array.IndexOf(NisshokuMoves.Moon, id) >= 0;
-        static bool OfBoth(string id) => id is "nisshoku.eclipse" or "nisshoku.dive" or "nisshoku.pin";
+        static bool OfTheMoon(string id) => NisshokuMoves.OfTheMoon(id);
+        static bool OfBoth(string id) => Array.IndexOf(NisshokuMoves.Together, id) >= 0;
+
+        /// <summary>How broad a swing is at its widest, and how long a way of it is drawn, metres.</summary>
+        static (float depth, float longest) Breadth(string id) => id switch
+        {
+            NisshokuMoves.HookId or NisshokuMoves.RetreatId or NisshokuMoves.AnkleId or NisshokuMoves.AuId => (.16f, 1.5f),
+            NisshokuMoves.ShoulderId or NisshokuMoves.LaunchId => (.27f, 2.2f),
+            NisshokuMoves.UpperId or NisshokuMoves.PressId => (.24f, 1.9f),
+            NisshokuMoves.FlareId => (.19f, 1.5f),
+            NisshokuMoves.SwatId => (.14f, 1.15f),
+            NisshokuMoves.EclipseId => (.27f, 0f),
+            NisshokuMoves.CoronaId or NisshokuMoves.ImplodeId => (.32f, 0f),
+            NisshokuMoves.PinId or NisshokuMoves.DiveId => (.19f, 0f),
+            _ => (.12f, 1f),
+        };
 
         protected override void Draw(Ribbon r, MoveDef move, int frame)
         {
-            if (_lent > 0f) Lit(r, Weapon(0f), Weapon(1f), _lent);
+            if (_full > 0f && !Kage.MoonAway) Whole(r, _full);
+            else if (_lent > 0f) Lit(r, Weapon(0f), Weapon(1f), _lent);            // the moon out there has the gold on its own edge (Vfx.ThrownFx)
             if (move == null)
             {
                 if (Kage.InGuardStance) Braced(r);
                 return;
             }
-            switch (move.id)
-            {
-                case NisshokuMoves.HookId: Moonrise(r, 6, 15, .15f, 1.25f); break;
-                case NisshokuMoves.RetreatId: Moonrise(r, 7, 16, .15f, 1.25f); break;
-                case NisshokuMoves.AnkleId: Moonrise(r, 7, 15, .13f, 1.15f); break;
-                case NisshokuMoves.TapId: case NisshokuMoves.DipId: Moonrise(r, 4, 10, .1f, .7f); break;
-                case NisshokuMoves.SwatId: Moonrise(r, 4, 11, .11f, .8f); break;
-                case NisshokuMoves.UpperId: Sunrise(r, 7, 17, .17f, 1.5f); break;
-                case NisshokuMoves.ShoulderId: Sunrise(r, 9, 21, .19f, 1.9f); break;
-                case NisshokuMoves.LaunchId: Sunrise(r, 8, 19, .19f, 1.7f); break;
-                case NisshokuMoves.FlareId: Sunrise(r, 6, 13, .12f, .85f); break;
-                case NisshokuMoves.PressId: Sunrise(r, 7, 14, .12f, .85f); break;
-                case "nisshoku.eclipse": Closing(r, frame, 4, 12, 18, .21f); break;
-                case "nisshoku.pin": Closing(r, frame, 5, 9, 15, .17f); break;
-                case "nisshoku.dive": Closing(r, frame, 5, 9, Kage.Grounded ? 0 : 28, .19f); break;
-            }
+            // Every cue goes by the blow's own window: the arc begins as the arm comes through, is broadest on contact and gone six frames after it
+            if (move.hits.Count == 0 || !move.hits[0].sword || !Ours(move.id)) return;
+            int from = move.hits[0].from, to = move.hits[0].to;
+            var (depth, longest) = Breadth(move.id);
+            if (move.id == NisshokuMoves.CoronaId && frame >= from && !_crowned) { _crowned = _shut = true; Crown(); }
+            if (move.id == NisshokuMoves.ImplodeId && Kage.MoonAway) { Narrows(r, frame); return; }
+            if (OfBoth(move.id)) Closing(r, frame, Mathf.Max(1, from - (from > 14 ? 8 : 6)), from, move.airborne ? Kage.Grounded ? 0 : to + 3 : to + 5, depth);
+            else if (OfTheMoon(move.id)) Moonrise(r, from - 3, to + 6, depth, longest);
+            else Sunrise(r, from - 3, to + 8, depth, longest);          // the sun hangs on a little longer
         }
+
+        static bool Ours(string id) => id.StartsWith("nisshoku.", StringComparison.Ordinal);
 
         public override void Swing(in SwingFx s)
         {
-            if (s.Body) Round(s.tip, s.dir, .52f, null, 6);
+            if (s.Body) Round(s.tip, s.dir, .72f, null, 6);
         }
 
         public override bool Hit(in HitInfo info, Vector2 at, Vector2 dir, bool strong)
         {
+            if (info.origin == HitOrigin.Projectile)
+            {
+                // the moon out there: a small round where it cut. What has shut between the two has its own picture (Implode)
+                if (info.moveId == NisshokuMoves.OrbitCutId) Round(at, dir, .8f, true, 7);
+                return true;
+            }
             Met(true);
             Prism(info, at, strong);
-            if (!info.w.sword) Round(at, dir, strong ? 1f : .8f, null, 7);
-            else if (OfBoth(info.moveId)) { _shut = true; Eclipse(at, dir, info.moveId == "nisshoku.eclipse" ? 1f : .8f); }
+            if (!info.w.sword) Round(at, dir, strong ? 1.3f : 1.05f, null, 7);
+            else if (OfBoth(info.moveId))
+            {
+                _shut = true;
+                if (info.moveId is not (NisshokuMoves.CoronaId or NisshokuMoves.ImplodeId)) Eclipse(at, dir, _total ? 1.4f : info.moveId == NisshokuMoves.EclipseId ? 1.2f : .8f);        // Corona has its crown, and what shut between the two has its own
+            }
             else Round(at, dir, strong ? 1.35f : 1f, OfTheMoon(info.moveId), 8);
             return true;
         }
@@ -91,6 +115,11 @@ namespace Kage
                 case "charge": Lend(at); return true;
                 case "spend": Spent(at, dir); return true;
                 case "chargeLost": Lost(); return true;
+                case "total": _total = true; return true;
+                case "placeCut": Wave(at, amount); return true;
+                case "implode": _shut = true; Implode(at, dir); return true;
+                case "orbit": Round(at, dir, 1.2f, true, 8); return true;       // it has stopped, and wheels: from here on it has its own picture (Vfx.ThrownFx)
+                case "hold": return true;
                 default: return false;
             }
         }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Kage.Rules;
 using UnityEngine;
 using static Kage.PoseLib;
 
@@ -164,6 +165,7 @@ namespace Kage
             Add(NisshokuStyle.Build());
             Add(RyujinStyle.Build());
             Add(TenkaiStyle.Build());
+            foreach (var s in _order) if (GameRules.PhaseOf(s.weaponId) == WeaponPhase.Second) s.pressQueue = 2;
         }
 
         // =====================================================================================

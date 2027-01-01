@@ -167,6 +167,8 @@ namespace Kage.Tests
             foreach (var parent in new Transform[] { _screen.Root, _world.BackRoot })
                 for (int i = parent.childCount - 1; i >= 0; i--) Object.DestroyImmediate(parent.GetChild(i).gameObject);
             _screen.Rebuild(focus);
+            // the screen itself stands him in the studio in play only
+            if (_world.BackRoot != null) Call(_screen, "Fighters", _world, _flow.Armory.View, _flow.Save);
             for (int i = 0; i < 70; i++) Step();
         }
 

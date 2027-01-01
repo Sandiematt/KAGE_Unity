@@ -3,38 +3,46 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Ryūjin, the dragon trident (docs/weapon-moves/ryujin.md): it wins by catching a landing. Fork Intercept (<see cref="RyujinMoves.Fork"/>) that meets a foe on his way down
-    /// (<see cref="Fighter.IsFalling"/>: out of a launch, a jump or off a ledge) holds him between the horns, and Weapon then opens <see cref="RyujinMoves.Claim"/>. On a foe who
-    /// stands or still rises the same blow only pushes, and no thrust ever catches. The two sweeps throw a foe up, and once one has landed any Weapon press is the fork: pressed at once it
-    /// comes while he rises, and only a press that waits for him catches.
-    /// <para>It is slow and long. A foe inside the fork is hit by its shaft at most, for less.</para>
+    /// Ryūjin, the dragon trident (docs/weapon-moves/ryujin.md): a storm lancer. Two metres of iron that he hauls up, holds and sends; all of the shaft strikes at full damage, and the points, the outer
+    /// <see cref="WeaponStyle.tipZone"/> of it, do <see cref="WeaponStyle.tipDamage"/> times as much, with lightning. Fork Intercept (<see cref="RyujinMoves.fork"/>) draws in and catches any foe off the
+    /// ground (<see cref="WeaponStyle.catchAnyAir"/>) and goes on into the impale by itself (RyujinMoves.Fighter.cs). And he throws it: Forward or Back + Weapon held (RyujinMoves.Trident.cs).
     /// </summary>
     public static class RyujinStyle
     {
         /// <summary>Metres from the guard point to the middle point of the fork, and from the left fist in the stance back to the right one on the butt. With the 0.08 between them: 1.40.</summary>
         public const float Reach = 0.81f, Butt = 0.51f;
 
-        /// <summary>The frames from which a sweep that landed can be cut short into the fork, and a catch into the thrust.</summary>
-        public const int AfterProngs = 19, AfterSweep = 17, AfterCatch = 15;
-
-        public static WeaponStyle Build() => new()
+        public static WeaponStyle Build()
         {
-            weaponId = "ryujin", name = "Dragon Fork", summary = "Longest reach: catch a falling foe between the horns to link a grounded thrust; keep foes off the shaft.",
+            var style = Rules();
+            style.buildMoves = spear =>
+            {
+                var moves = new RyujinMoves((SpearMoves)spear);
+                // both begin with the trident drawn back: with the button still down it is not a thrust or a blow of the butt but the throw
+                style.holds = new[]
+                {
+                    new HoldBlow { moveId = moves.impale.id, at = 8, most = 5, into = moves.harpoon, when = CanThrow },
+                    new HoldBlow { moveId = RyujinMoves.ButtId, at = 7, most = 5, into = moves.harpoon, when = CanThrow },
+                };
+                return moves;
+            };
+            return style;
+        }
+
+        static bool CanThrow(Fighter f) => !f.TridentAway;
+
+        static WeaponStyle Rules() => new()
+        {
+            weaponId = "ryujin", name = "Dragon Fork",
+            summary = "Slow sweeps that own the space, and points that strike hardest. Hold Forward and Weapon to throw it: then Weapon calls it back through them, and Forward and Weapon puts you there.",
             bladeLength = Reach,
-            moveMul = 0.94f,
-            innerZone = 0.45f, innerDamage = 0.7f,                      // the shaft, not the horns
+            moveMul = 0.92f, levelSpeed = 0.3f, committed = true,
+            tipZone = 1f - RyujinMoves.Horns, tipDamage = 1.3f,
             parryPush = 1.5f,                                           // a parry puts the foe back out where the fork is
             look = new WeaponLook("#9a3df0", "#fff0c4", "#2a1044"),     // the violet of the horns, their ivory heart, the dark of the braid
             catchMoves = new[] { RyujinMoves.ForkId },
-            catchKb = new Vector2(0.1f, 1.6f),                         // not knocked off: the horns hold him (RyujinMoves.Fighter.cs)
-            cancels = new[]
-            {
-                After(RyujinMoves.ProngsId, AfterProngs), After(RyujinMoves.SweepId, AfterSweep),
-                new StyleCancel { moveId = RyujinMoves.ForkId, button = Btn.S, from = AfterCatch, when = CancelWhen.CaughtFalling, into = RyujinMoves.Claim },
-            },
-            buildMoves = spear => new RyujinMoves((SpearMoves)spear),
+            catchAnyAir = true,
+            catchKb = new Vector2(0.1f, 1.6f),                         // not knocked off: the horns hold him
         };
-
-        static StyleCancel After(string sweep, int from) => new() { moveId = sweep, button = Btn.S, from = from, when = CancelWhen.Landed, into = RyujinMoves.Fork };
     }
 }

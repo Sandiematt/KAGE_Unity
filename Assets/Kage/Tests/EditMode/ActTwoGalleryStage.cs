@@ -192,6 +192,9 @@ namespace Kage.Tests
             Hero.opponent = null;
         }
 
+        /// <summary>The AI that watches for him; what it answers is dropped (<see cref="Told"/>).</summary>
+        public AIInputSource Mind(Fighter f) => _minds[f];
+
         /// <summary>An input that does nothing, or holds what it is told.</summary>
         public ScriptedInput Still(Fighter f, string buttons = "", int fwd = 0) => new Told { fallback = _minds[f] }.Add(Forever, fwd: fwd, buttons: buttons);
 

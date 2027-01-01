@@ -104,7 +104,7 @@ CATALOG = {
     "kurokiba": WeaponSpec("kage_kurokiba_parts", "kurokiba", "Kurokiba", ink=0.42, pivot=(17.0, 0.0), ui_size=(544, 350), angle=44.0, big_mode="center", big_span=(1240, 520), big_pos=(900, 450), sprite_folder="KageKurokiba", ref="06-kurokiba.png"),
     "nisshoku": WeaponSpec("kage_nisshoku_parts", "sun", "Nisshoku", ink=0.30, pivot=(0.0, 0.0), pair=((0.0, -4.0, 0.0), (0.0, 0.0, 180.0), (22.0, 4.0, -9.0), (0.0, 0.0, 180.0), 1.0), pair_ui=True, fn_back="moon", ui_size=(392, 288), angle=0.0, big_mode="center", big_span=(1100, 560), big_pos=(900, 450), sprite_folder="KageNisshoku", ref="07-nisshoku.png"),
     "ryujin": WeaponSpec("kage_ryujin_parts", "dragon_trident", "Ryujin", ink=0.44, pivot=(0.0, 0.0), ui_size=(994, 444), angle=25.0, big_mode="center", big_span=(1620, 360), big_pos=(900, 450), sprite_folder="KageRyujin", ref="08-ryujin.png"),
-    "tenkai": WeaponSpec("kage_tenkai_parts", "tenkai", "Tenkai", ink=0.44, pivot=(0.0, 0.0), ui_size=(667, 397), angle=28.0, big_mode="center", big_span=(1420, 460), big_pos=(900, 450), sprite_folder="KageTenkai", ref="09-tenkai.png"),
+    "tenkai": WeaponSpec("kage_tenkai_parts", "kuro", "Tenkai", ink=0.36, pivot=(0.0, 0.0), pair=((-20.0, -4.0, -12.5), (0.0, -32.0, 0.0), (20.0, 4.0, -12.5), (0.0, -32.0, 180.0), 1.0), pair_ui=True, fn_back="shiro", ui_size=(667, 397), angle=0.0, big_mode="center", big_span=(1300, 640), big_pos=(900, 450), sprite_folder="KageTenkai", ref="09-tenkai.png"),
 }
 
 PHASE1_WEAPONS = [

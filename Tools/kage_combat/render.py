@@ -487,7 +487,7 @@ def shaped(spec, grabbed, frame):
     stand = spec.get('stand')
     drop = eased(spec,spec.get('heel_drop',0),frame)
     if not stand and not drop:
-        return turns, root, shift
+        return sunk(spec,(turns,root,shift),frame)
     stand = stand or {}
     unit = rig.matrix_world.to_scale().x
     offset = lambda parent, child: turns[parent] @ (rest[child].translation*unit)
@@ -549,6 +549,31 @@ def shaped(spec, grabbed, frame):
     return turns, root, shift
 
 
+def sunk(spec, posed, frame):
+    """The clip's sink, off for every clip that has none: (down, forward) by exposure, mm. His hips go down and forward and both ankles stay where the take has them, so a blow lands with bent knees
+    and his weight over the front foot, and no foot slides for it."""
+    if not spec.get('sink'):
+        return posed
+    down, ahead = (eased(spec,v,frame)/1000 for v in spec['sink'])
+    turns, root, shift = posed
+    if abs(down)+abs(ahead)<1e-6:
+        return posed
+    root.y -= ahead
+    root.z -= down
+    for up, low, socket, thigh, shin, ankle in ankles((turns,root,shift)).values():
+        axis = ankle+Vector((0,ahead,down))-socket
+        m, n = thigh.length, shin.length
+        d = max(abs(m-n)*1.001,min(axis.length,(m+n)*.9995))
+        axis.normalize()
+        fore = thigh+Vector((0,-.2,0))*thigh.length        # the knee keeps the side it bends to
+        fore = (fore-axis*fore.dot(axis)).normalized()
+        along = (m*m+d*d-n*n)/(2*d)
+        knee = axis*along+fore*math.sqrt(max(0,m*m-along*along))
+        turns[up] = thigh.rotation_difference(knee) @ turns[up]
+        turns[low] = shin.rotation_difference(axis*d-knee) @ turns[low]
+    return posed
+
+
 def blend(a, b, t):
     shift = {n: a[2].get(n,Vector()).lerp(b[2].get(n,Vector()),t) for n in {*a[2],*b[2]}}
     return {n: q.slerp(b[0][n],t) for n,q in a[0].items()}, a[1].lerp(b[1],t), shift
@@ -582,6 +607,95 @@ def kicked(spec, turns, shift):
         turns[up] = thigh.rotation_difference(knee) @ turns[up]
         turns[low] = shin.rotation_difference(axis*d-knee) @ turns[low]
     return turns
+
+
+HOP = 3.2      # mm over the deck, as in ground: 6 cm in the fight
+
+
+def ankles(posed):
+    """Where each ankle is, seen from the hips, with what the two-bone solve of its leg needs."""
+    turns, _, shift = posed
+    unit, legs = rig.matrix_world.to_scale().x, {}
+    for side in ('Left','Right'):
+        up, low, foot = ('mixamorig:'+side+n for n in ('UpLeg','Leg','Foot'))
+        socket = turns[hips] @ (rest[up].translation*unit)+shift.get(up,Vector())
+        thigh, shin = turns[up] @ (rest[low].translation*unit)*LEGS, turns[low] @ (rest[foot].translation*unit)*SHINS
+        legs[side] = up, low, socket, thigh, shin, socket+thigh+shin
+    return legs
+
+
+def stepping(a, b, t, body, switch=False):
+    """For a clip with steps=True: a blend of two poses in which the feet change places by stepping and not by sliding through each other.
+
+    body is the blend, a fraction t of the way from a to b. The foot that has to come forward goes first, in an arc, while the other bears him; then the other one goes.
+    switch: both go at once, passing under him in one low hop (HOP), as a fighter changes his stance on the spot.
+    A foot that stays within 6 cm only slides. Clips without the flag are not touched.
+    """
+    start, end, now = ankles(a), ankles(b), ankles(body)
+    turns, unit = dict(body[0]), 1/UNIT
+    far = {s: end[s][5].y-start[s][5].y for s in now}
+    first = min(far,key=far.get)      # -Y is forward
+    both = min(abs(v) for v in far.values())*UNIT>.06
+    for side, (up,low,socket,thigh,shin,_) in now.items():
+        u = t if switch or not both else min(1,t/.56) if side==first else max(0,(t-.44)/.56)
+        goal = start[side][5].lerp(end[side][5],u*u*(3-2*u))
+        # up to 9 cm off the deck, for a whole step
+        # his hips sink or rise evenly, over whichever foot bears him
+        goal.z = start[side][5].z+(end[side][5].z-start[side][5].z)*t*t*(3-2*t)
+        goal.z += math.sin(math.pi*u)*min(.09,.16*max(0,abs(far[side])*UNIT-.06))*unit
+        axis = goal-socket
+        m, n = thigh.length, shin.length
+        d = max(abs(m-n)*1.001,min(axis.length,(m+n)*.9995))
+        axis.normalize()
+        fore = thigh+Vector((0,-.2,0))*thigh.length
+        fore = (fore-axis*fore.dot(axis)).normalized()
+        along = (m*m+d*d-n*n)/(2*d)
+        knee = axis*along+fore*math.sqrt(max(0,m*m-along*along))
+        turns[up] = thigh.rotation_difference(knee) @ turns[up]
+        turns[low] = shin.rotation_difference(axis*d-knee) @ turns[low]
+    return turns, body[1], body[2]
+
+
+def planted(spec, posed, n):
+    """The clip's plant, off for every clip that has none: where both ankles are in every drawing, so that a foot he stands on stays where it is while the game carries him (plant_feet.py).
+
+    A row is (right, left): metres of the fight ahead of his hips, over the deck, and how flat the sole lies, 0 as the take has it to 1. Its last number is how high his hips are.
+    Hips that are too high for his legs come down as far as they must.
+    """
+    rows = spec.get('plant')
+    if not rows:
+        return posed
+    feet, high = rows[min(n,len(rows)-1)][:2], rows[min(n,len(rows)-1)][2]
+    turns, root, shift = dict(posed[0]), posed[1].copy(), posed[2]
+    k = 2.98/1.9/UNIT
+    legs, goals, sink = ankles(posed), {}, 0
+    upright, world, unit = Quaternion((1,0,0),-math.pi/2), rig.matrix_world.to_quaternion(), rig.matrix_world.to_scale().x
+    for side, (ahead,over,flat) in zip(('Right','Left'),feet):
+        up, low, socket, thigh, shin, ankle = legs[side]
+        foot = rig.data.bones['mixamorig:'+side+'Foot']
+        if flat:
+            for b in [foot,*foot.children_recursive]:
+                turns[b.name] = turns[b.name].slerp(upright @ world @ b.matrix_local.to_quaternion(),flat)
+        # The plan speaks of the ball of the foot, as the anchors do. Seen from the side his feet stand in one line, so a leg need not reach across.
+        ball = turns[foot.name] @ (rest[foot.name.replace('Foot','ToeBase')].translation*unit)*.84
+        goal = goals[side] = Vector((max(-.13*k,min(.13*k,ankle.x)),-ahead*k-ball.y,(over-high)*k-ball.z))
+        across = (goal-socket).to_2d().length
+        if over<.05:
+            sink = max(sink,socket.z-goal.z-math.sqrt(max(0,((thigh.length+shin.length)*.996)**2-across**2)))
+    for side in goals:
+        up, low, socket, thigh, shin, _ = legs[side]
+        axis = goals[side]+Vector((0,0,sink))-socket
+        m, n_ = thigh.length, shin.length
+        d = max(abs(m-n_)*1.001,min(axis.length,(m+n_)*.9995))
+        axis.normalize()
+        fore = thigh+Vector((0,-.2,0))*m        # the knee keeps the side it bends to
+        fore = (fore-axis*fore.dot(axis)).normalized()
+        along = (m*m+d*d-n_*n_)/(2*d)
+        knee = axis*along+fore*math.sqrt(max(0,m*m-along*along))
+        turns[up] = thigh.rotation_difference(knee) @ turns[up]
+        turns[low] = shin.rotation_difference(axis*d-knee) @ turns[low]
+    root.z -= sink
+    return turns, root, shift
 
 
 def copy_pose(pose, yaw, spec):
@@ -1088,20 +1202,34 @@ for key in wanted:
             mark = (*mark,'enter',round(own,3))
         # Even a held pose can lose a ring or gain a mask between exposures.
         drawing = mark, tuple(spec[field][k] for field in who.get('switches',()) if isinstance(spec.get(field),list))
+        if spec.get('plant') and 'settle' not in mark:
+            drawing = (*drawing,str(spec['plant'][n]))
         if drawing not in seen:
             seen[drawing] = len(images)
             low_rule, high_rule = ground[k], ground[to]
+            hop = 0
             aim, off_aim = aims(k+t), off_aims(k+t)
             if 'settle' in mark:
                 yaw = turned(spec,a)*(1-t)
-                body_pose = blend(shaped(spec,taken(spec,donor,a),a),rested[0],t)
+                here = planted(spec,shaped(spec,taken(spec,donor,a),a),rest_of[0])
+                body_pose = blend(here,rested[0],t)
+                if spec.get('steps'):
+                    # Of the blend, not of its easing: two even steps
+                    even = (rest_of.index(n)+1)/(len(rest_of)+1)
+                    body_pose = stepping(here,rested[0],even,body_pose,True)
+                    # The hop is as high as the feet have far to go
+                    far = [abs(v[5].y-ankles(rested[0])[s][5].y)*UNIT for s,v in ankles(here).items()]
+                    hop = HOP*min(1,max(0,min(far)-.06)/.5)*math.sin(math.pi*even)
                 costume.tween = states[a],rested[1],t
                 high_rule = 'foot'
                 aim, off_aim = (b[k]+(near(r,b[k])-b[k])*t if b else 0 for b,r in ((blade,rested[2]),(off_blade,rested[3])))
             elif len(mark)-(2 if own<1 else 0)==3:
                 yaw = turned(spec,a)
                 yaw += (turned(spec,b)-yaw)*t
-                body_pose = blend(shaped(spec,taken(spec,donor,a),a),shaped(spec,taken(spec,donor,b),b),t)
+                here, there = shaped(spec,taken(spec,donor,a),a), shaped(spec,taken(spec,donor,b),b)
+                body_pose = blend(here,there,t)
+                if spec.get('steps'):
+                    body_pose = stepping(here,there,t,body_pose)
                 costume.tween = states[round(a)],states[round(b)],t
             else:
                 yaw = turned(spec,f)
@@ -1112,7 +1240,10 @@ for key in wanted:
             if own<1:
                 # The blade comes from where the Idle holds it, the shorter way round.
                 yaw -= near(turned(spec,frames[0]),0)*(1-own)
-                body_pose = blend(begun[0],body_pose,own)
+                clip_pose = body_pose
+                body_pose = blend(begun[0],clip_pose,own)
+                if spec.get('steps'):
+                    body_pose = stepping(begun[0],clip_pose,own,body_pose)
                 costume.tween = begun[1],states[round(a)],own
                 heading_of, held_at, held_yaw = eased(spec,spec.get('weapon_yaw',0),f), begun[2], begun[4]
                 if abs((heading_of-held_yaw+180)%360-180)>90:
@@ -1121,6 +1252,10 @@ for key in wanted:
                 aim, off_aim = (r+(near(v,r)-r)*own if b else 0 for r,v,b in ((held_at,aim,blade),(begun[3],off_aim,off_blade)))
                 heading_of = near(heading_of,held_yaw)
                 heading_of = held_yaw+(heading_of-held_yaw)*own
+            if 'settle' not in mark:
+                body_pose = planted(spec,body_pose,n)
+            if hop:
+                low_rule = high_rule = hop
             data = pose(spec,body_pose,yaw,f,Vector(),f,(low_rule,high_rule,t),aim,off_aim,k,heading_of if own<1 else None)
             saya = bpy.data.objects.get('Saya')
             if saya:

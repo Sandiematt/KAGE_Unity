@@ -19,6 +19,10 @@ namespace Kage
         public bool leap;
         /// <summary>Dash pressed this step / dash button held (held = keep sprinting after the dash).</summary>
         public bool dash, dashHeld;
+        /// <summary>The Weapon button is down at poll time. Only a weapon that asks for it reads it (<see cref="WeaponStyle.spinFlow"/>).</summary>
+        public bool weaponHeld;
+        /// <summary>The Punch button is down at poll time: only for a weapon whose blow on it can be held back (<see cref="HoldBlow.button"/>).</summary>
+        public bool punchHeld;
         /// <summary>
         /// Guard held at poll time, or pressed since the last poll (ADR-0004, SAN-86). With <c>dy &lt; 0</c> it is a low guard.
         /// The fighter derives a press from <c>guard</c> going from released to held, so AI and scripted input only set this.
@@ -148,6 +152,7 @@ namespace Kage
             {
                 dx = ReadDx(), dy = ReadDy(), p = _p, k = _k, s = _s, x = _x, rage = _rage, tapLeft2 = _tapL, tapRight2 = _tapR,
                 jump = _jump, leap = _leap, dash = _dash, dashHeld = KeyBindings.Held(GameAction.Dash, kb, gp),
+                weaponHeld = KeyBindings.Held(GameAction.Weapon, kb, gp), punchHeld = KeyBindings.Held(GameAction.Punch, kb, gp),
                 guard = _guard || KeyBindings.Held(GameAction.Guard, kb, gp), guardPressed = _guard,
             };
             _p = _k = _s = _x = _rage = _tapL = _tapR = _jump = _leap = _dash = _guard = false;

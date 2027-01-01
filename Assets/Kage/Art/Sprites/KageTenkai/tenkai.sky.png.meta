@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 69c303ec8fa217c4dbcf266167e21a71
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.sky_00
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 1564
+        width: 244
+        height: 246
+      alignment: 9
+      pivot: {x: 0.40778688, y: 0.009349594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f467b0020bda654f80a234d02db74aa
+      internalID: 1630832196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_01
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1564
+        width: 262
+        height: 234
+      alignment: 9
+      pivot: {x: 0.41221374, y: 0.00982906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbd076b0114f7704bb34a0f3a7136205
+      internalID: 782411168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_02
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1824
+        width: 244
+        height: 172
+      alignment: 9
+      pivot: {x: 0.6147541, y: 0.01627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daa728d8ea6911c4aa7c7a2d4b4b8102
+      internalID: -559824535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_03
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 1824
+        width: 218
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5848624, y: 0.01402439}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51a6b3e12ada03944b714d02cf8f2179
+      internalID: 204252475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2034
+        width: 254
+        height: 148
+      alignment: 9
+      pivot: {x: 0.6456693, y: 0.018918918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1be10f10aa7b23f469ef6d7771bd80d8
+      internalID: 445195598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_05
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 2034
+        width: 264
+        height: 140
+      alignment: 9
+      pivot: {x: 0.65340906, y: 0.016428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f2ba14cfb10429449b120370928944f
+      internalID: 292622012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 2186
+        width: 264
+        height: 128
+      alignment: 9
+      pivot: {x: 0.6439394, y: 0.021875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead9e9edd481d294ba84fbdde94ca1e5
+      internalID: -2048793350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_07
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 2186
+        width: 262
+        height: 124
+      alignment: 9
+      pivot: {x: 0.639313, y: 0.026612904}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 728b5cec2875c194f9ddc89e99b39481
+      internalID: 689700843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2186
+        width: 250
+        height: 130
+      alignment: 9
+      pivot: {x: 0.598, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3560c29580e256a41986b28ad7201dcf
+      internalID: 1997953351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_09
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 2034
+        width: 224
+        height: 140
+      alignment: 9
+      pivot: {x: 0.52008927, y: 0.012857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02bbc75a7d6349b4ba11053dec09a16e
+      internalID: -1694151570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_10
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 2034
+        width: 220
+        height: 140
+      alignment: 9
+      pivot: {x: 0.49318182, y: 0.19857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3f6a96e317c2354fb86847f342bd13e
+      internalID: -2113461143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_11
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1824
+        width: 296
+        height: 160
+      alignment: 9
+      pivot: {x: 0.35304055, y: 0.005}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1191114b34dcafb4889df5fa9bd4b24b
+      internalID: -1457901809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1824
+        width: 318
+        height: 206
+      alignment: 9
+      pivot: {x: 0.31761006, y: 0.013592233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05d415b63bea0184eb3aa5ba7b92808d
+      internalID: 238529042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_13
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1028
+        width: 282
+        height: 264
+      alignment: 9
+      pivot: {x: 0.35992908, y: -0.021590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ebf6433f98e0b4a9281c105d0ad097
+      internalID: 546357943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_14
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 702
+        width: 254
+        height: 304
+      alignment: 9
+      pivot: {x: 0.4606299, y: -0.046710525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f45535fe07d52c43b0c60d4b9b2fdce
+      internalID: -164473775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_15
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 356
+        width: 234
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6025641, y: -0.06768293}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcd723e260c60244e9699d160e64b5c1
+      internalID: 1787342457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_16
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 356
+        width: 218
+        height: 342
+      alignment: 9
+      pivot: {x: 0.7522936, y: -0.07368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23447b0dc22ff9048a00805ef2c60c38
+      internalID: -1687091423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_17
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 2
+        width: 228
+        height: 346
+      alignment: 9
+      pivot: {x: 0.74561405, y: -0.075722545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0a67cd7622724438c12adddc71c7ad
+      internalID: 585598397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 356
+        width: 224
+        height: 342
+      alignment: 9
+      pivot: {x: 0.734375, y: -0.086842105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34292e6553206df49b33c8991ff2aa47
+      internalID: -14512250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_19
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 2
+        width: 204
+        height: 346
+      alignment: 9
+      pivot: {x: 0.7794118, y: -0.075722545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a84f82aaf608e4cb59bcdcacda1ec6
+      internalID: -2062648822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_20
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 2
+        width: 210
+        height: 348
+      alignment: 9
+      pivot: {x: 0.75, y: -0.07385057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15df8dd2aa82c6341ab45ed126e4141a
+      internalID: -1485351808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 208
+        height: 350
+      alignment: 9
+      pivot: {x: 0.74759614, y: -0.07057143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f9908c0ce3d5c459e92f677d9a534d
+      internalID: -1162013137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_22
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 2
+        width: 206
+        height: 350
+      alignment: 9
+      pivot: {x: 0.75, y: -0.06057143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b746b1b862c7314695c8e9bd7204750
+      internalID: -1741582386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_23
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 356
+        width: 222
+        height: 340
+      alignment: 9
+      pivot: {x: 0.6846847, y: -0.049117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03c613c65369b59468477620193dfdb7
+      internalID: -555759670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_24
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 356
+        width: 236
+        height: 338
+      alignment: 9
+      pivot: {x: 0.6377119, y: -0.036094673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e6b7d35557f40642aaf177e9e198fe3
+      internalID: -367904511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 702
+        width: 254
+        height: 322
+      alignment: 9
+      pivot: {x: 0.5787402, y: -0.020807452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da64fa10b48713444981fd2d8f0c8c25
+      internalID: -924205618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_26
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 702
+        width: 270
+        height: 302
+      alignment: 9
+      pivot: {x: 0.5222222, y: -0.0072847684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6735ae527977d8e418f7550b627cd3a5
+      internalID: -338334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_27
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1564
+        width: 294
+        height: 256
+      alignment: 9
+      pivot: {x: 0.42687073, y: 0.00703125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c584faa6eb191443aa4e900256121ff
+      internalID: -235495328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1564
+        width: 314
+        height: 256
+      alignment: 9
+      pivot: {x: 0.38853502, y: 0.012890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a85272e095081642890368d6e28887b
+      internalID: -1295779048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_29
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1296
+        width: 322
+        height: 262
+      alignment: 9
+      pivot: {x: 0.378882, y: 0.008778626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ff0a8370289e6843bfc49b4595248ea
+      internalID: 808010563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_30
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 702
+        width: 308
+        height: 264
+      alignment: 9
+      pivot: {x: 0.3814935, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 550de68034ec6c147849e02b790942af
+      internalID: 168305182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_31
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1296
+        width: 276
+        height: 264
+      alignment: 9
+      pivot: {x: 0.4057971, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb526dd228a581d4ab9f41f373f68c50
+      internalID: 410405804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1296
+        width: 278
+        height: 264
+      alignment: 9
+      pivot: {x: 0.40827337, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ce038a7d1139c34a9c3682d1b0d5631
+      internalID: 646612126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_33
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1028
+        width: 280
+        height: 264
+      alignment: 9
+      pivot: {x: 0.41428572, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feb3f1116ddd55844a3092841efc8a9f
+      internalID: -786211920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_34
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1028
+        width: 280
+        height: 264
+      alignment: 9
+      pivot: {x: 0.42142856, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 703857a16cce463408f01355fd2dd849
+      internalID: -1588375686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.sky_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1028
+        width: 284
+        height: 264
+      alignment: 9
+      pivot: {x: 0.4278169, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 230197e56058c8c42a68ff1f12274281
+      internalID: -88235129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f35f636d2e3adf34188c15c421b2b0de
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.sky_00: 1630832196
+      tenkai.sky_01: 782411168
+      tenkai.sky_02: -559824535
+      tenkai.sky_03: 204252475
+      tenkai.sky_04: 445195598
+      tenkai.sky_05: 292622012
+      tenkai.sky_06: -2048793350
+      tenkai.sky_07: 689700843
+      tenkai.sky_08: 1997953351
+      tenkai.sky_09: -1694151570
+      tenkai.sky_10: -2113461143
+      tenkai.sky_11: -1457901809
+      tenkai.sky_12: 238529042
+      tenkai.sky_13: 546357943
+      tenkai.sky_14: -164473775
+      tenkai.sky_15: 1787342457
+      tenkai.sky_16: -1687091423
+      tenkai.sky_17: 585598397
+      tenkai.sky_18: -14512250
+      tenkai.sky_19: -2062648822
+      tenkai.sky_20: -1485351808
+      tenkai.sky_21: -1162013137
+      tenkai.sky_22: -1741582386
+      tenkai.sky_23: -555759670
+      tenkai.sky_24: -367904511
+      tenkai.sky_25: -924205618
+      tenkai.sky_26: -338334
+      tenkai.sky_27: -235495328
+      tenkai.sky_28: -1295779048
+      tenkai.sky_29: 808010563
+      tenkai.sky_30: 168305182
+      tenkai.sky_31: 410405804
+      tenkai.sky_32: 646612126
+      tenkai.sky_33: -786211920
+      tenkai.sky_34: -1588375686
+      tenkai.sky_35: -88235129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

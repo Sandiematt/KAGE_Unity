@@ -1,141 +1,148 @@
-# Tenkai, the rift greatblade: the move sheet
+# Tenkai, the split heaven: the move sheet
 
-The contract between Tenkai's fight, its drawings and its effects (SAN-326). The fight is `Combat/Styles/TenkaiMoves.cs`, `TenkaiMoves.Fighter.cs`, `TenkaiRift.cs` and `TenkaiStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_tenkai.py`, the model `kage_tenkai_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageTenkai`. The effects are `VFX/Weapons/TenkaiFx.cs` ([brief](../weapon-vfx/tenkai.md)); the frames they were made to are under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
+The contract between Tenkai's fight, its drawings and its effects (SAN-326, made again for Act III's combat overhaul: [the contract](../act3-weapon-overhaul.md)). The fight is `Combat/Styles/TenkaiMoves.cs`, `TenkaiMoves.Fighter.cs`, `TenkaiRift.cs` and `TenkaiStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_tenkai.py`, the models `kage_tenkai_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageTenkai`. The effects are `VFX/Weapons/TenkaiFx.cs` ([brief](../weapon-vfx/tenkai.md)). Where this page and the code differ, the code is right.
 
-**How it wins:** by choosing the second strike. His third blow tears the air where it lands, and for one second he can cut that place again or go into it. A foe who backs off is met by the step, one who comes back in is met by the cut. He has one of the two, once.
+**How it wins:** by writing the fight in two colours. **Weapon is Kuro, the black one; Punch is Shiro, the white one.** Both are slow, and every order of three ends in an ender of its own. The great ones tear the air where they land, two places at the most, and those are not slow at all: he goes through one behind both points, shuts both swords on one from right across the stage, or severs them all with one draw.
 
-## The sword in his hands
+## The swords in his hands
 
-- **The model**, after `docs/reference/final-act-weapons/09-tenkai.png`: one straight greatsword split down its length into a black rail and a white one, with an open gap between them that the background shows through. Gold in the cracks, a gold guard and pommel.
-- **Grip:** the right hand tight behind the guard, the left by the pommel. The right is the lead hand: 1.30 m from it to the points.
-- **Stance:** the lead fist by his rear shoulder, the sword high behind his head (122 degrees).
-- **Guard:** the sword hangs, points down before him, its flat across his whole body (-64 degrees). Raiko no Tachi points at the foe, Onikiri is dragged and Tetsugan lies across the chest.
-- **What strikes:** both rails, as one edge. A swing has one hit window and so strikes a foe once.
+One weapon in the shop, two in his hands. The greatblade of `docs/reference/final-act-weapons/09-tenkai.png` came apart along its gap.
+
+- **Kuro**, right hand: obsidian black and broad, a stepped back, a clipped point, gold in the cracks and along the edge. A thin lit rim on its back keeps it off a night sky.
+- **Shiro**, left hand: pearl white, narrow and straight to a needle point, prismatic along its middle.
+- Each has about 1.05 m of blade and one half of the old gold guard, Kuro's horn up and Shiro's down, with a red wrapped grip and ribbon.
+- **Stance:** one line through him. Kuro up behind his rear shoulder (128 degrees), Shiro down before his front knee (-48).
+- **Guard:** both crossed before him.
+- **What strikes:** in the moves `Blade` is Kuro and `BladeN` is Shiro. A blow of both has one hit window and so strikes a foe once.
 
 ## How to read the numbers
 
-- **Frames** are the game's, 60 a second. "16 / 5 / 24 (45)" is startup, active, recovery and the whole; the first active frame has the startup's number.
-- **Lands** is in metres from the middle of his feet at that moment, straight ahead and up, where the skeleton's hit point reaches furthest, without the radius of the blow.
-- **Gap** is how far the skeleton's hit point lies beyond the drawn one (`SpriteBridge.Gap`); a minus means that the drawing reaches further. "At most" is the largest distance on any single frame of the window. The limit is 0.45 m.
-- **Steps** is how far he has been carried when the blow opens, and at the end of the move.
+- **Frames** are the game's, 60 a second. "10 / 3 / 17 (30)" is startup, live, recovery and the whole; the first live frame has the startup's number.
+- **Lands** is in metres from the middle of his feet at that moment, straight ahead, where the skeleton's hit point reaches furthest, without the radius of the blow.
+- **Gap** is how far the skeleton's hit point lies beyond the drawn one. The limit is 0.45 m.
+- **Steps** is how far his hips have carried him when the blow opens, and at the end of the move. A foe in the way stops him.
 
 ## The blows
 
-| Press | Move | Frames | Hits | Level | Damage | Lands (ahead, up) | Gap, at most | Steps |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Weapon | `tenkai.check`<br>Flat Check | 16 / 5 / 24 (45) | 16–20 | Mid | 10 | 1.82, 1.37 | +0.03, 0.09 | planted |
-| Weapon x2 | `tenkai.split`<br>Rising Split | 14 / 5 / 26 (45) | 14–18 | Mid, heavy | 13 | 1.61, 0.83 | 0.00, 0.07 | planted |
-| Weapon x3 | `tenkai.breach`<br>Overhead Breach | 22 / 5 / 33 (60) | 22–26 | Overhead, heavy | 21 | 1.86, 0.46 | +0.09, 0.11 | +0.21, +0.05 |
-| Forward + Weapon, a dash + Weapon | `tenkai.lunge`<br>Long Thrust | 17 / 5 / 28 (50) | 17–21 | Mid, heavy | 15 | 1.96, 0.77 | +0.01, 0.07 | +0.19, +0.00 |
-| Forward + Weapon, a rift open | `tenkai.step`<br>Rift Step | 14 / 6 / 26 (46) | 14–19 | Mid, knocks down | 17 | 2.12, 1.22 | 0.00, 0.07 | the leap, 0 to 1.85 |
-| Back + Weapon | `tenkai.retreat`<br>Hanging Retreat | 42 | none | – | – | – | – | -2.43 in all |
-| Back + Weapon, a rift open | `tenkai.close`<br>Closing Cut | 44 | the rift, on 23 | Mid, knocks down | 14 | at the rift, 0.55 round it | see the trait | planted |
-| Down + Weapon | `tenkai.draw`<br>Low Draw | 15 / 5 / 26 (46) | 15–19 | Low, knocks down, hits a lying foe | 11 | 1.91, 0.29 | +0.05, 0.13 | planted |
-| Up + Weapon | `tenkai.rise`<br>Vertical Split | 16 / 6 / 28 (50) | 16–21 | Mid, launches | 15 | 1.63, 1.44 | +0.05, 0.11 | +0.02, +0.01 |
-| Weapon in the air | `tenkai.cleave`<br>Falling Cleave | 11 / 18 / 15 (44) | 11–28 | Overhead, knocks down | 16 | 1.82, 0.93 | +0.19, 0.26 | his jump's |
+Frames are the game's, 60 a second. *Links* is the first frame the next blow may start on after a hit, in brackets after a guarded one; a blow that met nobody is carried through to the end. *Stop* is the hit-stop. *Step* is how far the move carries him before it lands, in metres, when nobody is in the way. *Drawings* are those of the windup and those of the follow-through; between them lies contact. *Armour* holds against light blows, *nothing stops it* against all of them: they still hurt.
 
-Armour (he keeps going through a blow): breach 10–26, retreat 6–28. A next move may cut in from: check 24, split 23, draw 28, retreat 28; the Vertical Split can be followed by a jump from 26. The breach has no such frame unless it left a rift: then the two answers cut in from 34.
+| Press | Move | Id | Startup / live / total | Links | Level, damage | Stop | Step | Drawings | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Weapon | **Black Cut** | `tenkai.check` | 15 / 15-17 / 42 | 26 (30) | Mid 16 | 11 | +0.72 | 4 + 5 | armour 6 to 17 |
+| Weapon, second | **Nightfall** | `tenkai.night` | 18 / 18-21 / 48 | 31 (35) | Mid 25 | 13 | +0.56 | 4 + 5 | armour 5 to 21 |
+| an ender: S S S, S P S, P S S, P P S | **Overhead Breach** | `tenkai.breach` | 19 / 19-22 / 52 | 38 (44) | Overhead 34 | 15 | +0.93 | 5 + 5 | nothing stops it 8 to 23, armour 0 to 7 |
+| Punch | **White Draw** | `tenkai.white` | 14 / 14-17 / 40 | 24 (28) | High 14 | 9 | +0.70 | 4 + 5 | – |
+| Punch, second; Up + Punch | **Rising Split** | `tenkai.split` | 16 / 16-18 / 44 | 27 (31) | Mid 19 | 11 | +0.80 | 4 + 5 | – |
+| an ender: P P P, S P P | **White Horizon** | `tenkai.horizon` | 19 / 19-22 / 52 | 34 (38) | Mid 27 | 13 | +0.62 | 4 + 5 | armour 6 to 22 |
+| an ender: S S P, P S P | **Crossed Heavens** | `tenkai.cross` | 18 / 18-21 / 50 | 36 (40) | Mid 32 | 15 | +0.40 | 4 + 5 | knocks down, armour 5 to 21 |
+| Forward + Weapon, a dash + Weapon | **Long Thrust** | `tenkai.lunge` | 17 / 17-19 / 46 | 29 (33) | Mid 23 | 12 | +0.70 | 4 + 5 | armour 6 to 19 |
+| Forward + Punch, a dash + Punch | **White Reach** | `tenkai.reach` | 16 / 16-18 / 44 | 27 (31) | High 18 | 10 | +0.82 | 4 + 5 | – |
+| Down + Weapon | **Low Draw** | `tenkai.draw` | 16 / 16-19 / 46 | 28 (32) | Low 17 | 11 | +0.64 | 4 + 5 | hits a lying foe |
+| Down + Punch | **Pearl Reaping** | `tenkai.pearl` | 15 / 15-18 / 42 | 26 (30) | Low 13 | 9 | +0.45 | 4 + 5 | hits a lying foe |
+| Up + Weapon | **Vertical Split** | `tenkai.rise` | 17 / 17-20 / 50 | – | Mid 24 | 13 | +0.45 | 4 + 5 | launches, armour 5 to 20 |
+| Back + Weapon | **Hanging Retreat** | `tenkai.retreat` | -- / 36 | 20 | – | – | -2.30 | 9 | cannot be hit 6 to 16 |
+| Back + Punch | **Parting Pearl** | `tenkai.fade` | 14 / 14-16 / 42 | 25 (29) | Mid 13 | 9 | -0.42 | 4 + 5 | – |
+| Weapon in the air | **Falling Cleave** | `tenkai.cleave` | 12 / 12-26 / 42 | – | Overhead 25 | 13 | – | 3 + 4 | knocks down |
+| **Special**, 35 Rage | **Tearing Sky** | `tenkai.sky` | 20 / 20-23 / 54 | – | Mid 44 | 15 | +0.84 | 5 + 5 | launches, nothing stops it 5 to 24, armour 0 to 4 |
+| Forward + Weapon, a rift open | **Rift Step** | `tenkai.step` | 9 / 9-13 / 34 | – | Mid 27 | 14 | – | 3 + 4 | knocks down |
+| Back + Weapon, a rift open | **Closing Cut** | `tenkai.close` | -- / 44 | – | – | – | +0.48 | 4 + 5 | – |
+| Weapon held, a rift open | **Dual-Horizon Sever** | `tenkai.sever` | 32 / 32-35 / 62 | 50 (54) | Mid 30 | 16 | +1.05 | 4 + 4 | knocks down, nothing stops it 4 to 36 |
 
-The breach does not knock down. The foe is stunned for 36 frames and stays on his feet, so that there is a second strike to choose.
+- **Which sword.** Kuro: Black Cut, Nightfall, Long Thrust, Low Draw. Shiro: White Draw, Rising Split, White Horizon, White Reach, Pearl Reaping, Parting Pearl. Both: everything else. Shiro is a little quicker and lighter, Kuro heavier and armoured.
+- The **Closing Cut** lands on frame 18 at the rift, the **Hanging Retreat** on 9 at the place he left.
+- The Breach does not knock down. The foe is stunned on his feet, so that there is a second strike to choose.
+- **Levels** make both heavier and hardly quicker (`levelSpeed` .2). He walks at .88 and dashes at .90 of the common speed. A dash or the guard opens with the next blow and not before (`committed`); the rifts are the quicker way out.
 
-### Hilt and boots
+### Three in a row
 
-His own copies of the tachi family's moves, so that Raiko no Tachi's stay as they are.
+Each press of either button goes on in its own colour, and the third depends on the two before it.
 
-| Press | Move | Hits / length | Level | Damage | Lands | Gap, at most |
-| --- | --- | --- | --- | --- | --- | --- |
-| Punch, Back + Punch | `tachi.pommel` | 10–14 / 29 | High | 6 | 0.59, 1.28 | 0.00, 0.06 |
-| Punch x2 | `tachi.hiltRise` | 10–15 / 34 | Mid | 7 | 0.37, 0.80 | -0.03, 0.21 |
-| Forward + Punch | `tachi.stepPommel` | 10–14 / 30 | High | 7 | 0.59, 1.28 | 0.00, 0.07 |
-| Down + Punch | `tachi.lowPommel` | 7–11 / 25 | Mid | 5 | 0.34, 0.50 | -0.01, 0.16 |
-| Down + Punch at a foe on the deck | `tachi.groundStab` | 14–21 / 36 | Mid | 10 | 1.77, 0.21 | +0.12, 0.16 |
-| Kick | `tachi.kick` | 10–14 / 28 | Mid | 5 | 1.08, 0.92 | -0.03, 0.13 |
-| Forward + Kick | `tachi.pushKick` | 10–14 / 30 | Mid | 5 | 1.08, 0.92 | -0.03, 0.13 |
-| Down + Kick | `tachi.lowKick` | 8–12 / 26 | Low | 4 | 0.84, 0.05 | +0.06, 0.21 |
-| Back + Kick | `tachi.heelDrop` | 10–14 / 35 | Overhead | 9 | 0.83, 1.22 | -0.02, 0.35 |
-| Punch in the air | `tachi.airHilt` | 10–16 / 35 | Overhead | 6 | 0.48, 1.20 | 0.00, 0.21 |
-| Kick in the air | `tachi.airKick` | 6–32 / 42 | Overhead | 8 | 0.70, 1.04 | -0.15, 0.22 |
+| | then Weapon | then Punch |
+| --- | --- | --- |
+| **Weapon, Weapon** | Overhead Breach: both swords down into the deck. Tears a rift | Crossed Heavens: both across each other, and the foe is off his feet |
+| **Weapon, Punch** | Overhead Breach | White Horizon: one long level cut, the widest single blow he has |
+| **Punch, Weapon** | Overhead Breach | Crossed Heavens |
+| **Punch, Punch** | Overhead Breach | White Horizon |
 
-Thunder Poise (Back + Punch on Raiko no Tachi) is that sword's own: here the press gives the pommel. His own three kicks (Compass Heel, Returning Heel, Turning Side Kick) are drawn with the sword in his right hand.
+### Held back
+
+| Blow | Button | Waits on frame | At most | Full charge |
+| --- | --- | --- | --- | --- |
+| Overhead Breach | Weapon | 11 | 34 | damage x 1.5, posture x 1.6 |
+| White Horizon | Punch | 14 | 28 | damage x 1.45, posture x 1.5, **and it tears a rift, whether it meets anybody or not** |
+| Black Cut, a rift open | Weapon | 9 | 4 | goes over into the Dual-Horizon Sever |
 
 ### Links
 
-| After | Press | Comes |
-| --- | --- | --- |
-| check | Weapon / Kick | split / push kick |
-| split | Weapon | breach |
-| breach, landed | Back + Weapon / Forward + Weapon | Closing Cut / Rift Step |
-| retreat | Weapon | lunge: out of reach, and in again behind the point |
-| draw | Weapon | rise: from the floor straight up |
-| pommel, step pommel, kick | Weapon | split |
-| second hilt blow | Weapon | breach |
-| low kick / Turning Side Kick | Weapon | draw / lunge |
+After a blow that landed. With a direction held it is that direction's own.
+
+| After | Weapon | Punch | Kick |
+| --- | --- | --- | --- |
+| Black Cut | Nightfall | Rising Split | kick |
+| Nightfall | Overhead Breach | Crossed Heavens | push kick |
+| Overhead Breach | Black Cut | White Draw | heel drop |
+| Long Thrust | Overhead Breach | Rising Split | push kick |
+| Rift Step | Nightfall | Rising Split | push kick |
+| Low Draw | Vertical Split | Rising Split | kick |
+| White Draw | Nightfall | Rising Split | kick |
+| Rising Split | Overhead Breach | White Horizon | heel drop |
+| White Horizon | Long Thrust | White Reach | push kick |
+| White Reach | Nightfall | White Horizon | push kick |
+| Pearl Reaping | Vertical Split | Rising Split | low kick |
+| Parting Pearl | Long Thrust | White Reach | – |
+| Crossed Heavens | Long Thrust | White Reach | push kick |
+| Dual-Horizon Sever | Long Thrust | White Reach | – |
+
+The **Special** comes out of every landed blow on the floor, out of the Breach from frame 30 and out of the Vertical Split from 28. After the Hanging Retreat Weapon is the Long Thrust, back in behind the point. The boots are his own copies of the tachi family's, as they were: Kick 10 of 28, Forward + Kick 10 of 30, Down + Kick 8 of 26, Back + Kick 10 of 35.
 
 ## The trait: the rift
 
-1. **The breach tears it.** Where the Overhead Breach touches a foe, guarded or not, the place stays open. It keeps its spot along the floor and stands 1.1 m over it, the height both answers cut at. A breach that touches nobody leaves none.
-2. **It lives 60 frames** (`TenkaiMoves.RiftFrames`), counted from the blow. There is only ever one: a new breach moves it.
-3. **An answer uses it up.** From breach frame 34, or later from any stance on the floor, as long as he is within 2.4 m of it. A second press gets the plain move of that direction.
-   - **Back + Weapon: the Closing Cut.** He stands where he is, turns to the rift and cuts it level. On frame 23 the blow opens at the rift and nowhere else, 0.55 m round it. It can be guarded or left; a parry does not reel him. Out of the breach it takes the sword from the ground (from frame 0); out of the stance it starts wound up (from frame 12), so it comes 11 frames later instead of 23.
-   - **Forward + Weapon: the Rift Step.** One leap, frames 3 to 19, and the points are through the place before his foot is down. He comes to 0.55 m short of the rift, so that the blade is in it.
-4. **Where the leap stops.** `LeapEnd` looks it up anew every frame: at the rift, at the nearest foe ahead (by the two bodies' own width), at a gate or the edge of the arena, and at the end of the ledge he stands on (`StandMin`, `StandMax`, which ask `ArenaFloors`). He never goes backwards.
-5. **What wastes it.** Time; his own jump or retreat, which take that time and the reach; the foe's, who is then somewhere else. It closes at once when he is launched, floored, thrown or beaten, and in a finisher or a win (`KeepRift`). A new round, a stage change and taking the sword off clear it with the rest of the style's state (`ResetStyleHooks`).
+1. **Three things tear one.** The Breach and Tearing Sky where they touch a foe, guarded or not; and a White Horizon held back to the full, always. Each has its own height: the Breach 1.1 m, the Horizon 0.8 m, Tearing Sky 1.9 m over the deck. The tear itself goes from the deck to 2.4 m.
+2. **Two may stand at once** (`RiftMost`), each where it was torn. A third takes the place of the oldest. Each lives 300 frames (`RiftFrames`), five seconds.
+3. **Three answers**, from frame 30 of the blow that tore it (`Opens`), or later from any stance on the floor.
+   - **Forward + Weapon: the Rift Step**, into the nearest within 5 m. A blink, frames 2 to 8, in which nothing touches him, and he comes out behind both points 0.55 m short of it. It is the one quick blow he has: 9 of 34.
+   - **Back + Weapon: the Closing Cut**, at any distance. He stands where he is, turns to the rift and shuts the two like shears, Kuro from above and Shiro from below. On frame 18 the blow opens at the rift and nowhere else, 0.75 m round it. It can be guarded or left; a parry does not reel him.
+   - **Weapon held: the Dual-Horizon Sever.** Both swords are drawn back for 32 frames, nothing stops him, and one cut goes through **every** rift that stands: 1.15 m round each, and the line of his own two swords before him. With two rifts it takes half the stage.
+   Each uses up what it cuts. An answer goes before presses that were still waiting (`AnswerFirst`).
+4. **Where the step stops.** `LeapEnd` looks it up anew every frame: at the rift, at the nearest foe ahead (by the two bodies' own width), at a gate or the edge of the arena, and at the end of the ledge he stands on (`StandMin`, `StandMax`). He never goes backwards.
+5. **What wastes it.** Time, or the reach. They close at once when he is launched, floored, thrown or beaten, and in a finisher or a win (`KeepRift`). A new round, a stage change and taking the swords off clear them with the rest of the style's state (`ResetStyleHooks`).
 
-In code: the mark, the count and the press are the shared hooks (`Fighter.Style.Hooks.cs`, `placeMarks` and `placeAnswers`), set in `TenkaiStyle`. The leap, the turn and the closing are in `TenkaiMoves.Fighter.cs`. The shared hook's own step (`stepFrom`, `stepTo`) is not used, because it does not know the ends of a ledge.
+**The Hanging Retreat** is Back + Weapon while no rift stands: he is out of reach, untouchable on frames 6 to 16, and on frame 9 a cut opens where he was (`LeaveCut`, `CutLeft`; 9 damage, 0.55 m round a place 0.95 m ahead of where he stood). It stops whoever follows him.
 
-**What is seen of it** is drawn by `TenkaiFx` (`Vfx.Rift.cs`, [brief](../weapon-vfx/tenkai.md)): a thin black seam, and two lines on the deck as wide as the Closing Cut strikes. Both narrow as the time runs out, and the seam stutters in the last 18 frames. An answered rift stays whole until the sword goes through it. `TenkaiRift.LateTick` closes the rift when he falls and plays its shutting.
-
-## Cues for the effects
-
-| Move | Frame | What happens |
-| --- | --- | --- |
-| `tenkai.check` | 13 / 16 / 20 | off the shoulder / the flat meets him / arms full out |
-| `tenkai.split` | 9 / 14 / 18 | lowest, behind him / contact / past his face |
-| `tenkai.breach` | 9–18 / 22 / 26 / 44 | the sword hangs behind his back, the knee up / the blow opens / the points are in the ground (shockwave) / it comes out again |
-| the rift | landing / 42 frames later / 60 | opens (`"place"`) / begins to blink / gone. Read `StylePlace` and `StylePlaceLeft` |
-| `tenkai.step` | 3 / 14 / 19 | leaves the deck / the points arrive / his foot is down and the rift is spent |
-| `tenkai.close` | 12 / 20 / 23 | wound up behind his far shoulder / it comes round / through the rift (`"placeCut"`) |
-| `tenkai.lunge` | 12 / 17 / 21 | level by his cheek / contact / fully out |
-| `tenkai.retreat` | 3 / 7 | pushes off / the sword hangs before him |
-| `tenkai.draw` | 12 / 15–19 | level behind his rear shoulder / low across the floor in front |
-| `tenkai.rise` | 14 / 16 / 21 | on one knee over it / contact / over his head |
-| `tenkai.cleave` | 9 / 11 / landing | highest / it comes down / he lands on it |
-
-The manifest gives `Blade_Hilt` (by the guard) and `Blade_Tip` (the points) for every drawing.
+In code: the marks, their number, height and time and the presses are the shared hooks (`Fighter.Style.Hooks.cs`, `placeMarks`, `placeMax` and `placeAnswers`), and the holds are `Fighter.HeldBlows.cs`, all set in `TenkaiStyle`. `Fighter.OpenRift` tears one for a check or a picture. The leap, the turn, the hanging cut and the closing are in `TenkaiMoves.Fighter.cs`. The shared hook's own step (`stepFrom`, `stepTo`) is not used, because it does not know the ends of a ledge.
 
 ## Where the motion comes from
 
-All of it is real motion from the Combat Library. GREAT is `Great Sword Pack/great sword …`, AXE is `Pro Melee Axe Pack/standing …`, MAGIC is `Pro Magic Pack/Standing …`, SHIELD is the sword and shield pack. "Stood" means that both feet were put on fixed places for the whole clip, so nothing under him can slide.
+All of it is real motion from the Combat Library for the trunk and the arms. The feet follow one plan of his steps, which writes both the drawings' feet and hips (`kage_tenkai_feet.json`, `planted` in `render.py`) and the travel in `TenkaiMoves.cs`: in the windup he skips in or steps, from the first live frame the foot he stands on stays where it is, and home into the stance he goes in one low hop. The Breach springs off the deck and comes down over the front leg; Tearing Sky goes from a coil over the rear leg through a deep lunge up off the deck. GREAT is `Great Sword Pack/great sword …`, MAGIC is `Pro Magic Pack/Standing …`, SHIELD is `Pro Sword and Shield Pack/sword and shield …`.
 
-| Clip | Takes (source frames) | What was changed |
-| --- | --- | --- |
-| `Idle`, `Walk`, `Crouch`, `Jump` | GREAT idle, walk, crouching (3), jump (2) | arms aimed to the high carry; Idle stood |
-| `Run` | MAGIC Run Forward | a spear thrower's run: the fist by his ear |
-| `Block` / `Parry` / `HitRecoil` | GREAT blocking (2) / impact / impact (3) | stood; the sword hung |
-| `tenkai.check` | GREAT attack 1–36 | stood |
-| `tenkai.split` | GREAT slash (4) 18–46 | stood; goes round behind him past the camera |
-| `tenkai.breach` | MAGIC Idle 04, 108–186 | its raised knee and long step, the arms its own |
-| `tenkai.lunge` | GREAT idle 1–10, then Bayonet Stab 31–43 | the feet given step by step, the front one lifted into the lunge and back |
-| `tenkai.step` | MAGIC Idle 04, 160; GREAT jump 6–12; Bayonet Stab 31–57 | out of the breach's last pose, one leap |
-| `IronGuard`, which shows `tenkai.retreat` | Standing Dodge Backward 6–46 | the sword hung before him |
-| `tenkai.close` | AXE melee combo attack ver. 1, 60–89 | stood; starts out of the breach |
-| `tenkai.draw` | AXE melee attack 360 low 17–34 | stood low |
-| `tenkai.rise` | MAGIC 2H Cast Spell 01, 18–64 | |
-| `tenkai.cleave` | SHIELD attack 12–46 | |
-| the hilt blows | the tachi family's (`kage_tachi.py`) | out of this carry and back into it; pommel and stab stood |
-| Falls, kicks, back step, kunai, his three techniques | Kage's approved clips | the sword goes along in his right hand |
-
-Clips that show no weapon are borrowed from KageCombat, by the same list as Onikiri and Iwakudaki (`BORROWS`).
+| Clip | Take (source frames) |
+| --- | --- |
+| `tenkai.check` | SHIELD attack (2) 11–21 |
+| `tenkai.split` | SHIELD attack (3) 27–51 |
+| `tenkai.breach` | GREAT high spin attack 17–55 |
+| `tenkai.lunge` | SHIELD attack (3) 14–27 |
+| `tenkai.draw` | GREAT slide attack 25–56 |
+| `tenkai.rise` | GREAT slash (4) 13–50 |
+| `tenkai.cleave` | GREAT jump attack 18–44 |
+| `tenkai.sky` | GREAT slash (2) 60–106 |
+| `tenkai.step` | Agile Thrust Slash 11–28 |
+| `tenkai.close` | GREAT slash 8–38 |
+| `IronGuard`, which shows `tenkai.retreat` | Standing Dodge Backward 5–38 |
+| `tachi.pommel`, `tachi.hiltRise` | Unarmed Combo Punch |
+| `tachi.stepPommel` | SHIELD attack (2) 11–20 |
+| `tachi.groundStab` | MAGIC 2H Magic Area Attack 01 |
 
 The retreat's clip is called `IronGuard` because only a clip with one of the contract's fixed names may have no blow. `SpriteBridge` also plays a set's `IronGuard` when Kage has won.
 
-## Known seams
+`tenkai.night`, `white`, `horizon`, `reach`, `pearl`, `fade`, `cross` and `sever` are new, each from a stretch of a take no other clip shows; `kage_tenkai.py` has them. Every blow has four or five drawings of windup and as many after contact, and both swords end crossed or open, never side by side.
 
-- **Closing Cut and Rift Step begin low.** Both are drawn out of the breach, with the sword in the ground, because that is where they are nearly always pressed. The cut skips to its wound-up pose when it starts from the stance. The step does not: from the stance its first drawing is a jump from the high carry to a low point.
-- **Kicks taken over slide as they do with his other weapons.** They are Kage's approved clips. The numbers are in the ticket's report.
+## Proof in the fight
+
+`Kage.Tests.WeaponFeelReport`, with hit-stop: press to first contact 15 f, then a blow every 37.6 f (longest wait 48), 0 of 68 presses met nobody, longest helpless 49 f. In the first pass: first contact 10, a blow every 22.2. `WeaponTrickCheck`: 23 of 23 hold. No EditMode or PlayMode test was run, and nobody has played it by hand.
 
 ## Changing something
 
-- **Sheets:** stored at half scale like every set in the game, with every drawing kept (45 a second). `pack.py --export` writes them at full size, and `optimize_sheets.py` as it stands would thin them: halve them with its `select` replaced by one that keeps all.
-- **Frames:** the hit windows and lengths stand in `TenkaiMoves.cs` and in the table `MOVES` of `kage_tenkai.py`. Change both and draw the clip again: a clip gets its drawings where the time goes. `played_kage.json` has no `KageTenkai` yet; once Unity's exporter writes one, that is used instead of the table.
-- **Poses and steps:** every `P(…)` and `Way(…)` was solved from the drawings, so that the rails lie on the drawn sword and the foot he stands on stays still. A new drawing of a clip needs new ones for its move.
+- **Frames:** the hit windows and lengths stand in `TenkaiMoves.cs` and in the table `MOVES` of `kage_tenkai.py`. Change both and draw the clip again: a clip gets its drawings where the time goes.
+- **Poses and steps:** every `P(…)` and `Way(…)` was solved from the drawings, so that the hit points lie on the drawn swords. A new drawing of a clip needs new ones for its move.
+- **Feet:** `kage_tenkai_feet.json` has a row for every drawing and is made for the clip's frames, exposures and windows. When one of them changes, plan the clip's steps again together with its `Way(…)`, or the foot slides. `Way(…)` follows the drawings that are left in the sheets after `optimize_sheets.py`, so it is solved after them (`source` in `plant_feet.py`). `Kage.Tests.WeaponFeetReport` measures the slides in the game.
+- **Sheets:** stored at half scale like every set in the game.

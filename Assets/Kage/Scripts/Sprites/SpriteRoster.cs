@@ -90,6 +90,8 @@ namespace Kage
 
         /// <summary>The stance of the brothers' sets in which they have nothing in their hands ("Idle@bare").</summary>
         public const string EmptyHanded = "bare";
+        /// <summary>Kage's Nisshoku while the moon wheels out there: the clips with the sun alone.</summary>
+        public const string SunAlone = "sun";
 
         internal static bool DrawnWithHair(SpriteFighterSet set) => WithHair.Contains(set.Library.id);
 
@@ -157,6 +159,7 @@ namespace Kage
             if (set == null) Missing(id, f);
             // the brothers have both halves of their spar in one set: once the bokken are down, the clips without one
             else if (f.HandsOnly) set = set.InStance(EmptyHanded);
+            else if (f.MoonGoneShown) set = set.InStance(SunAlone);
             return set;
         }
 

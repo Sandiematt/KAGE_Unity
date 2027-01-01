@@ -46,8 +46,9 @@ namespace Kage
         Fighter _pulled;
         int _pullLeft;
         float _pullStep, _pullStop;
-        Vector2 _place;
-        int _placeLeft;
+        struct OpenPlace { public Vector2 at; public int left, id; public float high; }
+        readonly List<OpenPlace> _places = new();
+        int _placeIds;
         PlaceAnswer _answer;
         MoveDef _answerMove;
         Vector2 _answerAt;
@@ -58,9 +59,11 @@ namespace Kage
         /// <summary>Charges stored now (<see cref="WeaponStyle.chargeMoves"/>).</summary>
         public int StyleCharge => _charge;
         /// <summary>The place a blow left in the world, while <see cref="StylePlaceLeft"/> is above 0 (<see cref="WeaponStyle.placeMarks"/>).</summary>
-        public Vector2 StylePlace => _place;
+        public Vector2 StylePlace => _places.Count > 0 ? _places[^1].at : _answerAt;
         /// <summary>Frames the place can still be answered.</summary>
-        public int StylePlaceLeft => _placeLeft;
+        public int StylePlaceLeft => _places.Count > 0 ? _places[^1].left : 0;
+        /// <summary>How many of them stand open (<see cref="WeaponStyle.placeMax"/>).</summary>
+        public int StylePlaces => _places.Count;
         /// <summary>The move he is in has caught a falling foe (<see cref="WeaponStyle.catchMoves"/>).</summary>
         public bool CaughtFalling => _caughtEntry == _stateEntries && state == FState.Attack;
 
@@ -72,12 +75,17 @@ namespace Kage
 
         void ResetStyleHooks()
         {
-            _lastMomentLeft = _airStrikes = _charge = _pullLeft = _placeLeft = 0;
+            _lastMomentLeft = _airStrikes = _charge = _pullLeft = 0;
+            _places.Clear();
             _spending = null;
             _chargeBounced = _catching = false;
             _caughtEntry = _hooking = -1;
             _pulled = _fled = null;
             _answerMove = null;
+            _waveIn = 0;
+            ResetHold();
+            ResetTrident();
+            ResetMoon();
         }
 
         static bool Names(string[] moves, string id) => moves != null && System.Array.IndexOf(moves, id) >= 0;
@@ -86,11 +94,17 @@ namespace Kage
         void StyleHooksTick()
         {
             if (_lastMomentLeft > 0) _lastMomentLeft--;
-            if (_placeLeft > 0) _placeLeft--;
+            PlacesTick();
             if (_charge > 0 && state is FState.Thrown or FState.KO) LoseCharge();
             AirStrikeStep();
+            WildcatStep();           // the claws' air rave and who was hurled at a wall (Fighter.Yamaneko.cs)
             AnswerStep();
             PullStep();
+            EclipseTick();              // Fighter.Nisshoku.cs
+            SpinTick();                 // Fighter.Shiranui.cs
+            HoldTick();                 // Fighter.HeldBlows.cs
+            TridentTick();              // RyujinMoves.Trident.cs
+            MoonTick();                 // NisshokuMoves.Moon.cs
         }
 
         // =====================================================================================
@@ -100,7 +114,9 @@ namespace Kage
         void NoteLastMomentBlock()
         {
             if (Style == null || Style.lastMomentFrames <= 0) return;
+            bool open = _lastMomentLeft > 0;
             _lastMomentLeft = Style.lastMomentFrames;
+            if (open && Style.anyBlockOpens) return;          // it was primed already: its time begins again, and nobody has to hear it twice
             if (!OwnsTrait("opening", SeenWeapon(0.6f), new Vector2(facing, 0f), 1f)) Vfx.I?.Glint(SeenWeapon(0.6f), fxCore);
         }
 
@@ -109,6 +125,8 @@ namespace Kage
             CancelWhen.LastMomentBlock => _lastMomentLeft > 0,
             CancelWhen.CaughtFalling => CaughtFalling,
             CancelWhen.AirStrike => _airStrikes > 0 && !Grounded,
+            CancelWhen.LandedStraight => _bufferFwd == 0 && _bufferDy == 0,
+            CancelWhen.FullCharge => _charge >= Style.chargeMax && _bufferFwd == 0 && _bufferDy == 0,
             _ => true,
         };
 
@@ -127,7 +145,8 @@ namespace Kage
         {
             var s = Style;
             if (s == null || _buffer == Btn.None || _bufferAge > FairT.chainBuffer) return false;
-            if (_placeLeft > 0 && s.placeMarks != null)
+            if (_places.Count > 0 && s.placeMarks != null) AnswerFirst(s);
+            if (_places.Count > 0 && s.placeMarks != null)
                 foreach (var mark in s.placeMarks)
                     if (mark.moveId == m.id && mark.cancelFrom > 0 && moveFrame >= mark.cancelFrom && TryPlaceAnswer(_bufferFwd, _bufferDy)) return true;
             if (s.cancels == null || !moveHit) return false;
@@ -215,13 +234,13 @@ namespace Kage
             _hooking = -1;
             if (t is not Fighter foe || move == null) return 1f;
             var s = Style;
-            float dmg = 1f;
+            float dmg = HeldDamage();                       // a blow he held back (Fighter.HeldBlows.cs)
             if (_charge > 0 && s.chargeSpends != null)
                 foreach (var c in s.chargeSpends)
                 {
                     if (c.moveId != move.id) continue;
                     _spending = c;
-                    if (c.damage > 0f) dmg = c.damage;
+                    if (c.damage > 0f) dmg *= c.damage;
                     if (c.launch != Vector2.zero)
                     {
                         info.w = w.Copy();
@@ -231,7 +250,7 @@ namespace Kage
                     }
                     break;
                 }
-            if (Names(s.catchMoves, move.id) && foe.IsFalling)
+            if (Names(s.catchMoves, move.id) && (s.catchAnyAir ? foe.InTheAir : foe.IsFalling))
             {
                 _catching = true;
                 if (s.catchKb != Vector2.zero) info.kb = new Vector2(s.catchKb.x * facing, s.catchKb.y);
@@ -265,11 +284,13 @@ namespace Kage
             _spending = null;
             _catching = false;
             _hooking = -1;
+            if (res is HitResult.Hit or HitResult.Blocked) DiveMeets(info);
             if (res != HitResult.Hit) return;
             var s = Style;
             var foe = t as Fighter;
             bool clean = foe == null || !foe._absorbedHit;
             Vector2 on = new(facing, 0f);
+            if (s.openingString != null) NoteOpeningString(info.moveId);
 
             if (spent is { } c)
             {
@@ -286,10 +307,8 @@ namespace Kage
             if (s.placeMarks != null)
                 foreach (var mark in s.placeMarks)
                 {
-                    if (mark.moveId != info.moveId) continue;
-                    _place = info.contact;          // there is only ever one: a new one takes the place of the old
-                    _placeLeft = s.placeFrames;
-                    if (!OwnsTrait("place", _place, on, 1f)) Vfx.I?.Glint(_place, fxCore);
+                    if (mark.moveId != info.moveId || mark.heldOnly && HoldPower < 1f) continue;
+                    LeavePlace(info.contact, mark.high);
                     break;
                 }
 
@@ -353,21 +372,83 @@ namespace Kage
         bool TryPlaceAnswer(int fwd, int dy)
         {
             var s = Style;
-            if (_placeLeft <= 0 || s?.placeAnswers == null || dy != 0 || !Grounded || _buffer == Btn.None) return false;
-            if (s.placeReach > 0f && Mathf.Abs(_place.x - Pos.x) > s.placeReach) return false;
+            if (_places.Count == 0 || s?.placeAnswers == null || dy != 0 || !Grounded || _buffer == Btn.None) return false;
             foreach (var a in s.placeAnswers)
             {
                 if ((a.button == Btn.None ? Btn.S : a.button) != _buffer || a.forward != System.Math.Sign(fwd)) continue;
+                int which = PlaceFor(a);
+                if (which < 0) continue;
                 var m = Armed(a.move);
                 if (m == null || m.meterCost > meter) continue;
                 ConsumeBuffer();
-                _placeLeft = 0;
+                Vector2 place = _places[which].at;
+                _answerId = _places[which].id;
+                _places.RemoveAt(which);
                 FaceTargetForAttack();
                 StartMove(m);
-                (_answer, _answerMove, _answerAt, _answerEntry, _stepping) = (a, m, _place, _stateEntries, false);      // a finisher that takes the move's place ends it on the next step
+                (_answer, _answerMove, _answerAt, _answerEntry, _stepping) = (a, m, place, _stateEntries, false);      // a finisher that takes the move's place ends it on the next step
                 return true;
             }
             return false;
+        }
+
+        int _answerId;
+
+        /// <summary>
+        /// With a place open and more than one press waiting, one that answers it goes before whatever was asked for earlier: who taps a string to its end and then the answer wants the answer, and not
+        /// the blow his last tap but one still asks for.
+        /// </summary>
+        void AnswerFirst(WeaponStyle s)
+        {
+            if (_presses.Count < 2 || Answers(s, _presses.Peek())) return;
+            bool waits = false;
+            foreach (var press in _presses) waits |= Answers(s, press);
+            while (waits && !Answers(s, _presses.Peek())) ConsumeBuffer();
+        }
+
+        static bool Answers(WeaponStyle s, Press press)
+        {
+            if (press.dy != 0) return false;
+            foreach (var a in s.placeAnswers) if ((a.button == Btn.None ? Btn.S : a.button) == press.button && a.forward == System.Math.Sign(press.forward)) return true;
+            return false;
+        }
+
+        /// <summary>The place an answer is meant for: of those he can reach, the one nearest the foe; without a foe the newest. -1 = none.</summary>
+        int PlaceFor(in PlaceAnswer a)
+        {
+            int best = -1;
+            float near = float.MaxValue;
+            for (int i = 0; i < _places.Count; i++)
+            {
+                if (!a.anywhere && Style.placeReach > 0f && Mathf.Abs(_places[i].at.x - Pos.x) > Style.placeReach) continue;
+                float d = opponent != null && opponent.health > 0f ? Mathf.Abs(_places[i].at.x - opponent.Pos.x) : 0f;
+                if (d <= near) (best, near) = (i, d);
+            }
+            return best;
+        }
+
+        /// <summary>A place opens: at the height given, or where the blow landed. One that stands all but there already is taken up again, and past the most there may be the oldest goes.</summary>
+        void LeavePlace(Vector2 at, float high)
+        {
+            if (high > 0f) at.y = FloorAt(at.x, at.y) + high;
+            for (int i = 0; i < _places.Count; i++)
+                if ((_places[i].at - at).sqrMagnitude < 0.16f) { _places.RemoveAt(i); break; }
+            while (_places.Count >= Mathf.Max(1, Style.placeMax)) _places.RemoveAt(0);
+            _places.Add(new OpenPlace { at = at, left = Style.placeFrames, id = ++_placeIds, high = high });
+            if (!OwnsTrait("place", at, new Vector2(facing, 0f), 1f)) Vfx.I?.Glint(at, fxCore);
+        }
+
+        /// <summary>Their time runs, but not while he is gathering to answer all of them at once.</summary>
+        void PlacesTick()
+        {
+            if (_places.Count == 0 || Gathering) return;
+            for (int i = _places.Count - 1; i >= 0; i--)
+            {
+                var p = _places[i];
+                if (--p.left > 0) { _places[i] = p; continue; }
+                _places.RemoveAt(i);
+                if (moves is TenkaiMoves) RiftShuts(p.at);
+            }
         }
 
         /// <summary>One frame of an answer: his step into the place, and the cut that opens there.</summary>

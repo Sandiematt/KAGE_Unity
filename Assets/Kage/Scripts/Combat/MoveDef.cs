@@ -118,6 +118,8 @@ namespace Kage
         /// <summary>The links Kage was taught over his family's (KageArts.cs); null for a move with none.</summary>
         internal HashSet<Btn> taught;
         public int cancelFrom = 999;
+        /// <summary>The frame its links open on once it has landed, earlier than <see cref="cancelFrom"/>; -1: the same frame whatever it met (Shiranui).</summary>
+        public int cancelOnHitFrom = -1;
         public int jumpCancelFrom = -1;     // on hit, jump may cancel recovery from this frame (launchers)
         public int invulnFrom = -1, invulnTo = -1;
         public int noPushFrom = -1, noPushTo = -1;
@@ -401,7 +403,12 @@ namespace Kage
         /// <summary>No blow stops it until this frame, not even a heavy one: each still hurts (Nagi's One Note). Nor can he be thrown out of it. -1: never.</summary>
         public int unflinchingTo = -1;
         public MoveDef Unflinching(int to) { unflinchingTo = to; return this; }
+        /// <summary>The first frame of it: 0, unless a blow is open to a heavy one while it is only being lifted (Act III's two slowest weapons).</summary>
+        public int unflinchingFrom;
+        public MoveDef Unflinching(int from, int to) { unflinchingFrom = from; unflinchingTo = to; return this; }
+        public bool Unflinches(int f) => f >= unflinchingFrom && f <= unflinchingTo;
         public MoveDef Cancel(int from) { cancelFrom = from; return this; }
+        public MoveDef CancelOnHit(int from) { cancelOnHitFrom = from; return this; }
         /// <summary>Lays <paramref name="def"/> down on <paramref name="frame"/>, <paramref name="ahead"/> metres in front of the fighter (SAN-104).</summary>
         public MoveDef Hazard(int frame, HazardDef def, float ahead) { hazardFrame = frame; hazard = def; hazardAhead = ahead; return this; }
         /// <summary>Lays <paramref name="def"/> down on <paramref name="frame"/> on the current target's feet (SAN-107: Skyfall's mark).</summary>

@@ -5,7 +5,7 @@ namespace Kage
     public sealed partial class KurokibaFx
     {
         static readonly Color Ink = KMath.Hex("#0d0809"), Hide = KMath.Hex("#3b241f"), Rim = KMath.Hex("#8a4a2c"),
-            Ember = KMath.Hex("#f2601a"), Hot = KMath.Hex("#ffb765"), Ivory = KMath.Hex("#f6e4bd"), Ash = KMath.Hex("#6e5a50");
+            Ember = KMath.Hex("#f2601a"), Hot = KMath.Hex("#ffb765"), Ivory = KMath.Hex("#f6e4bd"), Ash = KMath.Hex("#6e5a50"), Bone = KMath.Hex("#d9d4cf");
 
         static Color Faded(Color c, float a) => new(c.r, c.g, c.b, c.a * Mathf.Clamp01(a));
         static float Smooth(float from, float to, float x)
@@ -48,20 +48,66 @@ namespace Kage
         }
 
         /// <summary>
-        /// The swing: a horn laid along the way the edge came. Its outer side is that way, its broad end the axe itself, and the inner side draws in to the point behind.
+        /// The swing: a horn laid along the way the edge came. Its outer side is that way, it comes thin out of the edge, is broad just behind it, and draws in to the point.
         /// </summary>
         void Horn(Ribbon r, int from, int to, float width, float longest) => Wake(r, from, to, width, longest, Ember, true);
 
         /// <summary>The same for the back of the head: short and dull, without an ember.</summary>
         void Butt(Ribbon r, int from, int to, float width, float longest) => Wake(r, from, to, width, longest, Rim, false);
 
-        void Wake(Ribbon r, int from, int to, float width, float longest, Color edge, bool sharp)
+        /// <summary>Rising Edge: from behind his heel along the deck and up through the foe, the whole way in one horn, and a few sparks where the edge scraped.</summary>
+        void Rise(Ribbon r, MoveDef m, int frame)
+        {
+            int from = m.hits[0].from - 3;
+            Wake(r, from, m.hits[0].to + 6, .25f, 4.2f, Ember, true, true);
+            if (frame < from || frame > m.hits[0].from + 2) return;
+            // where the edge lay when it began to scrape
+            Vector2 lay = path[0].tip;
+            for (int i = 1; i < count && path[i].frame >= from; i++) lay = path[i].tip;
+            for (int i = 0; i < 4; i++)
+            {
+                float age = (frame - from - i * .8f) / 4f;
+                if (age <= 0f || age >= 1f) continue;
+                Vector2 way = new(Facing * (.9f + .25f * i), 1.3f - .2f * i - 1.9f * age);
+                Vector2 p = new(lay.x + Facing * (.34f * i + .5f * age), Kage.Floor + .05f + (1.05f - .12f * i) * age * (1f - age));
+                Lens(r, p - Axis(way) * .15f, p + Axis(way) * .08f, 0f, .028f * (1.2f - age), .7f, i % 2 == 0 ? Bright : Ember, 1f - age * age);
+            }
+        }
+
+        /// <summary>
+        /// The way of the edge for a stroke that comes from behind him, newest first, into <see cref="arc"/>. Between two drawings it may go half round him, and that way leads along the deck
+        /// and up in front (<see cref="Vfx.RareWeaponFx.Swept"/> takes so wide a turn for his turning round).
+        /// </summary>
+        int Scraped(int from)
+        {
+            int n = 0;
+            for (int i = 0; i < count && path[i].frame >= from; i++)
+            {
+                Vector2 old = path[i].tip;
+                if (i == 0) { arc[n++] = old; continue; }
+                Vector2 now = path[i - 1].tip, a = now - path[i - 1].grip, b = old - path[i].grip;
+                if ((now - old).sqrMagnitude < .0002f) continue;
+                float turn = Vector2.SignedAngle(a, b);
+                bool under = Mathf.Abs(turn) > 100f;
+                int steps = under ? 26 : 6;
+                for (int k = 1; k <= steps && n < arc.Length; k++)
+                {
+                    float u = k / (float)steps;
+                    if (!under) { arc[n++] = Vector2.Lerp(path[i - 1].grip, path[i].grip, u) + KMath.Rot(Axis(a), turn * u) * Mathf.Lerp(a.magnitude, b.magnitude, u); continue; }
+                    float q = u * Mathf.PI * .5f;
+                    arc[n++] = new Vector2(Mathf.Lerp(old.x, now.x, Mathf.Pow(Mathf.Max(0f, Mathf.Cos(q)), .6f)), Mathf.Lerp(now.y, Mathf.Max(old.y, Kage.Floor + .05f), Mathf.Pow(Mathf.Sin(q), .6f)));
+                }
+            }
+            return n;
+        }
+
+        void Wake(Ribbon r, int from, int to, float width, float longest, Color edge, bool sharp, bool scraped = false)
         {
             int f = path[0].frame;
-            // once it has struck, the mark on the foe is what counts
-            if (_struck >= from) to = Mathf.Min(to, _struck + 3);
+            // once it has struck, the mark on the foe is what counts. A blow from below strikes at the start of its way: its horn goes up with it to the end of the window (six frames before to)
+            if (_struck >= from) to = Mathf.Min(to, Mathf.Max(_struck + 3, to - 5));
             if (f < from || f > to) return;
-            int n = Swept(from - 1, false);
+            int n = scraped ? Scraped(from) : Swept(from - 1, false);
             if (n < 6) return;
             // no longer than a tusk can be: the start of a wide swing is let go of
             float length = 0f;
@@ -72,7 +118,7 @@ namespace Kage
             }
             if (n < 6 || length < .14f) return;
             // the hands stop and start between two drawings, a horn has no corners
-            for (int pass = 0; pass < 10; pass++)
+            for (int pass = 0; pass < 3; pass++)
             {
                 Vector2 before = arc[0];
                 for (int i = 1; i < n - 1; i++)
@@ -94,7 +140,7 @@ namespace Kage
                 {
                     float t = i / (n - 1f);
                     if (t < a || t > b) continue;
-                    float w = width * Mathf.Pow(1f - t, sharp ? .85f : 1.15f) * Mathf.Min(1f, .42f + t * 5f) * Mathf.Min(1f, (b - t) * 7f + .02f);
+                    float w = width * Mathf.Pow(1f - t, sharp ? .85f : 1.15f) * Mathf.Min(1f, .1f + t * 5.5f) * Mathf.Min(1f, (b - t) * 7f + .02f);     // it swells out of the edge and leaves the head of the axe to be seen
                     Vector2 outward = Across(Axis(arc[Mathf.Max(0, i - 2)] - arc[Mathf.Min(n - 1, i + 2)])) * turn;
                     Color cc = Faded(c, left * 1.6f);
                     r.Add(arc[i] + outward * (w * outer), arc[i] + outward * (w * inner), cc, cc);
@@ -120,18 +166,19 @@ namespace Kage
             return (haft, Across(haft) * -Facing);
         }
 
-        /// <summary>From where the edge had got to, home to where the beard is: a point far out, and at Kage's end the broad root with a barb under it.</summary>
-        void Home(Ribbon r, Vector2 beard, float left, bool caught)
+        /// <summary>The way home while it has caught nobody: one line from where the edge had got to, to the beard.</summary>
+        void Home(Ribbon r, Vector2 beard)
         {
-            Vector2 near = Lip(beard), way = _far - near;
-            float far = way.magnitude;
-            if (far < .16f || left <= .03f) return;
-            Vector2 d = way / far;
-            Color edge = caught ? Hot : Ember;
-            Tusk(r, near - d * .06f, _far + d * .1f, -.13f * Facing * Mathf.Min(1f, far), .088f * left * Mathf.Min(1f, .4f + far), 0f, 1f, edge, left);
-            // the barb: it leaves the root and curls back out, as the beard does
-            Vector2 heel = near - d * .1f + Vector2.up * .02f;
-            Tusk(r, heel, heel + d * .3f - Vector2.up * .2f, -.1f * Facing, .062f * left, 0f, 1f, edge, left);
+            Vector2 near = Lip(beard);
+            if ((_far - near).magnitude > .16f) Bitten(r, _far, near, .05f * Facing, .04f, .8f, 0f, 1f);
+        }
+
+        /// <summary>It holds: one taut line from the beard to his belt, as long as there is haft to bring home. It trembles, it does not bend.</summary>
+        void Taut(Ribbon r, Vector2 beard, float left)
+        {
+            Vector2 hips = new(Kage.Pos.x + .2f * Facing, Kage.Floor + 1.14f), from = beard + new Vector2(.1f * Facing, -.04f), way = hips - from;
+            if (way.magnitude < .2f || left <= .03f) return;
+            Bitten(r, from, from + way * .86f, .012f * Mathf.Sin(path[0].frame * 2.4f), .07f * left, .2f, path[0].frame < KurokibaMoves.HookBack + 3 ? 1f : 0f, left);
         }
 
         /// <summary>It caught nobody: the horn he drew home goes dull, breaks in three and drops, and lies there while he drags the head back.</summary>
@@ -156,31 +203,35 @@ namespace Kage
             }
         }
 
-        /// <summary>It landed: the inside of the beard glows until he is back in his stance, and brighter from the frame on which a press may follow.</summary>
-        void Lit(Ribbon r, Vector2 lead, Vector2 beard, int frame)
+        /// <summary>It landed, and a press may follow: the inside of the beard is one thin hot edge until he is back in his stance.</summary>
+        void Lit(Ribbon r, Vector2 lead, Vector2 beard, int frame, int total)
         {
             var (haft, down) = Head(lead, beard);
-            float left = 1f - Smooth(50f, 60f, frame), beat = 1f + .16f * Mathf.Sin(frame * .9f);
-            bool open = frame >= KurokibaMoves.HookOpens;
-            Vector2 a = beard + haft * .1f - down * .12f, b = beard - haft * .3f + down * .02f;
-            Tusk(r, a, b, .13f * Facing, (open ? .056f : .042f) * beat, 0f, 1f, open ? Hot : Ember, left);
-            if (open) Tusk(r, a + down * .03f, Vector2.Lerp(a, b, .8f) + down * .04f, .11f * Facing, .017f * beat, 0f, 1f, Ivory, left);
+            float left = 1f - Smooth(total - 8f, total, frame), beat = 1f + .16f * Mathf.Sin(frame * .9f);
+            Lens(r, beard + haft * .05f - down * .08f, beard - haft * .2f + down * .02f, .06f * Facing, .017f * beat, .4f, Ember, left);
         }
 
-        /// <summary>The catch: two tusks come round from behind the foe, shut on the place, and are gone toward Kage.</summary>
-        void Bite(Vector2 at, Vector2 home)
+        /// <summary>Before the hook, while a foe stands where it would get him: an ember breathes along the blade, from the beard to its lip. It is the only light on the axe at rest.</summary>
+        void Hungry(Ribbon r, Vector2 lead, Vector2 tip)
         {
-            Vector2 d = Axis(home);
-            float side = d.x >= 0f ? 1f : -1f;
-            Beat("Kurokiba catch", 8, (r, u) =>
+            Vector2 haft = Axis(tip - lead), down = Across(haft) * -Facing;
+            float beat = .75f + .25f * Mathf.Sin(Time.time * 7f);
+            Vector2 lip = tip + haft * .03f + down * .12f, back = tip - haft * .4f + down * .1f;
+            Tusk(r, lip, back, .12f * Facing, .105f * (.7f + .3f * beat), 0f, 1f, Hot, .55f + .45f * beat);
+            Tusk(r, lip, Vector2.Lerp(lip, back, .7f), .1f * Facing, .034f * beat, 0f, 1f, Ivory, beat);
+        }
+
+        /// <summary>The edge in the deck: two slivers torn out of it, low, the longer one on ahead, and nothing else.</summary>
+        void Riven(Vector2 at, float size)
+        {
+            Beat("Kurokiba riven", 8, (r, u) =>
             {
-                float shut = Out(Mathf.Clamp01(u / .32f)), go = Smooth(.45f, 1f, u), left = 1f - Smooth(.78f, 1f, u);
-                Vector2 c = at + d * (.26f * go);
+                float grown = .6f + .4f * Out(Mathf.Clamp01(u / .3f)), gone = Smooth(.4f, 1f, u);
                 for (int s = -1; s <= 1; s += 2)
                 {
-                    float gape = Mathf.Lerp(.58f, .4f, shut);
-                    Vector2 root = c - d * (.36f - .1f * shut) + Vector2.up * (s * gape), tip = c + d * Mathf.Lerp(-.1f, .2f, shut) + Vector2.up * (s * Mathf.Lerp(.32f, .05f, shut));
-                    Tusk(r, root, tip, s * side * .17f, s > 0 ? .115f : .092f, go * .82f, 1f, u < .55f ? Hot : Ember, left);
+                    float way = s * Facing, reach = size * (s > 0 ? 1f : .6f);
+                    Vector2 root = at + new Vector2(way * size * .06f, .02f), tip = root + new Vector2(way * reach * .85f, reach * .36f) * grown;
+                    Bitten(r, Vector2.Lerp(root, tip, gone * .8f), tip, -.09f * reach * way, .062f * reach * (1f - .7f * gone), .3f, 0f, 1f);
                 }
             });
         }
@@ -199,7 +250,7 @@ namespace Kage
         {
             if (Kage.HauledTo is not { } foe) return;
             Vector2 hand = path[0].grip;
-            float left = 1f - Smooth(8f, 12f, frame), grown = .45f + .55f * Out(Mathf.Clamp01(frame / 5f)), reach = Mathf.Abs(foe.Pos.x - hand.x) + .06f;
+            float left = 1f - Smooth(6f, 10f, frame), grown = .45f + .55f * Out(Mathf.Clamp01(frame / 4f)), reach = Mathf.Abs(foe.Pos.x - hand.x) + .06f;
             if (reach < .3f || left <= .03f) return;
             for (int s = -1; s <= 1; s += 2)
             {
@@ -211,86 +262,99 @@ namespace Kage
         // =====================================================================================
         //  BLOWS
         // =====================================================================================
-        /// <summary>A pair of tusks driven in where the edge went: the long one over the short one, open like a boar's.</summary>
-        void Tusks(Vector2 at, Vector2 dir, float size, bool edge, int frames, bool[] bitten = null)
-        {
-            Vector2 d = Axis(dir), n = Across(d);
-            float up = n.y >= 0f ? 1f : -1f;
-            Beat("Kurokiba tusks", frames, (r, u) =>
-            {
-                if (bitten != null && bitten[0]) return;            // the hook held: the bite is there instead
-                float grown = .4f + .6f * Out(Mathf.Clamp01(u / .25f)), gone = Smooth(.42f, 1f, u);
-                Vector2 c = at - d * (.22f * size) + d * (.16f * size * Out(u));
-                Color ember = edge ? u < .3f ? Hot : Ember : Rim;
-                for (int k = 0; k < 2; k++)
-                {
-                    float s = (k == 0 ? 1f : -1f) * up, long_ = k == 0 ? 1f : .7f;
-                    Vector2 root = c + n * (s * .045f * size), tip = root + d * (.6f * size * long_) + n * (s * .3f * size * long_);
-                    Tusk(r, root, tip, -s * .12f * size * long_, .098f * size * (k == 0 ? 1f : .84f) * (1f - .3f * gone), gone * .92f, grown, ember, 1f - Smooth(.82f, 1f, u));
-                }
-                if (edge && u < .34f)
-                {
-                    float l = 1f - u / .34f;
-                    Tusk(r, at - d * (.13f * size), at + d * (.26f * size), 0f, .036f * size * l, 0f, 1f, Ivory, 1f);
-                }
-                if (size > 1.2f) Splinters(r, at, d, n * up, size, u);
-            });
-        }
+        static Color Bright => GameFeel.reduceFlash ? Ember : Hot;
 
-        static void Splinters(Ribbon r, Vector2 at, Vector2 d, Vector2 n, float size, float u)
+        /// <summary>A sliver, pointed at both ends and broadest at <paramref name="peak"/> of its length.</summary>
+        static void Lens(Ribbon r, Vector2 a, Vector2 b, float bow, float width, float peak, Color c, float fade)
         {
-            float left = 1f - u * u;
-            for (int i = 0; i < 4; i++)
+            if (width < .002f || fade <= .02f) return;
+            Vector2 span = b - a, n = Across(Axis(span));
+            const int steps = 16;
+            c = Faded(c, fade);
+            r.Break();
+            for (int i = 0; i <= steps; i++)
             {
-                float turn = (i - 1.5f) * .62f;
-                Vector2 way = Axis(d + n * turn);
-                Vector2 p = at + way * (size * (.16f + (.34f + .07f * (i % 3)) * Out(u))) - Vector2.up * (.12f * u * u);
-                Tusk(r, p, p + way * (.13f * size * left), (i % 2 == 0 ? .03f : -.03f) * size, .022f * size * left, 0f, 1f, Rim, left);
+                float s = i / (float)steps, w = width * (s < peak ? Mathf.Sin(Mathf.PI * .5f * s / peak) : Mathf.Cos(Mathf.PI * .5f * (s - peak) / (1f - peak)));
+                Vector2 p = a + span * s + n * (bow * 4f * s * (1f - s)), side = Across(Axis(span + n * (bow * 4f * (1f - 2f * s))));
+                r.Add(p - side * w, p + side * w, c, c);
             }
         }
 
-        /// <summary>Iron, no edge: three broken stumps burst apart from the place, the middle one the longest.</summary>
-        void Knock(Vector2 at, Vector2 dir, float size)
+        /// <summary>The bite of the edge: a sliver with a black rim, ember in it, and while <paramref name="heat"/> lasts an ivory core.</summary>
+        static void Bitten(Ribbon r, Vector2 a, Vector2 b, float bow, float width, float peak, float heat, float fade)
         {
-            Vector2 d = Axis(dir), n = Across(d);
-            Beat("Kurokiba knock", 8, (r, u) =>
+            Lens(r, a, b, bow, width, peak, Ink, fade);
+            Vector2 d = b - a;
+            Lens(r, a + d * .05f, b - d * .05f, bow * .9f, width * .64f, peak, Ember, fade);
+            Lens(r, a + d * .12f, b - d * .1f, bow * .78f, width * .36f, peak, Bright, fade);
+            if (!GameFeel.reduceFlash) Lens(r, a + d * .16f, b - d * .14f, bow * .7f, width * .22f * heat, peak, Ivory, fade);
+        }
+
+        /// <summary>
+        /// The edge goes in: one bite that goes on from the horn, out of the drawn edge, in the way the edge is going. Its tail follows its point out. It never goes into the deck.
+        /// </summary>
+        void Gash(Vector2 at, Vector2 dir, float size, bool[] held = null)
+        {
+            Vector2 d = Axis(dir);
+            float bow = .06f * size * Facing, floor = Kage.Floor + .04f;
+            bool placed = held != null;                             // the beard goes home, not on
+            Beat("Kurokiba gash", 8, (r, u) =>
             {
-                float gone = Smooth(.3f, 1f, u), left = 1f - Smooth(.75f, 1f, u);
-                for (int i = -1; i <= 1; i++)
+                if (held != null && held[0]) return;                // the hook holds: the taut line is there instead
+                if (!placed)
                 {
-                    Vector2 way = Axis(d + n * (i * 1.15f));
-                    Vector2 p = at + way * (size * (.03f + .2f * Out(u)));
-                    Tusk(r, p, p + way * ((i == 0 ? .36f : .3f) * size), i * .09f * size, (i == 0 ? .1f : .082f) * size * (1f - .5f * gone), gone * .8f, 1f, u < .25f ? Ivory : Ash, left, true);
+                    // the drawing of the blow is on show only now
+                    placed = true;
+                    if (count > 0 && (path[0].tip - at).sqrMagnitude < .8f)
+                    {
+                        Vector2 haft = Axis(path[0].tip - path[0].grip), on = Across(haft);
+                        if (Vector2.Dot(on, d) < 0f) on = -on;
+                        at = path[0].tip;
+                        d = Axis(on + haft * .3f);
+                    }
                 }
+                float grown = .7f + .3f * Out(Mathf.Clamp01(u / .25f)), gone = Smooth(.35f, 1f, u);
+                Vector2 a = at - d * (size * Mathf.Lerp(.24f, -.4f, gone)), b = at + d * (size * .76f * grown);
+                if (b.y < floor && b.y < a.y) b = Vector2.Lerp(a, b, Mathf.Clamp01((a.y - floor) / (a.y - b.y)));
+                Bitten(r, a, b, bow * (1f - gone), .078f * size * (1f - .75f * gone), .42f, 1f - Smooth(.2f, .45f, u), 1f);
             });
         }
 
-        /// <summary>The haft goes out: two short horns part round it.</summary>
+        /// <summary>Iron or a boot, no edge: one dull front, nearly straight, goes off the way of the blow, away from him.</summary>
+        void Knock(Vector2 at, Vector2 dir, float size)
+        {
+            Vector2 d = Axis(Axis(dir) + Vector2.right * (Facing * .9f)), n = Across(d);
+            Beat("Kurokiba knock", 8, (r, u) =>
+            {
+                float gone = Smooth(.3f, 1f, u), half = size * (.4f + .14f * Out(u)), w = .085f * size * (1f - .85f * gone);
+                Vector2 c = at + d * (size * (.16f + .3f * Out(u))), a = c - n * half, b = c + n * half;
+                float bow = -.1f * size;
+                Lens(r, a, b, bow, w, .5f, Ink, 1f);
+                Lens(r, a, b, bow, w * .62f, .5f, Ash, 1f);
+                if (u < .3f && !GameFeel.reduceFlash) Lens(r, a, b, bow, w * .26f, .5f, Bone, 1f);
+            });
+        }
+
+        /// <summary>The haft, a fist or a boot goes out through the air: one dull line behind it.</summary>
         void Shove(Vector2 at, Vector2 dir, float size)
         {
             Vector2 d = Axis(dir);
-            Beat("Kurokiba shove", 7, (r, u) =>
+            Beat("Kurokiba shove", 6, (r, u) =>
             {
-                float grown = .35f + .65f * Out(Mathf.Clamp01(u / .4f)), gone = Smooth(.4f, 1f, u);
-                for (int s = -1; s <= 1; s += 2)
-                {
-                    Vector2 root = at + d * (.06f + .1f * Out(u)) + Vector2.up * (s * .1f * size), tip = root + d * (.1f * size) + Vector2.up * (s * .4f * size);
-                    Tusk(r, root, tip, s * -.11f * size * d.x, .05f * size, gone * .9f, grown, Ash, 1f - Smooth(.8f, 1f, u));
-                }
+                Vector2 a = at - d * (size * (1f - .7f * u)), b = at + d * (.08f * size);
+                Lens(r, a, b, .02f * Facing, .05f * size * (1f - u), .8f, Ink, 1f);
+                Lens(r, a, b, .02f * Facing, .03f * size * (1f - u), .8f, Ash, 1f);
             });
         }
 
-        /// <summary>On a guard the horn breaks: its stump skids back up the way it came, and the point drops.</summary>
+        /// <summary>On a guard the edge skids off: one short bite back up the way it came, going dull.</summary>
         void Glance(Vector2 at, Vector2 dir, float size)
         {
-            Vector2 d = Axis(dir);
+            Vector2 d = Axis(dir), back = Axis(-d * .8f + new Vector2(-Facing * .5f, 1f));
             Beat("Kurokiba glance", 7, (r, u) =>
             {
-                float left = 1f - Smooth(.45f, 1f, u), t = Out(u);
-                Vector2 back = Axis(-d * .8f + new Vector2(-Facing * .5f, 1f)), p = at + back * (.02f + .2f * t) * size;
-                Tusk(r, p, p + back * (.5f * size), -.13f * Facing * size, .11f * size * (.4f + .6f * left), 0f, 1f, u < .3f ? Hot : Ember, left, true);
-                Vector2 chip = at + new Vector2(-Facing * .24f * t, .1f * t - .5f * u * u) * size;
-                Tusk(r, chip, chip + KMath.Rot(new Vector2(-Facing * .22f, -.08f), Facing * 90f * u) * size, .05f * size, .055f * size, 0f, 1f, Rim, left);
+                float gone = Smooth(.3f, 1f, u);
+                Bitten(r, at + back * (size * .4f * gone), at + back * (size * (.34f + .22f * Out(u))), -.05f * Facing * size, .06f * size * (1f - .8f * gone), .3f, 0f, 1f);
             });
         }
 

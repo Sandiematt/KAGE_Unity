@@ -1,10 +1,10 @@
-"""Kage with Tetsugan, the basalt kanabo (SAN-320): a club of volcanic stone that wins by standing still at the right moment.
+"""Kage with Tetsugan, the basalt kanabo (SAN-320, made again for docs/act3-weapon-overhaul.md): a juggernaut, and the slowest thing he can carry.
 
 He carries it on his rear shoulder (127), right hand by the butt and left at the top of the wrap, so his lead hand leads and the stone starts right in front of it.
-Two things set him apart from Onikiri and Iwakudaki. He never drags it: it goes from the shoulder to the foe and back to the front of his chest. And his string stops
-there: the first two swings end in the brace, the club level across him with the oni of its cap to the camera, and tetsugan.brace holds it and calls the foe on.
+Every blow is a throw of the whole body: he turns right round with the stone, drops on his knee behind it, goes in under it like a wrestler, turns over in the air with it.
 
-A level swing goes round through weapon_yaw, past the camera: 180 is behind him, 0 ahead. 53 at 180 is the same line as the 127 of his stance at none.
+A level swing goes round through weapon_yaw: 180 is behind him, 90 past the camera, 0 ahead, and on to -90 on his far side. 53 at 180 is the same line as the 127 of
+his stance at none. lead 'butt' is a blow with the gold end of the grip (kage_tetsugan_parts.py).
 """
 import json
 from pathlib import Path
@@ -13,38 +13,31 @@ from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arm
 from moves_body import laid
 
 MAGIC = 'Pro Magic Pack/Standing '
-STAB = 'Polearm/Bayonet Stab'
+RAM, RAM0 = 'Bosses/Double Leg Takedown - Attacker(1)', 'Bosses/Double Leg Takedown - Attacker'
+FLIP = 'Bosses/Flying Shoulder Throw'
 REST = 127
+HOP = 3.2       # mm over the deck, 6 cm in the fight: he springs into a blow and comes down with it, so no foot slides in the windup
 CARRY = dict(RightArm=(-78,.9), RightForeArm=(34,.9))
-PLANTED = dict(front=25, back=27, reach=.97, flat=True)
-ROOTED = dict(front=30, back=30, reach=.88, flat=True)
-LOW = dict(front=32, back=32, reach=.93, flat=True)
-# the brace: both fists before his chest, the stone level across him
-ACROSS = dict(RightArm=(-60,.9), RightForeArm=(14,.9))
-LEVEL, TURNED = 12, 62
+SQUAT = dict(front=32, back=32, reach=.87, flat=True)
+ROOTED = dict(front=34, back=33, reach=.86, flat=True)
 
 # How the weapon goes over with him and comes to rest (moves_body.py)
 FALLS = laid(REST,3,fling=8)
 
-
-def across(*weights):
-    """The arms of the brace, a share of the way at each exposure."""
-    return arms(ACROSS,list(weights))
-
-
 CLIPS = {
-    'Idle': dict(source=AXE+'idle', frames=[1,10,19,28,37,47], blade=[126,127,128,128,128,127], loop=True, fps=12, cancel=0, period=55, point=CARRY, stand=PLANTED,
-                 bend=dict(Spine=-6)),
-    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[127,129,128,126,127,129,128,126], loop=True, fps=12, cancel=0, period=40, point=CARRY),
+    'Idle': dict(source=AXE+'idle', frames=[1,10,19,28,37,47], blade=[126,127,128,128,128,127], loop=True, fps=12, cancel=0, period=55, point=CARRY, stand=SQUAT,
+                 bend=dict(Spine=4)),
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[127,129,128,126,127,129,128,126], loop=True, fps=12, cancel=0, period=40, point=CARRY,
+                 bend=dict(Spine=9), sink=([9]*8,[0]*8)),
     # upright before his chest, in both hands: he runs as if to put a shoulder through a door
-    'Run': dict(source=GREAT+'run (2)', frames=[1,4,7,10,13,16], blade=[74,76,75,74,76,75], loop=True, cancel=0, period=18,
+    'Run': dict(source=GREAT+'run (2)', frames=[1,4,7,10,13,16], blade=[74,76,75,74,76,75], loop=True, cancel=0, period=18, bend=dict(Spine=8),
                 point=dict(RightArm=(-70,.8), RightForeArm=(20,.8))),
     'Crouch': dict(source=AXES+'crouch idle', frames=[1,13,25,37,49], blade=[122,123,124,123,122], loop=True, fps=12, cancel=0, period=59, point=CARRY),
     'Jump': dict(source=AXE+'jump', frames=[10,16,20,24,28,37,43], blade=[126,132,124,116,114,124,128], cancel=1, point=arms(CARRY,[1,.8,.8,.8,.8,1,1])),
     # Across the chest, slanted up before his face
-    'Block': dict(source=GREAT+'blocking (2)', frames=[1,5,9,13], blade=[92,76,66,64], cancel=0, stand=dict(front=24, back=26, reach=.92, flat=True)),
-    'Parry': dict(source=AXE+'block react large', frames=[1,7,10,13,22,37], blade=[64,44,34,46,58,64], cancel=3, stand=dict(front=24, back=26, reach=.92, flat=True)),
-    'HitRecoil': dict(source=GREAT+'impact (2)', frames=[5,9,13,17,22,28,37], blade=[126,120,112,106,110,120,127], cancel=4, settle=True, stand=PLANTED,
+    'Block': dict(source=GREAT+'blocking (2)', frames=[1,5,9,13], blade=[92,76,66,64], cancel=0, stand=dict(front=30, back=30, reach=.86, flat=True)),
+    'Parry': dict(source=AXE+'block react large', frames=[1,7,10,13,22,37], blade=[64,44,34,46,58,64], cancel=3, stand=dict(front=30, back=30, reach=.86, flat=True)),
+    'HitRecoil': dict(source=GREAT+'impact (2)', frames=[5,9,13,17,22,28,37], blade=[126,120,112,106,110,120,127], cancel=4, settle=True, stand=SQUAT,
                       point=arms(CARRY,[1,.7,.5,.5,.6,.9,1])),
     'BackStep': approved('BackStep',[127,124,121,119,120,123,126,127],CARRY,moves=['backflip']),
     'Death': approved('Death',FALLS['Death'],arms(CARRY,[1,.75,.45,.2]+[0]*16),hands=one_hand(20, back=0)),
@@ -52,76 +45,83 @@ CLIPS = {
     'GetUp': approved('GetUp',FALLS['GetUp'],arms(CARRY,[0]*6+[.25,.55,.85,1]),hands=['right']*7+['both']*3),
     'Kunai': approved('Kunai',[REST]*5,CARRY,moves=['kunai'],hands=one_hand(5)),
 
-    # Butt Check: off the shoulder, fists and butt first, the stone tipping over them onto his chest. Then it stays there.
-    'tetsugan.check': dict(source=GREAT+'attack', kind='slash', frames=[1,5,8,11,14,16,18,21,23,27,35], strikes=[5], cancel=7,
-                           blade=[127,136,146,150,118,34,20,14,LEVEL,40,112], weapon_yaw=[0,0,0,0,0,0,8,44,TURNED,40,0], point=across(0,0,0,0,0,0,0,.6,1,.7,0),
-                           stand=dict(front=28, back=28, reach=.93, flat=True),
-                           bend=dict(Spine=[0,-4,-6,-4,4,10,10,6,4,2,0])),
-    # Rib Sweep: wound right round behind the hip with his back to the camera, and all of it let go level through the ribs. It stops across him again
-    'tetsugan.sweep': dict(source=[(0,GREAT+'slash (2)',25),(2,GREAT+'slash (2)',45),(14,GREAT+'slash (2)',57),(23,GREAT+'idle',8),(34,GREAT+'idle',19)], kind='spin',
-                           frames=[0,2,4,6,8,11,13,16,23,28,34], strikes=[5], cancel=7,
-                           blade=[53,26,10,4,2,0,-2,4,LEVEL,40,112], weapon_yaw=[180,184,190,188,150,18,-14,20,TURNED,40,0], point=across(0,0,0,0,0,0,0,.5,1,.7,0),
-                           stand=ROOTED),
-    # Overhead Drop: hung over his head, then down on one knee with it
-    'tetsugan.drop': dict(moves=['cleaver.hew'], source=GREAT+'casting', kind='slash', frames=[6,20,34,56,62,66,70,72,90,118], strikes=[5], cancel=8,
-                          blade=[112,128,142,148,104,8,-34,-38,-30,60], bend=dict(Spine=[0,-4,-7,-8,0,6,8,8,8,0])),
-    # Shoulder Drive: the club couched under the shoulder, one long step through and all of him behind the flat of the cap
-    'tetsugan.drive': dict(source=[(0,GREAT+'slash (2)',25),(33,GREAT+'slash (2)',58),(40,GREAT+'idle',8),(50,GREAT+'idle',18)], kind='thrust',
-                           frames=[0,7,14,20,25,28,33,41,50], strikes=[4], cancel=6,
-                           blade=[127,78,24,6,0,0,2,34,112], bend=dict(Spine=[0,8,12,16,24,24,20,8,0]),
-                           point=dict(RightArm=([-78,-125,-150,-146,-100,-100,-100,-90,-78],[0,.8,.9,.7,.5,.5,.4,0,0]),
-                                      RightForeArm=([34,12,0,0,0,0,0,10,34],[0,.8,.9,.7,.5,.5,.4,0,0]))),
-    # The brace held: settled behind the stone, and the free hand calls him on. Exposures 0-2 come up into it, the last four let it down.
-    # A clip without a blow must be one of the contract's own names, and this is the one for a guard that is a move.
-    'IronGuard': dict(moves=['tetsugan.brace'], source=MAGIC+'Block Idle', frames=[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29], cancel=10, settle=True,
-                           blade=[90,40,LEVEL,10,8,9,10,11,11,11,12,20,48,84,118], weapon_yaw=[10,46,TURNED,66,64,63,62,62,62,62,62,54,36,14,0],
-                           stand=ROOTED, bend=dict(Spine=[0,6,10,14,14,13,12,12,12,12,12,8,4,0,0]),
-                           hands=['both','both','both','both','right','right','right','right','right','right','both','both','both','both','both'],
-                           point=dict(RightArm=(-60,.9), RightForeArm=(14,.9),
-                                      LeftArm=([-60,-60,-60,-50,-20,-14,-16,-12,-16,-14,-50,-60,-60,-60,-60],[0,0,0,.3,.9,.95,.95,.95,.95,.95,.3,0,0,0,0]),
-                                      LeftForeArm=([14,14,14,14,14,72,16,74,16,72,20,14,14,14,14],[0,0,0,.3,.9,.95,.95,.95,.95,.95,.3,0,0,0,0]))),
-    # The shove, straight off the brace: the stone thrown out into him with both hands
-    'tetsugan.shove': dict(source=MAGIC+'2H Magic Attack 03', kind='slash', frames=[22,26,31,33,35,38,42,48,56], strikes=[2], cancel=4, enter=False, stand=ROOTED,
-                           blade=[LEVEL,18,24,22,20,20,30,70,118], weapon_yaw=[TURNED,58,24,14,14,20,20,10,0], bend=dict(Spine=[12,4,16,20,20,16,10,4,0]),
-                           point=dict(RightArm=([-60,-96,-28,-24,-26,-36,-50,-70,-78],[.9,.9,.6,.6,.6,.6,.6,.6,.6]),
-                                      RightForeArm=([14,6,12,10,10,10,14,26,34],[.9,.9,.6,.6,.6,.6,.6,.6,.6]))),
-    # Low Barrel Roll: laid down behind him and rolled over the deck through the shins, turning about itself
-    'tetsugan.barrel': dict(source=GREAT+'slash (3)', kind='low', frames=[8,13,18,22,25,28,30,33,38,46,53], strikes=[5], cancel=7,
-                            blade=[53,16,-16,-34,-42,-44,-42,-30,14,70,120], weapon_yaw=[180,184,190,186,130,14,-16,-10,0,0,0], bend=dict(Spine=[0,4,10,16,20,22,22,16,8,2,0]), stand=LOW,
-                            roll=[0,0,30,120,250,400,520,620,700,720,720]),
-    # Underhand Heave: both hands down to it, and the whole weight hauled up past his face
-    'tetsugan.heave': dict(source=MAGIC+'2H Magic Attack 05', kind='slash', frames=[4,10,15,20,28,34,38,41,44,48,54,62,70], strikes=[7], cancel=9,
-                           blade=[53,20,-14,-24,-26,-26,-24,4,48,72,86,104,120], weapon_yaw=[180,182,184,184,182,176,110,0,0,0,0,0,0]),
-    # Two-Hand Drop, out of the air
-    'tetsugan.airDrop': dict(source=AXE+'melee run jump attack', kind='slash', frames=[40,45,48,51,54,56,61,70,85,97], strikes=[4], cancel=6,
-                             blade=[120,132,146,140,6,-40,-44,-34,20,110]),
+    # Every blow but the brace's own has four exposures of windup and four of what comes after it: the stone is lifted, his weight goes over to it, it hangs there (the third and the fourth are one
+    # pose that creeps on, and a blow held back stands in them), it falls; then it has gone in, it stays in, he wrenches it out, and he has it on his shoulder again.
+    # ---------------------------------------------------------------- the string (Weapon x3): one circle, hauled round, and then all of it down
+    # Rib Check: wound up behind the hip, and he drops onto his front foot with it
+    'tetsugan.check': dict(source=AXE+'melee combo attack ver. 2', kind='slash', frames=[8,13,19,20.5,30,34,36,38,42,48], strikes=[4], cancel=7, ground=['foot','foot','foot',HOP]+['foot']*6,
+                           sink=([2,6,5,3,14,16,17,16,9,2],[0,-2,-3,-3,8,9,9,8,4,0]), blade=[62,53,20,14,6,-2,-6,-4,4,24], weapon_yaw=[150,182,198,204,4,-9,-30,-40,-42,-40],
+                           bend=dict(Spine=[0,-4,-10,-13,12,20,22,20,12,5])),
+    # Millstone: the stone goes on round behind him, and he with it: his back to the foe, held there, and out of the turn into his ribs
+    'tetsugan.sweep': dict(source=AXE+'melee attack 360 high', kind='spin', frames=[13,16,20,21,32,36,38,41,45,53], strikes=[4], cancel=7, enter=False, ground=['foot','foot','foot',HOP]+['foot']*6,
+                           sink=([4,8,9,7,11,13,14,14,9,2],[0,-1,-2,-2,8,9,9,8,4,0]), blade=[0,-8,-16,-18,20,30,26,18,18,30], weapon_yaw=[-60,-110,-176,-186,-354,-366,-384,-394,-398,-400],
+                           bend=dict(Spine=[4,0,-6,-8,-4,0,8,10,6,4])),
+    # Overhead Drop: hung over his head on both arms, and down on one knee with it. It goes into the deck and he has to pull it out
+    'tetsugan.drop': dict(moves=['cleaver.hew'], source=GREAT+'casting', kind='slash', frames=[44,50,57,59,69,74,76,80,92,116], strikes=[4], cancel=7, ground=['foot','foot',2,5]+['foot']*6, enter=False,
+                          blade=[122,138,156,161,6,-30,-33,-32,-26,12], bend=dict(Spine=[0,-8,-18,-22,14,12,11,8,4,2])),
 
-    # The punch button: the club choked short, one knock and one back
-    'cleaver.hack': dict(source=GREAT+'slash', kind='slash', frames=[3,8,12,16,20,22,24,31,38], strikes=[4], cancel=6,
-                         blade=[127,138,146,124,12,-16,-28,40,116], stand=PLANTED),
-    # the same knock with a long step under it
-    'cleaver.stepHack': dict(source=GREAT+'slash (2)', kind='slash', frames=[7,13,20,25,27,29,31], strikes=[3], cancel=5, blade=[127,141,130,14,-18,-28,64]),
-    'cleaver.hack2': dict(source=AXE+'melee combo attack ver. 2', kind='slash', frames=[36,40,43,46,48,50,53,58,62], strikes=[4], cancel=6,
-                          blade=[53,20,0,-4,-4,14,24,70,116], weapon_yaw=[180,182,184,140,10,0,0,0,0], stand=PLANTED),
-    'cleaver.lowHack': dict(source=GREAT+'slash (5)', kind='low', frames=[1,5,9,14,18,20,22,32,41], strikes=[4], cancel=6,
-                            blade=[53,20,-10,-14,-10,-14,-16,40,116], weapon_yaw=[180,184,188,150,10,-8,-10,0,0], stand=LOW),
-    'cleaver.kick': approved('FrontKick',[127,130,132,132,130,128,127],CARRY,moves=['cleaver.pushKick'],hands=one_hand(7)),
+    # ---------------------------------------------------------------- Weapon and a direction
+    # Shoulder Drive: in under it like a wrestler, the stone couched level and all of him behind the flat of the cap
+    'tetsugan.drive': dict(source=RAM, kind='thrust', frames=[2,5,8,9.5,18,21,23,25,29,35], strikes=[4], cancel=7, ground=['foot',HOP,HOP,5,'foot','foot','foot','foot',HOP,'foot'],
+                           blade=[124,90,44,36,2,0,0,4,20,64], bend=dict(Spine=[2,8,10,10,6,8,8,6,2,0])),
+    # The brace: down behind the stone, level across him with the oni to the foe. 0 to 2 come up into it, 3 to 9 are the wait
+    # A clip without a blow must be one of the contract's own names, and this is the one for a guard that is a move.
+    'IronGuard': dict(moves=['tetsugan.brace'], source=MAGIC+'Block Idle', frames=[1,3,5,7,9,11,13,15,17,19,21], cancel=10,
+                      blade=[90,30,12,10,9,8,7,7,8,9,9], weapon_yaw=[10,50,58,60,60,59,58,58,59,60,60], stand=ROOTED, bend=dict(Spine=[0,12,20,21,22,22,21,20,20,20,20]),
+                      point=dict(RightArm=(-60,.6), RightForeArm=(14,.6))),
+    # The shove, straight off the brace: both fists and the stone, and all of him after them
+    'tetsugan.shove': dict(source=[(0,MAGIC+'Block Idle',9),(3,MAGIC+'2H Magic Attack 03',26),(6,MAGIC+'2H Magic Attack 03',29.5),(10,MAGIC+'2H Magic Attack 03',34),(16,MAGIC+'2H Magic Attack 03',40),(19,MAGIC+'2H Magic Attack 03',43),(23,MAGIC+'2H Magic Attack 03',47),(33,MAGIC+'2H Magic Attack 03',58),(46,MAGIC+'2H Magic Attack 03',86)],
+                           kind='thrust', frames=[0,3,6,10,16,19,23,33,46], strikes=[3], cancel=6, ground=['foot','foot',HOP]+['foot']*6, enter=False, sink=([11,14,15,16,17,17,15,8,2],[2,-3,-5,8,10,10,9,5,0]),
+                           blade=[8,7,6,2,0,0,2,24,90], weapon_yaw=[60,54,46,0,0,0,0,0,0], bend=dict(Spine=[20,16,10,14,20,20,18,8,0]),
+                           point=dict(RightArm=([-60,-60,-60,0,0,0,0,0,0],[.6,.45,.3,0,0,0,0,0,0]), RightForeArm=([14,14,14,0,0,0,0,0,0],[.6,.45,.3,0,0,0,0,0,0]))),
+    # Low Barrel: the wrong foot forward, folded over it, and through the shins
+    'tetsugan.barrel': dict(source=GREAT+'slash (3)', kind='low', frames=[6,11,17,18.5,27.5,29,30,31,32.5,35], strikes=[4], cancel=7, ground=['foot','foot','foot',HOP]+['foot']*6, sink=([1,5,5,3,9,11,12,11,6,1],[0,-1,-1,-1,5,6,6,6,4,0]),
+                            blade=[62,50,12,2,-20,-18,-14,-10,0,60], weapon_yaw=[160,184,202,206,0,-34,-44,-50,-44,-20], bend=dict(Spine=[0,2,4,4,20,26,26,22,10,2]), roll=[0,20,60,80,300,420,520,620,680,720]),
+    # Underhand Heave: on one knee with the stone behind him, and up off the deck with all of it
+    'tetsugan.heave': dict(source=MAGIC+'2H Magic Area Attack 02', kind='slash', frames=[14,24,37,39,48,55,58,61,68,78], strikes=[4], cancel=7, ground=['foot',HOP,HOP,'foot','foot',5,3,'foot','foot','foot'], sink=([1,3,5,5,3,0,0,2,3,1],[0,-1,-2,-2,5,3,1,0,0,0]),
+                           blade=[127,162,200,207,350,414,440,452,466,482], bend=dict(Spine=[0,12,22,25,4,-14,-18,-16,-8,0])),
+    # Mountain Fall, the Special: gathered under it first, then over his own head with it in the air, and the stone comes down where he looks
+    'tetsugan.mountain': dict(source=[(0,FLIP,4),(8,FLIP,12),(38,FLIP,42),(70,FLIP,74),(80,RAM0,53),(86,RAM0,57),(92,RAM0,58.5),(98,RAM0,60),(116,AXE+'idle',10)], kind='slash', frames=[0,5,9,20,36,50,62,70,80,86,92,98,116], strikes=[8], cancel=10,
+                              ground=['foot','foot','foot',10,38,34,16,4]+['foot']*5, blade=[127,130,128,118,66,-40,-140,-236,-358,-372,-373,-367,-260], bend=dict(Spine=[6,16,18,-8,0,0,0,-14,-4,0,2,2,0])),
+    # Two-Hand Drop, out of the air
+    'tetsugan.airDrop': dict(source=AXE+'melee run jump attack', kind='slash', frames=[31,37,42,51.5,54,60,85], strikes=[3], cancel=5,
+                             blade=[120,142,160,14,-34,-38,20]),
+
+    # ---------------------------------------------------------------- Punch: the butt, the one quick thing he has; the stone after it, a stride, a knee
+    'cleaver.hack': dict(source=MAGIC+'2H Magic Attack 01', kind='palm', frames=[22,26,29,37,41,45,50,60], strikes=[3], cancel=5, lead='butt', ground=['foot','foot',HOP]+['foot']*5,
+                         sink=([0,3,3,9,10,9,6,1],[0,-2,-3,8,9,8,5,0]), blade=[127,122,118,164,166,164,154,130], bend=dict(Spine=[0,-6,-10,12,15,13,8,2])),
+    'cleaver.hack2': dict(source=AXE+'melee attack downward', kind='slash', frames=[10,14,18,19,25.5,29,31,34,40,51], strikes=[4], cancel=7, enter=False, ground=['foot','foot','foot',HOP]+['foot']*6,
+                          sink=([4,4,2,1,11,13,14,13,8,1],[2,0,-3,-3,8,9,9,8,5,0]), blade=[150,158,162,164,6,-32,-36,-35,0,80], bend=dict(Spine=[0,-8,-12,-14,12,17,17,14,8,2])),
+    'cleaver.stepHack': dict(source=GREAT+'slash (4)', kind='slash', frames=[4,8,13,14.5,20.5,24,26,29,34,44], strikes=[4], cancel=7, ground=['foot',HOP,HOP,HOP]+['foot']*6,
+                             sink=([0,3,4,4,13,14,13,11,5,1],[0,-1,-2,-2,9,9,8,6,3,0]), blade=[60,50,18,12,-6,-8,-4,6,40,100], weapon_yaw=[160,184,198,202,6,-30,-42,-50,-40,0], bend=dict(Spine=[0,0,-4,-6,18,19,17,10,4,0])),
+    'cleaver.lowHack': dict(source=GREAT+'slash (5)', kind='low', frames=[1,5,8,9,15,16,16.8,17.5,18.6,21], strikes=[4], cancel=7, ground=['foot','foot','foot',HOP]+['foot']*6,
+                            blade=[127,140,152,156,-10,-24,-26,-20,30,100], bend=dict(Spine=[0,-4,-6,-8,10,13,13,10,4,0])),
+    'cleaver.airChop': dict(source=GREAT+'jump attack', kind='slash', frames=[20,24,27,31.5,34,38,56], strikes=[3], cancel=5,
+                            blade=[124,142,156,4,-36,-40,60], bend=dict(Spine=[0,-6,-12,12,16,10,2])),
+
+    # ---------------------------------------------------------------- Kick: the stone on his shoulder, the boot does the work
+    'cleaver.kick': dict(source=GREAT+'kick', kind='kick', frames=[7,11,14,18.5,20,21,22.5,26], strikes=[3], cancel=5, ground=['foot','foot',HOP]+['foot']*5, limb=('RightFoot',.84), blade=[127,129,131,138,136,133,130,127], hands='right',
+                         point=arms(CARRY,[1,.95,.9,.7,.7,.8,.9,1])),
+    'cleaver.pushKick': dict(source=GREAT+'kick (2)', kind='kick', frames=[9,14,17,22,27,30,34,43], strikes=[3], cancel=5, ground=['foot','foot',HOP]+['foot']*5, limb=('LeftFoot',.84), blade=[127,132,137,158,154,146,136,127], hands='right',
+                             point=arms(CARRY,[1,.9,.8,.5,.5,.6,.8,1])),
     'cleaver.lowKick': approved('Sweep',[127,130,133,133,133,130,128,127],CARRY,hands=one_hand(8)),
     'cleaver.airKick': approved('DropKick',[127,134,140,146,150,150,144,134,127],hands=one_hand(9)),
-    'cleaver.airChop': dict(source=GREAT+'jump attack', kind='slash', frames=[17,23,29,33,35,37,45,57], strikes=[3], cancel=5,
-                            blade=[124,132,138,-4,-32,-36,0,70]),
 }
 # His own three kicks (KageArts.cs), the weapon riding along in his right hand
 CLIPS.update(techniques([127,130,134,138,142,144,144,142,138,134,130,128,127], [127,131,135,138,140,140,140,138,136,133,130,128,127], [127,131,135,139,141,141,140,137,133,129,127]))
 
+# Back into his stance, and out of it, he steps: no foot slides through the deck (render.py, stepping). Not his approved kicks, and nothing in the air.
+for _k, _c in CLIPS.items():
+    if _k.startswith('tetsugan.') and _k!='tetsugan.airDrop' or _k in ('cleaver.hack','cleaver.hack2','cleaver.stepHack','cleaver.lowHack','cleaver.kick','cleaver.pushKick'):
+        _c['steps'] = True
+
 # How long each move of TetsuganMoves.cs and of the family is, and its hit windows. Change them there and here together, then draw the clip again: a clip gets its
 # drawings where the time goes. Once played_kage.json has an entry KageTetsugan (the exporter's), that one is taken and this table is not read.
 MOVES = {**{'tetsugan.'+k:v for k,v in dict(
-    check=[39,[[14,17]]], sweep=[43,[[13,17]]], drop=[62,[[22,27]]], drive=[46,[[16,21]]], brace=[62,[]], shove=[33,[[5,8]]], barrel=[45,[[14,18]]], heave=[48,[[15,20]]],
-    airDrop=[46,[[11,32]]]).items()}, **{'cleaver.'+k:v for k,v in dict(
-    hack=[28,[[10,15]]], stepHack=[33,[[10,15]]], hack2=[31,[[10,16]]], lowHack=[28,[[10,15]]], hew=[44,[[18,25]]], kick=[30,[[10,15]]], pushKick=[32,[[10,15]]],
-    lowKick=[35,[[11,16]]], airKick=[44,[[6,34]]], airChop=[36,[[10,17]]]).items()}}
-
+    check=[46,[[16,18]]], sweep=[50,[[18,21]]], drop=[58,[[22,26]]], drive=[52,[[18,22]]], brace=[40,[]], shove=[40,[[8,11]]], barrel=[48,[[17,20]]], heave=[52,[[18,21]]],
+    mountain=[58,[[22,26]]], airDrop=[44,[[12,28]]]).items()}, **{'cleaver.'+k:v for k,v in dict(
+    hack=[36,[[12,14]]], hack2=[45,[[16,18]]], stepHack=[48,[[18,20]]], lowHack=[44,[[15,17]]], hew=[56,[[22,26]]], kick=[36,[[12,14]]], pushKick=[40,[[13,15]]], lowKick=[35,[[11,16]]],
+    airKick=[44,[[6,34]]], airChop=[36,[[10,16]]]).items()}}
 
 def timed():
     """This set's entry of played_kage.json: how many frames of a fight each exposure is on show, at the slowest anything plays it. What every weapon shares is Iwakudaki's."""
@@ -136,5 +136,5 @@ def timed():
 
 
 CHARACTER = dict(BASE, id='KageTetsugan', anchors=True, clips=CLIPS, played=timed(), borrow=BORROWS, lender='KageCombat', canvas=1.5, out='kage-tetsugan-render',
-                 dest='KageTetsugan', manifest='kage_tetsugan_anims.json', leaps=(*BASE['leaps'],'tetsugan.airDrop'),
+                 dest='KageTetsugan', manifest='kage_tetsugan_anims.json', leaps=(*BASE['leaps'],'tetsugan.airDrop','cleaver.airChop'),
                  dress=('characters.kage_tetsugan_parts','Tetsugan'), weapon=dict(model='tetsugan', hilt=(14,0), tip=(58.3,0), hold=(9,16)))

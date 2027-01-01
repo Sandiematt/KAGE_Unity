@@ -2,95 +2,132 @@ using UnityEngine;
 
 namespace Kage
 {
-    /// <summary>The lark changes direction once, sharply. Its hinge is the bottom of the fork.</summary>
+    /// <summary>
+    /// Hibari, the jitte (docs/weapon-vfx/hibari.md): blue steel with two tines. What the rod swings through is one broad stroke with the thin line of the prong beside it, what it thrusts through
+    /// is a needle, and wherever either meets somebody the line bends once, sharply, like a lark that turns. When a stroke is drawn and how strong it is comes from the move's own windows. While
+    /// the Side Switch waits, a gold eye is open in the fork.
+    /// </summary>
     public sealed partial class HibariFx : Vfx.RareWeaponFx
     {
         public override string WeaponId => "hibari";
+        /// <summary>Frames of a move a stroke is drawn before its window opens, and after it has shut.</summary>
+        const int Lead = 3, Trail = 4;
+        bool _ready;
 
-        public override bool Trait(string trait, Vector2 at, Vector2 dir, float amount)
-        {
-            if (trait != "bind") return false;
-            // The clash is now. MoveStart comes only after the catch's eight stopped frames.
-            Ring(Weapon(0f), 1.24f);
-            return true;
-        }
+        public override void Equip() => _ready = false;
 
-        public override void Swing(in SwingFx s)
+        public override void Unequip()
         {
-            if (s.move?.id == "hibari.drop") Ring(s.tip, .67f);
-            else if (s.Body) Flight(s.tip, s.dir, .52f);
-            else if (s.move?.id == "hibari.tap") Flight(s.tip, Vector2.right * Facing, .39f);
+            _ready = false;
+            base.Unequip();
         }
 
         protected override void Draw(Ribbon r, MoveDef move, int frame)
         {
-            if (Kage.moves is HibariMoves moves && moves.SwitchReady(Kage))
-                Prong(r, Weapon(0f), Axis(Weapon(1f) - Weapon(0f)), 1.12f, true);
+            Vector2 fork = Weapon(0f), cap = Weapon(1f), rod = Axis(cap - fork);
+            Sign(r, fork, rod);
             if (move == null) return;
 
-            Vector2 fork = path[0].grip;
-            Vector2 tip = path[0].tip;
-            Vector2 rod = Axis(tip - fork);
-            switch (move.id)
+            NotePivot(move, frame);
+            if (move.counterFrom >= 0)
             {
-                case "hibari.catch":
-                    if (frame >= move.counterFrom && frame <= move.counterTo)
-                        Prong(r, fork, rod, frame < 7 ? 1.2f : .87f, false);
-                    break;
-                case "hibari.bind" when frame <= 14:
-                    // Steel in the fork turns down with his wrist. The incoming leg stays put.
-                    Vector2 from = fork + new Vector2(Facing * .48f, .31f);
-                    Steel(r, from, fork, .034f, .25f, 1f);
-                    Steel(r, fork, fork + rod * .56f, .034f, 1f, .08f);
-                    break;
-                case "hibari.turn" when frame >= 2 && frame <= HibariMoves.TurnFrame + 5:
-                    Switch(r, 2, .025f);
-                    break;
-                case "hibari.turn" when frame is >= 18 and <= 24:
-                case "hibari.thrust" when frame is >= 6 and <= 11:
-                case "hibari.lunge" when frame is >= 9 and <= 17:
-                    float reach = move.id == "hibari.thrust" ? .65f : 1.08f;
-                    Steel(r, tip - rod * reach, tip, move.id == "hibari.turn" ? .041f : .027f, .05f, 1f);
-                    break;
-                case "hibari.scoop" when frame is >= 9 and <= 17:
-                    Trace(r, 8, .032f);
-                    Prong(r, fork, rod, .79f, false);
-                    break;
-                case "hibari.check" when frame is >= 8 and <= 12:
-                case "hibari.backhand" when frame is >= 9 and <= 16:
-                case "hibari.tap" when frame is >= 8 and <= 13:
-                    Trace(r, move.hits[0].from - 3, move.id == "hibari.backhand" ? .043f : .03f);
-                    break;
-                case "hibari.drop" when frame is >= 7 and <= 16:
-                    Steel(r, path[0].contact + Vector2.up * .29f, path[0].contact, .032f, .04f, 1f);
-                    break;
+                if (frame >= move.counterFrom && frame <= move.counterTo) OpenFork(r, fork, rod, 1f - .35f * Mathf.Clamp01((frame - move.counterFrom) / 6f));
+                return;
             }
+            if (move.id == HibariMoves.BindId)
+            {
+                if (frame <= 10) Held(r, fork, rod, 1f - frame / 11f);
+                return;
+            }
+            if (move.id == HibariMoves.TurnId && frame >= 1 && frame <= HibariMoves.TurnFrame + 3) Past(r, frame);
+
+            // the window he is in, or on his way into, or has just left; of two in reach the later one
+            HitWindow at = null;
+            foreach (var w in move.hits) if (frame >= w.from - Lead && frame <= w.to + Trail) at = w;
+            if (at == null || at.points.Length == 0) return;
+            float strength = Strength(at);
+            // it swells to the contact, stands while the blow does, and is gone four frames after
+            float life = frame < at.from ? .5f + .5f * (frame - at.from + Lead) / Lead : frame <= at.to ? 1f : 1f - (frame - at.to) / (Trail + 1f);
+            int from = at.from - Lead - 1;
+            if (at.points[0] != HitPoint.Blade) Shove(r, from, strength, life);
+            else if (at.strikeVector == StrikeVector.Thrust) Needle(r, fork, cap, strength, life, frame >= at.from);
+            else Sweep(r, from, strength, life);
+        }
+
+        static float Strength(HitWindow w) => w.knockdown || w.launch ? 1.4f : w.heavy ? 1.2f : 1f;
+
+        /// <summary>The sign of the Side Switch: a gold eye opens in the fork the moment it waits for him, and shuts when it is spent or too late.</summary>
+        void Sign(Ribbon r, Vector2 fork, Vector2 rod)
+        {
+            bool ready = Kage.moves is HibariMoves set && set.SwitchReady(Kage);
+            Vector2 at = fork + rod * .05f;
+            if (ready)
+            {
+                Eye(r, at, rod, 1.25f);
+                if (!_ready) Resonance(at, 1f, true);
+            }
+            _ready = ready;
         }
 
         public override bool Hit(in HitInfo info, Vector2 at, Vector2 dir, bool strong)
         {
-            Flight(at, dir, strong ? 1.22f : .91f);
+            // into the middle of the foe, not where the cap first touched him
+            if (Kage.opponent is { } foe && foe.isActiveAndEnabled && (foe.SeenHips - at).sqrMagnitude < 1.4f) at = Vector2.Lerp(at, foe.SeenHips + Vector2.up * .12f, .4f);
+            var w = info.w;
+            float size = w.knockdown || w.launch ? 1.36f : strong ? 1.14f : .9f;
+            if (info.moveId == HibariMoves.BindId) { Clash(at, dir, 1.15f); return true; }
+            if (w.points is { Length: > 0 } && w.points[0] != HitPoint.Blade) { Thud(at, dir, size); return true; }
+            if (w.strikeVector == StrikeVector.Thrust) Pierce(at, Axis(Weapon(1f) - Weapon(0f)), size);      // the way the rod lies: a thrust sinks as it lands, and its path would point at the deck
+            else Turn(at, dir, size, false);
             return true;
         }
 
         public override bool Guarded(in HitInfo info, Vector2 at, Vector2 dir)
         {
-            Flight(at, -dir, .75f);
-            Ring(at, .49f);
+            Resonance(at, info.w.heavy ? .74f : .6f, false);
+            Turn(at, -dir, .62f, true);
             return true;
         }
 
         public override bool Parry(Vector2 at, Vector2 toward, bool perfect)
         {
-            Ring(at, perfect ? 1.22f : .86f);
-            Flight(at, toward, perfect ? 1.35f : 1f);
+            Resonance(at, perfect ? 1.15f : .9f, perfect);
+            Turn(at, toward, perfect ? 1.2f : .95f, true);
             return true;
+        }
+
+        public override bool Trait(string trait, Vector2 at, Vector2 dir, float amount)
+        {
+            if (trait != "bind") return false;
+            // The clash is now. MoveStart comes only after the catch's stopped frames.
+            Resonance(Weapon(0f), 1.35f, true);
+            return true;
+        }
+
+        public override bool MoveFx(FxKind kind, MoveDef move, int frame, Vector2 at)
+        {
+            if (kind == FxKind.AfterImage)
+            {
+                // two of them, four frames apart, in the blue of the rod; the Side Switch leaves one more where he was
+                foreach (var e in move.fx)
+                    if (e.kind == kind && frame >= e.from && frame <= e.to && (frame - e.from is 0 or 4 || move.id == HibariMoves.TurnId && frame - e.from == 2)) After(.42f);
+                return true;
+            }
+            if (kind == FxKind.Shockwave)
+            {
+                Deck(new Vector2(Weapon(1f).x, Kage.Pos.y + .02f), 1f);
+                return true;
+            }
+            return base.MoveFx(kind, move, frame, at);
         }
 
         public override bool Dash(int frame, float dir, bool grounded)
         {
-            if (frame == 0 || frame == 6) Flight(Weapon(1f), new Vector2(-dir, frame == 0 ? .27f : -.26f), .88f);
+            if (frame is 0 or 5) After(frame == 0 ? .42f : .28f);
+            if (frame == 0) Streak(Weapon(1f), dir);
             return true;
         }
+
+        void After(float opacity) => V.Ghost(Kage.rig, Mid, 8f / 60f, default, opacity, .4f * Hot);
     }
 }

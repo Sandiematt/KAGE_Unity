@@ -68,7 +68,13 @@ namespace Kage.Tests
             try { _stage = new ActTwoGalleryStage(where, backdrop); }
             finally { InCatalog(was); }
             Rig.cam.aspect = 16f / 9f;
-            if (foe != null) _stage.Enter(foe);
+            if (foe != null)
+            {
+                _stage.Enter(foe);
+                // Beaten long enough without an answer he makes room, and shows it first (AIInputSource.GetsOut). Here his answer is dropped, so he
+                // showed it again on every frame: a white star of a dozen glints on top of each other, over the weapon that was to be seen.
+                _stage.Mind(_stage.Foe).passive = true;
+            }
             if (Kage.Sprites == null) ActTwoGalleryStage.Notes.Add($"no sprite set draws Kage with {weapon}, so its pictures show his old part set");
         }
 

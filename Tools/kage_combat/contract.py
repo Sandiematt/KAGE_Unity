@@ -23,7 +23,8 @@
   anything else         an attack. Its ID is its own name, or the ID of the game move (MoveDef) it stands for, and
                         it needs a strike
   <clip>@<stance>       the same clip in another stance: Garan with the cleaver in his hands (Idle@storm). The game shows it
-                        in place of the plain one while he is in that stance. Never for an attack
+                        in place of the plain one while he is in that stance. An attack may have one too: Kage's blows with
+                        the sun crescent while the moon is out of his hand (nisshoku.press@sun)
 Kage's knockout finishers (FinisherLegCombo, FinisherSpinKick, FinisherKnockoutBlow, FinisherPunchBarrage, FinisherBladeCut, and his weapons'
 own: FinisherSpearImpale, FinisherYariPillar, FinisherHammerShatter, FinisherChainExecution) are attacks with strikes like any other: no set has to have them, and the
 game plays the next one down, or none, where a set lacks one.
@@ -134,7 +135,7 @@ def problems(who):
             found.append(f'{key} must not loop')
         if attack and not spec.get('strikes'):
             found.append(f'{key} is an attack without a strike')
-        if stance(key) and (attack or base(key) not in clips):
+        if stance(key) and base(key) not in clips:
             found.append(f'{key} is a stance of no clip')
         for move in ([key] if attack else [])+list(spec.get('moves',())):
             if move in seen:
@@ -161,7 +162,7 @@ def manifest_problems(library):
         key, attack = clip['id'], is_attack(clip['id'])
         if attack and not clip.get('strikes'):
             found.append(f'{key} is an attack without a strike')
-        if stance(key) and (attack or base(key) not in ids):
+        if stance(key) and base(key) not in ids:
             found.append(f'{key} is a stance of no clip')
         travel = clip.get('travel')
         if travel is None or len(travel)!=len(clip['drawings']):

@@ -1,20 +1,23 @@
 # Tetsugan, broken basalt
 
-The stone comes off the barrel in separate pieces. Each has five unequal sides, two black faces, one broken grey ridge and a red split. Even when the club comes almost straight at the camera, the cap leaves a blunt cross-section. No cutting edge, continuous crescent, gold, rising columns or cracks across the stage.
+Black stone that breaks. A swing is one blunt slab of it dragged through the air, a blow splits what it meets, and the deck answers with plates of the same stone. The only light is a vermilion seam, hot in its middle. `TetsuganFx` decides what is drawn when, `TetsuganFx.Drawing` draws it. The [move sheet](../weapon-moves/tetsugan.md) has the moves; no frame is typed here again, every stroke reads the window of its move.
 
-The [move sheet](../weapon-moves/tetsugan.md) gives the timing. `TetsuganFx` reads the swing and the three brace windows. `TetsuganFx.Drawing` places the broken faces along the drawn barrel.
+| Cue | Picture |
+| --- | --- |
+| A swing | **The slab** (`Slab`): the last 1.3 to 2.6 m of the way the cap really took (`Swept`), as wide as the stone where it is now and nothing at the far end. A dark body, a pale chipped rim on the outside of the bend, two thin red cracks that break off, and three pieces that come loose behind. It begins four frames before the first live one and is gone five after the last; in a hit-stop it runs out within 0.14 s, so that the stone in the body is what one sees and not the way it came. Widest for Mountain Fall, then the drop, the millstone, the heave; least for the butt |
+| Shoulder Drive, Stone Shove | **The ram** (`Ram`): the stone goes in end first, so there is no arc. The air before the cap is pressed into a blunt bow, and three torn streaks of stone lie behind it on the way it came |
+| Shoulder Drive, Mountain Fall | Two afterimages and no more |
+| A blow held back | Nothing while he waits: the stone at the top of the windup is the sign. When its charge is full it spits chips once |
+| A blow that lands | **The split** (`Split`): one jagged black wedge that opens the way the blow goes, with the seam in it, and 3 to 7 pieces thrown off its sides. It begins beyond the contact, so the place where the stone meets the body stays clear, and a blow down into the deck splits along it. 0.72 for a boot, 0.95 for the opener, 1.5 for the drop, 1.75 for Mountain Fall |
+| A guard | Chips back at him. The crush sends more of them on through the guard |
+| A parry | The split, away from him |
+| **The sign of the trait** | While a foe within 2.6 m strikes or comes at him and he is free, the seam wakes along the stone in his hands (`Woken`), on his shoulder or in his guard |
+| Stone Brace | The cap shuts its jaws: two slabs above and below it, breathing, and where they lie against the stone they burn (`Set`) |
+| The ground answers | **Plates** (`Plates`): from the place outwards, one after the other, pieces of the deck stand up on edge and fall back, each lower than the last, with grit between them. 0.17 m high for a stamp, 0.38 for the drop, 0.56 for Mountain Fall, as wide as the tremor reaches |
+| Steps, landings, a dash | Grit at the foot; a dash turns up two small rows of plates |
 
-| Cue | Picture | Sound |
-| --- | --- | --- |
-| Butt Check and Rib Sweep | Loose faces lag the last band from 9 or 8. A compact split stays across the flat cap. | Low air, then grit. The sweep takes the heavier pass. |
-| Overhead Drop, Low Barrel Roll and Underhand Heave | A broken path from 18, 12 or 10. The drop hits the deck at 25 and scatters grit just above the floor. | A deep rush under the scrape. A body hit adds the stone impact. |
-| Shoulder Drive and Two-Hand Drop | The drive leads with the flat end alone. The airborne club sheds pieces from 7 as it falls. | A heavy air pass with a dry tail. |
-| Punch swings | The same broken barrel follows hack, stepHack, hack2, lowHack, hew and airChop from three frames before the first live frame. Boots shed a few chips. | Club swings use the same two weights. Kicks keep the body sounds. |
-| Hit | Seven unequal pieces part along the blow and drop. A grounded strike kicks up low dust. | Stone, snapping grit, then a deep body thump. |
-| Guard | A smaller cluster breaks back at the wielder. | A dead stop against wood and stone. |
-| Parry | Two opposed fractures at the clash. The larger one flies toward the attacker. | A hard crack with delayed splinters and a chime on perfect. |
-| Brace ready | Two jaws close around the cap. Red shows between them on check 21–32, sweep 25–36 and held brace 6–43. Releasing to 44 clears the sign immediately. | Silent while set. |
-| Stone Shove | The cap fractures toward the rush on the trigger, then the barrel drives forward and hits on 5. | A short split, a low stone knock and grit, followed by the heavy pass. |
-| Dash and steps | Chips fall back from the barrel. Low dust follows the planted foot. | The game's dash and heavy footfalls. |
+Every detached mark is gone within eight frames of real time, and `MoveEnd` lets go of the slab at once.
 
-`Vfx.RareWeaponFx.MoveEnd` clears the sampled path immediately. Dust, fractures and chips have an eight-frame real-time limit. The brace reads the style directly, including the held entry and early release. The foley baker registers `wpn_tetsugan_brace` and the separate stone passes, impacts, guards and parry from `Tools/sfx/foley/rare_weapons.py`.
+**Not to be taken for** Iwakudaki (gold, cracks across the deck, columns, rings), Onikiri (blocks of slag that stand and fall) or Kurokiba (one curved horn with an ember on it).
+
+Sounds are the ones he had: `swing_tetsugan_*`, `wpn_tetsugan_hit_*`, `def_block_tetsugan`, `def_parry_tetsugan`, and `wpn_tetsugan_brace` for the brace and for the small tremors. The two that open a guard borrow Iwakudaki's `wpn_iwakudaki_ground_slam`, as the shared tremor does.

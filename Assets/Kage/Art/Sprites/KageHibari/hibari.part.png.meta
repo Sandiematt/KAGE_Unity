@@ -1,0 +1,697 @@
+fileFormatVersion: 2
+guid: fa49c890a1ef844418e7935f190901c6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hibari.part_00
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 454
+        width: 230
+        height: 190
+      alignment: 9
+      pivot: {x: 0.50326085, y: 0.009342105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a55482b135686c4bbc11efc03efd1f4
+      internalID: -95600648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_01
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 454
+        width: 218
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5401376, y: 0.014605263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7911dfbbeefb13a4195ab659743a9d14
+      internalID: 1747269527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_02
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 454
+        width: 218
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5928899, y: 0.0121010635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e774a001e8dbb54d86c049c43d30a00
+      internalID: 1662393612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_03
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 454
+        width: 244
+        height: 194
+      alignment: 9
+      pivot: {x: 0.58094263, y: 0.014304124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f6a8fb7850b354b867270c62ec4b72
+      internalID: 1043744739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 238
+        width: 268
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5904851, y: 0.010731132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7fe58783ca36947bc882cdb46696cf
+      internalID: 967694566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_05
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 2
+        width: 270
+        height: 230
+      alignment: 9
+      pivot: {x: 0.62314814, y: 0.014239131}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 616f5ff0c30d71243b692318f98dfaa9
+      internalID: -1707143318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 298
+        height: 232
+      alignment: 9
+      pivot: {x: 0.56963086, y: 0.011961207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c974b821256dca41b52a7c83c0bf0d6
+      internalID: 645178922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_07
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 2
+        width: 306
+        height: 228
+      alignment: 9
+      pivot: {x: 0.5547386, y: 0.012171052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d641c7bd3deaf8944987c1a1c770902f
+      internalID: -2113872974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_08
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 2
+        width: 308
+        height: 224
+      alignment: 9
+      pivot: {x: 0.549513, y: 0.01015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb6bf57493797b44e8a66ae8b84a3ca5
+      internalID: -559183560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_09
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 2
+        width: 308
+        height: 220
+      alignment: 9
+      pivot: {x: 0.54464287, y: 0.014886363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 714f9138d47bd4a46a81268d423613fb
+      internalID: -453637300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_10
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 238
+        width: 296
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5515203, y: 0.015745193}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f0bd185820d534ab9601bb6799526a
+      internalID: 534891423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_11
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 238
+        width: 272
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5762868, y: 0.015745193}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8088143fd9a41e344961b67a488424ef
+      internalID: -852185307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_12
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 238
+        width: 256
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5888672, y: 0.010833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0cc34e57479c0b408bdb24dd1867683
+      internalID: -1558339964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_13
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 2
+        width: 270
+        height: 214
+      alignment: 9
+      pivot: {x: 0.52685183, y: 0.008294392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7d9a29f1029b834289250db26b3a6b9
+      internalID: -1387219274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_14
+      rect:
+        serializedVersion: 2
+        x: 1786
+        y: 2
+        width: 270
+        height: 212
+      alignment: 9
+      pivot: {x: 0.49351853, y: 0.015448113}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b8190aef83a9dd4f90d7c92a34ba8b4
+      internalID: 560797013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_15
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 238
+        width: 256
+        height: 212
+      alignment: 9
+      pivot: {x: 0.49121094, y: 0.010731132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afa9c4fef7e54394cbd6604ca464ca37
+      internalID: 1027864219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_16
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 238
+        width: 238
+        height: 208
+      alignment: 9
+      pivot: {x: 0.50735295, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba400016806755a48a96b85a1db9ac4f
+      internalID: -2143659290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 454
+        width: 216
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5150463, y: 0.016212871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0554b9ef12ade347b44eb26ee413f02
+      internalID: -1301798978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_18
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 454
+        width: 184
+        height: 194
+      alignment: 9
+      pivot: {x: 0.52038044, y: 0.009149484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 431e6457614bb5b409276fb0c5c527da
+      internalID: 1223651726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_19
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 238
+        width: 212
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5294811, y: 0.011151961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b86b5d5993a8f44d8a22add4224ec61
+      internalID: -1926966817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_20
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 238
+        width: 220
+        height: 208
+      alignment: 9
+      pivot: {x: 0.52613634, y: 0.013341346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c02951a8a4b10c4ea4f51d185bee953
+      internalID: 1844970306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_21
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 454
+        width: 226
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5165929, y: -0.021556122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c848f44905d0d4794303219c21a39d
+      internalID: 1660423482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_22
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 454
+        width: 230
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5097826, y: -0.024868421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70b47c194ab3014dbca326596b5efb2
+      internalID: 2126569331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.part_23
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 454
+        width: 232
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5032328, y: -0.011835107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faacc0e969836a54b882cfcf53c1c9ad
+      internalID: -1445017337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d78a25ed3f3d4704d9e24506df3ec135
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hibari.part_00: -95600648
+      hibari.part_01: 1747269527
+      hibari.part_02: 1662393612
+      hibari.part_03: 1043744739
+      hibari.part_04: 967694566
+      hibari.part_05: -1707143318
+      hibari.part_06: 645178922
+      hibari.part_07: -2113872974
+      hibari.part_08: -559183560
+      hibari.part_09: -453637300
+      hibari.part_10: 534891423
+      hibari.part_11: -852185307
+      hibari.part_12: -1558339964
+      hibari.part_13: -1387219274
+      hibari.part_14: 560797013
+      hibari.part_15: 1027864219
+      hibari.part_16: -2143659290
+      hibari.part_17: -1301798978
+      hibari.part_18: 1223651726
+      hibari.part_19: -1926966817
+      hibari.part_20: 1844970306
+      hibari.part_21: 1660423482
+      hibari.part_22: 2126569331
+      hibari.part_23: -1445017337
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

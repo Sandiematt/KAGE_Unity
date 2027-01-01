@@ -152,6 +152,7 @@ namespace Kage
             if (s == null || w == null) return 1f;
             float dmg = s.damageMul * StyleHooksShape(t, w, ref info);
             if (s.postureMul != 1f) info.posture = s.postureMul;
+            if (_levelPosture != 1f || HoldPower > 0f) info.posture = (info.posture > 0f ? info.posture : 1f) * _levelPosture * HeldPosture();
             if (!w.sword) return dmg;
             if (s.HasSweetSpot)
             {
@@ -211,7 +212,7 @@ namespace Kage
                     _tempo = Mathf.Min(s.tempoMax, _tempo + s.tempoPerHit);
                     _tempoIdle = 0;
                     OwnsTrait("tempo", info.contact, new Vector2(facing, 0f), _tempo / s.tempoMax);
-                    if (_tempo >= s.tempoMax - 1e-4f && comboCount % 4 == 0) KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.2f, "STORM", fxMain, 0.8f);
+                    if (s.tempoCall != null && _tempo >= s.tempoMax - 1e-4f && comboCount % 4 == 0) KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.2f, s.tempoCall, fxMain, 0.8f);
                 }
                 if (call == StyleCall.Tip)
                 {
@@ -258,7 +259,7 @@ namespace Kage
         /// <param name="lastMoment">A parry, or a guard pressed almost in time for one.</param>
         void NoteDefended(bool lastMoment)
         {
-            if (lastMoment) NoteLastMomentBlock();
+            if (lastMoment || Style is { anyBlockOpens: true }) NoteLastMomentBlock();
             if (Style == null || !Style.HasRiposte) return;
             _riposteLeft = Style.riposteFrames;
         }
@@ -294,6 +295,7 @@ namespace Kage
         bool DashCancelStep(MoveDef m, int fwd)
         {
             if (Style == null || !Style.dashCancelOnHit || !moveHit || !Grounded || m.airborne) return false;
+            if (Style.dashCancelMoves != null && System.Array.IndexOf(Style.dashCancelMoves, m.id) < 0) return false;
             bool blade = false;
             foreach (var w in m.hits) if (w.sword) { blade = true; break; }
             if (!blade || !TakeDash(fwd, out int dir)) return false;

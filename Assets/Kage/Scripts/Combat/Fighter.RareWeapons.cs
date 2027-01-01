@@ -61,6 +61,7 @@ namespace Kage
                 ("nisshoku", "charge") => "wpn_nisshoku_store",
                 ("nisshoku", "spend") => "wpn_nisshoku_spend",
                 ("nisshoku", "chargeLost") => "wpn_nisshoku_lost",
+                ("nisshoku", "placeCut") => "wpn_nisshoku_hit_eclipse",
                 ("ryujin", "catch") => "wpn_ryujin_catch",
                 ("tenkai", "place") => "wpn_tenkai_rift_open",
                 ("tenkai", "placeCut") => "wpn_tenkai_close",
@@ -72,9 +73,9 @@ namespace Kage
         /// <summary>The air of the legendary three: the moon, the sun and both together each have a pass, and so have the blows the other two are built round. Null for every other weapon.</summary>
         string LegendSwing(string weapon, bool heavy) => weapon switch
         {
-            "nisshoku" => move?.id is "nisshoku.eclipse" or "nisshoku.dive" or "nisshoku.pin" ? "swing_nisshoku_eclipse"
-                : System.Array.IndexOf(NisshokuMoves.Moon, move?.id) >= 0 ? "swing_nisshoku_moon" : "swing_nisshoku_sun",
-            "ryujin" => move?.id == "ryujin.claim" ? "swing_ryujin_claim" : heavy ? "swing_ryujin_heavy" : "swing_ryujin_light",
+            "nisshoku" => System.Array.IndexOf(NisshokuMoves.Together, move?.id) >= 0 ? "swing_nisshoku_eclipse"
+                : NisshokuMoves.OfTheMoon(move?.id) ? "swing_nisshoku_moon" : "swing_nisshoku_sun",
+            "ryujin" => move?.id is RyujinMoves.ClaimId or RyujinMoves.StormId ? "swing_ryujin_claim" : heavy ? "swing_ryujin_heavy" : "swing_ryujin_light",
             "tenkai" => move?.id == "tenkai.step" ? "swing_tenkai_step" : heavy ? "swing_tenkai_heavy" : "swing_tenkai_light",
             _ => null,
         };
@@ -82,9 +83,9 @@ namespace Kage
         /// <summary>Their edges on a body.</summary>
         static string LegendHit(string weapon, string moveId, bool strong) => weapon switch
         {
-            "nisshoku" => moveId is "nisshoku.eclipse" or "nisshoku.dive" or "nisshoku.pin" ? "wpn_nisshoku_hit_eclipse"
-                : System.Array.IndexOf(NisshokuMoves.Moon, moveId) >= 0 ? "wpn_nisshoku_hit_moon" : "wpn_nisshoku_hit_sun",
-            "ryujin" => moveId == "ryujin.claim" ? "wpn_ryujin_hit_claim" : moveId == "ryujin.butt" ? "wpn_ryujin_butt" : strong ? "wpn_ryujin_hit_heavy" : "wpn_ryujin_hit_light",
+            "nisshoku" => System.Array.IndexOf(NisshokuMoves.Together, moveId) >= 0 ? "wpn_nisshoku_hit_eclipse"
+                : NisshokuMoves.OfTheMoon(moveId) ? "wpn_nisshoku_hit_moon" : "wpn_nisshoku_hit_sun",
+            "ryujin" => moveId is RyujinMoves.ClaimId or RyujinMoves.StormId ? "wpn_ryujin_hit_claim" : moveId == "ryujin.butt" ? "wpn_ryujin_butt" : strong ? "wpn_ryujin_hit_heavy" : "wpn_ryujin_hit_light",
             _ => strong ? "wpn_tenkai_hit_heavy" : "wpn_tenkai_hit_light",
         };
 
@@ -105,8 +106,6 @@ namespace Kage
             if (!PresentsCombat || SwordBroken) return;
             if (!plated && SoundWeapon == "yamaneko" && info.moveId == YamanekoMoves.RiseId)
                 CombatAudio?.PlayAt(info.contact, "wpn_yamaneko_chase_ready", SfxKind.Counter);
-            if (SoundWeapon == "shiranui" && info.moveId == ShiranuiMoves.CutId)
-                CombatAudio?.PlayAt(info.contact, "wpn_shiranui_ready", SfxKind.Counter);
         }
     }
 }

@@ -92,7 +92,7 @@ namespace Kage.Tests
             foreach (string failure in files.Failed) report.Append("  NOT TAKEN: ").Append(failure).Append('\n');
             if (files.Failed.Count > 0) Debug.LogError(report);
             else Debug.Log(report);
-            if (Application.isBatchMode) EditorApplication.Exit(files.Failed.Count > 0 ? 1 : 0);
+            if (Application.isBatchMode) OneStart.End(files.Failed.Count > 0 ? 1 : 0);
         }
 
         static void Draw(KageGalleryOptions o, KageGalleryFiles files)

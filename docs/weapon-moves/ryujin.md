@@ -1,146 +1,163 @@
 # Ryūjin, the dragon trident: the move sheet
 
-The contract between Ryūjin's fight, its drawings and its effects (SAN-325). The fight is `Combat/Styles/RyujinMoves.cs`, `RyujinMoves.Fighter.cs` and `RyujinStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_ryujin.py`, the model `kage_ryujin_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageRyujin`. The effects are `VFX/Weapons/RyujinFx.cs` ([brief](../weapon-vfx/ryujin.md)); the frames they were made to are under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
+Made again on 2027-01-01 after [the overhaul of Act III's weapons](../act3-weapon-overhaul.md), and made slower on the same day ([Pacing](../act3-weapon-overhaul.md#pacing), Heavy); what it was before is in git. The fight is `Combat/Styles/RyujinMoves.cs`, `RyujinMoves.Fighter.cs` and `RyujinStyle.cs`, the drawings are `Tools/kage_combat/characters/kage_ryujin.py`, the model is `kage_ryujin_parts.py`, the sheets are in `Assets/Kage/Art/Sprites/KageRyujin`, the effects are [their own page](../weapon-vfx/ryujin.md). Where this page and the code differ, the code is right.
 
-**How it wins:** by catching a landing. The sweeps throw a foe up, a ledge drops one, a jump brings one down. Whoever is falling when the fork goes up is held between the horns, and only then is the big thrust there.
+**How it wins:** a storm lancer. Wide measured sweeps hold the space with the longest reach there is, the points strike hardest, and whoever leaves the ground is his. And the fork does not stay in his hands: thrown, it stands in the deck with the storm round it, and he calls it back through the foe or goes to it in one blink.
 
-## The weapon in the hand
+## In the hand
 
-- **The model**, after `docs/reference/final-act-weapons/08-ryujin.png`: a shaft in violet braid from a gold butt to a gold collar, a white dragon's head with gold antlers, whiskers and a violet eye, a straight point of gold and ivory, and a violet horn on either side of it. The lightning of the picture is not on the model. It belongs to a blow that landed.
-- **Grip:** the right fist never leaves the butt. The left one slides along the braid: 0.51 m ahead of it in the stance, 0.69 m in a windup, 0.22 m in a thrust. Mizuchi does the opposite: there the shaft runs through the right hand.
-- **Stance:** low and wide, the shaft nearly level (17 degrees), the fork at the height of the foe's lead shoulder.
-- **Guard:** the shaft goes across him from the hip to the fork over his brow. A parry turns the blow down between the horns.
+- **The model**, after `docs/reference/final-act-weapons/08-ryujin.png`: a shaft in violet braid from a gold butt to a gold collar, a white dragon's head, a straight point of gold and ivory and a violet horn on either side of it.
+- **Grip:** the right fist never leaves the butt. The left one slides along the braid: 0.51 m ahead in the stance, 0.7 m in a windup, 0.25 m in a thrust. In Dragon's Claim it lets go, and all of it goes through with one arm.
 - **Reach:** 1.40 m from the right fist to the middle point. The horns begin 0.95 m out.
-- **What strikes:** the fork, in one window 0.34 m wide (`Wide`): the three points are one contact, and a foe takes one hit from them. Sliding Impale, Angled Plunge, the prods and Fork Pin have nothing else. In Straight Thrust, Prong Sweep, Shaft Sweep, Fork Intercept and Dragon's Claim a length of shaft behind it strikes too, and in Shaft Check all of it.
-- He wears his sheathed sword at the hip, as with every other weapon.
-
-## How to read the numbers
-
-- **Frames** are the game's, 60 a second. Startup is the frame the blow can first land on.
-- **Ahead, up** are metres from his feet at that moment to the furthest point of the blow, without its radius. **Moved** is how far he has come by then, so it lands at *ahead + moved* from where he stood.
-- **Gap** is how far the skeleton's hit point lies beyond the drawn one, as `SpriteBridge.Gap` counts it. A minus means that the drawing reaches further. **Apart** is the largest distance between the two on any frame of the window, in both directions together. The limit is 0.45 m.
+- **Stance:** low and wide, his trunk over the front knee behind a shaft that lies nearly level (14°).
 
 ## The moves
 
-| Press | Move | Id | Startup / active / recovery (all) | Hits on | Level, damage | Ahead, up (moved) | Gap | Apart, at most |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Weapon | **Shaft Check** | `ryujin.check` | 11 / 4 / 16 (31) | 11-14 | Mid 6 | 1.33, 1.69 (+0.22) | +0.01 | 0.07 |
-| ... Weapon | **Straight Thrust** | `ryujin.thrust` | 13 / 5 / 20 (38) | 13-17 | Mid 9 | 1.83, 0.87 (+0.22) | -0.01 | 0.02 |
-| ... ... Weapon | **Prong Sweep** | `ryujin.prongs` | 15 / 5 / 28 (48) | 15-19 | Mid 10 | 1.67, 0.60 (+0.17) | +0.01 | 0.09 |
-| Forward + Weapon, or Weapon out of a dash | **Sliding Impale** | `ryujin.impale` | 18 / 6 / 26 (50) | 18-23 | Mid 13 | 2.06, 0.97 (+1.46) | -0.01 | 0.04 |
-| Back + Weapon | **Butt Strike** | `ryujin.butt` | 9 / 4 / 19 (32) | 9-12 | Mid 7 | 0.53, 0.93 (+0.14) | -0.05 | 0.09 |
-| Down + Weapon | **Shaft Sweep** | `ryujin.sweep` | 13 / 5 / 24 (42) | 13-17 | Low 7 | 1.80, 0.38 (+0.04) | +0.03 | 0.14 |
-| Up + Weapon, Back + Kick, or Weapon after a sweep that landed | **Fork Intercept** | `ryujin.fork` | 12 / 7 / 23 (42) | 12-18 | Mid 7 | 1.35, 1.72 (+0.11) | +0.01 | 0.03 |
-| ... Weapon, once the fork has caught him | **Dragon's Claim** | `ryujin.claim` | 9 / 6 / 25 (40) | 9-14 | Mid 16 | 2.08, 0.79 (+0.10) | -0.01 | 0.03 |
-| Weapon in the air | **Angled Plunge** | `ryujin.plunge` | 8 / 23 / 9 (40) | 8-30 | Overhead 11 | 1.54, 0.30 (+0.00) | -0.01 | 0.02 |
-| Punch | **Fork Prod** | `ryujin.jab` | 8 / 4 / 12 (24) | 8-11 | High 5 | 1.70, 1.10 (+0.15) | -0.01 | 0.02 |
-| ... Punch | **Horn Rake** | `ryujin.rake` | 10 / 4 / 16 (30) | 10-13 | Overhead 6 | 1.76, 0.93 (+0.19) | -0.00 | 0.05 |
-| Forward + Punch, or Punch out of a dash | **Stepping Prod** | `ryujin.step` | 11 / 5 / 16 (32) | 11-15 | High 6 | 1.90, 0.86 (+0.25) | -0.01 | 0.03 |
-| Down + Punch | **Shin Prod** | `ryujin.lowJab` | 8 / 4 / 14 (26) | 8-11 | Low 4 | 1.75, 0.39 (+0.12) | +0.02 | 0.23 |
-| Down + Punch, foe on the floor | **Fork Pin** | `ryujin.pin` | 14 / 5 / 17 (36) | 14-18 | Mid 7 | 1.81, 0.08 (+0.19) | +0.09 | 0.09 |
-| Punch in the air | **Falling Prod** | `ryujin.airJab` | 8 / 7 / 15 (30) | 8-14 | Overhead 6 | 1.82, 0.81 (+0.00) | -0.01 | 0.04 |
-| Kick | **Front Kick** | `ryujin.kick` | 9 / 5 / 12 (26) | 9-13 | Mid 5 | 1.08, 1.04 (+0.57) | +0.01 | 0.28 |
-| Forward + Kick | **Push Kick** | `ryujin.push` | 9 / 5 / 14 (28) | 9-13 | Mid 5 | 1.07, 1.04 (+0.57) | -0.00 | 0.28 |
-| Down + Kick | **Low Kick** | `ryujin.lowKick` | 8 / 5 / 12 (25) | 8-12 | Low 4 | 0.94, 0.05 (+0.00) | +0.16 | 0.22 |
-| Kick in the air | **Drop Kick** | `ryujin.airKick` | 6 / 17 / 11 (34) | 6-22 | Overhead 5 | 0.92, 0.94 (+0.00) | +0.07 | 0.19 |
+Frames are the game's, 60 a second. *Links* is the first frame the next blow may start on after a hit, in brackets after a guarded one; a blow that met nobody is carried through to the end. *Stop* is the hit-stop. *Step* is how far the move carries him before it lands, in metres, when nobody is in the way. *Drawings* are those of the windup and those of the follow-through; between them lies contact. *Armour* holds against light blows, *nothing stops it* against all of them: they still hurt.
 
-**Damage** is at level 1. Front Kick, Push Kick and Low Kick have the spear family's frames and numbers, with links of their own. The throw, the roll, the back step, the kunai and Kage's three great kicks are as with every weapon. There is no rage art and no finisher.
+| Press | Move | Id | Startup / live / total | Links | Level, damage | Stop | Step | Drawings | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Weapon | **Shaft Check** | `ryujin.check` | 12 / 12-14 / 36 | 22 (25) | Mid 13 | 9 | +0.36 | 4 + 5 | – |
+| ... Weapon | **Straight Thrust** | `ryujin.thrust` | 13 / 13-15 / 38 | 24 (27) | Mid 16 | 10 | +0.86 | 4 + 5 | – |
+| ... ... Weapon | **Prong Sweep** | `ryujin.prongs` | 16 / 16-19 / 46 | 26 (30) | Mid 20 | 12 | +1.00 | 5 + 5 | launches |
+| Forward + Weapon, or Weapon out of a dash | **Tidal Surge** | `ryujin.impale` | 16 / 16-19 / 44 | 28 (32) | Mid 22 | 12 | +1.54 | 5 + 4 | armour 4 to 19 |
+| Back + Weapon | **Butt Strike** | `ryujin.butt` | 12 / 12-13 / 34 | 20 (23) | Mid 12 | 9 | +0.37 | 4 + 5 | – |
+| Forward or Back + Weapon, **held** | **Tidal Harpoon** | `ryujin.harpoon` | -- / 44 | – | – | – | +0.46 | 3 + 6 | – |
+| Weapon, the trident out there | **Lightning Recall** | `ryujin.recall` | -- / 34 | – | – | – | – | 4 + 2 | – |
+| Forward + Weapon or Special, the trident standing | **Storm Blink** | `ryujin.blink` | 14 / 14-18 / 48 | 30 (34) | Mid 36 | 13 | +0.00 | 4 + 5 | launches, hits a lying foe, nothing stops it 13 to 19, cannot be hit 0 to 12 |
+| Down + Weapon | **Shaft Sweep** | `ryujin.sweep` | 14 / 14-17 / 40 | 24 (28) | Low 14 | 10 | +0.53 | 4 + 5 | launches, hits a lying foe |
+| Up + Weapon, Back + Kick, or Weapon after a launch | **Fork Intercept** | `ryujin.fork` | 12 / 12-17 / 42 | 26 (29) | Mid 10 | 9 | +0.30 | 4 + 5 | launches |
+| by itself, when the fork has caught somebody | **Dragon's Claim** | `ryujin.claim` | 14 / 14-17 / 42 | 27 (30) | Mid 32 | 13 | +0.44 | 4 + 5 | knocks down, hits a lying foe |
+| **Special**, 25 Rage | **Stormfall** | `ryujin.storm` | 18 / 18-21 / 46 | 29 (33) | Overhead 36 | 13 | +1.49 | 6 + 4 | launches, hits a lying foe, nothing stops it 5 to 20, armour 0 to 4 |
+| Weapon in the air | **Angled Plunge** | `ryujin.plunge` | 10 / 10-28 / 40 | – | Overhead 17 | 11 | – | 2 + 2 | knocks down |
+| Punch | **Fork Prod** | `ryujin.jab` | 10 / 10-11 / 28 | 17 (19) | High 8 | 7 | +0.31 | 2 + 3 | – |
+| ... Punch | **Horn Rake** | `ryujin.rake` | 13 / 13-15 / 36 | 22 (25) | Overhead 13 | 9 | +0.41 | 4 + 5 | – |
+| Forward + Punch | **Stepping Prod** | `ryujin.step` | 13 / 13-15 / 36 | 22 (25) | High 13 | 9 | +0.61 | 4 + 5 | – |
+| Down + Punch | **Shin Prod** | `ryujin.lowJab` | 10 / 10-11 / 28 | 17 (19) | Low 8 | 6 | +0.27 | 2 + 3 | – |
+| Down + Punch, foe on the floor | **Fork Pin** | `ryujin.pin` | 14 / 14-17 / 38 | 24 (27) | Mid 14 | 10 | +0.30 | 4 + 5 | hits a lying foe |
+| Punch in the air | **Falling Prod** | `ryujin.airJab` | 8 / 8-14 / 28 | – | Overhead 9 | 7 | – | 2 + 2 | – |
+| Kick | **Front Kick** | `ryujin.kick` | 9 / 9-10 / 27 | 16 (18) | Mid 7 | 6 | +0.33 | 2 + 3 | – |
+| ... Kick | **Dragon Vault** | `ryujin.vault` | 14 / 14-16 / 38 | 23 (26) | Overhead 13 | 9 | +1.24 | 5 + 3 | – |
+| Forward + Kick | **Push Kick** | `ryujin.push` | 10 / 10-12 / 30 | 18 (20) | Mid 8 | 7 | +0.42 | 2 + 3 | – |
+| Down + Kick | **Low Kick** | `ryujin.lowKick` | 9 / 9-10 / 27 | 16 (18) | Low 7 | 6 | +0.31 | 2 + 3 | – |
+| Kick in the air | **Drop Kick** | `ryujin.airKick` | 6 / 6-15 / 28 | – | Overhead 5 | 5 | – | 3 + 5 | – |
 
-### Links
+The throw, the roll, the back step, the kunai and Kage's own great kicks are as with every weapon; the Turning Side Kick has links of this one. Damage is at level 1 and with the shaft. **Levels** make it heavier more than quicker (`levelSpeed` .3); he walks at .92 of the common speed.
 
-| After | Press | Comes |
-| --- | --- | --- |
-| Shaft Check | Weapon / Kick | Straight Thrust / Push Kick |
-| Straight Thrust | Weapon | Prong Sweep |
-| Prong Sweep, Shaft Sweep, **landed** | Weapon, any direction | Fork Intercept: see the trait |
-| Fork Intercept, **caught** | Weapon | Dragon's Claim |
-| Butt Strike | Weapon | Sliding Impale, after him |
-| Fork Prod | Punch / Weapon / Kick | Horn Rake / Straight Thrust / Front Kick |
-| Horn Rake | Weapon | Prong Sweep |
-| Stepping Prod, Front Kick | Weapon | Straight Thrust |
-| Shin Prod | Punch / Weapon | Horn Rake / Shaft Sweep |
-| Turning Side Kick | Weapon | Sliding Impale |
+### What follows what
 
-## The trait: Dragon Fork
+| After | Weapon | Punch | Kick |
+| --- | --- | --- | --- |
+| Shaft Check | Straight Thrust | Horn Rake | Front Kick |
+| Straight Thrust | Prong Sweep | Horn Rake | Push Kick |
+| Prong Sweep | Fork Intercept | Horn Rake | Dragon Vault |
+| Tidal Surge | Prong Sweep | Horn Rake | Dragon Vault |
+| Butt Strike | Tidal Surge | Stepping Prod | Push Kick |
+| Shaft Sweep | Fork Intercept | Horn Rake | Dragon Vault |
+| Fork Intercept | Prong Sweep | Horn Rake | Dragon Vault |
+| Dragon's Claim | Tidal Surge | Fork Pin | Push Kick |
+| Stormfall | Fork Intercept | Horn Rake | Dragon Vault |
+| Storm Blink | Fork Intercept | Horn Rake | Dragon Vault |
+| Fork Prod | Straight Thrust | Horn Rake | Front Kick |
+| Horn Rake | Prong Sweep | Stepping Prod | Push Kick |
+| Stepping Prod | Straight Thrust | Horn Rake | Dragon Vault |
+| Shin Prod | Shaft Sweep | Horn Rake | Low Kick |
+| Fork Pin | Shaft Sweep | Shin Prod | Low Kick |
+| Front Kick | Straight Thrust | Stepping Prod | Dragon Vault |
+| Push Kick | Tidal Surge | Stepping Prod | Dragon Vault |
+| Dragon Vault | Prong Sweep | Horn Rake | Turning Side Kick |
+| Low Kick | Shaft Sweep | Horn Rake | Front Kick |
 
-1. **Something brings the foe down.** Prong Sweep throws him 1.3 m up, Shaft Sweep 1.1 m. He may also have jumped, or be dropping off a ledge.
-2. **Fork Intercept meets him.** It asks one thing when it lands: is he in the air and on his way down (`Fighter.IsFalling`, faster than 0.5 m/s)?
-   - **Falling:** he is caught. He hangs between the horns, goes with the fork, and until frame 30 Weapon opens the thrust with him still there.
-   - **Rising:** he is only met: 7 damage and a small push.
-   - **Standing:** the same, and he keeps his feet.
-3. **Dragon's Claim** follows from frame 15 of the fork. The horns are levered down before Kage with the foe in them, and the thrust goes through at the height of his chest. No button and no other link plays it.
+With a direction held the next blow is that direction's own, as with every weapon. But out of a blow that has thrown the foe up (Prong Sweep, Shaft Sweep, Stormfall) Weapon is the fork whatever way the stick is held. A direction that would begin the same blow over again gives its link instead. The Special goes out of any blow that landed, a jump out of every launcher, a dash or the guard with the next blow and not before (`committed`).
 
-**The timing.** Out of a sweep that landed, the fork can start from frame 19 (Prong Sweep) or 17 (Shaft Sweep). Whoever mashes gets it there, and it meets the foe while he still rises. Pressed 3 to 13 frames after that (Prong Sweep), or 1 to 9 (Shaft Sweep), it catches. Later he has landed. These figures come from the fight's own formulas for a foe of Kage's mass who was hit on the first frame. A heavier foe flies lower and is back sooner.
+## Shaft and points
 
-**A flat thrust never catches.** Only `ryujin.fork` is in the style's `catchMoves`.
+- **All of the shaft strikes, at full damage.** A foe who gets inside the fork is hit like any other. (Before, the inner part did 0.7.)
+- **The points**, the outer 38 % of the line from the front hand, do **1.3 times** as much, with lightning in the gaps. That is a foe about 1.6 m away or more. It is `tipZone` and `tipDamage` in `RyujinStyle`.
+- **Butt Strike** puts whoever is too near back out there: 4.2 m/s of push, and Weapon after it is the Tidal Surge.
 
-**What beats it:** a foe inside the fork. Most thrusts pass him by: only the last 0.3 m of the weapon strikes. Where the shaft does land, its inner 45 % (from the front hand) does 0.7 of the damage. He has Shaft Check, Butt Strike (4.6 m/s of push) and the boots against that, and all of them are slower than a quick jab.
+## The trait: Fork Intercept and Dragon's Claim
 
-In code: `catchMoves`, `catchKb` and three `cancels` in `RyujinStyle`; the hooks are `StyleHooksShape` and `StyleCancelStep` (`Fighter.Style.Hooks.cs`); `HoldOnHorns` (`RyujinMoves.Fighter.cs`) carries the foe with the fork on frames 12 to 30 of the intercept and 0 to 8 of the claim. It lets go of anybody who is no longer falling.
-
-## Cues for the effects
-
-Violet `#9A3DF0` for the body of a stroke, ivory `#FFF0C4` for its heart, `#2A1044` for its rim (`WeaponLook`). `Blade_Hilt` in the manifest is where the horns begin, `Blade_Tip` the middle point; both are on every drawing.
-
-**Lightning only follows a contact that landed.** So nothing of it is on a frame of a move: hang it on the hit, and on the trait's own cue `"catch"`, which comes with a clean catch alone. A miss and a guarded blow stay dark.
-
-| Move | Frame | What happens |
-| --- | --- | --- |
-| Shaft Check | 7 / 11 | drawn in upright / both fists out, the shaft before his face |
-| Straight Thrust | 9 / 13 / 17 | furthest back / the fork arrives / fully out |
-| Prong Sweep | 11 / 13 / 15 / 19 | wound behind him / passes the camera / through the ribs / the horns come up under the foe |
-| Sliding Impale | 4 to 17 / 18 / 23 | the long step / the lead foot lands, contact / he stops |
-| Butt Strike | 6 / 9 | the fork over his shoulder / the gold end lands |
-| Shaft Sweep | 9 / 13 to 17 | wound behind him / the fork at shin height, dust along it |
-| Fork Intercept | 9 / 12 / 18 | lowest / contact / the end of the blow: 2.1 m up |
-| a catch | with the hit | trait `"catch"`: a bolt from horn to horn over the foe. It may stand while he hangs there |
-| Dragon's Claim | 0 to 8 / 9 / 14 | the foe is levered down in the horns / the thrust: the one big discharge of the weapon / fully out |
-| Angled Plunge | 6 / 8 / landing | the butt over his shoulder / the fork comes down / he lands on it |
-| Horn Rake | 7 / 10 | the horns highest / down over the guard |
-| Fork Pin | 9 / 14 | the butt high / the points in the deck, 1.8 m ahead |
-
-## Where the motion comes from
-
-All of it is real motion from the Combat Library. The trunk is the take's, the rear arm and the shaft are aimed over it, and the front hand finds the braid. "Planted" means that both feet stand where the stance has them and only the hips move. The steps in the C# (`Way`) are the way of the drawn feet, frame by frame.
-
-| Clip | Take, source frames | What is done to it |
-| --- | --- | --- |
-| `ryujin.check` | `Standing 2H Magic Attack 04` 1, 18 to 33, 97 | planted |
-| `ryujin.thrust` | `Standing 1H Magic Attack 01` 1 to 70 | planted; the front hand slides from 32 to 11 mm |
-| `ryujin.prongs` | `standing melee attack horizontal` 1 to 36, then the idle | planted; the shaft goes round outside him and comes up |
-| `ryujin.impale` | `great sword slash (2)` 25 to 62 | its own long passing step, and the step back into the stance |
-| `ryujin.butt` | `Hook Punch` 1 to 66 | planted; the right hook carries the butt |
-| `ryujin.sweep` | `great sword slash` 1 to 39 | planted, low |
-| `ryujin.fork` | `Standing 2H Cast Spell 01` 1 to 66 | planted; out of a deep crouch |
-| `ryujin.claim` | the end of the fork, then `Standing 2H Magic Attack 02` 30 to 58 | planted; begins in the fork's last pose (`enter=False`) |
-| `ryujin.plunge`, `airJab` | `sword and shield attack` 19 to 38, its leap | legs tucked |
-| `ryujin.jab` | `Cross Punch` 1 to 61 | planted |
-| `ryujin.rake` | `sword and shield attack (4)` 1 to 31 | planted |
-| `ryujin.step` | `Bayonet Stab` 10 to 65 | the back foot planted, the lead one steps out and back |
-| `ryujin.lowJab` | `crouch to standing idle` | planted, low |
-| `ryujin.pin` | `sword and shield casting` 1 to 90 | planted |
-| `ryujin.kick` (`push` too) | `standing melee attack kick ver. 2` 8 to 40 | the shaft in his right fist |
-| `ryujin.lowKick`, `airKick`, the three techniques, the falls | his approved clips | the same |
-| `Idle`, `Kunai` | `great sword idle (3)` 34 to 64 | planted |
-| `Walk` / `Run` / `Crouch` / `Jump` | `great sword walk` / `great sword run (2)` / axe `crouch idle` / axe `standing jump` | in the run the dragon's head is behind his shoulder |
-| `Block`, `Parry`, `HitRecoil`, `BackStep` | axe `block idle`, `block react large`, `react large gut`, `Standing Dodge Backward` | the first three planted |
-
-`Throw`, `Grab`, `Roll` and the four unarmed finishers are borrowed from `KageCombat`. There is no `IronGuard`: Back + Weapon is no counter stance here. The clips also carry the spear family's move names, so that the family's own moves would find a picture on this set. With Ryūjin in hand no button plays one of them.
-
-## Feet
-
-Measured on the finished drawings with the move's own steps: how far a foot that lies on the deck moves over it, the longest single time it is down.
-
-| | Longest slide |
+| | |
 | --- | --- |
-| The moves of its own: string, impale, butt, sweep, fork, claim, prods, rake, pin | 0.8 to 1.8 cm |
-| Front Kick, Push Kick | 7 cm, the kicking foot as it comes back. Mizuchi has 25 to 27, Tetsugan 19, Onikiri 52 |
-| Low Kick | 14 cm. Mizuchi has 19, Tetsugan 25, Onikiri 22 |
+| **The press** | Up + Weapon, Back + Kick, or Weapon out of anything that has thrown the foe up |
+| **The sign** | While somebody in the air is within its reach, a spark runs from horn to horn of the fork |
+| **It draws in** | From its first frame on whoever is in the air up to 2.8 m ahead and 3.6 m up comes to the horns, at 8 m/s at most; a heavy foe more slowly |
+| **It catches** | Anybody off the ground: launched, falling, jumping, dashing. He hangs between the horns |
+| **It goes on** | Into **Dragon's Claim** by itself after 4 frames, or after 3 with any blow pressed. He is levered down before him and the fork goes through |
+| **Instead** | The first frame the catch allows it, a dash or the guard takes him out of it as out of any blow that landed |
+| **One who stands** | is thrown up by it. Weapon again is the Prong Sweep under him, and Weapon again the catch |
+| **What stops it** | A guard, armour that holds, a foe who has been struck 5 times in the air in this combo |
 
-Compass Heel, Returning Heel and Turning Side Kick are the same drawings of his legs and the same steps as with every other weapon.
+In code: `catchMoves`, `catchAnyAir` and `catchKb` in the style; `DrawToHorns`, `HoldOnHorns` and `ClaimCaught` in `RyujinMoves.Fighter.cs`, asked for by the frames of the two moves; `Fighter.InTheAir` says who counts. `Fighter.SkyPrey` is the sign.
+
+**Ways there:** Weapon four times. Down + Weapon, Weapon. Up + Weapon, Weapon, Weapon. Special, Weapon. Or a foe who jumps.
+
+## The trident out of his hands
+
+`RyujinMoves.Trident.cs`. Forward + Weapon and Back + Weapon both begin with the fork drawn back. With the button still down there (frame 8 of the surge, 7 of the butt, and 5 frames more) it is neither of them but the **Tidal Harpoon**.
+
+| | |
+| --- | --- |
+| **The throw** | 44 frames, out of his hand on 18, 18 m a second, level at 1.05 m. 26 damage, a heavy blow on posture |
+| **Through him** | It goes through the first foe it meets and stands in the deck behind him, and he is **held to it** while he reels (62 frames). Guarded, it drops in front of the guard. Meeting nobody it stands after 6.2 m, or at the edge of the stage |
+| **The storm conduit** | Where it stands lightning strikes round it: first after 34 frames, then every 52. 7 damage, 1.45 m to both sides, and a reel of 20 frames. Two lines run out along the deck before each. It stands 330 frames at the most, then it comes home by itself |
+| **Meanwhile** | He has his fists (the bare-hand set and its drawings): Punch and Kick are quick, short and light, and they work under the lightning |
+| **Weapon: Lightning Recall** | He puts out his hand and it comes back to him at 25 m a second, butt first, **through whoever is between**: 17 damage, and the foe comes along off his feet. If it has brought somebody, he goes straight on into the **Fork Intercept**, and the horns have him |
+| **Forward + Weapon, or Special: Storm Blink** | He is gone from the first frame, out of reach until 12, and there on 8 with both fists on the shaft, 0.85 m short of it. On 14 it comes up out of the deck in a **Dragon's Claim from below**: 36 damage, launches. It costs no Rage |
+| **Lost** | Launched or floored, he keeps it out there and takes it when he stands. A new round puts it in his hands |
+
+In code: `HoldBlow.into` (`Fighter.HeldBlows.cs`) for the press, `Fighter.Trident` and `TridentAge` for where it is, `WeaponLeft` for the empty hands, `Vfx.ThrownFx` for its picture out there.
+
+## The Special: Stormfall
+
+25 Rage. He leaps with the fork behind his head, and nothing stops him from frame 5 to 20, and is still in the air, stretched out behind the shaft, as the points go through the foe; then he drops into the widest lunge he has. It is the largest picture of the set and the most any single blow of this weapon does. It throws the foe up, and Weapon catches him.
+
+## Drawings and takes
+
+No `planted`, no hips held still: the takes' own feet, hips and shoulders carry him. No two blows show the same stretch of a take.
+
+- **The feet.** The foot that bears him stands still: `Way` in the C# is worked out from it, frame by frame, and no foot that is down moves more than 6 cm. Where the take stands on the spot he skips in, 5 cm off the deck (`HOP`), and where the feet have changed places he hops back into the stance. The Tidal Surge is a slide on his knees. Stormfall begins with one long stride between two drawings, which `WeaponFeetReport` counts as a slide.
+- **The weight.** At contact his hips are as low as in the stance or lower and over the front foot (`sink`). Kicks stand on a bent leg; the vault and Stormfall are in the air.
+
+`harpoon`, `recall` and `blink` are new, and every blow of the Weapon button has four or five drawings of windup, lifted, drawn back, held and sent (`hauled` in `kage_hauled.py`). The source frames below are the stretch each is cut from.
+
+| Clip | Take, source frames |
+| --- | --- |
+| `check` | `Great Sword Pack/great sword slash` 7 to 26 |
+| `thrust` | `Agile/Thrust Slash` 11 to 35 |
+| `prongs` | `Great Sword Pack/great sword high spin attack` 11 to 22, then `Pro Magic Pack/Standing 1H Magic Attack 03` 19 to 46 |
+| `impale` | `Great Sword Pack/great sword slide attack` 4 to 43 |
+| `butt` | `Agile/Stabbing` 12 to 36 |
+| `sweep` | `Great Sword Pack/great sword slash (5)` 2 to 20 |
+| `fork` | `Pro Magic Pack/Standing 2H Cast Spell 01` 17 to 46 |
+| `claim` | `Pro Magic Pack/Standing 2H Cast Spell 01` 44 to 44, then `Pro Magic Pack/Standing 1H Magic Attack 01` 12 to 59 |
+| `storm` | `Great Sword Pack/great sword jump attack` 7 to 29, then `Great Sword Pack/great sword slash (2)` 54 to 57 |
+| `plunge` | `Pro Sword and Shield Pack/sword and shield attack` 20 to 36 |
+| `airJab` | `Agile/Thrust Slash` 51 to 69 |
+| `jab` | `Great Sword Pack/great sword attack` 6 to 24 |
+| `rake` | `Pro Magic Pack/Standing 2H Magic Attack 02` 13 to 53 |
+| `step` | `Polearm/Bayonet Stab` 13 to 43 |
+| `lowJab` | `Pro Magic Pack/Standing 2H Magic Attack 05` 12 to 33 |
+| `pin` | `Pro Magic Pack/Standing 2H Magic Area Attack 01` 24 to 48 |
+| `kick` | `Pro Melee Axe Pack/standing melee attack kick ver. 1` 11 to 28 |
+| `push` | `Great Sword Pack/great sword kick (2)` 8 to 31 |
+| `vault` | `Bosses/Flip Kick(1)` 16 to 47 |
+| `lowKick` | `Capoeira/rasteira 1` 7 to 28 |
+| `airKick` | `Drop Kick` 28 to 85 |
+
+`Idle` is `great sword idle (3)` with his trunk further over the front knee, `Walk` `great sword walk`. `Run`, `Crouch`, `Jump`, `Block`, `Parry`, `HitRecoil` and `BackStep` are the takes they were, drawn from the lower stance. `Throw`, `Grab`, `Roll` and the four unarmed finishers are borrowed from `KageCombat`. The clips also carry the spear family's move names, because the game's set test plays the family's moves on every set of the family; with Ryūjin in hand no button plays one of them.
+
+## Hit and picture
+
+The poses of the C# are solved from the finished drawings, and the steps (`Way`) from the sheets as they lie in the project (`D:/kage_renders/act3-pacing/shipfix.py`), so the foot he stands on stays where it is.
+
+## Proof in the fight
+
+`Kage.Tests.WeaponFeelReport`, with hit-stop: press to first contact 12 f, then a blow every 32.3 f (longest wait 42), 1 of 68 presses met nobody, longest helpless 44 f. In the first pass: first contact 8, a blow every 17.8. `WeaponTrickCheck`: 19 of 19 hold. No EditMode or PlayMode test was run, and nobody has played it by hand.
 
 ## Changing something
 
-- **Frames:** the windows and lengths stand in `RyujinMoves.cs` and in the table `MOVES` of `kage_ryujin.py`. Change both and draw the clip again: a clip gets its drawings where the time goes. Once `played_kage.json` has an entry `KageRyujin`, that is used instead of the table.
-- **Poses and steps** in the C# were solved from the drawings. A clip that is drawn again needs its lines solved again.
-- **Sheets** are stored at half scale with every drawing kept (45 a second). `optimize_sheets.py` as it stands would thin them.
+- **Frames:** the windows and lengths stand in `RyujinMoves.cs` and in the table `MOVES` of `kage_ryujin.py`. Change both and draw the clip again.
+- **Poses** in the C# were solved from the drawings. A clip that is drawn again needs its lines solved again.
+- **Sheets** are at half scale and thinned to 30 and 34 drawings a second; a strike and the five drawings before it are whole.

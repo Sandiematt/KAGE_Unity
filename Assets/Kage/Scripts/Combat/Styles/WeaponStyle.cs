@@ -44,8 +44,23 @@ namespace Kage
         public float tempoPerHit;
         public float tempoMax;
         public int tempoHoldFrames = 50;
+        /// <summary>What floats over him now and then at full momentum; null = nothing.</summary>
+        public string tempoCall = "STORM";
+        /// <summary>
+        /// Spin flow (Shiranui, Fighter.Shiranui.cs): momentum also comes from every blow of the wheel that follows another, met or not; the Weapon button held goes on from one into the next;
+        /// and at full momentum its edges reach <see cref="spinWidth"/> metres wider.
+        /// </summary>
+        public bool spinFlow;
+        public float spinWidth;
         /// <summary>A landed blade blow lets a dash cancel the rest of the move from the frame after the hit (the twin blades' flow).</summary>
         public bool dashCancelOnHit;
+        /// <summary>
+        /// The weapon has to be out of the foe first: the way out of a landed blow that every weapon has, a dash or the guard (Fighter.Flow.cs, RecoveryCancel), opens with the next blow and not right after
+        /// contact. For the slow ones of the second phase.
+        /// </summary>
+        public bool committed;
+        /// <summary>Only out of these, when it is set: Nisshoku flows out of the moon and is bound to the sun. Null = every blade blow.</summary>
+        public string[] dashCancelMoves;
 
         // ---------------- traits on the blows ----------------
         /// <summary>Damage × this on every blow (the style's weight).</summary>
@@ -130,6 +145,11 @@ namespace Kage
         public float rearFrom, rearTo;
         /// <summary>The weapon whose recorded swings, hits and guards it sounds like ("iwakudaki"); null = its family's.</summary>
         public string soundsLike;
+        /// <summary>
+        /// How many presses may wait their turn, the newest taking the place of the last one waiting; guarding, or a dash out of a blow, drops them all. 0 = the game's own queue
+        /// (<see cref="FairnessTuning.queueSize"/>), where whoever taps fast has four blows still to come after he has stopped. The whole second phase has 2 (<see cref="WeaponStyles"/>).
+        /// </summary>
+        public int pressQueue;
         /// <summary>Presses that cut one of the weapon's moves short once it has landed.</summary>
         public StyleCancel[] cancels;
         /// <summary>
@@ -137,6 +157,10 @@ namespace Kage
         /// for one use. 0 = never.
         /// </summary>
         public int lastMomentFrames;
+        /// <summary>An ordinary guard opens the <see cref="CancelWhen.LastMomentBlock"/> cancels as well, however early it was up (Kannuki's Gate Lock).</summary>
+        public bool anyBlockOpens;
+        /// <summary>These moves landed one after the other open them too; null = never (Fighter.Kannuki.cs).</summary>
+        public string[] openingString;
         /// <summary>Frames of a move in which the weapon is braced: a foe that rushes onto it is shoved away at once.</summary>
         public RushBrace[] braces;
         /// <summary>Metres a second at which a foe on its feet or in an attack counts as rushing. A dash always does.</summary>
@@ -154,6 +178,8 @@ namespace Kage
         /// </summary>
         public PlaceMark[] placeMarks;
         public int placeFrames = 60;
+        /// <summary>How many may stand open at once; one more closes the oldest.</summary>
+        public int placeMax = 1;
         public float placeReach;
         public PlaceAnswer[] placeAnswers;
         /// <summary>
@@ -161,9 +187,18 @@ namespace Kage
         /// knocks the foe by <see cref="catchKb"/> (x away from him) in place of the window's own; zero = the window's own.
         /// </summary>
         public string[] catchMoves;
+        /// <summary>The catch takes whoever is off the ground (<see cref="Fighter.InTheAir"/>), on the way up as well (Ryūjin).</summary>
+        public bool catchAnyAir;
         public UnityEngine.Vector2 catchKb;
         /// <summary>Blows that pull the foe a short step in.</summary>
         public HookPull[] pulls;
+        /// <summary>
+        /// The share of the speed its levels give that it keeps, 0 to 1. What is left goes into its weight: damage and posture (<see cref="Fighter.WeighLevels"/>). 1 = all of it, as every weapon
+        /// of the first phase; the four slow ones of the second keep a fifth, so that a great axe at level ten is not a katana.
+        /// </summary>
+        public float levelSpeed = 1f;
+        /// <summary>Blows that wait, wound up, for as long as the Weapon button stays down, and land harder for it or turn into another (Fighter.HeldBlows.cs).</summary>
+        public HoldBlow[] holds;
         /// <summary>Launchers that, landed clean, allow one more strike in the air before he comes down.</summary>
         public string[] airStrikeAfter;
 
@@ -185,6 +220,10 @@ namespace Kage
         CaughtFalling,
         /// <summary>He is in the air with one more strike allowed (<see cref="WeaponStyle.airStrikeAfter"/>). One use.</summary>
         AirStrike,
+        /// <summary>As <see cref="Landed"/>, but only for a press with no direction (Kurokiba's Execution).</summary>
+        LandedStraight,
+        /// <summary>He holds all the charges he can (<see cref="WeaponStyle.chargeMax"/>), and the press has no direction.</summary>
+        FullCharge,
     }
 
     /// <summary>
@@ -226,6 +265,10 @@ namespace Kage
     {
         public string moveId;
         public int cancelFrom;
+        /// <summary>Metres over the deck it stands at; 0 = where the blow landed.</summary>
+        public float high;
+        /// <summary>Only a blow that was held back to the full leaves one (<see cref="WeaponStyle.holds"/>).</summary>
+        public bool heldOnly;
     }
 
     /// <summary>
@@ -242,6 +285,8 @@ namespace Kage
         public float stepStop;
         public int cutFrame;
         public HitWindow cut;
+        /// <summary>It answers from however far off (Tenkai's Closing Cut), whatever <see cref="WeaponStyle.placeReach"/> is.</summary>
+        public bool anywhere;
     }
 
     /// <summary>
@@ -257,6 +302,23 @@ namespace Kage
         public float stopAt;
         /// <summary>Only a foe on its way back is hooked; any other takes the blow as it is written.</summary>
         public bool retreatingOnly;
+    }
+
+    /// <summary>
+    /// A blow he can hold back: on frame <see cref="at"/> of the move, the top of its windup, he waits for as long as the Weapon button is down, <see cref="most"/> frames at most, and lets go when
+    /// it comes up. Held for all of them it does <see cref="damage"/> and <see cref="posture"/> times as much and stops the fight <see cref="stop"/> frames longer; held for half, half of that.
+    /// With <see cref="into"/> the blow becomes that one instead, once he has held it for <see cref="most"/> frames.
+    /// </summary>
+    public struct HoldBlow
+    {
+        public string moveId;
+        /// <summary>The button that holds it: None = Weapon.</summary>
+        public Btn button;
+        public int at, most, stop;
+        public float damage, posture;
+        public MoveDef into;
+        /// <summary>Whether it may be held, or turn, now; null = always.</summary>
+        public Func<Fighter, bool> when;
     }
 
     /// <summary>A move that shakes the floor (the hammer's tremor), the frame its head meets the floor and how far ahead of the feet.</summary>

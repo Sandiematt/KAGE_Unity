@@ -308,6 +308,51 @@ namespace Kage.Tests
                 add("hook", "hooked", (face, each) => Again(light, Take(light).Apart, face, 1, false, _ => true, each));
                 add("reap", "reaped, the mark spent", (face, each) => Again(light, Take(light).Apart, face, 3, false, n => n > 1 && !Foe.Hooked, each));
             }
+            if (Kage.moves is NisshokuMoves crescents)
+            {
+                add("charged", "both charges in hand", (face, each) =>
+                {
+                    _s.Place(2.4f, face);
+                    Kage.FillCharge();
+                    return From(() => true, each);
+                }, KageView.Kage, 1, 6, 12, 20, 30);
+                foreach (var both in new[] { crescents.eclipse, crescents.corona })
+                    add(both == crescents.eclipse ? "total" : "total-corona", $"Total Eclipse, {both.display}", (face, each) =>
+                    {
+                        _s.Place(Take(both).Apart, face);
+                        Kage.FillCharge();
+                        Kage.StartMove(both);
+                        return From(() => Kage.move == both && Kage.moveFrame >= both.hits[0].from, each);
+                    }, KageView.Both, 0, 6, 12, 15, 18, 22);
+            }
+            if (Kage.moves is NisshokuMoves moon)
+            {
+                add("moon-out", "the moon out there", (face, each) => { _s.Place(2.2f, face); Kage.StartMove(moon.orbit); return From(() => Kage.MoonAway, each); }, KageView.Both, 0, 6, 14, 26, 40, 60);
+                add("moon-flare", "the sun alone", (face, each) => { _s.Place(1.2f, face); Kage.LetMoonGo(new Vector2(Kage.Pos.x + face * 2f, Kage.Pos.y + 1f)); Kage.StartMove(moon.press); return From(() => Kage.move == moon.press && Kage.moveFrame >= 4, each); }, KageView.Both, 0, 5, 9, 11, 14, 22);
+                add("implosion", "Total Eclipse out of his hands", (face, each) => { _s.Place(2.3f, face); Kage.LetMoonGo(new Vector2(Kage.Pos.x + face * 2.9f, Kage.Pos.y + 1f)); Kage.StartMove(moon.implode); return From(() => Kage.move == moon.implode && Kage.moveFrame >= 6, each); }, KageView.Both, 0, 4, 8, 10, 11, 13, 16, 22);
+            }
+            if (Kage.moves is RyujinMoves sea)
+            {
+                bool Sent(float apart, float face) { _s.Place(apart, face); Kage.StartMove(sea.harpoon); return true; }
+                add("harpoon", "thrown through him, and the lightning", (face, each) => Sent(2.6f, face) && From(() => Kage.TridentAway, each), KageView.Both, 0, 4, 9, 20, 46, 56);
+                MoveDef sent = null;
+                bool After(MoveDef next, int wait)
+                {
+                    if (sent != next && Kage.Trident == TridentIs.Planted && Kage.TridentAge >= wait) Kage.StartMove(sent = next);
+                    return sent == next && Kage.move == next;
+                }
+                add("recall", "called back through him, and the fork", (face, each) => { sent = null; return Sent(2.6f, face) && From(() => After(sea.recall, 24), each); }, KageView.Both, 0, 5, 9, 14, 22, 32, 44);
+                add("blink", "there with the lightning", (face, each) => { sent = null; return Sent(3f, face) && From(() => After(sea.blink, 20), each); }, KageView.Both, 0, 4, 9, 14, 17, 22, 30);
+            }
+            if (Kage.moves is TenkaiMoves sky)
+                add("sever", "two rifts, and the Sever through both", (face, each) =>
+                {
+                    _s.Place(1.5f, face);
+                    Kage.OpenRift(1.2f);
+                    Kage.OpenRift(2.8f);
+                    Kage.StartMove(sky.sever);
+                    return From(() => Kage.move == sky.sever && Kage.moveFrame >= 4, each);
+                }, KageView.Both, 0, 14, 26, 28, 30, 33, 40);
             if (s.HasQuake)
                 foreach (var quake in s.quakes)
                     if (Moves.FirstOrDefault(m => m.id == quake.moveId) is { } smash)

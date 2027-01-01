@@ -4,7 +4,7 @@ namespace Kage
 {
     /// <summary>
     /// Kurokiba, the bearded masakari (docs/weapon-vfx/kurokiba.md): a boar's tusk. A swing is one broad black horn, blunt at the axe and drawn out to a point behind it, with an ember along
-    /// its outer side. The hook is the one stroke that runs the other way: from far out home to Kage, with a barb at its near end.
+    /// its outer side. Where it lands there is one bite of ember in the way the edge goes. The hook is the one stroke that runs the other way: a taut line from the beard home to Kage.
     /// </summary>
     public sealed partial class KurokibaFx : Vfx.RareWeaponFx
     {
@@ -15,7 +15,7 @@ namespace Kage
         bool _turned, _caught, _missed;
         float _foeFrom;
         int _struck = -1;           // the frame of the move on which it last met somebody
-        bool[] _bitten;             // told to the mark of the hook's blow: it held, so the bite is drawn instead
+        bool[] _bitten;             // told to the mark of the hook's blow: it held, so the taut line is drawn instead
 
         void Forget()
         {
@@ -44,31 +44,44 @@ namespace Kage
             if (move == null)
             {
                 if (Kage.InGuardStance) Braced(r, Weapon(0f), Weapon(1f));
+                else if (InReach()) Hungry(r, Weapon(0f), Weapon(1f));
                 return;
             }
+            if (Kage.HoldsBack) Hungry(r, Weapon(0f), Weapon(1f));          // held up there, the ember is awake along the blade
+            // Every stroke goes by the move's own window: it begins two frames before the first that can land and is gone six after the last.
             switch (move.id)
             {
-                case "kurokiba.chop": Horn(r, 12, 20, .3f, 1.15f); break;
-                case "kurokiba.hew": Horn(r, 20, 29, .39f, 1.75f); break;
-                case "kurokiba.reap": Horn(r, 12, 20, .27f, 1.25f); break;
-                case "kurokiba.rise": Horn(r, 13, 23, .36f, 1.5f); break;
-                case "kurokiba.wedge": Horn(r, 9, 33, .36f, 1.6f); break;
-                case "kurokiba.poll": Butt(r, 10, 17, .24f, .85f); break;
-                case KurokibaMoves.HookId: Hook(r, frame); break;
-                case "kurokiba.haul": if (frame <= 11) Charge(r, frame); break;
-                case "cleaver.hack": Horn(r, 8, 17, .25f, 1f); break;
-                case "cleaver.stepHack": Horn(r, 8, 17, .26f, 1.05f); break;
-                case "cleaver.hack2": Butt(r, 8, 18, .22f, .85f); break;
-                case "cleaver.lowHack": Horn(r, 8, 17, .24f, .95f); break;
-                case "cleaver.hew": Horn(r, 16, 27, .36f, 1.5f); break;
-                case "cleaver.airChop": Horn(r, 8, 19, .29f, 1.3f); break;
+                case KurokibaMoves.HookId: Hook(r, move, frame); break;
+                case KurokibaMoves.HaulId: if (frame <= move.hits[0].from) Charge(r, frame); break;
+                case KurokibaMoves.DropId: Horn(r, move, .42f, 3f); break;
+                case KurokibaMoves.CleaveId: Horn(r, move, .4f, 2.9f); break;
+                case "kurokiba.hew": case "cleaver.hew": Horn(r, move, .36f, 2.6f); break;
+                case "kurokiba.rise": Rise(r, move, frame); break;
+                case "kurokiba.wedge": Horn(r, move, .32f, 2.3f); break;
+                case "kurokiba.chop": Horn(r, move, .27f, 2f); break;
+                case "kurokiba.reap": case "cleaver.stepHack": Horn(r, move, .25f, 1.9f); break;
+                case "cleaver.hack": case "cleaver.lowHack": case "cleaver.airChop": Horn(r, move, .22f, 1.6f); break;
+                case "kurokiba.poll": Butt(r, move, .21f, 2.4f); break;
+                case "cleaver.hack2": Butt(r, move, .2f, 2f); break;
             }
         }
 
-        void Hook(Ribbon r, int frame)
+        void Horn(Ribbon r, MoveDef m, float width, float longest) => Horn(r, m.hits[0].from - 2, m.hits[0].to + 6, width, longest);
+        void Butt(Ribbon r, MoveDef m, float width, float longest) => Butt(r, m.hits[0].from - 4, m.hits[0].to + 6, width, longest);
+
+        /// <summary>A foe stands where the hook would get him, and Kage is free to throw it: the beard is hungry.</summary>
+        bool InReach()
         {
-            // Out, the edge alone: a slight horn, for it only chops.
-            if (frame < KurokibaMoves.HookBack) { Horn(r, 14, 21, .19f, 1f); return; }
+            var foe = Kage.opponent;
+            if (foe == null || foe.health <= 0f || !Kage.Grounded || !Kage.SameFloor(foe) || foe.state is FState.Down or FState.Launched or FState.KO) return false;
+            float ahead = (foe.Pos.x - Kage.Pos.x) * Facing;
+            return ahead > KurokibaMoves.HookNear && ahead < KurokibaMoves.HookFar;
+        }
+
+        void Hook(Ribbon r, MoveDef move, int frame)
+        {
+            // Out: the head, a horn like any other. It is let go when he begins to haul.
+            if (frame < KurokibaMoves.HookBack) { Horn(r, move.hits[0].from - 2, KurokibaMoves.HookBack, .22f, 1.9f); return; }
             Vector2 beard = path[0].tip;
             if (!_turned)
             {
@@ -79,43 +92,45 @@ namespace Kage
             }
             if (_caught)
             {
-                if (frame <= KurokibaMoves.HookBackEnd + 4) Home(r, beard, 1f - Mathf.Max(0, frame - KurokibaMoves.HookBackEnd) / 5f, true);
+                if (frame <= KurokibaMoves.HookBackEnd + 4) Taut(r, beard, 1f - Mathf.Max(0, frame - KurokibaMoves.HookBackEnd) / 5f);
                 if (Kage.HookedFoe is { } foe) Furrow(r, foe.Pos.x, foe.Floor);
             }
-            else if (frame <= KurokibaMoves.HookBackEnd) Home(r, beard, 1f, false);
-            else if (!Kage.moveHit && frame <= 58) Slack(r, beard, (frame - KurokibaMoves.HookBackEnd) / 30f);
-            if (Kage.moveHit) Lit(r, path[0].grip, beard, frame);
+            else if (frame <= KurokibaMoves.HookBackEnd) Home(r, beard);
+            else if (!Kage.moveHit && frame <= move.total - 2) Slack(r, beard, (frame - KurokibaMoves.HookBackEnd) / (move.total - 2f - KurokibaMoves.HookBackEnd));
+            if (Kage.moveHit && frame >= KurokibaMoves.HookOpens) Lit(r, path[0].grip, beard, frame, move.total);
         }
 
         public override void Swing(in SwingFx s)
         {
             if (!s.Body) return;
-            if (s.move?.id is "kurokiba.check" or "kurokiba.haul") Shove(s.tip, Vector2.right * Facing, .82f);
-            else Tusks(s.tip, s.dir, .46f, false, 6);
+            // on somebody, the mark of the blow says it
+            if (!Kage.moveHit) Shove(s.tip, s.move?.id is "kurokiba.check" or KurokibaMoves.HaulId ? Vector2.right * Facing : s.dir, .5f);
         }
 
         public override bool Trait(string trait, Vector2 at, Vector2 dir, float amount)
         {
+            if (trait == "quake")
+            {
+                // the edge in the deck (hew, drop): where the axe is, not where he stands
+                Riven(new Vector2(Mathf.Lerp(Kage.Pos.x, Weapon(1f).x, .9f), Kage.Floor), Kage.move?.id == KurokibaMoves.DropId ? 1.5f : 1.05f);
+                return true;
+            }
             if (trait != "pull") return false;
             _caught = true;
-            if (_bitten != null) _bitten[0] = true;
+            if (_bitten != null) _bitten[0] = true;      // the taut line is the mark of a hook that holds
             _foeFrom = Kage.HookedFoe != null ? Kage.HookedFoe.Pos.x : at.x;
-            Bite(at, dir);
             return true;
         }
 
         public override bool Hit(in HitInfo info, Vector2 at, Vector2 dir, bool strong)
         {
             _struck = Kage.moveFrame;
-            if (KurokibaMoves.Blunt(info.moveId)) { Knock(at, dir, strong ? 1.12f : .92f); return true; }
-            if (!info.w.sword) { Tusks(at, dir, strong ? .8f : .62f, false, 7); return true; }
-            // The inside of the beard goes in toward Kage. When it holds, the bite takes the place of this.
-            if (info.moveId == KurokibaMoves.HookId && info.window == KurokibaMoves.HookWindow)
-            {
-                Tusks(at, new Vector2(-Facing, .12f), .78f, true, 8, _bitten = new bool[1]);
-                return true;
-            }
-            Tusks(at, dir, strong ? 1.32f : 1.02f, true, 8);
+            if (info.moveId is "kurokiba.check" or KurokibaMoves.HaulId) { Knock(at + Vector2.right * (.3f * Facing), Vector2.right * Facing, .74f); return true; }     // the haft goes straight out
+            if (KurokibaMoves.Blunt(info.moveId)) { Knock(at, dir, strong ? .86f : .7f); return true; }
+            if (!info.w.sword) { Knock(at, dir, strong ? .7f : .56f); return true; }
+            // The inside of the beard goes in toward Kage. When it holds, the taut line takes the place of this.
+            if (info.moveId == KurokibaMoves.HookId && info.window == KurokibaMoves.HookWindow) Gash(at, new Vector2(-Facing, .12f), .8f, _bitten = new bool[1]);
+            else Gash(at, dir, info.moveId is KurokibaMoves.DropId or KurokibaMoves.CleaveId ? 2f : info.moveId is "kurokiba.hew" or "cleaver.hew" ? 1.5f : strong ? 1.3f : 1f);
             return true;
         }
 
@@ -142,7 +157,7 @@ namespace Kage
         {
             if (kind != FxKind.Dust || !Kage.Grounded) return base.MoveFx(kind, move, frame, at);
             // The Step In stamps: his front foot tears the deck the way he comes.
-            if (move.id == "kurokiba.haul" && frame < 10) Rooted(new Vector2(at.x + .3f * Facing, Kage.Floor), -Facing, .74f);
+            if (move.id is KurokibaMoves.HaulId or KurokibaMoves.DropId) Rooted(new Vector2(at.x + .3f * Facing, Kage.Floor), -Facing, .74f);
             else Scuff(at, -Facing, .74f);
             return true;
         }

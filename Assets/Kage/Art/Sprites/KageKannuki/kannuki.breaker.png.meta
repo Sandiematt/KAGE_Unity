@@ -1,0 +1,812 @@
+fileFormatVersion: 2
+guid: 1c805f02fd0e82d48a51d6218ccb7041
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kannuki.breaker_00
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 470
+        width: 202
+        height: 208
+      alignment: 9
+      pivot: {x: 0.605198, y: -0.016225962}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6071a847239026f4188f60a02dccca96
+      internalID: -1485920709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 696
+        width: 200
+        height: 208
+      alignment: 9
+      pivot: {x: 0.66875, y: -0.018629808}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cbfe2d4280a536419ac2c48f632239b
+      internalID: -1750233696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 212
+        height: 234
+      alignment: 9
+      pivot: {x: 0.7016509, y: -0.012286325}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712c6c3f9996e794885c49ca2a5ed085
+      internalID: -570039624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_03
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 2
+        width: 218
+        height: 232
+      alignment: 9
+      pivot: {x: 0.68233943, y: -0.03609914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e11987c96f1de6244a0ffbc32f0b1d12
+      internalID: 897913590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_04
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 2
+        width: 212
+        height: 228
+      alignment: 9
+      pivot: {x: 0.6615566, y: -0.04989035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09ea35eb7d089954ca0f1480e45e9c51
+      internalID: -1109971899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_05
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 240
+        width: 216
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6215278, y: -0.075334825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af46f6e9f78dce44595c5c4f51d76a89
+      internalID: 381025369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_06
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 240
+        width: 218
+        height: 224
+      alignment: 9
+      pivot: {x: 0.60665137, y: -0.08203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1470b5c85b7d94d96db497a24a26a7
+      internalID: -687589066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_07
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 240
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5957207, y: -0.096283786}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dfe37a7833657e42bb6e5d966857359
+      internalID: -1640309760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_08
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 470
+        width: 224
+        height: 220
+      alignment: 9
+      pivot: {x: 0.5926339, y: -0.11079545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50dda63928029fc4aad539e53fe42e82
+      internalID: -2113140838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 470
+        width: 222
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5867117, y: -0.12556307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7206506cb7319245927f989d420a654
+      internalID: -268713812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_10
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 2
+        width: 202
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5779703, y: -0.14325221}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46573e83fb56db642a36308bac3130e3
+      internalID: 21422179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 240
+        width: 192
+        height: 226
+      alignment: 9
+      pivot: {x: 0.51432294, y: -0.11670354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb3787d462a8f5b489ac83a021d5bab3
+      internalID: 998174688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_12
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 470
+        width: 200
+        height: 220
+      alignment: 9
+      pivot: {x: 0.43125, y: -0.07215909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44e0f897bfeec614e9f6d846aabd04f7
+      internalID: 1432246931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_13
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 908
+        width: 190
+        height: 204
+      alignment: 9
+      pivot: {x: 0.40394738, y: -0.058210783}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7903bed09ed01e42bc96934611e2564
+      internalID: -863790297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_14
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1116
+        width: 184
+        height: 184
+      alignment: 9
+      pivot: {x: 0.4035326, y: -0.042798914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56bebe83056120f408201ff22bc32665
+      internalID: -376773077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_15
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1116
+        width: 172
+        height: 172
+      alignment: 9
+      pivot: {x: 0.42877907, y: 0.018168604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff846577e91c8134495dce7155d961c2
+      internalID: 771503532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1314
+        width: 168
+        height: 162
+      alignment: 9
+      pivot: {x: 0.4389881, y: 0.019290123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9061b036fd7df4c4d9f6093861623e51
+      internalID: -997129179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_17
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 1314
+        width: 166
+        height: 154
+      alignment: 9
+      pivot: {x: 0.4442771, y: 0.013798702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88db96d46d791a24c8057a44ae0d5f14
+      internalID: 392823624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_18
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 1314
+        width: 162
+        height: 148
+      alignment: 9
+      pivot: {x: 0.4521605, y: 0.027871622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6240a9aa22b89240bdb895638ba8435
+      internalID: 824339838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_19
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 1314
+        width: 170
+        height: 158
+      alignment: 9
+      pivot: {x: 0.43676472, y: 0.0039556962}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edfbae60aba87954392ba161f40e681b
+      internalID: -143810532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_20
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1116
+        width: 176
+        height: 174
+      alignment: 9
+      pivot: {x: 0.4247159, y: -0.010775862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6fd3341e523092408a9fc0ebdcaf036
+      internalID: 693395911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_21
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 1116
+        width: 148
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5016892, y: -0.015292553}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f42d9c8c481b7846ba35f2001579f5b
+      internalID: 1481458650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1116
+        width: 150
+        height: 194
+      alignment: 9
+      pivot: {x: 0.48833334, y: -0.009664948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a89487a4d24961b4bb1e0ce859c87e14
+      internalID: -1913391379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_23
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 908
+        width: 162
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5138889, y: -0.0069444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0569ce54ef227954892b4e79b5baa9b9
+      internalID: 856600685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 908
+        width: 200
+        height: 204
+      alignment: 9
+      pivot: {x: 0.54125, y: 0.007965687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ce28e1ffcdd0741b9368b092810a79
+      internalID: 1204463172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_25
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 696
+        width: 206
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5473301, y: 0.007965687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf826b95f873a854d89612d07d665442
+      internalID: 215176718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_26
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 696
+        width: 202
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5631188, y: 0.007965687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd3c980826dee14ab1bc5c8f9aace37
+      internalID: 1466117062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_27
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 696
+        width: 200
+        height: 206
+      alignment: 9
+      pivot: {x: 0.57375, y: 0.015169903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c294dfa3f1cefe4a85e1c51bab1f44b
+      internalID: 1422294940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kannuki.breaker_28
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 908
+        width: 196
+        height: 204
+      alignment: 9
+      pivot: {x: 0.59821427, y: 0.007965687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac5689d4f6d2c4242a5ab463f755e65d
+      internalID: -321797232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ca3be9e0b7410de4bb594b071f9a22b5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kannuki.breaker_00: -1485920709
+      kannuki.breaker_01: -1750233696
+      kannuki.breaker_02: -570039624
+      kannuki.breaker_03: 897913590
+      kannuki.breaker_04: -1109971899
+      kannuki.breaker_05: 381025369
+      kannuki.breaker_06: -687589066
+      kannuki.breaker_07: -1640309760
+      kannuki.breaker_08: -2113140838
+      kannuki.breaker_09: -268713812
+      kannuki.breaker_10: 21422179
+      kannuki.breaker_11: 998174688
+      kannuki.breaker_12: 1432246931
+      kannuki.breaker_13: -863790297
+      kannuki.breaker_14: -376773077
+      kannuki.breaker_15: 771503532
+      kannuki.breaker_16: -997129179
+      kannuki.breaker_17: 392823624
+      kannuki.breaker_18: 824339838
+      kannuki.breaker_19: -143810532
+      kannuki.breaker_20: 693395911
+      kannuki.breaker_21: 1481458650
+      kannuki.breaker_22: -1913391379
+      kannuki.breaker_23: 856600685
+      kannuki.breaker_24: 1204463172
+      kannuki.breaker_25: 215176718
+      kannuki.breaker_26: 1466117062
+      kannuki.breaker_27: 1422294940
+      kannuki.breaker_28: -321797232
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

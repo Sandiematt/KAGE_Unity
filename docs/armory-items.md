@@ -71,7 +71,7 @@ All nine [merchant weapons](act3-design.md#the-weapons) are class (a) (`JsTables
 | Kurokiba (Axe) | merchant / Second Phase shop 3400 | cleaver (`cleaver`), epic | (a) | listed |
 | Nisshoku (Crescents) | merchant / Second Phase shop 6000 | twin blades (`twin`), legendary | (a) | listed |
 | Ryūjin (Trident) | merchant / Second Phase shop 7000 | spear (`spear`), legendary | (a) | listed |
-| Tenkai (Greatblade) | merchant / Second Phase shop 8500 | heavy tachi (`tachi`, heavy two-hand grip), legendary | (a) | listed |
+| Tenkai (Twin Swords) | merchant / Second Phase shop 8500 | two long swords (`tachi`, one in each hand), legendary | (a) | listed |
 
 All nine have their CoreUI tile/icon/illustration art (`ui_w_<id>`, `icon_w_<id>`, `big_w_<id>`) and their own built sprite sets (`kage_<id>` in `SpriteRoster.KageWeapons`). If a set is ever missing, `SpriteRoster.KageSet` falls back to that family's nearest First Phase stand-in.
 

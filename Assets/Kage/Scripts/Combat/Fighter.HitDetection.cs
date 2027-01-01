@@ -13,7 +13,7 @@ namespace Kage
         static readonly Vector2 ShinLocal = new(0f, -0.1f);
 
         // ChainLine draws the free links and weight at a fixed width in world space.
-        float StrikeRadius(HitWindow window) => window.chainWhip ? window.radius : window.radius * _contactScale;
+        float StrikeRadius(HitWindow window) => window.chainWhip ? window.radius : (window.radius + SpinWidth(window)) * _contactScale;
 
         void HitPoints(HitPoint hp, HitWindow w, List<Vector2> into)
         {
@@ -670,7 +670,7 @@ namespace Kage
         /// <summary>The hit-stop of a clean blow: the window's own, more for a critical and a legendary weapon, never past the cap.</summary>
         int ImpactHold(HitWindow w, bool crit, int extra = 0)
         {
-            int hold = w.hitstop + (crit ? 3 : 0) + LegendaryHold(w, crit) + extra;
+            int hold = w.hitstop + (crit ? 3 : 0) + LegendaryHold(w, crit) + extra + HeldStop();
             return OldRules ? hold : Mathf.Min(Mathf.Max(w.hitstop, CombatT.hitstopCap), hold);
         }
 

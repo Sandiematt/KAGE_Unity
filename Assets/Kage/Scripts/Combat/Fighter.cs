@@ -323,7 +323,7 @@ namespace Kage
         public float Mass { get => rb.mass; set => rb.mass = value; }
         /// <summary>The legacy switch (combat.json): the old manual push and knockback that ignores mass.</summary>
         bool LegacyPhysics => ctx != null && ctx.LegacyHits;
-        public bool CanBeThrown => Grounded && (state == FState.Idle || state == FState.Walk || state == FState.Run || state == FState.Skid || state == FState.Crouch || (state == FState.Blockstun && !FairT.protectBlockstun) || (state == FState.Attack && move != null && !move.isThrow && moveFrame > move.unflinchingTo && !BaseInvulnerable()));
+        public bool CanBeThrown => Grounded && (state == FState.Idle || state == FState.Walk || state == FState.Run || state == FState.Skid || state == FState.Crouch || (state == FState.Blockstun && !FairT.protectBlockstun) || (state == FState.Attack && move != null && !move.isThrow && !move.Unflinches(moveFrame) && !BaseInvulnerable()));
         public bool IsAttacking => state == FState.Attack && move != null;
         /// <summary>True while dashing forward along the ground (routes Dash + S / Dash + P to each weapon's dash attack).</summary>
         public bool IsForwardDash => state == FState.Dash && !_dashAir && _dashDir > 0;
@@ -404,10 +404,14 @@ namespace Kage
             TurnTick();
             FlowTick();
             if (ctx?.Things != null) ThingStep(ref inp);        // a thing beside him or in his hands takes his presses, on a road that has things (Fighter.Things.cs)
+            DropStalePresses(inp);
             if (inp.p) Buffer(Btn.P, inp);
             if (inp.k) Buffer(Btn.K, inp);
             if (inp.s) Buffer(Btn.S, inp);
             if (inp.x) Buffer(Btn.X, inp);
+            if (Style is { spinFlow: true }) SpinOn(inp);       // the Weapon button held keeps the staff turning (Fighter.Shiranui.cs)
+            if (moves is TetsuganMoves) ReadBrace(inp);         // the button and the stick of a held brace (TetsuganMoves.Fighter.cs)
+            if (Style is { holds: not null }) ReadHold(inp);    // the button of a blow that waits while it is down (Fighter.HeldBlows.cs)
             // the rage art: a press of its own beside the queue, so it is neither held up by a string nor breaks one (RageArts/Fighter.RageArt.cs)
             _rageBuf++;
             if (inp.rage) _rageBuf = 0;

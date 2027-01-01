@@ -11,21 +11,21 @@ namespace Kage.Rules
             new JsWeapon
             {
                 Id = "kannuki", Name = "Kannuki", Cls = "Tonfa", Tab = "blades", Stance = "twin",
-                Desc = "Iron batons for close counters. Guard at the last instant to cancel your opening jab into a kick.",
+                Desc = "Iron batons for close work. Guard a blow or land all three of the string, then Kick or Special breaks the gate open.",
                 Lore = "Cut from the Outer Gate's iron bolt by a Fortress smith. Its keeper dropped the pair retreating up the barbican.",
                 Len = 50, Hands = "dual", Stats = new int[] { 52, 88, 38 },
             },
             new JsWeapon
             {
                 Id = "hibari", Name = "Hibari", Cls = "Jitte", Tab = "blades", Stance = "katana",
-                Desc = "A forked jitte. Catch a high blade to turn your next thrust into a side switch; low blows and grabs beat it.",
+                Desc = "A forked jitte for quick hands. Back + Weapon catches any blow but a low one or a grab, and the next thrust comes from his other side.",
                 Lore = "A bailiff of the Hall of Records used it to disarm oath-breakers. He laid it on the ledger the night he deserted.",
                 Len = 50, Hands = "1", Stats = new int[] { 50, 74, 46 },
             },
             new JsWeapon
             {
                 Id = "tetsugan", Name = "Tetsugan", Cls = "Kanabo", Tab = "heavy", Stance = "cleaver",
-                Desc = "Studded basalt built to stop a rush. Pause early in the string to brace the club and shove chargers back.",
+                Desc = "Studded basalt, slow and not to be stopped. Hold a blow back to make it heavier. Back + Weapon braces: let go to shove, go forward to ram.",
                 Lore = "Hewn from black basalt beneath the Fortress walls. The mason who banded it fell defending the Pump House door.",
                 Len = 120, Hands = "2", Stats = new int[] { 84, 34, 60 },
             },
@@ -39,37 +39,37 @@ namespace Kage.Rules
             new JsWeapon
             {
                 Id = "shiranui", Name = "Shiranui", Cls = "Twinblade staff", Tab = "polearms", Stance = "spear",
-                Desc = "Twin blades on a spinning shaft. Land the front cut for a faster reverse strike, or break off to hold space.",
+                Desc = "Twin blades that never stop turning. A blow that lands goes on from the other end. Tap or hold and it turns faster and wider.",
                 Lore = "Tempered in the green oil-fires of the Conduit Galleries. The warder who spun it vanished between lantern posts.",
                 Len = 160, Hands = "2", Stats = new int[] { 58, 68, 80 },
             },
             new JsWeapon
             {
                 Id = "kurokiba", Name = "Kurokiba", Cls = "Axe", Tab = "heavy", Stance = "cleaver",
-                Desc = "Heavy bearded steel. Hook a retreating foe with the inner beard to drag them back into punch range.",
+                Desc = "Heavy bearded steel. The hook bites and drags a foe in, and Weapon then is an execution. One too heavy to drag pulls you in instead.",
                 Lore = "Beaten around a wild tusk in the Lord's Barracks forge. The breaker who claimed it lost his grip on the Last Stair.",
                 Len = 110, Hands = "2", Stats = new int[] { 90, 28, 56 },
             },
             new JsWeapon
             {
                 Id = "nisshoku", Name = "Nisshoku", Cls = "Crescents", Tab = "blades", Stance = "twin",
-                Desc = "Sun and moon crescents. Store a charge with the moon, then spend it on a sun strike for a bouncing launch.",
+                Desc = "Quick moon, heavy sun. Moon hits charge the sun's. Hold Weapon to send the moon out wheeling, then press it again to shut both on a foe.",
                 Lore = "Cast at a mountain shrine beyond the border during a noon eclipse. The twin smiths took a half each and parted ways.",
                 Len = 40, Hands = "dual", Stats = new int[] { 62, 82, 32 },
             },
             new JsWeapon
             {
                 Id = "ryujin", Name = "Ryūjin", Cls = "Trident", Tab = "polearms", Stance = "spear",
-                Desc = "Dragon-horned trident of unmatched reach. Catch a falling foe between the horns to link a grounded thrust.",
+                Desc = "Dragon-horned trident of unmatched reach. Hold Forward + Weapon to throw it through a foe. Weapon calls it back, Forward + Weapon takes you there.",
                 Lore = "Kept in a coastal shrine beyond the inland sea until a storm took the roof. A diver dragged the fork from the surf.",
                 Len = 200, Hands = "2", Stats = new int[] { 66, 58, 98 },
             },
             new JsWeapon
             {
-                Id = "tenkai", Name = "Tenkai", Cls = "Greatblade", Tab = "heavy", Stance = "cleaver",
-                Desc = "A split greatblade. Its overhead tears a rift behind: cut that spot again, or step into it with a thrust.",
-                Lore = "Forged past the northern passes as two edges parted by empty air. Its maker planted it in stone and never returned.",
-                Len = 150, Hands = "2", Stats = new int[] { 96, 22, 88 },
+                Id = "tenkai", Name = "Tenkai", Cls = "Twin Swords", Tab = "heavy", Stance = "cleaver",
+                Desc = "Weapon swings the black sword, Punch the white one. Great blows tear rifts: step through one, shut both blades on it, or hold Weapon to cut all.",
+                Lore = "One bar of steel, split at the forge past the northern passes. Kuro drank the smoke, Shiro the snow. Neither cuts alone.",
+                Len = 125, Hands = "dual", Stats = new int[] { 96, 48, 88 },
             },
         };
     }

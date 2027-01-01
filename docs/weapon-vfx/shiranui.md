@@ -1,25 +1,21 @@
-# Shiranui, ghost lanterns
+# Shiranui, ghost fire on a wheel
 
-Curled flame tongues with dark hearts (`#031917`), deep teal-black ink rims (`#062A26`), jade flame bodies (`#1FAE94`) and a thin pale jade edge (`#C8FFD9`) on one curved side — never blobs. The live end of the staff leaves a row of flames that go out one after another from oldest to newest so the eye sees which end strikes next.
+One crescent of green flame for each blow, along the way the point really went: the edge is hot (`#C8FFD9` on `#5CE2BE`) with a dark teal rim outside it (`#062A26`), and from there the jade (`#1FAE94`) fades inwards to nothing. Thin licks stream back off the edge. A filled band with a dark vein in it was tried and read as a leaf. Made again on 2027-01-01 with the [moves](../weapon-moves/shiranui.md).
 
-The [move sheet](../weapon-moves/shiranui.md) gives the timing and live ends (`Weapon` front, `OffWeapon` rear). `ShiranuiFx` tracks the live end and fast-answer state; `ShiranuiFx.Drawing` paints the curled tongues, shaft jump and rings.
+`ShiranuiFx` reads the move's own windows: which end strikes, when its crescent is drawn and which end is next. `ShiranuiFx.Drawing` paints. No frame of a move is written there.
 
 | Cue | Picture | Sound |
 | --- | --- | --- |
-| Live-end lantern | A single quiet curled flame sits on whichever tip strikes next (front by default; switches to rear after Lantern Cut, back to front after Reverse, Answering or Under Flame). | Silent while waiting. |
-| Lantern Cut | A band of ghost fire where the front blade went, its lit edge and its tongues on the outer side of the curve; past two thirds of its length it comes apart into single flames, on 8–15, extinguishing from oldest to newest. | Turning staff air rush with wood tick and lantern flutter (`swing_shiranui_light`). |
-| Fast answer open | The moment Lantern Cut lands (`Kage.moveHit`), the front flame goes out and a **bright twin-curled crown** ignites on the rear tip with a 6-frame flare pulse. Guarded or missed, only a small single quiet flame lights on 14. | Bright ghost-lantern ignition harmonic (`wpn_shiranui_ready`). |
-| Answering Flame (fires) | On frame 1 a curled flame dart races down the shaft from front to rear shedding three tongues; frames 3–11 sweep the brightest row of six curled flames on the rear blade. | Fast shaft-zip and urgent early-cresting flame reversal (`swing_shiranui_quick`). |
-| Reverse Flame | Frames 8–16 sweep a paler, smaller row of four muted teal tongues on the rear blade with no shaft jump. | Standard heavy staff whirl (`swing_shiranui_heavy`). |
-| Marsh-Fire Turn, Rising Wheel, Falling Wheel | Front blade draws its row of lanterns on the first window, then the rear blade takes over with a brighter row on the second. | Light then heavy staff passes (`swing_shiranui_light` / `heavy`). |
-| Wandering Light, Ember/Shin/Falling Prod, Grave Light | A curved tapered thrust line along the front blade with two or three trailing curled tongues. | Light or heavy staff pass (`swing_shiranui_light` / `heavy`). |
-| Parting Flame | Rear arc on 8–16 drops hanging curled lanterns in world space on 10, 12 and 14 that linger and snuff out while Kage leaps back; scuffs on 4 and 16. | Staff whirl (`swing_shiranui_light`). |
-| Reed Sweep | Low front-blade row of five curled tongues kept just above the deck on 4–16. | Staff whirl (`swing_shiranui_light`). |
-| Under Flame | Four muted tongues on a short upward rear hook on 7–13. | Staff pass (`swing_shiranui_light`). |
-| Wrap Shove | **No flame**: a dull inked teal wrap band on 9–12 and calligraphic tapered dual teal pressure arcs on swing/hit. | Blunt wrap strike (unarmed punch sound). |
-| Hit | A curved tapered jade-ink cut slit for three frames and three curled flame tongues (five on strong blows) fanning along the blow and snuffing out one after another. | Crisp flame-blade cut with flaring lantern hiss and hollow resonance (`wpn_shiranui_hit_light` / `heavy`). |
-| Guard & Guarded | Holding guard lights a steady inked teal band along the central wrap between the lilies. A guarded blow pinches three small tongues flat against a curved stop and gutters them backward. | Wrapped wood haft stop with damped flame hiss (`def_block_shiranui`). |
-| Parry | Two crescents of flame chase each other round the place where the blow was stopped, one for each end of the staff; the light runs further along them on a perfect one. | Full staff spin clang with orbiting flame ring (`def_parry_shiranui`, plus chime on perfect). |
-| Dash | One small curled ghost-lantern flame left hanging at the live tip on frames 0 and 6, guttering out in six frames. | The game's dash. |
+| A blow of an end | From 3 frames before its window to 5 after it, in the fight's own frames: a horn that is full behind the point and drawn out to nothing, reaching in towards the hands. The way is worked out round the middle of the staff, which is what it turns about; it stops short of his face, and a level round is drawn before him only. It swells into the contact and stands through the hit-stop. Launchers and enders a third deeper, the last blow of the Special two thirds. | `swing_shiranui_light`, `_heavy`, `_quick` |
+| A thrust (Wandering Light, Ember, Shin and Falling Prod, Grave Light) | One long needle of flame along the shaft, pointed in front of the blade, with a lick blown back on either side. | light or heavy |
+| The next blow of the wheel | The fire runs along the shaft from the end that has struck to the one that comes. | with the swing |
+| **Spin flow** (the trait) | Both points burn. The end that strikes next has a lick of flame at rest; the faster the staff turns the higher both stand, and at full speed each wears a crown of three. Crescents get up to three quarters deeper and shed more licks. Past 60 % each blow of the wheel leaves an after-image. | silent |
+| Full speed reached | One flame shoots off either end. | `wpn_shiranui_ready` |
+| Boots | A thin dull teal stroke on the last of the boot's way. | the game's |
+| Wrap Shove | No flame: the band of the wrap lit, and two teal arcs of pressure where it lands. | the blunt one |
+| Hit | One narrow cut through the foe in the way of the blow, white hot with a green and a dark rim, gone in 8 frames, and four thin streaks thrown forward off it; five for a heavy blow, seven and half as large again for launchers and enders. Against a foe who stands chest to chest it is drawn on the foe and not over Kage's face. | `wpn_shiranui_hit_light` / `heavy` |
+| Guard, guarded | A dull band along the wrap while he guards. A guarded blow pinches three small flames flat and gutters them. | `def_block_shiranui` |
+| Parry | Two crescents of flame chase each other round the place where the blow was stopped. | `def_parry_shiranui` |
+| Dash, Wandering Light, Marsh-Fire Turn, Parting Flame, Sea of Lanterns, Marsh Gyre | Two green after-images, and one flame left hanging where a dash began. | the game's |
 
-`Vfx.RareWeaponFx.MoveEnd` discards sampled arcs immediately; every detached flame, jump, ring and scuff finishes within eight real frames. Foley recipes live in `Tools/sfx/foley/epic_weapons.py`.
+With fewer flashes (`GameFeel.reduceFlash`) the hot line is jade and the after-images are half as bright. Everything detached is gone within eight real frames.

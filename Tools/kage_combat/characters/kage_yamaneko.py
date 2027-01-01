@@ -1,27 +1,29 @@
-"""Kage with Yamaneko, the wildcat claws (SAN-321): a cat, low and forward. He sits back on his haunches with his trunk stretched out over the front knee, one glove at the
-height of his cheek and the other low by it, and he prowls: his walk is a crouched one. Whatever strikes is thrown out of that crouch and comes back into it.
+"""Kage with Yamaneko, the wildcat claws (SAN-321, made again after docs/act3-weapon-overhaul.md): a cat, low and forward, its back knee near the deck, one glove at his cheek and the
+other by his belt. He prowls in a crouch and runs flat out.
 
-He must not read as Tsubame, whose blades trail and spread, nor as his bare fists with other pictures. So both gloves are always ahead of him, no blow is a straight punch
-but the four small ones on Punch, and every blow opens or closes the whole back: rakes come over the shoulder, up from the deck or round from behind the hip. It is the shortest
-reach he has, so his hips go in with it (sway), over feet that stay where they are; only the pounce and the kicks leave the spot.
+The takes carry him: nothing plants his feet or holds his hips still in a blow, each blow is another take or another stretch of one, and the arms are turned (bend) only where the take
+leaves the claws pointing at the deck. Two exposures of windup, two of strike, and the first of these is the furthest one, because the game holds it while the blow stops on the foe.
 
-The gauntlets lie along his forearms in every drawing by themselves (kage_yamaneko_parts.py), so a clip aims the arms and nothing else. The moves, their frames and their cues:
+The gauntlets lie along his forearms in every drawing by themselves (kage_yamaneko_parts.py), so a clip moves the arms and nothing else. The moves, their frames and their takes:
 docs/weapon-moves/yamaneko.md.
 """
 import json
 from math import cos, tau
 from pathlib import Path
 import played
-from characters.kage_heavy import BASE, BORROWS, SHIELD, approved, techniques
+from characters.kage_heavy import AXE, BASE, BORROWS, SHIELD, approved, techniques
 from moves_body import laid
 
-BEAST, HOOK, UPPER, COMBO, QUAD, CROSS = 'Bosses/Mutant Swiping','Unarmed/Hook Punch','Unarmed/Uppercut','Unarmed/Punch Combo','Unarmed/Quad Punch','Unarmed/Punching'
-STRAIGHT, LEAP, DUCK, PROWL, HAUNCH = 'Unarmed/Cross Punch','Agile/Flying Knee Punch Combo','Agile/Dodging','Pro Magic Pack/Crouch Walk Forward','Pro Magic Pack/Crouch Idle'
+BEAST, WIDE, BOW, HAMMER = 'Bosses/Mutant Swiping',SHIELD+'attack (3)','Pro Magic Pack/Standing 2H Magic Attack 02','Pro Magic Pack/Standing 2H Magic Area Attack 01'
+OVER, LEAP, BACKFLIP, RISING = 'Bosses/Flip Kick(1)','Unarmed/Flying Knee Punch Combo','Bosses/Flip Kick','Unarmed/Back Flip To Uppercut'
+ROUND, DRAG, UPPER = AXE+'melee attack 360 low','Pro Magic Pack/Standing 2H Magic Attack 05','Unarmed/Uppercut'
+THRUST = 'Agile/Thrust Slash'
+PROWL, HAUNCH = 'Pro Magic Pack/Crouch Walk Forward','Pro Magic Pack/Crouch Idle'
 
-FRONT, BACK, KNEES = 30, 24, .95       # mm from his hips to each foot, and how far his legs are bent: 1 is straight
+FRONT, BACK, KNEES = 32, 25, .92       # mm from his hips to each foot, and how far his legs are bent: 1 is straight
 STAND = dict(front=FRONT, back=BACK, reach=KNEES, flat=True)
 # The arms at rest (upper arm, forearm): the right glove low before his belt, the left one at his cheek.
-R, L = (-122,-20), (-26,42)
+R, L = (-118,-14), (-24,46)
 
 
 def arms(right, left, weight=.95):
@@ -42,11 +44,6 @@ GUARD = arms(R,L)
 def held(count, **more):
     """The claws are on his hands. Which way they point is the forearm's doing."""
     return dict(blade=[0]*count, off_blade=[0]*count, **more)
-
-
-def planted(sway, reach=KNEES, front=FRONT, back=BACK, **more):
-    """Both feet stand still where the stance has them, and his hips go over them by sway, mm. The take gives the trunk."""
-    return dict(centre='still', stand=dict(front=front,back=back,reach=reach,sway=sway,flat=True), **more)
 
 
 def lean(*degrees):
@@ -78,10 +75,10 @@ def legwork(key, count, right=R, left=L, **more):
 
 CLIPS = {
     # ---------------------------------------------------------------- between the blows
-    'Idle': dict(source=SHIELD+'idle', frames=[1,4,8,13,101,95,90,84], loop=True, fps=12, cancel=0, blend=[3,7], stand=STAND, bend=dict(Spine=32), point=GUARD, **held(8)),
+    'Idle': dict(source=SHIELD+'idle', frames=[1,4,8,13,101,95,90,84], loop=True, fps=12, cancel=0, blend=[3,7], stand=STAND, bend=dict(Spine=38), point=GUARD, **held(8)),
     # The prowl: knees bent, his head on one level.
     'Walk': dict(source=PROWL, frames=[1,4,7,10,13,16,19,22,25,28,31], period=34, loop=True, fps=12, cancel=0, bend=dict(Spine=4), point=GUARD, **held(11)),
-    'Run': dict(source=SHIELD+'run', frames=[2,5,7,10,13,15,18,21], loop=True, cancel=0, bend=dict(Spine=34), point=arms([a for a,_ in RUNS],[b for _,b in RUNS]), **held(8)),
+    'Run': dict(source='Pro Magic Pack/Standing Sprint Forward', frames=[1,3,5,7,9,11,13,15], period=16, loop=True, cancel=0, bend=dict(Spine=24), **held(8)),
     'Crouch': dict(source=HAUNCH, frames=[1,7,13,19,25,30,35,40], loop=True, fps=12, cancel=0, bend=dict(Spine=22), point=arms((-104,-30),(-40,22)), **held(8)),
     'Jump': dict(source=SHIELD+'jump', frames=[3,5,8,12,18,22,25], cancel=1, point=arms([None,(-60,20),(-30,40),(-40,30),(-70,10),(-100,-10),None],[None,(10,60),(24,64),(10,50),(-10,30),(-20,36),None]),
                  bend=lean(28,20,12,14,20,28,32), **held(7)),
@@ -97,76 +94,52 @@ CLIPS = {
     'Death': fallen('Death'), 'Launched': fallen('Launched'), 'GetUp': fallen('GetUp',[0]*6+[.3,.6,.85,.95]),
     'Kunai': approved('Kunai',[0]*5,dict(RightArm=(R[0],.95),RightForeArm=(R[1],.95)),moves=['kunai'],stand=STAND,bend=dict(Spine=26),off_blade=[0]*5),
 
-    # ---------------------------------------------------------------- the string (Weapon x3)
-    # The left glove over the top of his guard and down his face.
-    'yamaneko.rake': dict(source=[(0,BEAST,57),(5,BEAST,50),(9,BEAST,39),(12,BEAST,41),(15,BEAST,43),(24,BEAST,53),(33,BEAST,57)], kind='slash', frames=[0,5,9,12,15,24,33], strikes=[2], cancel=4, blow='off', bend=lean(24,6,24,28,28,24,24),
-                          point=arms([None,(-128,-26),(-136,-30),(-138,-32),(-138,-32),(-128,-26),None],[None,(62,112),(22,22),(-18,-10),(-30,-26),(-34,14),None],1),
-                          **planted([0,-5,6,8,7,4,0],[KNEES,.93,.94,.95,.955,.95,KNEES]), **held(7)),
-    # The right one round from behind his hip, across the ribs, the whole back behind it.
-    'yamaneko.cross': dict(source=HOOK, kind='slash', frames=[14,21,29,32,35,46,56], strikes=[2], cancel=4, bend=lean(28,30,24,24,24,26,28),
-                           point=arms([None,(-158,-128),(-40,-10),(-30,10),(-34,8),(-80,-10),None],[None,(-10,60),(-100,0),(-124,-28),(-124,-26),(-80,20),None],1),
-                           **planted([0,-5,9,11,11,6,0],[KNEES,.92,.94,.945,.945,.945,KNEES]), **held(7)),
-    # Both arms flung wide, and they close on him like jaws, one from above and one from below, and rip through each other.
-    'yamaneko.rip': dict(moves=['twin.fang1','twin.fang2','twin.fang3','twin.fang4'], source=STRAIGHT, kind='slash', frames=[10,17,24,30,33,35,38,46,55], strikes=[3], cancel=6, blow='both', canvas=1.3,
-                         bend=lean(30,10,-2,12,16,18,18,24,28), roll=[0,90,180,180,180,180,120,40,0],
-                         point=arms([None,(-140,-70),(-152,-110),(-44,-6),(4,24),(20,44),(10,30),(-70,0),None],[None,(50,100),(82,130),(26,-2),(-8,-30),(-30,-54),(-40,-40),(-32,20),None],1),
-                         **planted([0,-1,-1,8,11,12,11,6,0],[KNEES,.98,.99,.96,.97,.975,.97,.95,KNEES]), **held(9)),
+    # ---------------------------------------------------------------- the string (Weapon x3): left foot, right foot, off both
+    # The left glove from over his head, and the left foot comes down with it.
+    'yamaneko.rake': dict(source=BEAST, kind='slash', frames=[31,36,40,42,45,48], strikes=[2], cancel=4, blow='off', ground=[2.5,2.5,'foot','foot','foot','foot'], bend=dict(Spine=[4,-12,20,32,34,26], RightArm=[0,0,0,-30,-40,-20], LeftArm=[0,0,-8,-30,0,0]), point=dict(LeftArm=([150,150,20,-40,-40,-40],[0,.35,.2,0,0,0])), **held(6)),
+    # Both arms wound up behind him, and the right one through his ribs with the right foot thrown far ahead.
+    'yamaneko.cross': dict(source=WIDE, kind='slash', frames=[12,17,24,26,28,29], strikes=[2], steps=True, cancel=4, ground=[2.5,2.5,'foot','foot','foot','foot'], bend=dict(Spine=[0,-14,12,18,20,20], RightArm=[0,0,-55,-48,-30,-10]), **held(6)),
+    # Bent back like a bow with both gloves behind his head, and all of it forward at once.
+    'yamaneko.rip': dict(moves=['twin.fang1','twin.fang2','twin.fang3','twin.fang4'], source=BOW, kind='slash', frames=[18,27,40,43,53,66], strikes=[2], cancel=4, blow='both', canvas=1.3, ground=['foot','foot',2,'foot','foot','foot'],
+                         bend=dict(Spine=[-4,-18,26,36,28,22], RightArm=[0,-20,-35,26,20,0], LeftArm=[0,30,30,-39,-20,0]), **held(6)),
 
     # ---------------------------------------------------------------- Weapon and a direction
-    # The pounce: down on his haunches, off both feet and stretched out flat along the deck, and the claws come down on him before the feet do.
-    'yamaneko.pounce': dict(moves=['twin.dashThrough'], source=[(0,HAUNCH,1),(4,LEAP,14),(7,LEAP,19),(10,LEAP,34),(13,LEAP,40),(15,LEAP,46),(18,LEAP,49),(24,HAUNCH,10),(30,HAUNCH,20)], kind='slash',
-                            frames=[0,4,7,10,13,15,18,21,25,30], blend=[1,2,3,4,5,6,7,8], strikes=[4], cancel=7, blow='both', canvas=1.3, ground=['foot','foot',4,11,6,'foot','foot','foot','foot','foot'],
-                            bend=lean(24,46,50,40,38,22,14,18,22,26),
-                            point={**arms([None,(-150,-90),(-100,-40),(20,20),(6,-12),(-22,-36),(-40,-36),(-80,-30),(-110,-24),None],[None,(-130,-80),(-40,10),(34,36),(22,-2),(-14,-30),(-26,-20),(-30,14),(-28,34),None],1),
-                                   **dict(RightUpLeg=([-105,-111.5,-136,-158,-150,-107.3,-111.2,-108.2,-99.3,-90.9],[1,1,1,1,1,1,1,1,1,1]), RightLeg=([-165,-193.3,-152,-176,-174,-159.6,-176.5,-173.3,-166.6,-176.5],[1,1,1,1,1,1,1,1,1,1]),
-                                          LeftUpLeg=([-25,-13.5,-122,-146,-86,-19.5,-13.6,-20.2,-30.4,-23.7],[1,1,1,1,1,1,1,1,1,1]), LeftLeg=([-68.5,-84.3,-146,-168,-134,-104,-116.6,-110.1,-92.5,-87.1],[1,1,1,1,1,1,1,1,1,1]),
-                                          RightFoot=([-38]*10,[1,1,0,0,0]+[1]*5), LeftFoot=([-38]*10,[1,1,0,0,0]+[1]*5))},
-                            **held(10)),
-    # The slip: a short hop back out of it, low behind both bracers, and from where he comes down the right glove over his head at whoever came after him.
-    'yamaneko.slip': dict(moves=['twin.crossSlash'], source=[(0,DUCK,10),(5,DUCK,17),(9,DUCK,22),(12,HOOK,24),(16,HOOK,31),(18,HOOK,34),(28,HOOK,46),(36,HOOK,56)], kind='slash',
-                          frames=[0,3,6,10,14,16.5,18,20,28,36], strikes=[5], cancel=7, bend=lean(28,18,12,14,10,26,30,30,28,28), ground=['foot',5,5,'foot','foot','foot','foot','foot','foot','foot'],
-                          point=arms([None,(-60,50),(-50,70),(-60,80),(96,140),(20,4),(-4,-22),(-16,-34),(-80,-20),None],[None,(-30,76),(-20,92),(-20,92),(-20,84),(-100,0),(-124,-28),(-122,-24),(-70,24),None],1),
-                          **planted([0,0,0,-1,-1,9,12,12,6,0],[KNEES,.93,.88,.84,.88,.925,.915,.91,.92,KNEES],[FRONT,26,24,FRONT,FRONT,FRONT,FRONT,FRONT,FRONT,FRONT],[BACK,20,20,BACK,BACK,BACK,BACK,BACK,BACK,BACK]), **held(10)),
-    # Down on one knee and level through the belly.
-    'yamaneko.gut': dict(moves=['twin.lowSlice'], source=SHIELD+'slash (5)', kind='low', frames=[4,9,14,18.5,21,24,33,41], strikes=[3], cancel=5, bend=lean(26,22,20,12,12,14,22,28),
-                         point=arms([None,(-150,-120),(-164,-150),(-58,-18),(-46,2),(-38,16),(-86,-14),None],[None,(-20,64),(-16,72),(-90,10),(-116,-10),(-116,-8),(-60,30),None],1),
-                         **planted([0,-2,-2,6,8,8,4,0],[KNEES,.86,.82,.84,.85,.85,.88,KNEES]), **held(8)),
-    # From the deck up past his own head with both legs under it: the left glove, points up, and the back opens to the camera.
-    'yamaneko.rise': dict(source=UPPER, kind='slash', frames=[3,7,10,14.5,16.5,18,22,29,37], strikes=[3], cancel=6, blow='off', canvas=1.3, bend=lean(28,44,46,10,-2,-6,-2,14,28), off_roll=[0,110,180,180,180,180,180,70,0],
-                          point=arms([None,(-110,-30),(-104,-20),(-140,-80),(-150,-100),(-152,-104),(-146,-90),(-128,-40),None],[None,(-110,-84),(-122,-96),(-8,24),(36,66),(56,84),(58,90),(10,62),None],1),
-                          **planted([0,-1,-1,4,4,3,2,1,0],[KNEES,.87,.84,.96,.995,.999,.995,.96,KNEES]), **held(9)),
+    # Off all fours, stretched out level over the deck, and down on him with both.
+    'yamaneko.pounce': dict(moves=['twin.dashThrough'], source=[(0,OVER,10),(6,OVER,16),(9,OVER,19),(13,OVER,20),(17,LEAP,45),(21,LEAP,50),(27,LEAP,56),(35,LEAP,76)], kind='slash', frames=[1,7,10,13,15,18,24,35], strikes=[2], cancel=5, blow='both', canvas=1.3,
+                            ground=['foot',4,12,9,6,'foot','foot','foot'], bend=dict(Hips=[0,34,62,50,34,12,0,0], Spine=[24,4,-14,0,10,14,8,14], RightArm=[0,-10,-56,-40,-30,-10,-16,0], LeftArm=[0,-20,-66,-50,-30,-10,-16,0]), **held(8)),
+    # Pressed again: both gloves over his head, and the whole back throws them into the deck.
+    'yamaneko.savage': dict(moves=['twin.crossSlash'], source=HAMMER, kind='slash', frames=[24,31,38,41,48,58,67], strikes=[2], cancel=4, blow='both', canvas=1.3, ground=['foot',3,'foot','foot','foot','foot','foot'], bend=dict(Spine=[0,-26,10,12,8,14,24], RightArm=[0,-10,-22,0,0,0,0], LeftArm=[0,-10,-16,0,0,0,0]), **held(7)),
+    # Once right round with his back to the foe, and the right glove comes out of it low.
+    'yamaneko.whirl': dict(source=ROUND, kind='slash', frames=[10,16,22,28,31,38,46], strikes=[3], steps=True, cancel=5, canvas=1.3, ground=[2.5,'foot','foot','foot','foot','foot','foot'], bend=dict(Spine=[6,0,0,12,20,18,24], RightArm=[0,0,0,-40,-30,0,0]), **held(7)),
+    # Down on one knee with both hooked into his legs, and up again with him in them.
+    'yamaneko.gut': dict(moves=['twin.lowSlice'], source=DRAG, kind='low', frames=[10,16,23,27,35,42], strikes=[2], cancel=4, blow='both', ground=['foot',2,'foot','foot','foot','foot'], bend=dict(Spine=[10,14,28,34,20,20], RightArm=[0,-20,-54,-50,10,0], LeftArm=[0,-20,-44,-40,10,0]), **held(6)),
+    # The left glove from the deck and straight up, and he goes up with it.
+    'yamaneko.rise': dict(source=UPPER, kind='slash', frames=[7,10,15,17,22,31], strikes=[2], cancel=4, blow='off', canvas=1.3, ground=['foot','foot',3,10,6,'foot'], bend=dict(Spine=[34,54,10,-12,-10,14], LeftArm=[0,0,-14,0,0,0]), off_roll=[60,180,180,180,150,40], **held(6)),
+    # Special: right, left, right, each from under the last and a stride further, and the third takes the foe off the deck.
+    'yamaneko.frenzy': dict(source=RISING, kind='slash', frames=[83,87,90,93,102,107,110,116,120,122,125,128], strikes=[2,5,8], steps=True, cancel=10, blow='both', canvas=1.3, ground=[2.5,2.5]+['foot']*10, bend=dict(Spine=[24,30,14,6,34,18,4,38,4,-8,2,14], RightArm=[0,55,30,20,0,0,0,40,0,10,0,0], LeftArm=[0,0,0,0,45,50,30,0,0,0,0,0]),
+                            roll=[0,180,180,180,120,60,60,180,180,180,90,0], off_roll=[0,0,0,60,180,180,180,90,0,0,0,0], **held(12)),
 
     # ---------------------------------------------------------------- in the air
-    # After the launch: the right glove up under him once more, and he stays up with him.
-    'yamaneko.chase': dict(moves=['twin.dive'], source=LEAP, kind='slash', frames=[22,25,28,31,34,38,43], strikes=[2], cancel=5, settle=False, ground='body', canvas=1.3, bend=lean(8,22,8,-4,-8,2,10), roll=[90,180,180,180,180,180,120],
-                           point={**arms([None,(-140,-110),(-10,18),(34,58),(50,76),(20,50),(-60,10)],[None,(-10,60),(-120,-30),(-134,-60),(-138,-66),(-110,-10),(-50,30)],1),
-                                  **dict(RightUpLeg=([-40,-30,-60,-84,-92,-84,-76],.9), RightLeg=([-110,-120,-140,-150,-150,-140,-126],.9), LeftUpLeg=([-50,-16,-24,-40,-50,-56,-62],.9), LeftLeg=([-120,-116,-120,-124,-126,-122,-116],.9))}, **held(7)),
-    # Down on him head first, both gloves out before him.
-    'yamaneko.dive': dict(moves=['twin.airSpin'], source=LEAP, kind='slash', frames=[26,30,34,39,42,44,46,49], strikes=[3], cancel=6, settle=False, ground='body', blow='both', canvas=1.3, bend=lean(4,-10,-6,26,34,34,30,26),
-                          point={**arms([None,(80,120),(100,140),(-20,-46),(-34,-58),(-36,-60),(-44,-54),(-70,-40)],[None,(60,100),(84,122),(-8,-36),(-20,-48),(-22,-50),(-30,-40),(-40,-20)],1),
-                                 **dict(RightUpLeg=([-50,-30,-20,-130,-146,-146,-120,-96],.9), RightLeg=([-110,-126,-128,-176,-190,-190,-160,-130],.9), LeftUpLeg=([-60,-50,-44,-110,-126,-126,-90,-56],.9), LeftLeg=([-120,-134,-134,-160,-172,-172,-140,-110],.9))},
-                          **held(8)),
+    'yamaneko.chase': dict(moves=['twin.dive'], source=BACKFLIP, kind='slash', frames=[10,14,19,21,23], strikes=[2], cancel=4, settle=False, ground='body', canvas=1.3, blow='off', off_roll=[90,180,180,180,180], bend=dict(Hips=[10,20,26,16,6], Spine=[16,24,10,0,0], LeftArm=[0,40,30,10,0]), **held(5)),
+    'yamaneko.maul': dict(source=LEAP, kind='slash', frames=[27,31,35,38,43], strikes=[2], cancel=4, settle=False, ground='body', canvas=1.3, bend=dict(Hips=[0,0,14,20,16], Spine=[-6,-16,8,16,16], RightArm=[0,-60,-62,-30,0]), **held(5)),
+    'yamaneko.hurl': dict(source=OVER, kind='kick', frames=[28,33,39,42,48], strikes=[2], cancel=4, settle=False, ground='body', canvas=1.3, limb=('RightFoot',.84), head='free', **held(5)),
+    'yamaneko.dive': dict(moves=['twin.airSpin'], source=BACKFLIP, kind='slash', frames=[30,35,40,40,42], strikes=[2], cancel=4, settle=False, ground='body', blow='both', canvas=1.3, head='free', bend=dict(RightArm=[0,0,-8,-8,0], LeftArm=[0,0,-26,-26,0]), **held(5)),
     'yamaneko.swat': legwork('AirPunch',8,[None,(80,130),(4,-8),(-20,-34),(-24,-38),(-50,-20),(-90,0),None],[None,(4,60),(-20,60),(-30,56),(-30,56),(-26,50),(-24,44),None],moves=['twin.airJab'],limb=None),
 
-    # ---------------------------------------------------------------- Punch: short stabs with the closed fist behind the claws
-    'yamaneko.jab': dict(moves=['twin.jab'], source=COMBO, kind='palm', frames=[8,14,18,20,22,28,40], strikes=[2], cancel=4, blow='off', bend=lean(30,24,30,31,31,30,30),
-                         point=arms([None,(-128,-26),(-134,-30),(-134,-30),(-134,-30),(-126,-24),None],[None,(-60,60),(-24,16),(-22,15),(-24,16),(-30,34),None],1), **planted([0,-4,7,8,8,4,0]), **held(7)),
-    'yamaneko.hook': dict(moves=['twin.hook'], source=HOOK, kind='palm', frames=[20,24,29,31.5,34,44,54], strikes=[2], cancel=4, bend=lean(28,24,26,26,26,28,28),
-                          point=arms([None,(-150,-60),(-26,30),(-20,34),(-22,34),(-70,0),None],[None,(-20,64),(-100,0),(-122,-26),(-122,-24),(-76,22),None],1), **planted([0,-4,8,10,10,5,0]), **held(7)),
-    'yamaneko.duck': dict(moves=['twin.crouchJab'], source=QUAD, kind='palm', frames=[8,11,14.5,16,18,24,32], strikes=[2], cancel=4, blow='off', bend=lean(28,34,34,34,34,32,28),
-                          point=arms([None,(-126,-24),(-130,-26),(-130,-26),(-130,-26),(-126,-24),None],[None,(-70,40),(-34,-2),(-32,-2),(-34,-2),(-40,30),None],1), **planted([0,-2,5,6,6,3,0],[KNEES,.86,.85,.85,.85,.87,KNEES]), **held(7)),
-    'yamaneko.stab': dict(moves=['twin.lunge'], source=CROSS, kind='thrust', frames=[2,6,9.5,12,13.5,17,21,26], strikes=[3], cancel=5, bend=lean(28,20,20,28,29,29,28,28),
-                          point=arms([None,(-150,-30),(-140,-10),(4,2),(6,2),(4,2),(-60,-10),None],[None,(-20,64),(-30,60),(-104,-6),(-124,-28),(-124,-26),(-76,22),None],1), **planted([0,-3,-2,12,14,14,7,0],[KNEES,.92,.92,.95,.965,.965,.94,KNEES]), **held(8)),
-    # Both gloves down into a man on the floor.
-    'yamaneko.pin': dict(moves=['twin.groundStab'], source=[(0,BEAST,57),(5,BEAST,50),(9,BEAST,39),(13,BEAST,41),(16,BEAST,43),(20,BEAST,46),(28,BEAST,53),(36,BEAST,57)], kind='slash', frames=[0,5,9,13,16,20,28,36], strikes=[3], cancel=6, blow='both', bend=lean(24,-2,0,36,38,36,28,24),
-                         point=arms([None,(70,120),(84,130),(-40,-44),(-42,-46),(-42,-46),(-90,-30),None],[None,(50,104),(70,116),(-26,-34),(-28,-37),(-28,-37),(-34,10),None],1),
-                         **planted([0,-1,-1,5,6,6,4,0],[KNEES,.97,.98,.95,.945,.945,.94,KNEES]), **held(8)),
+    # ---------------------------------------------------------------- Punch: stabs on the run, one foot after the other
+    'yamaneko.jab': dict(moves=['twin.jab'], source=THRUST, kind='palm', frames=[4,8,13,15,16,17], strikes=[2], steps=True, cancel=4, blow='off', bend=dict(Spine=[22,26,18,22,22,20], LeftArm=[70,110,-8,-4,0,0], LeftForeArm=[10,40,0,0,0,0]), off_roll=[180,180,180,180,90,0], **held(6)),
+    'yamaneko.hook': dict(moves=['twin.hook'], source=THRUST, kind='palm', frames=[17,21,26,29,32,36], strikes=[2], steps=True, cancel=4, ground=[2.5,2,'foot','foot','foot','foot'], bend=dict(Spine=[20,8,24,28,22,20], RightArm=[0,0,-34,-30,0,0]), **held(6)),
+    'yamaneko.duck': dict(moves=['twin.crouchJab'], source=LEAP, kind='palm', frames=[62,70,79,81,81], strikes=[2], cancel=4, ground=[2.5,'foot','foot','foot','foot'], bend=dict(Spine=[0,0,14,20,20], RightArm=[0,0,-20,-24,-10]), **held(5)),
+    'yamaneko.stab': dict(moves=['twin.lunge'], source='Unarmed/Cross Punch', kind='thrust', frames=[18,25,32,35,40,50], strikes=[2], cancel=4, ground=['foot',3,'foot','foot','foot','foot'], bend=dict(Spine=[10,-8,30,34,28,22], RightArm=[0,0,-12,-8,0,0], RightUpLeg=[0,0,14,14,8,0], LeftUpLeg=[0,-10,-14,-14,-8,0]), **held(6)),
+    # Off his feet and down on the man on the floor with both.
+    'yamaneko.pin': dict(moves=['twin.groundStab'], source=LEAP, kind='slash', frames=[34,41,50,54,62,75], strikes=[2], steps=True, cancel=4, blow='both', ground=['foot',9,'foot','foot','foot','foot'], bend=dict(Spine=[0,-4,10,6,4,10], RightArm=[0,0,-30,-34,-30,0], LeftArm=[0,0,-10,-34,-30,0]), **held(6)),
 
-    # ---------------------------------------------------------------- Kick: his own legs, the gloves kept up over them
-    'yamaneko.snap': legwork('HighKick',7,moves=['yamaneko.heel','twin.kick1','twin.backKick']),
-    'yamaneko.turn': legwork('SpinKick',8,moves=['twin.kick2']),
-    'yamaneko.shove': legwork('FrontKick',7,moves=['twin.pushKick']),
-    'yamaneko.sweep': legwork('Sweep',8,(-110,-40),(-34,20),moves=['twin.sweep']),
+    # ---------------------------------------------------------------- Kick
+    'yamaneko.snap': dict(moves=['twin.kick1'], source='Capoeira/martelo 2', kind='kick', frames=[5,9,13,15,19,23,26], strikes=[2], steps=True, cancel=4, limb=('LeftFoot',.84), bend=dict(LeftUpLeg=[0,0,6,10,0,0,0]), **held(7)),
+    'yamaneko.turn': dict(moves=['twin.kick2'], source='Capoeira/meia lua de compasso', kind='kick', frames=[23,29,37,39,42,45,50], strikes=[2], cancel=4, limb=('RightFoot',.84), head='free', **held(7)),
+    'yamaneko.flip': dict(moves=['twin.backKick'], source=BACKFLIP, kind='kick', frames=[14,21,30,33,37,41,46,52], strikes=[2], cancel=6, limb=('RightFoot',.84), head='free', canvas=1.3, ground=['foot','foot',12,16,12,6,'foot','foot'], **held(8)),
+    'yamaneko.sweep': dict(moves=['twin.sweep'], source='Capoeira/rasteira 2', kind='kick', frames=[7,12,20,25,29,33], strikes=[2], steps=True, cancel=4, limb=('RightFoot',.84), ground=[2.5,2.5,'foot','foot','foot','foot'], **held(6)),
+    'yamaneko.shove': legwork('FrontKick',7,ground=[2.5]+['foot']*6,moves=['twin.pushKick']),
     'yamaneko.airKick': legwork('DropKick',9,moves=['twin.airKick']),
 }
 # The three kicks he has with every weapon (KageArts.cs)
@@ -176,9 +149,10 @@ CLIPS.update(techniques(*_no,hands=None,off_blade=[list(v) for v in _no]))
 # How long each move of YamanekoMoves.cs is, and its hit windows. Change them there and here together, then draw the clip again: a clip gets its drawings where the time
 # goes. Once played_kage.json has an entry KageYamaneko (the exporter's), that one is taken and this table is not read.
 MOVES = {'yamaneko.'+k:v for k,v in dict(
-    rake=[20,[[6,8]]], cross=[23,[[7,10]]], rip=[36,[[10,14]]], pounce=[42,[[14,18]]], slip=[34,[[14,17]]], gut=[27,[[8,11]]], rise=[34,[[9,13]]], chase=[22,[[6,10]]], dive=[36,[[9,24]]], swat=[17,[[5,9]]],
-    jab=[16,[[5,7]]], hook=[20,[[7,10]]], duck=[16,[[5,8]]], stab=[24,[[8,11]]], pin=[24,[[9,13]]],
-    snap=[19,[[6,10]]], heel=[24,[[7,11]]], turn=[21,[[8,12]]], shove=[20,[[6,10]]], sweep=[22,[[6,10]]], airKick=[31,[[6,21]]]).items()}
+    rake=[20,[[6,7]]], cross=[22,[[6,7]]], rip=[30,[[9,11]]], pounce=[30,[[9,11]]], savage=[30,[[9,11]]], whirl=[28,[[9,11]]], gut=[24,[[8,9]]], rise=[30,[[8,10]]],
+    frenzy=[44,[[7,8],[15,16],[23,24]]], chase=[22,[[5,7]]], maul=[22,[[5,7]]], hurl=[28,[[8,10]]], dive=[36,[[8,20]]], swat=[16,[[5,7]]],
+    jab=[15,[[5,6]]], hook=[18,[[6,7]]], duck=[16,[[6,7]]], stab=[22,[[7,8]]], pin=[24,[[8,10]]],
+    snap=[20,[[6,7]]], turn=[23,[[7,8]]], flip=[30,[[8,10]]], sweep=[22,[[7,8]]], shove=[20,[[6,8]]], airKick=[26,[[6,15]]]).items()}
 
 
 def timed():
@@ -196,5 +170,5 @@ def timed():
 
 CHARACTER = dict(BASE, id='KageYamaneko', clips=CLIPS, played=timed(), borrow=BORROWS, lender='KageCombat', canvas=1.15, out='kage-yamaneko-render', dest='KageYamaneko',
                  manifest='kage_yamaneko_anims.json', dress=('characters.kage_yamaneko_parts','Yamaneko'),
-                 leaps=(*BASE['leaps'],'yamaneko.chase','yamaneko.dive','yamaneko.swat','yamaneko.airKick'),
+                 leaps=(*BASE['leaps'],'yamaneko.chase','yamaneko.maul','yamaneko.hurl','yamaneko.dive','yamaneko.swat','yamaneko.airKick'),
                  weapon=dict(model='yamaneko', hilt=(3.9,0), tip=(13.6,-1.6)), offhand=dict(model='yamaneko', hilt=(3.9,0), tip=(13.6,-1.6)))

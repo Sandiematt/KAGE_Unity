@@ -192,7 +192,7 @@ namespace Kage
 
             string weapon = save == null ? null : GameRules.HeldWeapon(save, stageId);
             if ((weapon == null ? KageCharacter.Id : SpriteRoster.KageSet(weapon)) is string his) ids.Add(his);
-            if (AnyHands || stageId == GameRules.PreludeStageId || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon)) ids.Add(SpriteRoster.KageBare);
+            if (AnyHands || stageId == GameRules.PreludeStageId || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon) || weapon == "ryujin") ids.Add(SpriteRoster.KageBare);      // Ryūjin is thrown, and he fights on with his hands
             if (HasLedges(stageId) && SpriteRoster.Built(SpriteRoster.KageClimb)) ids.Add(SpriteRoster.KageClimb);
             if (StretchData.Dev(stageId) is { } dev)
             {

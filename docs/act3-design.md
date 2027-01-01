@@ -123,15 +123,15 @@ The source is [the owner's page](reference/final-act-weapons/index.html) with it
 
 | Id | Name | Tier | Starts from family | Wins by | Price | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
-| `kannuki` | Kannuki, gatebolt tonfa | rare | `twin` | punishing after a block | 1200 | Claude Sanjay |
+| `kannuki` | Kannuki, gatebolt tonfa | rare | `twin` | walking in with blow after blow; a guard, or a whole string, opens the big kick | 1200 | Claude Sanjay |
 | `hibari` | Hibari, jitte | rare | `katana` | catching and redirecting | 1500 | Claude Personal |
-| `tetsugan` | Tetsugan, basalt kanabo | rare | `cleaver` | bracing against a rush | 1800 | Claude Fury ME |
+| `tetsugan` | Tetsugan, basalt kanabo | rare | `cleaver` | a brace that turns into a shove, a ram or a drop, and a deck that staggers | 1800 | Claude Fury ME |
 | `yamaneko` | Yamaneko, wildcat claws | epic | `twin` | chasing a launch | 2600 | Claude Personal |
-| `shiranui` | Shiranui, twinblade staff | epic | `spear` | reversing the spin | 3000 | Claude Sanjay |
-| `kurokiba` | Kurokiba, bearded masakari | epic | `cleaver` | breaking a retreat | 3400 | Claude Fury ME |
+| `shiranui` | Shiranui, twinblade staff | epic | `spear` | a staff that never stops turning | 3000 | Claude Sanjay |
+| `kurokiba` | Kurokiba, bearded masakari | epic | `cleaver` | fetching a foe who stands off or backs away | 3400 | Claude Fury ME |
 | `nisshoku` | Nisshoku, eclipse crescents | legendary | `twin` | alternating sun and moon | 6000 | Claude Personal |
-| `ryujin` | Ryūjin, dragon trident | legendary | `spear` | catching a landing | 7000 | Claude Fury ME |
-| `tenkai` | Tenkai, rift greatblade | legendary | `tachi` | choosing the second strike | 8500 | Claude Sanjay |
+| `ryujin` | Ryūjin, dragon trident | legendary | `spear` | holding the space, catching whoever is in the air | 7000 | Claude Fury ME |
+| `tenkai` | Tenkai, twin long swords | legendary | `tachi` | choosing the second strike | 8500 | Claude Sanjay |
 
 The merchant sells all nine, and all nine can be used in Act III (the owner, 2026-12-31; his page had kept the legendary three for Act IV). The legendary ones are meant to be dear: a first clear of the act pays about 3,700 to 5,600 coins, so one of them takes savings.
 

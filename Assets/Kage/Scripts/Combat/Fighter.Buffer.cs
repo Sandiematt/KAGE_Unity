@@ -30,9 +30,29 @@ namespace Kage
             if (ExecutionTakes(button, inp)) return;        // in a chained execution it asks for the next link (Fighter.ChainExecution.cs)
             var t = FairT;
             if (!t.queueInputs) _presses.Clear();
+            else if (Style != null && Style.pressQueue > 0) KeepRoom(Style.pressQueue);
             else if (_presses.Count >= Mathf.Max(1, t.queueSize)) return;
             if (_presses.Count == 0) _bufferAge = 0;
             _presses.Enqueue(new Press(button, (int)(inp.dx * facing), inp.dy));
+        }
+
+        /// <summary>The newest press takes the place of the last one waiting, so that what he does is what was asked for last (<see cref="WeaponStyle.pressQueue"/>).</summary>
+        void KeepRoom(int size)
+        {
+            if (_presses.Count < size) return;
+            int keep = size - 1, had = _presses.Count;
+            for (int i = 0; i < had; i++)
+            {
+                var press = _presses.Dequeue();
+                if (i < keep) _presses.Enqueue(press);
+            }
+        }
+
+        /// <summary>He guards, or dashes out of a string: blows that were asked for before that are off (<see cref="WeaponStyle.pressQueue"/>).</summary>
+        void DropStalePresses(in FrameInput inp)
+        {
+            if (_presses.Count == 0 || Style == null || Style.pressQueue <= 0 || LegacyAI) return;
+            if (inp.guardPressed || (inp.dash && state == FState.Attack)) _presses.Clear();
         }
 
         void ConsumeBuffer()
@@ -64,7 +84,7 @@ namespace Kage
 
         bool LinkWindow(MoveDef m, out int opens)
         {
-            opens = m.cancelFrom;
+            opens = moveHit && m.cancelOnHitFrom >= 0 ? m.cancelOnHitFrom : m.cancelFrom;
             if (_buffer == Btn.None) return false;
             if (m.airborne && FairT.airChain && _buffer == Btn.S && _bufferDy == 0 && _bufferFwd == 0 &&
                 m == moves.Select(Btn.P, 0, 0, true, this))

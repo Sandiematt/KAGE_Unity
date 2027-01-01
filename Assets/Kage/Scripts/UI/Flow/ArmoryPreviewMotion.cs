@@ -78,7 +78,7 @@ namespace Kage
                 case "kurokiba":  return new WeaponFrame(0.500f, 0.500f, 0.80f, 468f, 362f);
                 case "nisshoku":  return new WeaponFrame(0.500f, 0.500f, 1.10f, 474f, 318f);
                 case "ryujin":    return new WeaponFrame(0.500f, 0.500f, 0.70f, 464f, 344f);
-                case "tenkai":    return new WeaponFrame(0.500f, 0.500f, 0.71f, 464f, 344f);
+                case "tenkai":    return new WeaponFrame(0.500f, 0.500f, 0.95f, 474f, 330f);
                 default:          return DefaultFrame;
             }
         }

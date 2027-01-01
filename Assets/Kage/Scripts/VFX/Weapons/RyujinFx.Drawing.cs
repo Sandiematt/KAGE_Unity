@@ -76,6 +76,22 @@ namespace Kage
             return neck + d * (which == 0 ? along : along * .74f) + Across(Axis(d)) * (which * Apart * Mathf.Lerp(.7f, 1f, along));
         }
 
+        /// <summary>The claim has gone through him and on into the deck: what was in the points runs out along it, both ways.</summary>
+        void Earthed(Vector2 at)
+        {
+            at = new Vector2(Kage.Pos.x + Facing * RyujinMoves.ClaimAhead, Kage.Floor + .06f);
+            Beat("Ryujin earthed", 9, (r, u) =>
+            {
+                float left = 1f - u, far = .5f + 1.2f * Out(u);
+                for (int s = -1; s <= 1; s += 2)
+                {
+                    Vector2 end = at + new Vector2(s * far, .02f);
+                    Bolt(r, at, end, Jump(s + (int)(u * 6f)), 7, .12f * left, .03f * left + .006f, 1f);
+                    Bolt(r, at + new Vector2(s * far * .5f, 0f), at + new Vector2(s * far * .7f, .45f * left), Jump(s + 3), 3, .08f, .014f * left + .004f, 1f);
+                }
+            });
+        }
+
         /// <summary>After a blow that landed: a rung in each gap of the fork, from horn to point.</summary>
         void Gaps(Ribbon r, Vector2 neck, Vector2 point, float left)
         {
@@ -85,6 +101,50 @@ namespace Kage
                 Bolt(r, Tine(neck, point, s, .95f), Tine(neck, point, 0, .66f), Jump(s), 3, .05f, .013f * (.5f + .5f * left), Mathf.Min(1f, left * 2.4f));
                 if (left > .5f) Bolt(r, Tine(neck, point, 0, .4f), Tine(neck, point, s, .5f), Jump(s + 5), 3, .045f, .01f, 1f);
             }
+        }
+
+        /// <summary>Somebody is in the air before him: one spark after the other runs from horn to horn of the drawn fork. It is thin and says only that the fork would find him now.</summary>
+        void Beckon(Ribbon r, Vector2 neck, Vector2 point)
+        {
+            int beat = (int)(clock * 15f), side = beat % 2 == 0 ? 1 : -1;
+            Vector2 d = Axis(point - neck), high = Tine(neck, point, side, 1.02f), low = Tine(neck, point, -side, 1.02f), over = point + d * .1f;
+            // round the outside of the points, where the sky is behind it and not the ivory
+            Bolt(r, high, over, Jump(beat), 3, .06f, .021f, 1f);
+            Bolt(r, over, low, Jump(beat + 9), 3, .06f, .016f, 1f);
+            Glitter(r, high, d, .16f + .08f * (beat % 3), Ink, White);
+        }
+
+        /// <summary>On the way up with the fork behind his head the storm goes into the horns: more of it the nearer he is to the blow.</summary>
+        void Gather(Ribbon r, Vector2 neck, Vector2 point, float how)
+        {
+            Vector2 d = Axis(point - neck), n = Across(d), over = point + d * (.2f + .35f * how);
+            for (int s = -1; s <= 1; s += 2)
+            {
+                Bolt(r, Tine(neck, point, s, 1f), Tine(neck, point, 0, .6f), Jump(s), 3, .05f, .012f + .008f * how, 1f);
+                if (how > .45f) Bolt(r, Tine(neck, point, s, 1f), over + n * (s * .05f), Jump(s + 7), 4, .07f, .016f * how, 1f);
+            }
+        }
+
+        /// <summary>The storm comes down where the points have gone into the deck: one bolt out of the sky, and what is left of it runs out along the deck to both sides.</summary>
+        void Stormfall()
+        {
+            // the fight says so a moment before the drawing on show is the one with the points in the deck: the place is taken with the first picture of it
+            float floor = Kage.Floor + .04f, x = float.NaN;
+            float soft = GameFeel.reduceFlash ? .5f : 1f;
+            Beat("Ryujin stormfall", 8, (r, u) =>
+            {
+                if (float.IsNaN(x)) x = Weapon(1f).x;
+                Vector2 foot = new(x, floor);
+                float fade = 1f - Smooth(.45f, 1f, u), thick = (.062f - .04f * u) * (.6f + .4f * soft);
+                int seed = Jump(3);
+                Vector2 top = foot + new Vector2(-.55f * Facing, 4.6f), mid = foot + new Vector2(.16f * Facing + .1f * Dice(seed), 2.3f);
+                Bolt(r, top, mid, seed, 7, .17f, thick, fade);
+                Bolt(r, mid, foot, seed + 3, 6, .13f, thick * .9f, fade);
+                if (u < .5f) Bolt(r, mid, mid + new Vector2(.62f * Facing, -.72f), seed + 5, 4, .1f, thick * .4f, fade);
+                float t = Out(Mathf.Clamp01(u / .4f));
+                for (int s = -1; s <= 1; s += 2)
+                    Bolt(r, foot, foot + new Vector2(s * 1.15f * t, .05f), seed + 11 * s, 6, .07f, .024f * (1f - .5f * u), fade);
+            });
         }
 
         /// <summary>
@@ -215,7 +275,7 @@ namespace Kage
         }
 
         /// <summary>
-        /// He hangs between the horns: the jaws come round him out of the neck of the fork, shut on him in five frames and stand for a dozen. After that the bolts from horn to horn go on for as long as he
+        /// He hangs between the horns: the jaws come round him out of the neck of the fork, shut on him in five frames and are gone in two more; the hit-stop of the catch holds them. After that the bolts from horn to horn go on for as long as he
         /// is held.
         /// </summary>
         void Held(Ribbon r, Vector2 neck, Vector2 point, int since)
@@ -226,7 +286,8 @@ namespace Kage
             float steep = KMath.Ang(new Vector2(d.x * Facing, d.y));
             Vector2 looks = KMath.Dir(Mathf.Clamp(steep, -12f, 26f));
             looks.x *= Facing;
-            if (since < 17) Dragon(r, neck + d * .02f + looks * .02f, looks, 1.3f, Mathf.Lerp(40f, 17f, shut), 1f - Smooth(11f, 17f, since));
+            // gone before the shaft is drawn back past his own head
+            if (since < 7) Dragon(r, neck + d * .02f + looks * .02f, looks, 1.3f, Mathf.Lerp(40f, 17f, shut), 1f - Smooth(3f, 7f, since));
             Vector2 tip = Tine(neck, point, 0, 1f), over = tip + d * .12f;
             for (int s = -1; s <= 1; s += 2)
             {

@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: 6935772d36c6dd841ba30f5313072112
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.horizon_00
+      rect:
+        serializedVersion: 2
+        x: 1902
+        y: 290
+        width: 236
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5466102, y: 0.0148936175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3313d12c9416e2e4298427860eb515d0
+      internalID: 140916644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_01
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 290
+        width: 198
+        height: 188
+      alignment: 9
+      pivot: {x: 0.67424244, y: 0.009574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0190502df0336e64ba2c383d8b864ce2
+      internalID: -715998304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_02
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 290
+        width: 200
+        height: 192
+      alignment: 9
+      pivot: {x: 0.675, y: 0.011979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 066ed545873c85b409dd17878fe6f17e
+      internalID: 925626864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_03
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 290
+        width: 202
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6707921, y: 0.008910891}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aef74506ffe2834c8befce9b78db4d6
+      internalID: -114169344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_04
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 290
+        width: 200
+        height: 204
+      alignment: 9
+      pivot: {x: 0.6725, y: 0.0014705883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d47fc9701857ed94ebaed3a804edd962
+      internalID: -1609191234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_05
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 290
+        width: 218
+        height: 204
+      alignment: 9
+      pivot: {x: 0.60779816, y: -0.015686275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58cf67559a5d2bc4d8a39f4c47f57ece
+      internalID: -1609390987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_06
+      rect:
+        serializedVersion: 2
+        x: 2804
+        y: 2
+        width: 222
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5900901, y: -0.02952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb88a53ccbb68084896908ae3125a5dd
+      internalID: -1844470304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_07
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 2
+        width: 222
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5900901, y: -0.027142856}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ef70de0bd27074a9a5b31e41fff343
+      internalID: 1879167377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 290
+        width: 222
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5900901, y: -0.034285713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be980d052be9cbe438e593fb9d1d9990
+      internalID: -1468541653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_09
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 290
+        width: 242
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5681818, y: -0.030319149}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b36831555304cb4f88a5cc1f1cd9e34
+      internalID: -433154368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_10
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 290
+        width: 238
+        height: 204
+      alignment: 9
+      pivot: {x: 0.59243697, y: -0.0034313726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52568d08b1f9ee54b9224029b94c5fa2
+      internalID: -1648216434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_11
+      rect:
+        serializedVersion: 2
+        x: 2682
+        y: 290
+        width: 236
+        height: 186
+      alignment: 9
+      pivot: {x: 0.5254237, y: 0.015053763}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 898eb0e0b91e9464e8a0f378b9ee22d3
+      internalID: 1901426478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_12
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 504
+        width: 280
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5375, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0f2b17922a05644b6af45c81a95de4
+      internalID: 496216559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_13
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 504
+        width: 304
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5361842, y: 0.012921348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 398436ffc84a87e4fbffe5635d88d16f
+      internalID: -1012511019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_14
+      rect:
+        serializedVersion: 2
+        x: 2910
+        y: 504
+        width: 322
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5295031, y: 0.010227272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c284f755107fa148856160d88a4256f
+      internalID: -378555435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_15
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 504
+        width: 330
+        height: 176
+      alignment: 9
+      pivot: {x: 0.52575755, y: 0.01590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc7b1f98176f4744e83c53a9cd8ba01e
+      internalID: -1427667614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_16
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 504
+        width: 332
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5180723, y: 0.01875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aea0841280b00824590899cd6c3d75e4
+      internalID: 369085005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_17
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 504
+        width: 328
+        height: 176
+      alignment: 9
+      pivot: {x: 0.50457317, y: 0.01590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c276da308c7800468c2933235206196
+      internalID: -1858936502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_18
+      rect:
+        serializedVersion: 2
+        x: 2248
+        y: 504
+        width: 328
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49695122, y: 0.013068181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808864e0de31f274aa878179d3378210
+      internalID: -1361913262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_19
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 504
+        width: 326
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49079755, y: 0.010227272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95ec0e8a38ba6cd43b3fcc30fac36e61
+      internalID: 1186322038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_20
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 504
+        width: 324
+        height: 178
+      alignment: 9
+      pivot: {x: 0.4830247, y: 0.015730336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 162010aed8ebdb844a89cd1b11e832fe
+      internalID: 834808549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 504
+        width: 320
+        height: 180
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.015555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa068c42357f9094187b5fe952d78883
+      internalID: 995613592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_22
+      rect:
+        serializedVersion: 2
+        x: 2922
+        y: 290
+        width: 326
+        height: 184
+      alignment: 9
+      pivot: {x: 0.45552146, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4165e56b0e82534c951fa3ca8df7545
+      internalID: -360224860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_23
+      rect:
+        serializedVersion: 2
+        x: 2344
+        y: 290
+        width: 334
+        height: 186
+      alignment: 9
+      pivot: {x: 0.44461077, y: 0.012365592}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41fdf04c9795d1f4284917fe20ddd8dd
+      internalID: 786136093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_24
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 290
+        width: 346
+        height: 202
+      alignment: 9
+      pivot: {x: 0.44219652, y: 0.011386138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939ea18f2a46a3b49a7670dfd197d234
+      internalID: 1713109655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_25
+      rect:
+        serializedVersion: 2
+        x: 2454
+        y: 2
+        width: 346
+        height: 220
+      alignment: 9
+      pivot: {x: 0.4479769, y: 0.010454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8872d210fe6d2545af502cfa812c530
+      internalID: -557212972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_26
+      rect:
+        serializedVersion: 2
+        x: 2110
+        y: 2
+        width: 340
+        height: 232
+      alignment: 9
+      pivot: {x: 0.45, y: 0.009913793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db7786f18ae976d448e852840f9e633b
+      internalID: 1529600469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_27
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 2
+        width: 324
+        height: 246
+      alignment: 9
+      pivot: {x: 0.4398148, y: 0.007317073}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b74de49144606e49ba8a3976c31f0e8
+      internalID: -409844873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_28
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 2
+        width: 308
+        height: 254
+      alignment: 9
+      pivot: {x: 0.43344155, y: 0.011023622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25b8fbef2a84d2d42a78cc73754549e8
+      internalID: -1425671787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_29
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 2
+        width: 294
+        height: 260
+      alignment: 9
+      pivot: {x: 0.45918366, y: 0.01076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bee74bdaca4a714d83d792c0c3b480e
+      internalID: -174835031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_30
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 2
+        width: 292
+        height: 264
+      alignment: 9
+      pivot: {x: 0.46061644, y: -0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e8d4922642915e48982afe49c694f13
+      internalID: -817561569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_31
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 2
+        width: 290
+        height: 276
+      alignment: 9
+      pivot: {x: 0.45517242, y: -0.01884058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c2112ee5b88fb14db2946b945a5e662
+      internalID: 686538468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 288
+        height: 284
+      alignment: 9
+      pivot: {x: 0.44791666, y: -0.016549297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0765e4c2dc9168f41abcfe6a0fe0f03b
+      internalID: -1714580248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.horizon_33
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 2
+        width: 284
+        height: 268
+      alignment: 9
+      pivot: {x: 0.43485916, y: -0.0044776117}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 843accff5a426ce44b39bbc03daa4f5f
+      internalID: 1154373290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 78f03514a861ac24986f0b093572a161
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.horizon_00: 140916644
+      tenkai.horizon_01: -715998304
+      tenkai.horizon_02: 925626864
+      tenkai.horizon_03: -114169344
+      tenkai.horizon_04: -1609191234
+      tenkai.horizon_05: -1609390987
+      tenkai.horizon_06: -1844470304
+      tenkai.horizon_07: 1879167377
+      tenkai.horizon_08: -1468541653
+      tenkai.horizon_09: -433154368
+      tenkai.horizon_10: -1648216434
+      tenkai.horizon_11: 1901426478
+      tenkai.horizon_12: 496216559
+      tenkai.horizon_13: -1012511019
+      tenkai.horizon_14: -378555435
+      tenkai.horizon_15: -1427667614
+      tenkai.horizon_16: 369085005
+      tenkai.horizon_17: -1858936502
+      tenkai.horizon_18: -1361913262
+      tenkai.horizon_19: 1186322038
+      tenkai.horizon_20: 834808549
+      tenkai.horizon_21: 995613592
+      tenkai.horizon_22: -360224860
+      tenkai.horizon_23: 786136093
+      tenkai.horizon_24: 1713109655
+      tenkai.horizon_25: -557212972
+      tenkai.horizon_26: 1529600469
+      tenkai.horizon_27: -409844873
+      tenkai.horizon_28: -1425671787
+      tenkai.horizon_29: -174835031
+      tenkai.horizon_30: -817561569
+      tenkai.horizon_31: 686538468
+      tenkai.horizon_32: -1714580248
+      tenkai.horizon_33: 1154373290
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

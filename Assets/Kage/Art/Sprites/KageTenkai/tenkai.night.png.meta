@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: f70938be5d4e4334fa992f5d3833288e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tenkai.night_00
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 274
+        width: 278
+        height: 226
+      alignment: 9
+      pivot: {x: 0.4676259, y: 0.007964602}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c4705dbb6549034abe7657060812d3b
+      internalID: -1429758913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_01
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 274
+        width: 300
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5283333, y: 0.008653847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c80520747b93546817aea6e4714ee0
+      internalID: -442633148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_02
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 274
+        width: 320
+        height: 204
+      alignment: 9
+      pivot: {x: 0.565625, y: 0.01372549}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7863753277da2c4baa3e3870a95ac2d
+      internalID: -1720707645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_03
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 274
+        width: 336
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6056548, y: 0.008910891}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e73866df8f839a64e8734bf9805b83e9
+      internalID: -1639452704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 514
+        width: 334
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6182635, y: 0.013861386}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af4601259a4a9a443ba016846d7ed50c
+      internalID: 1185779370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_05
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 514
+        width: 326
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6273006, y: 0.016336633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a46a1ea096f82a468621f1cfcfe3ef5
+      internalID: 1786119706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_06
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 514
+        width: 312
+        height: 196
+      alignment: 9
+      pivot: {x: 0.63621795, y: 0.011734694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a79cffd39eac31b4db35b5b5e8c66856
+      internalID: -1882218444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_07
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 514
+        width: 306
+        height: 196
+      alignment: 9
+      pivot: {x: 0.6405229, y: 0.009183673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4255c3a0c15c7841b6a7d3c10e52872
+      internalID: -1069912136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_08
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 514
+        width: 296
+        height: 194
+      alignment: 9
+      pivot: {x: 0.6587838, y: 0.01443299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bae18b415afffc3478aa5a67b0e46d21
+      internalID: -137739190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 720
+        width: 304
+        height: 190
+      alignment: 9
+      pivot: {x: 0.67763156, y: 0.009473684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01d217566ba87a04c984434d3b9c9d72
+      internalID: -1315939143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 274
+        width: 232
+        height: 236
+      alignment: 9
+      pivot: {x: 0.62931037, y: 0.011864407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4c33e4c96c2b743b28e88d77cf5beb
+      internalID: -1633858353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_11
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 720
+        width: 336
+        height: 172
+      alignment: 9
+      pivot: {x: 0.52678573, y: 0.010465116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 407e96890ae29b04983a464c4e5c0905
+      internalID: -775911731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_12
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 720
+        width: 392
+        height: 170
+      alignment: 9
+      pivot: {x: 0.4872449, y: 0.019411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0107beb52bd48a4e8ec7fc1a8e65016
+      internalID: 196427621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 914
+        width: 406
+        height: 166
+      alignment: 9
+      pivot: {x: 0.48399016, y: 0.010843374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f51411926bdd9904da91ec28c8ec0e78
+      internalID: -389237616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_14
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 914
+        width: 396
+        height: 164
+      alignment: 9
+      pivot: {x: 0.4949495, y: 0.01402439}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9983fd37de99ad5469d5748789c68ffb
+      internalID: 503307038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_15
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 914
+        width: 376
+        height: 164
+      alignment: 9
+      pivot: {x: 0.51861703, y: 0.02012195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5fa50fb87e7844cba3010f1e3f37e6
+      internalID: -50678738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_16
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1084
+        width: 352
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5511364, y: 0.014197531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7956d08681450e24c974a8f8e5641b20
+      internalID: -1798947119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_17
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1084
+        width: 326
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5874233, y: 0.02037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0970e0c38c237b8468f0b2e3ff822395
+      internalID: -701127463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_18
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1084
+        width: 318
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5974843, y: 0.02037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6987451859f38cc44a7daecace00546f
+      internalID: -890666813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_19
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 1084
+        width: 298
+        height: 162
+      alignment: 9
+      pivot: {x: 0.6191275, y: 0.01728395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90301403390f6ae4b88bd4b11f427a68
+      internalID: 2110227728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_20
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 914
+        width: 290
+        height: 164
+      alignment: 9
+      pivot: {x: 0.62068963, y: 0.02012195}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3125613014c866b4a80e2267260ab115
+      internalID: -1229026618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1084
+        width: 278
+        height: 164
+      alignment: 9
+      pivot: {x: 0.62410074, y: 0.017073171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9476ea4f25305840bacbc9303762bbe
+      internalID: 92382811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_22
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 914
+        width: 240
+        height: 166
+      alignment: 9
+      pivot: {x: 0.5541667, y: 0.013855422}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c125fd1b64e11b41a002364e4625d4c
+      internalID: -1466081088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_23
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 720
+        width: 218
+        height: 168
+      alignment: 9
+      pivot: {x: 0.4793578, y: 0.013690476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34126b1d2033b5342bc24298c0267e14
+      internalID: 657248251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_24
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 720
+        width: 218
+        height: 170
+      alignment: 9
+      pivot: {x: 0.46559632, y: 0.0135294115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98aa21b571715a846ad709f46ac594ed
+      internalID: 670002954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_25
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 720
+        width: 222
+        height: 186
+      alignment: 9
+      pivot: {x: 0.48873875, y: 0.017741935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d1fdc9f05c5cf47aefd10a4af139e2
+      internalID: -1786780103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_26
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 274
+        width: 208
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.008035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a3f95a7f4176744a16bfebcd35746a
+      internalID: -435134896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_27
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 2
+        width: 244
+        height: 264
+      alignment: 9
+      pivot: {x: 0.51229507, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cd1e9ff1952f504d85c394bab725cd3
+      internalID: 130265475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 268
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5018657, y: 0.006716418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae724391083069e4184a96706446434b
+      internalID: 1972817913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_29
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 2
+        width: 282
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4787234, y: 0.0088461535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 870cb01a8c19eb54a83edda28dc85be6
+      internalID: -1717182838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_30
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 2
+        width: 284
+        height: 262
+      alignment: 9
+      pivot: {x: 0.45422536, y: 0.0106870225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38a38b4653b654f4d99001565c03e7b1
+      internalID: -1904420786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_31
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 2
+        width: 284
+        height: 262
+      alignment: 9
+      pivot: {x: 0.44366196, y: 0.006870229}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72ec94d5c3e5e024aa916f428fe89dec
+      internalID: 533260165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tenkai.night_32
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 2
+        width: 284
+        height: 264
+      alignment: 9
+      pivot: {x: 0.43485916, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6abbc5d6c9e24c84d8eae06970514094
+      internalID: -1667518820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e2db9f2f69fca6844a1a6a300f6c92f2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tenkai.night_00: -1429758913
+      tenkai.night_01: -442633148
+      tenkai.night_02: -1720707645
+      tenkai.night_03: -1639452704
+      tenkai.night_04: 1185779370
+      tenkai.night_05: 1786119706
+      tenkai.night_06: -1882218444
+      tenkai.night_07: -1069912136
+      tenkai.night_08: -137739190
+      tenkai.night_09: -1315939143
+      tenkai.night_10: -1633858353
+      tenkai.night_11: -775911731
+      tenkai.night_12: 196427621
+      tenkai.night_13: -389237616
+      tenkai.night_14: 503307038
+      tenkai.night_15: -50678738
+      tenkai.night_16: -1798947119
+      tenkai.night_17: -701127463
+      tenkai.night_18: -890666813
+      tenkai.night_19: 2110227728
+      tenkai.night_20: -1229026618
+      tenkai.night_21: 92382811
+      tenkai.night_22: -1466081088
+      tenkai.night_23: 657248251
+      tenkai.night_24: 670002954
+      tenkai.night_25: -1786780103
+      tenkai.night_26: -435134896
+      tenkai.night_27: 130265475
+      tenkai.night_28: 1972817913
+      tenkai.night_29: -1717182838
+      tenkai.night_30: -1904420786
+      tenkai.night_31: 533260165
+      tenkai.night_32: -1667518820
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

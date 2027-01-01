@@ -2,6 +2,10 @@
 
 An eight-sided club of volcanic stone that flares from a gold collar to a wide flat cap with an oni's face carved into it. Cracks of live lava run down it, and two
 bands of red lacquer with gold studs hold it together. The right hand has the grip near its butt, the left one the top of the wrap.
+
+Clip field read here, beside those of kage_heavy_parts.py:
+  lead   which end lands: 'cap', the flat of the stone, or 'butt', the gold end of the grip. One word, or one per exposure. Blade_Tip of the manifest, and so the
+         contact, is that end
 """
 from math import cos, pi, sin, tau
 from mathutils import Vector as V
@@ -10,6 +14,7 @@ from costume import X, Y, Z
 from parts import Solid
 
 BUTT, COLLAR, CAP = -7.2, 19.4, 58.3        # mm along the club from the middle of his right fist
+HILT = 14.                                  # the top of his left hand's place on it
 # x and half width of the stone. Between two of these stations the facets of the break run across.
 STONE = ((21.4,2.35),(24.2,3.35),(27.4,4.15),(30.0,4.75),(32.9,5.0),(36.6,5.25),(40.4,5.75),(44.0,6.35),(47.2,6.75),(51.0,7.35),(54.6,7.6),(57.7,7.15),(CAP,6.7))
 
@@ -112,3 +117,10 @@ class Tetsugan(HeavyCostume):
                  lacquer=(186,26,34), laclit=(232,88,84), lacdark=(110,12,24), oni=(190,34,28), onilit=(232,72,44), tusk=(240,150,70),
                  lava=(255,92,24), glow=(255,190,84))
     UNLIT = ('lava','glow')
+
+    def step(self, frame, travel, cuffs, draw):
+        super().step(frame,travel,cuffs,draw)
+        if draw:
+            butt, held = self.at_exposure('lead','cap',frame)=='butt', self.held[0]
+            held.hilt.location = ((4. if butt else HILT)/10,0,0)
+            held.tip.location = ((BUTT if butt else CAP)/10,0,0)

@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 3aecc2717612be9468bae41a9189b2ac
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kurokiba.cleave_00
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 220
+        height: 294
+      alignment: 9
+      pivot: {x: 0.63863635, y: 0.008163265}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32a089336763014da5b22464185984e
+      internalID: -890181342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_01
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 2
+        width: 220
+        height: 294
+      alignment: 9
+      pivot: {x: 0.6454545, y: 0.006462585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99fd52507c53a254ea9fe898904ed247
+      internalID: -1359031379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_02
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 2
+        width: 252
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6904762, y: 0.008450705}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c9aac2d8ab69746a1794b8789102cf
+      internalID: 1512686408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_03
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 2
+        width: 266
+        height: 276
+      alignment: 9
+      pivot: {x: 0.7105263, y: 0.008695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0e00324db6a7b4da756f8669095ca0
+      internalID: -1986703566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_04
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 2
+        width: 276
+        height: 268
+      alignment: 9
+      pivot: {x: 0.7246377, y: 0.0089552235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3148abe8328f90140ba58285417072f9
+      internalID: 857269360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_05
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 2
+        width: 284
+        height: 254
+      alignment: 9
+      pivot: {x: 0.74119717, y: 0.007480315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10c7b54405d2c0a429641848f49e032e
+      internalID: -2101797920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 360
+        width: 284
+        height: 250
+      alignment: 9
+      pivot: {x: 0.75, y: 0.0096}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9acbb84e5f0a50747a4f1a92c84f8f6c
+      internalID: 1662805271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_07
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 360
+        width: 284
+        height: 244
+      alignment: 9
+      pivot: {x: 0.7570422, y: 0.009836066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 677f4274280b221468cff45251de9e9d
+      internalID: 1142958935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_08
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 360
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.75, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ab0baebd9d86d4e9ca6796a4e1cc78
+      internalID: 17222860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_09
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 2
+        width: 244
+        height: 292
+      alignment: 9
+      pivot: {x: 0.69877046, y: 0.0047945203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a209f629c15dc448d98e2445e556b4
+      internalID: 980058266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 354
+      alignment: 9
+      pivot: {x: 0.6431818, y: 0.00819209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c389b1457ce92e94c95e62b08ee95891
+      internalID: 2098602591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_11
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 2
+        width: 308
+        height: 278
+      alignment: 9
+      pivot: {x: 0.37987012, y: 0.0050359713}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd06897bf38ad84190cee85736c84ef
+      internalID: -1417521047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 614
+        width: 336
+        height: 194
+      alignment: 9
+      pivot: {x: 0.3184524, y: 0.009793814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30ff70fed7b356340a983d64304dbcd4
+      internalID: 338090761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_13
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 614
+        width: 304
+        height: 190
+      alignment: 9
+      pivot: {x: 0.34046054, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa7f7eab8c190b44e898b4ec690be913
+      internalID: 1692039018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_14
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 614
+        width: 268
+        height: 186
+      alignment: 9
+      pivot: {x: 0.36753732, y: 0.015591398}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b8927d158488444abba849cde367e27
+      internalID: 1745715071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_15
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 614
+        width: 254
+        height: 182
+      alignment: 9
+      pivot: {x: 0.36811024, y: 0.015934067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8177a2fb10f327c46a8ab128c6b0ddf5
+      internalID: 1244843531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_16
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 614
+        width: 246
+        height: 180
+      alignment: 9
+      pivot: {x: 0.36382115, y: 0.013333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df74c3c8e25b5504f86865f2311b62e3
+      internalID: 1358210855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_17
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 812
+        width: 238
+        height: 178
+      alignment: 9
+      pivot: {x: 0.36344537, y: 0.010674157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 397bf0b2e126574449a86c0a25f61ef0
+      internalID: -1390296801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_18
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 812
+        width: 234
+        height: 176
+      alignment: 9
+      pivot: {x: 0.35897437, y: 0.0107954545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d7e2a53a099714ab63feb9fbbb4c4f
+      internalID: -1723401783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_19
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 812
+        width: 232
+        height: 172
+      alignment: 9
+      pivot: {x: 0.3577586, y: 0.008139535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95982e81f8046644783424da923da07c
+      internalID: -1765784728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_20
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 812
+        width: 232
+        height: 172
+      alignment: 9
+      pivot: {x: 0.35560346, y: 0.016860465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18a297485b42f7e45ae4b0a70b6e8357
+      internalID: 1068935145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_21
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 812
+        width: 230
+        height: 170
+      alignment: 9
+      pivot: {x: 0.35652173, y: 0.011176471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7373008616a064e4bad7c306f5bb809b
+      internalID: -1169727190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_22
+      rect:
+        serializedVersion: 2
+        x: 1662
+        y: 812
+        width: 230
+        height: 170
+      alignment: 9
+      pivot: {x: 0.35869566, y: 0.017058823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 970479ea3b6a06f4199ebd1d12d2f484
+      internalID: -1415394590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_23
+      rect:
+        serializedVersion: 2
+        x: 2130
+        y: 812
+        width: 228
+        height: 170
+      alignment: 9
+      pivot: {x: 0.36622807, y: 0.017058823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b256eb8b51097a46afdc68ff14140ff
+      internalID: 1798482794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_24
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 812
+        width: 230
+        height: 170
+      alignment: 9
+      pivot: {x: 0.37608695, y: 0.017058823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2feea24f9a9df094d9dab88c301814de
+      internalID: 748839633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_25
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 812
+        width: 230
+        height: 174
+      alignment: 9
+      pivot: {x: 0.39347827, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f63ad4b32ae2f148b7d5332f9e56680
+      internalID: 1845208210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 812
+        width: 236
+        height: 180
+      alignment: 9
+      pivot: {x: 0.40677965, y: 0.013333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e837572e50414e04cb106827f1bdeaa4
+      internalID: -1480391888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_27
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 614
+        width: 260
+        height: 186
+      alignment: 9
+      pivot: {x: 0.42115384, y: 0.015591398}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2beba96536f8774fb65e6edb030018c
+      internalID: -617574554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_28
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 614
+        width: 288
+        height: 188
+      alignment: 9
+      pivot: {x: 0.4027778, y: 0.015425532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e34c8fc7b80a24baec59119c828575
+      internalID: -177654428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_29
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 614
+        width: 300
+        height: 192
+      alignment: 9
+      pivot: {x: 0.40166667, y: 0.015104166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c32e55a0ef0fb40a6a16e786818bd2
+      internalID: 1724534737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_30
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 360
+        width: 290
+        height: 196
+      alignment: 9
+      pivot: {x: 0.42413792, y: 0.014795918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c157de81988bd24fb1f8bea3780ab56
+      internalID: 1587535695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_31
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 360
+        width: 256
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49023438, y: 0.012719298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2526b330482be7b45b7f907f16e6ee99
+      internalID: -1075435802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_32
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 360
+        width: 240
+        height: 234
+      alignment: 9
+      pivot: {x: 0.51875, y: 0.008119659}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc214281e1a5f0e46bd2b7b2c3fd1ae8
+      internalID: -1102136557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_33
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 360
+        width: 216
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5694444, y: 0.0057377047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2b9431e6a7acef488c2444cdce234c2
+      internalID: -2032482155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_34
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 360
+        width: 206
+        height: 250
+      alignment: 9
+      pivot: {x: 0.592233, y: 0.0116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa834aa827c55b7499189a45e537be13
+      internalID: 1028499115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kurokiba.cleave_35
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 360
+        width: 214
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5607477, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ddbf7c8d755765489681538456e1630
+      internalID: -748352948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f83e3ab7371164941a390500aed3a01e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kurokiba.cleave_00: -890181342
+      kurokiba.cleave_01: -1359031379
+      kurokiba.cleave_02: 1512686408
+      kurokiba.cleave_03: -1986703566
+      kurokiba.cleave_04: 857269360
+      kurokiba.cleave_05: -2101797920
+      kurokiba.cleave_06: 1662805271
+      kurokiba.cleave_07: 1142958935
+      kurokiba.cleave_08: 17222860
+      kurokiba.cleave_09: 980058266
+      kurokiba.cleave_10: 2098602591
+      kurokiba.cleave_11: -1417521047
+      kurokiba.cleave_12: 338090761
+      kurokiba.cleave_13: 1692039018
+      kurokiba.cleave_14: 1745715071
+      kurokiba.cleave_15: 1244843531
+      kurokiba.cleave_16: 1358210855
+      kurokiba.cleave_17: -1390296801
+      kurokiba.cleave_18: -1723401783
+      kurokiba.cleave_19: -1765784728
+      kurokiba.cleave_20: 1068935145
+      kurokiba.cleave_21: -1169727190
+      kurokiba.cleave_22: -1415394590
+      kurokiba.cleave_23: 1798482794
+      kurokiba.cleave_24: 748839633
+      kurokiba.cleave_25: 1845208210
+      kurokiba.cleave_26: -1480391888
+      kurokiba.cleave_27: -617574554
+      kurokiba.cleave_28: -177654428
+      kurokiba.cleave_29: 1724534737
+      kurokiba.cleave_30: 1587535695
+      kurokiba.cleave_31: -1075435802
+      kurokiba.cleave_32: -1102136557
+      kurokiba.cleave_33: -2032482155
+      kurokiba.cleave_34: 1028499115
+      kurokiba.cleave_35: -748352948
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

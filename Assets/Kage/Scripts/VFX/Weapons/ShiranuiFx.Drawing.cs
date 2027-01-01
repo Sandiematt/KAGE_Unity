@@ -1,3 +1,4 @@
+using Kage.CombatLab;
 using UnityEngine;
 
 namespace Kage
@@ -7,6 +8,9 @@ namespace Kage
         static readonly Color Ink = KMath.Hex("#062A26"), Heart = KMath.Hex("#031917"),
             Flame = KMath.Hex("#1FAE94"), Jade = KMath.Hex("#5CE2BE"),
             Rim = KMath.Hex("#C8FFD9"), DullTeal = KMath.Hex("#236B64");
+
+        /// <summary>The hot line in the edge; half as bright for who has asked for fewer flashes.</summary>
+        static Color Glow => GameFeel.reduceFlash ? Color.Lerp(Jade, Rim, .4f) : Rim;
 
         static Color Alpha(Color c, float a) => new(c.r, c.g, c.b, c.a * Mathf.Clamp01(a));
         static float Smooth(float e0, float e1, float x)
@@ -75,104 +79,189 @@ namespace Kage
             Shell(.36f, .12f, .56f, -.06f * curlSign, Heart);
         }
 
-        void TrackLanterns(Ribbon r, bool rear, int from, int to, int tongues, bool bright, float floorY = -999f)
-        {
-            int f = path[0].frame;
-            if (f < from || f > to) return;
-            // As the blow finishes, age advances so the oldest lanterns extinguish first, one after another.
-            float age = Mathf.Clamp01((f - (to - 4f)) / 4.5f) * .68f;
-            int n = Swept(from - 1, rear);
-            if (n < 4)
-            {
-                Vector2 g = rear ? path[0].leadGrip : path[0].grip;
-                Vector2 t = rear ? path[0].lead : path[0].tip;
-                Vector2 d = Axis(t - g);
-                for (int i = 0; i < 6; i++)
-                    arc[i] = Vector2.Lerp(t, g, i / 5f * .85f) + Across(d) * (Mathf.Sin(i / 5f * Mathf.PI) * .03f);
-                n = 6;
-            }
+        readonly float[] run = new float[57];
+        readonly Vector2[] was = new Vector2[57];
 
-            // A band of ghost fire hangs where the blade went: dark outline, green body, a dark heart along its inner side and the light on its outer one. A thin line with flames
-            // on it was read as a vine with leaves.
-            // Its outer side is the one the curve bulges to; a stroke that is nearly straight burns upward.
-            Vector2 across = Across(Axis(arc[0] - arc[n - 1])), bulge = arc[n / 2] - (arc[0] + arc[n - 1]) / 2f;
-            float outer = Mathf.Abs(Vector2.Dot(across, bulge)) > .06f ? Mathf.Sign(Vector2.Dot(across, bulge)) : across.y >= 0f ? 1f : -1f;
-            float wide = bright ? .098f : .08f;
-            void Fire(float scale, float shift, Color c, float tail)
+        /// <summary>
+        /// Fills <see cref="arc"/> with the way one end of the staff came since frame <paramref name="from"/>, newest first. The staff turns about its middle, so between two drawings its ends go
+        /// round that. It stops where it would cross his face, and a level round, which is seen edge on, where it would be a line through his own body.
+        /// </summary>
+        int Wheel(int from, bool rear)
+        {
+            const int steps = 8;
+            int n = 0;
+            for (int i = 0; i < count && path[i].frame >= from; i++)
+            {
+                Vector2 end = rear ? path[i].lead : path[i].tip, hub = (path[i].lead + path[i].tip) * .5f;
+                if (i == 0) { arc[n++] = end; continue; }
+                Vector2 wasEnd = rear ? path[i - 1].lead : path[i - 1].tip, wasHub = (path[i - 1].lead + path[i - 1].tip) * .5f;
+                Vector2 a = wasEnd - wasHub, b = end - hub;
+                float turn = Vector2.SignedAngle(a, b);
+                if (Mathf.Abs(turn) > 165f) break;                  // it flipped over: no way at all
+                if ((end - wasEnd).sqrMagnitude < .0002f) continue;
+                for (int k = 1; k <= steps && n < arc.Length; k++)
+                {
+                    float u = k / (float)steps;
+                    arc[n++] = Vector2.Lerp(wasHub, hub, u) + KMath.Rot(Axis(a), turn * u) * Mathf.Lerp(a.magnitude, b.magnitude, u);
+                }
+            }
+            n = Evenly(n);
+            for (int pass = 0; pass < 24; pass++)         // the hub jumps from drawing to drawing, and that would be a corner
+                for (int i = 1; i < n - 1; i++) arc[i] = (arc[i - 1] + 2f * arc[i] + arc[i + 1]) / 4f;
+            Vector2 eyes = At(SpritePoint.Eyes, Kage.SeenHips + Vector2.up * .8f), hips = Kage.SeenHips;
+            float low = float.MaxValue, high = float.MinValue;
+            for (int i = 0; i < n; i++) { low = Mathf.Min(low, arc[i].y); high = Mathf.Max(high, arc[i].y); }
+            bool level = high - low < .5f;
+            for (int i = 0; i < n; i++)
+                if ((arc[i] - eyes).sqrMagnitude < .24f * .24f || level && (arc[i].x - hips.x) * Facing < .3f) return i;
+            return n;
+        }
+
+        /// <summary>Sets the points of <see cref="arc"/> at even distances along the way, so that smoothing rounds a slow part no more than a quick one. Returns their number.</summary>
+        int Evenly(int n)
+        {
+            if (n < 4) return n;
+            run[0] = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                was[i] = arc[i];
+                if (i > 0) run[i] = run[i - 1] + (arc[i] - arc[i - 1]).magnitude;
+            }
+            float whole = run[n - 1];
+            if (whole < .05f) return n;
+            const int points = 48;
+            for (int i = 0, k = 1; i < points; i++)
+            {
+                float at = whole * i / (points - 1f);
+                while (k < n - 1 && run[k] < at) k++;
+                arc[i] = Vector2.Lerp(was[k - 1], was[k], Mathf.InverseLerp(run[k - 1], run[k], at));
+            }
+            return points;
+        }
+
+        /// <summary>
+        /// One crescent of ghost fire where an end of the staff went. The hot edge is the way of the point, with a dark rim outside it; from there the fire fades inwards. Full behind the point,
+        /// drawn out to nothing, and licks of flame stream back off the edge. The faster the staff turns the deeper it is and the more of them there are.
+        /// </summary>
+        void Crescent(Ribbon r, bool rear, int since, float strength, float life, float flow)
+        {
+            int n = Wheel(since, rear);
+            if (n < 4) return;
+            // by the length of the way and not by its drawings: a wheel that hangs for a moment and then falls is thin where it hung
+            run[0] = 0f;
+            for (int i = 1; i < n; i++) run[i] = run[i - 1] + (arc[i] - arc[i - 1]).magnitude;
+            float way = run[n - 1];
+            if (way < .05f) return;
+            float depth = (.26f + .2f * flow) * strength * Mathf.Clamp01(way / .9f), end = .45f + .55f * life;
+            if (depth < .01f) return;
+            Vector2 hub = (path[0].tip + path[0].lead) * .5f;
+            Vector2 Inward(int i, out Vector2 on)
+            {
+                on = Axis(arc[Mathf.Max(0, i - 1)] - arc[Mathf.Min(n - 1, i + 1)]);
+                Vector2 side = Across(on);
+                return Vector2.Dot(side, hub - arc[i]) < 0f ? -side : side;
+            }
+            // licks first: the band lies over their roots
+            int licks = flow > .85f ? 5 : flow > .4f ? 4 : 3;
+            for (int k = 0; k < licks; k++)
+            {
+                float u = (k + .7f) / (licks + .8f) * end;
+                int i = 1;
+                while (i < n - 2 && run[i] < u * way) i++;
+                Vector2 side = Inward(i, out var on);
+                float s = (.8f + .5f * flow) * strength * (1.1f - .6f * u) * life;
+                Lick(r, arc[i] + side * (depth * .1f), Axis(-on - side * (.2f + .08f * (k % 2))), .5f * s, .024f * s, (k % 2 == 0 ? .05f : -.03f) * s);
+            }
+            // from and to in depths, inwards of the point's way; the colour of either side
+            void Lane(float from, float to, float rim, float reach, Color outer, Color inner)
             {
                 r.Break();
                 for (int i = 0; i < n; i++)
                 {
-                    float t = i / (n - 1f), end = .62f * (1f - age) * tail;        // past that the stroke has come apart into flames
-                    if (t > end) break;
-                    float u = t / end;
-                    float w = wide * scale * Mathf.Min(1f, .25f + u * 6f) * Mathf.Pow(1f - u, .8f) * (1f + .22f * Mathf.Sin(t * 23f + f * .9f));      // its edge flickers
-                    Vector2 sd = Across(Axis(arc[Mathf.Max(0, i - 1)] - arc[Mathf.Min(n - 1, i + 1)])) * outer;
-                    Vector2 p = arc[i] + sd * (shift * wide * (1f - u));
-                    if (p.y < floorY) p.y = floorY;
-                    r.Add(p - sd * w, p + sd * w, c, c);
+                    float u = run[i] / (way * end * reach);
+                    if (u > 1f) break;
+                    float horn = Mathf.Min(1f, .2f + u * 6f) * Mathf.Pow(1f - u, .9f) * life;
+                    Vector2 side = Inward(i, out _), at = arc[i];
+                    r.Add(at + side * (depth * from * horn - rim * horn), at + side * (depth * to * horn), outer, inner);
                 }
                 r.Break();
             }
-            // the tongues lick off its outer side toward its tail, and go out one after another from the oldest
-            for (int k = 0; k < tongues + 2; k++)
-            {
-                float frac = (k + .3f) / (tongues + 2f);
-                float lifeLeft = Mathf.Clamp01((1f - frac * .8f - age * 1.15f) / .4f);
-                if (lifeLeft <= .08f) continue;
-                int idx = Mathf.Clamp(Mathf.RoundToInt(frac * .96f * (n - 1)), 1, n - 2);
-                Vector2 tang = Axis(arc[idx - 1] - arc[idx + 1]), sd = Across(tang) * outer;
-                Vector2 p = arc[idx] + sd * (wide * .12f * (1f - frac));
-                if (p.y < floorY) p.y = floorY;
-                float scale = (bright ? 1.1f : .88f) * (1.05f - .25f * frac) * (.45f + .55f * lifeLeft) * (k % 2 == 0 ? 1f : .8f);
-                Tongue(r, p, Axis(sd * (.42f + .4f * frac) - tang), .46f * scale, .112f * scale, -outer * .26f, 1f, bright);
-            }
-            Fire(1f, 0f, Ink, 1f);
-            Fire(.68f, .1f, bright ? Flame : DullTeal, .93f);
-            Fire(.26f, -.3f, Heart, .7f);
-            Fire(.16f, .62f, bright ? Rim : Jade, .8f);
+            Lane(0f, .55f, .022f, 1f, Ink, Alpha(Ink, .25f));
+            Lane(0f, 1f, 0f, .98f, Flame, Alpha(Flame, .04f));
+            Lane(0f, .42f, 0f, .9f, Jade, Alpha(Flame, .2f));
+            Lane(0f, .15f, 0f, .82f, Glow, Glow);
         }
 
-        void LanternThrust(Ribbon r, Vector2 lily, Vector2 tip, int frame, int from, int to, bool bright)
+        /// <summary>One lick of flame: a dark rim, a green body, a pale heart, thin at both ends.</summary>
+        static void Lick(Ribbon r, Vector2 root, Vector2 dir, float length, float width, float bow)
         {
-            if (frame < from || frame > to) return;
-            float u = (frame - from) / Mathf.Max(1f, (float)(to - from));
-            float left = 1f - Smooth(.55f, 1f, u);
+            if (length < .03f) return;
+            Vector2 d = Axis(dir), tip = root + d * length;
+            CurvedTaper(r, root, tip, bow, width + .008f, Ink, 9);
+            CurvedTaper(r, root, tip, bow, width, Flame, 9);
+            CurvedTaper(r, Vector2.Lerp(root, tip, .08f), Vector2.Lerp(root, tip, .74f), bow * .7f, width * .4f, Jade, 9);
+        }
+
+        /// <summary>A thrust: one long flame along the shaft, pointed in front of the blade, and blown back from it.</summary>
+        void FireLance(Ribbon r, Vector2 lily, Vector2 tip, float strength, float life, float flow)
+        {
             Vector2 d = Axis(tip - lily), up = Across(d) * (d.x < 0f ? -1f : 1f);
-            float s = bright ? 1f : .78f;
-            // the flame is blown back along the shaft from the point
-            Tongue(r, tip - d * .05f, -d + up * .32f, .4f * s * left, .078f * s * left, .24f * Facing, 1f, bright);
-            Tongue(r, tip - d * .12f, -d - up * .3f, .3f * s * left, .062f * s * left, -.24f * Facing, 1f, bright);
-            Vector2 a = Vector2.Lerp(lily, tip, .1f), b = tip + d * (.3f * s * (.5f + .5f * Out(u)));
-            CurvedTaper(r, a, b, 0f, .05f * s * left, Ink, 8);
-            CurvedTaper(r, Vector2.Lerp(a, b, .08f), Vector2.Lerp(a, b, .95f), 0f, .031f * s * left, bright ? Flame : DullTeal, 8);
-            CurvedTaper(r, Vector2.Lerp(a, b, .3f), Vector2.Lerp(a, b, .97f), 0f, .011f * s * left, Rim, 8);
-        }
-
-        void ReadyCrown(Ribbon r, Vector2 tip, Vector2 bladeAxis, bool bright)
-        {
-            Vector2 d = Axis(bladeAxis), n = Across(d);
-            if (!bright)
+            float w = (.075f + .035f * flow) * strength * life, s = strength * life;
+            Vector2 back = lily - d * (.5f * life), head = tip + d * (.34f * s);
+            for (int k = -1; k <= 1; k += 2) Lick(r, tip - d * .04f, Axis(-d + up * (k * .24f)), (.62f + .2f * flow) * s, .026f * s, .06f * k * s);
+            void Needle(float a, float b, float wide, Color c)
             {
-                Tongue(r, tip, Axis(d * .35f + Vector2.up * .92f), .2f, .05f, .30f, .92f, false);
-                return;
+                Vector2 from = Vector2.Lerp(back, head, a), to = Vector2.Lerp(back, head, b), neck = Vector2.Lerp(from, to, .72f);
+                Strip(r, from, neck, .002f, wide, c);
+                Strip(r, neck, to, wide, .002f, c);
             }
-            Tongue(r, tip - d * .02f, Axis(d * .55f + n * .55f), .28f, .064f, .36f, 1f, true);
-            Tongue(r, tip - d * .02f, Axis(d * .55f - n * .55f), .25f, .058f, -.36f, 1f, true);
-            Tongue(r, tip, d, .34f, .07f, .20f, 1f, true);
+            Needle(0f, 1f, w, Ink);
+            Needle(.05f, .97f, w * .74f, Flame);
+            Needle(.25f, .95f, w * .42f, Jade);
+            Needle(.38f, .94f, w * .2f, Glow);
         }
 
-        void ReadyPulse(Vector2 tip, Vector2 bladeAxis)
+        /// <summary>The way the drawn boot came over its last frames, a thin dull stroke: the staff is what burns.</summary>
+        void BootStroke(Ribbon r, int since, float strength, float life)
         {
-            Vector2 d = Axis(bladeAxis), n = Across(d);
-            Beat("Shiranui ready", 6, (r, u) =>
+            int n = 0;
+            for (int i = 0; i < count && path[i].frame >= since && i < 4; i++)
             {
-                float l = 1f - u * u, spread = .08f + .16f * Out(u);
-                for (int s = -1; s <= 1; s += 2)
-                {
-                    Vector2 p = tip + n * (s * spread) + d * (.06f * Out(u));
-                    Tongue(r, p, Axis(d * .4f + n * (s * .85f)), .16f * l, .034f * l, .35f * s, l, true);
-                }
+                Vector2 p = path[i].contact;
+                if (n == 0) { arc[n++] = p; continue; }
+                Vector2 was = arc[n - 1];
+                for (int k = 1; k <= 6; k++) arc[n++] = Vector2.Lerp(was, p, k / 6f);
+            }
+            if (n < 4) return;
+            for (int pass = 0; pass < 8; pass++)
+                for (int i = 1; i < n - 1; i++) arc[i] = (arc[i - 1] + 2f * arc[i] + arc[i + 1]) / 4f;
+            float w = .06f * strength * life;
+            Band(r, n, w, Ink, true);
+            Band(r, n, w * .62f, DullTeal, true);
+            Band(r, n, w * .2f, Jade, true, 1.2f);
+        }
+
+        /// <summary>The flame on a point: a lick while he is slow, a crown of three once the staff has got going. It leans back from the way he goes.</summary>
+        void TipFire(Ribbon r, Vector2 tip, Vector2 axis, float amount)
+        {
+            if (amount < .06f) return;
+            Vector2 d = Axis(axis), rise = Axis(d * .3f + Vector2.up * .95f);
+            float beat = 1f + .12f * Mathf.Sin(Time.time * 17f + tip.x * 3f);
+            Tongue(r, tip - d * .03f, rise, (.12f + .24f * amount) * beat, .032f + .04f * amount, .3f * Facing, 1f, amount > .4f);
+            if (amount < .72f) return;
+            float more = (amount - .72f) / .28f;
+            Tongue(r, tip - d * .1f, Axis(rise + d * .7f), (.1f + .14f * more) * beat, .02f + .026f * more, .32f, 1f, true);
+            Tongue(r, tip - d * .1f, Axis(rise - d * .7f), (.1f + .14f * more) * beat, .02f + .026f * more, -.32f, 1f, true);
+        }
+
+        /// <summary>It turns as fast as it goes: a flame shoots off either end once.</summary>
+        void Flare(Vector2 tip, Vector2 axis)
+        {
+            Vector2 d = Axis(axis);
+            Beat("Shiranui flow", 8, (r, u) =>
+            {
+                float l = 1f - u * u;
+                Tongue(r, tip + d * (.1f * Out(u)), d, .5f * l, .1f * l, .24f, 1f, true);
             });
         }
 
@@ -217,33 +306,33 @@ namespace Kage
             });
         }
 
-        void HitFlames(Vector2 at, Vector2 dir, float size, bool strong)
+        /// <summary>One cut through whoever is there, in the way of the blow: dark, green, and white hot in the middle. Streaks of fire are torn off it, forward, and are gone before it is.</summary>
+        void HitFlames(Vector2 at, Vector2 dir, float size, int streaks)
         {
             Vector2 d = Axis(dir);
-            int count = strong ? 5 : 3;
+            // a foe who stands against him is struck before his own chest: the cut is drawn on the foe, and does not reach back over his face
+            float ahead = (at.x - Kage.SeenHips.x) * Facing;
+            if (ahead < .8f) at.x += (.8f - ahead) * Facing;
+            float back = d.x * Facing > .5f ? Mathf.Min(.62f * size, Mathf.Max(.8f, ahead) - .62f) : .62f * size;
             Beat("Shiranui hit", 8, (r, u) =>
             {
-                if (u < .36f)
+                float open = Out(Mathf.Clamp01(u / .25f)), left = 1f - Smooth(.35f, 1f, u);
+                for (int i = 0; i < streaks && u is > .08f and < .8f; i++)
                 {
-                    float lu = 1f - u / .36f;
-                    Vector2 a = at - d * (.28f * size * lu), b = at + d * (.38f * size * lu);
-                    CurvedTaper(r, a, b, .045f * size, .028f * size * lu, Ink, 8);
-                    CurvedTaper(r, Vector2.Lerp(a, b, .10f), Vector2.Lerp(a, b, .90f), .045f * size, .014f * size * lu, Flame, 8);
-                    CurvedTaper(r, Vector2.Lerp(a, b, .18f), Vector2.Lerp(a, b, .85f), .050f * size, .006f * size * lu, Rim, 8);
+                    float v = u / .8f, turn = (i - (streaks - 1) * .5f) * (104f / streaks) + (i % 2 == 0 ? 7f : -6f), far = i % 2 == 0 ? 1f : .7f;
+                    Vector2 way = KMath.Rot(d, turn);
+                    Vector2 a = at + way * (size * (.12f + .5f * Out(v)) * far), b = at + way * (size * (.5f + .52f * Out(v)) * far);
+                    float w = .017f * size * (1f - v * v);
+                    CurvedTaper(r, a, b, 0f, w + .008f * (1f - v), Ink, 6);
+                    CurvedTaper(r, a, b, 0f, w, Jade, 6);
+                    CurvedTaper(r, Vector2.Lerp(a, b, .2f), b, 0f, w * .6f, Glow, 6);
                 }
-                for (int i = 0; i < count; i++)
-                {
-                    float dieAt = .52f + .48f * (i / (float)Mathf.Max(1, count - 1));
-                    if (u >= dieAt) continue;
-                    float lu = 1f - Mathf.Pow(u / dieAt, 1.25f);
-                    float ang = (i - (count - 1) * .5f) * (strong ? 28f : 34f);
-                    Vector2 way = KMath.Rot(d, ang);
-                    float dist = size * (.06f + (.28f + .08f * (i % 2)) * Out(u / dieAt));
-                    Vector2 p = at + way * dist;
-                    Vector2 lick = Axis(way * .65f + Vector2.up * .65f);
-                    float sc = .35f + .65f * lu;
-                    Tongue(r, p, lick, .4f * size * sc, .086f * size * sc, i % 2 == 0 ? .34f : -.32f, Mathf.Min(1f, lu * 1.25f), true);
-                }
+                if (left <= .02f) return;
+                Vector2 from = at - d * (back * open), to = at + d * (.8f * size * open);
+                CurvedTaper(r, from, to, .06f * size, (.07f * size + .012f) * left, Ink, 14);
+                CurvedTaper(r, Vector2.Lerp(from, to, .03f), Vector2.Lerp(from, to, .97f), .06f * size, .062f * size * left, Flame, 14);
+                CurvedTaper(r, Vector2.Lerp(from, to, .05f), Vector2.Lerp(from, to, .96f), .06f * size, .05f * size * left, Jade, 14);
+                CurvedTaper(r, Vector2.Lerp(from, to, .07f), Vector2.Lerp(from, to, .95f), .06f * size, .036f * size * left, Glow, 14);
             });
         }
 

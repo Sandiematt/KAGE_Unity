@@ -50,7 +50,7 @@ namespace Kage
         {
             if (resistsFlinch || info.w == null) return;
             bool light = !info.w.heavy;
-            if (state == FState.Attack && move != null && moveFrame <= move.unflinchingTo) { resistsFlinch = true; return; }
+            if (state == FState.Attack && move != null && move.Unflinches(moveFrame)) { resistsFlinch = true; return; }
             if (state == FState.Attack && AIInputSource.Of(this)?.MakesRoomWith(this, move, moveFrame) == true) { resistsFlinch = true; return; }    // a boss's shove (PushAway)
             if (light && MoveArmoured) resistsFlinch = true;          // a move's armour frames (SAN-80)
             else if (light && StyleArmoured) resistsFlinch = true;    // the weapon's armoured swings (Onikiri, docs/weapon-styles.md)

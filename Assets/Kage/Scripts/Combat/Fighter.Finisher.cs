@@ -92,9 +92,9 @@ namespace Kage
         /// True while Kage's own weapon stands in the foe he drove it through (<see cref="PlantedWeapon"/>): his hands are empty, as after a sword
         /// break, until the foe is stood up again or gone.
         /// </summary>
-        public bool WeaponLeft => _weaponIn != null && _weaponIn.PlantedWeapon != null;
+        public bool WeaponLeft => _weaponIn != null && _weaponIn.PlantedWeapon != null || TridentAway;
         /// <summary>He is drawn with empty hands for it: from the end of the finisher, whose own drawing has already let go of it.</summary>
-        internal bool WeaponLeftShown => WeaponLeft && !(state == FState.Attack && move != null && move == _finisherMove);
+        internal bool WeaponLeftShown => TridentAway ? TridentGoneShown : WeaponLeft && !(state == FState.Attack && move != null && move == _finisherMove);
         /// <summary>The yari Kage has let go of standing in the deck, or null: in his Pillar Stance, while he is up on it.</summary>
         public FinisherProp StandingWeapon => _standing is { Planted: true } ? _standing : null;
         /// <summary>True while a finisher of Kage's carries him through the air (its <see cref="FinisherDef.arc"/>).</summary>
@@ -405,6 +405,7 @@ namespace Kage
         /// </summary>
         void WeaponLeftWatch()
         {
+            if (TridentAway || _tridentHidden) { WatchTridentHands(); return; }         // Ryūjin's trident, thrown (RyujinMoves.Trident.cs)
             if (_weaponIn is not null && !WeaponLeft) { TakeWeaponBack(); return; }      // a foe taken out of the scene has gone with it
             if (_emptyShown || !WeaponLeftShown) return;
             _emptyShown = true;

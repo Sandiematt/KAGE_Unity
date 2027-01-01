@@ -1,224 +1,103 @@
-using Kage.CombatLab;
 using UnityEngine;
 
 namespace Kage
 {
     /// <summary>
-    /// Shiranui, the twinblade staff (docs/weapon-vfx/shiranui.md): ghost lanterns.
-    /// The live end leaves a row of curled green flames with dark hearts that go out
-    /// one after another so the eye sees which end strikes next; a bright crown opens
-    /// on the rear tip when Lantern Cut lands, and jumps along the shaft when Answering Flame fires.
+    /// Shiranui, the twinblade staff (docs/weapon-vfx/shiranui.md): ghost fire on a wheel. The end that strikes leaves one crescent of green flame along the way its point really went, dark at
+    /// the rim and hot along the edge, and a flame stands on the end that strikes next. When it is drawn and which end draws it is read from the move's own windows, so the picture follows the
+    /// table. How fast the staff turns (<see cref="Fighter.Flow"/>) is how high both ends burn and how deep the crescents are.
     /// </summary>
     public sealed partial class ShiranuiFx : Vfx.RareWeaponFx
     {
         public override string WeaponId => "shiranui";
+        /// <summary>Frames of a move a stroke is drawn before its window opens, and after it has shut.</summary>
+        const int Lead = 3, Trail = 5;
         bool _nextRear;
-        bool _wasOpen;
-        int _retreatDrop;
 
-        public override void Equip()
-        {
-            _nextRear = false;
-            _wasOpen = false;
-            _retreatDrop = 0;
-        }
+        public override void Equip() => _nextRear = false;
 
         public override void Unequip()
         {
             _nextRear = false;
-            _wasOpen = false;
-            _retreatDrop = 0;
             base.Unequip();
         }
 
         public override void MoveStart(MoveDef move)
         {
             base.MoveStart(move);
-            _wasOpen = false;
-            _retreatDrop = 0;
-            if (move?.id == "shiranui.quick")
-            {
-                _nextRear = false;
-                if (OffWeapon(1f, out var rearTip))
-                    ShaftJump(Weapon(1f), rearTip);
-            }
-            else if (move?.id is "shiranui.reverse" or "shiranui.hook" or "shiranui.turn" or "shiranui.rise" or "shiranui.wheel" or "shiranui.retreat")
-                _nextRear = false;
+            // the fire runs along the shaft to the end that comes next: it has to say "now"
+            if (Kage.moves is not ShiranuiMoves set || !set.Wheels(move) || !OffWeapon(1f, out var rear)) return;
+            Vector2 front = Weapon(1f);
+            if (Rear(move.hits[0])) ShaftJump(front, rear); else ShaftJump(rear, front);
+            if (Kage.Flow > .6f) After(.3f);
         }
 
         public override void MoveEnd(MoveDef move, bool cut)
         {
             base.MoveEnd(move, cut);
-            if (cut || move?.id != ShiranuiMoves.CutId) _nextRear = false;
-            _wasOpen = false;
+            if (cut || Kage.moves is not ShiranuiMoves) _nextRear = false;
         }
 
-        public override void Swing(in SwingFx s)
-        {
-            if (s.move?.id == "shiranui.shove")
-            {
-                WrapRing(At(SpritePoint.Guard, s.tip), Vector2.right * Facing, .86f);
-                return;
-            }
-            if (s.Body) KickWisp(s.tip, s.dir, s.heavy ? .76f : .56f);
-        }
+        static bool Rear(HitWindow w) => w.sword && System.Array.IndexOf(w.points, HitPoint.BladeN) >= 0;
+
+        static bool Thrust(MoveDef move) => move.id is "shiranui.lunge" or "shiranui.jab" or "shiranui.lowJab" or "shiranui.pin" or "shiranui.airJab";
 
         protected override void Draw(Ribbon r, MoveDef move, int frame)
         {
             Vector2 rearTip = default;
             bool paired = OffWeapon(0f, out var rearLily) && OffWeapon(1f, out rearTip);
             Vector2 frontLily = Weapon(0f), frontTip = Weapon(1f);
+            float flow = Kage.Flow;
 
-            // Guard stance: steady glow in the teal band along the shaft wrap between the lilies.
             if (move == null)
             {
-                if (Kage.InGuardStance)
-                {
-                    if (paired) GuardWrap(r, frontLily, rearLily);
-                    return;
-                }
-                if (Kage.state is FState.Hitstun or FState.Blockstun or FState.Launched or FState.Down or FState.Thrown or FState.KO)
-                    _nextRear = false;
-                // Quiet single ghost-lantern flame on whichever end strikes next.
-                if (_nextRear && paired)
-                    ReadyCrown(r, rearTip, Axis(rearTip - rearLily), false);
-                else
-                    ReadyCrown(r, frontTip, Axis(frontTip - frontLily), false);
-                return;
+                if (Kage.state is FState.Hitstun or FState.Blockstun or FState.Launched or FState.Down or FState.Thrown or FState.KO) _nextRear = false;
+                if (Kage.InGuardStance && paired) GuardWrap(r, frontLily, rearLily);
             }
-
-            switch (move.id)
+            else
             {
-                case ShiranuiMoves.CutId:
-                    if (frame is >= 8 and <= 15)
-                        TrackLanterns(r, false, 7, 15, 5, false);
-                    bool fastOpen = Kage.moveHit;
-                    if (fastOpen && paired)
+                // the window he is in, or on his way into, or has just left; of two in reach the later one. The end that has struck goes out and the other one is lit
+                HitWindow at = null;
+                foreach (var w in move.hits)
+                {
+                    if (frame >= w.from - Lead && frame <= w.to + Trail) at = w;
+                    if (!w.sword) continue;
+                    if (frame > w.to) _nextRear = !Rear(w);
+                    else { if (frame >= 1) _nextRear = Rear(w); break; }
+                }
+                if (at != null)
+                {
+                    // it swells into the contact, stands while the blow does, and is gone five frames after
+                    float life = frame < at.from ? .5f + .5f * (frame - at.from + Lead) / Lead : frame <= at.to ? 1f : 1f - (frame - at.to) / (Trail + 1f);
+                    float strength = move.meterCost > 0 && at.knockdown ? 1.7f : at.knockdown || at.launch ? 1.35f : at.heavy ? 1.15f : 1f;      // the Special ends in the largest of them all
+                    if (!at.sword)
                     {
-                        _nextRear = true;
-                        // Bright twin-curled crown on rear tip: fast answer is open!
-                        ReadyCrown(r, rearTip, Axis(rearTip - rearLily), true);
-                        if (!_wasOpen) ReadyPulse(rearTip, Axis(rearTip - rearLily));
-                        _wasOpen = true;
+                        if (move.id == "shiranui.shove") { if (paired) GuardWrap(r, frontLily, rearLily, 1.5f * life); }
+                        else BootStroke(r, at.from - Lead - 1, strength, life);
                     }
-                    else if (frame >= 14 && paired)
-                    {
-                        _nextRear = true;
-                        ReadyCrown(r, rearTip, Axis(rearTip - rearLily), false);
-                    }
-                    break;
-
-                case "shiranui.quick":
-                    // Brightest ghost-lantern row of the string on the rear blade.
-                    if (paired && frame is >= 3 and <= 11)
-                        TrackLanterns(r, true, 2, 11, 6, true);
-                    if (frame >= 10)
-                        ReadyCrown(r, frontTip, Axis(frontTip - frontLily), false);
-                    break;
-
-                case "shiranui.reverse":
-                    // Slower, paler reverse without the shaft jump.
-                    if (paired && frame is >= 8 and <= 16)
-                        TrackLanterns(r, true, 7, 16, 4, false);
-                    if (frame >= 15)
-                        ReadyCrown(r, frontTip, Axis(frontTip - frontLily), false);
-                    break;
-
-                case "shiranui.turn":
-                    if (frame is >= 5 and <= 18)
-                        TrackLanterns(r, false, 5, 18, 5, false);
-                    if (paired && frame is >= 18 and <= 27)
-                        TrackLanterns(r, true, 17, 27, 6, true);
-                    break;
-
-                case "shiranui.lunge":
-                    LanternThrust(r, path[0].grip, path[0].tip, frame, 10, 17, true);
-                    break;
-
-                case "shiranui.retreat":
-                    if (paired && frame is >= 8 and <= 16)
-                    {
-                        TrackLanterns(r, true, 7, 16, 5, true);
-                        // Leave hanging lanterns where he stood while he leaps away.
-                        if (frame >= 10 && frame <= 14 && frame != _retreatDrop && (frame - 10) % 2 == 0)
-                        {
-                            _retreatDrop = frame;
-                            HangingLantern(path[0].lead, Axis(path[0].lead - path[0].leadGrip), (frame - 10) / 2);
-                        }
-                    }
-                    break;
-
-                case "shiranui.sweep":
-                    if (frame is >= 4 and <= 16)
-                        TrackLanterns(r, false, 4, 16, 5, false, floorY: Kage.Floor + .06f);
-                    break;
-
-                case "shiranui.rise":
-                    if (frame is >= 7 and <= 14)
-                        TrackLanterns(r, false, 6, 14, 4, false);
-                    if (paired && frame is >= 15 and <= 24)
-                        TrackLanterns(r, true, 14, 24, 5, true);
-                    break;
-
-                case "shiranui.wheel":
-                    if (frame is >= 6 and <= 13)
-                        TrackLanterns(r, false, 5, 13, 4, false);
-                    if (paired && frame is >= 14 and <= 21)
-                        TrackLanterns(r, true, 13, 21, 5, true);
-                    break;
-
-                case "shiranui.jab":
-                    LanternThrust(r, path[0].grip, path[0].tip, frame, 6, 10, false);
-                    break;
-                case "shiranui.lowJab":
-                    LanternThrust(r, path[0].grip, path[0].tip, frame, 6, 11, false);
-                    break;
-                case "shiranui.pin":
-                    LanternThrust(r, path[0].grip, path[0].tip, frame, 10, 17, true);
-                    break;
-                case "shiranui.airJab":
-                    LanternThrust(r, path[0].grip, path[0].tip, frame, 7, 14, false);
-                    break;
-
-                case "shiranui.hook":
-                    if (paired && frame is >= 7 and <= 13)
-                        TrackLanterns(r, true, 7, 13, 4, false);
-                    if (frame >= 13)
-                        ReadyCrown(r, frontTip, Axis(frontTip - frontLily), false);
-                    break;
-
-                case "shiranui.shove":
-                    // No flame: steady dull teal wrap pressure band during active frames.
-                    if (frame is >= 9 and <= 12 && paired)
-                        GuardWrap(r, frontLily, rearLily, 1.35f);
-                    break;
+                    else if (Thrust(move)) FireLance(r, path[0].grip, path[0].tip, strength, life, flow);
+                    else if (!Rear(at)) Crescent(r, false, at.from - Lead - 1, strength, life, flow);
+                    else if (paired) Crescent(r, true, at.from - Lead - 1, strength, life, flow);
+                }
             }
+            // the sign: the next end burns, and the faster the staff turns the higher both do
+            if (paired) TipFire(r, rearTip, Axis(rearTip - rearLily), _nextRear ? .45f + .55f * flow : flow * .8f);
+            TipFire(r, frontTip, Axis(frontTip - frontLily), _nextRear ? flow * .8f : .45f + .55f * flow);
         }
 
         public override bool Hit(in HitInfo info, Vector2 at, Vector2 dir, bool strong)
         {
-            if (info.moveId == "shiranui.shove")
-            {
-                WrapRing(at, dir, .96f);
-                return true;
-            }
-            if (!info.w.sword)
-            {
-                KickWisp(at, dir, strong ? .94f : .68f);
-                return true;
-            }
-            HitFlames(at, dir, strong ? 1.12f : .88f, strong);
+            bool ender = info.w.knockdown || info.w.launch;
+            if (info.moveId == "shiranui.shove") WrapRing(at, dir, 1.05f);
+            else if (!info.w.sword) KickWisp(at, dir, ender ? 1.35f : strong ? 1.1f : .85f);
+            else HitFlames(at, dir, ender ? 1.4f : strong ? 1.12f : .9f, ender ? 7 : strong ? 5 : 4);
             return true;
         }
 
         public override bool Guarded(in HitInfo info, Vector2 at, Vector2 dir)
         {
-            if (info.moveId == "shiranui.shove")
-            {
-                WrapRing(at, -dir, .76f);
-                return true;
-            }
-            GuardSnuff(at, dir, info.w.heavy ? 1.02f : .84f);
+            if (info.moveId == "shiranui.shove") WrapRing(at, -dir, .8f);
+            else GuardSnuff(at, dir, info.w.heavy ? 1.02f : .84f);
             return true;
         }
 
@@ -228,14 +107,38 @@ namespace Kage
             return true;
         }
 
+        public override bool Trait(string trait, Vector2 at, Vector2 dir, float amount)
+        {
+            switch (trait)
+            {
+                case "tempo": return true;                       // the tips show it, frame by frame
+                case "full":                                    // as fast as it goes: both ends flare up once
+                    Flare(Weapon(1f), Axis(Weapon(1f) - Weapon(0f)));
+                    if (OffWeapon(0f, out var lily) && OffWeapon(1f, out var tip)) Flare(tip, Axis(tip - lily));
+                    return true;
+                default: return false;
+            }
+        }
+
+        public override bool MoveFx(FxKind kind, MoveDef move, int frame, Vector2 at)
+        {
+            if (kind == FxKind.AfterImage)
+            {
+                // two of them, four frames apart, in the green of the flames
+                foreach (var e in move.fx)
+                    if (e.kind == kind && frame >= e.from && frame <= e.to && frame - e.from is 0 or 4) After(.38f);
+                return true;
+            }
+            return base.MoveFx(kind, move, frame, at);
+        }
+
         public override bool Dash(int frame, float dir, bool grounded)
         {
-            if (frame == 0 || frame == 6)
-            {
-                Vector2 at = _nextRear && OffWeapon(1f, out var rear) ? rear : Weapon(1f);
-                HangingLantern(at, new Vector2(-dir, .55f), frame == 0 ? 0 : 1);
-            }
+            if (frame is 0 or 5) After(frame == 0 ? .4f : .26f);
+            if (frame == 0) HangingLantern(_nextRear && OffWeapon(1f, out var rear) ? rear : Weapon(1f), new Vector2(-dir, .55f), 0);
             return true;
         }
+
+        void After(float opacity) => V.Ghost(Kage.rig, Flame, 8f / 60f, default, opacity, GameFeel.reduceFlash ? .15f : .3f);
     }
 }

@@ -12,7 +12,7 @@ from math import cos, pi, radians, sin, tau
 from mathutils import Vector as V
 from characters.kage_heavy_parts import HeavyCostume
 from costume import X, Y, Z
-from parts import Solid
+from parts import Solid, radial
 
 SCALE, BUTT = .0448, -8.        # mm to a pixel of the owner's picture, and where the butt is
 LEADS = dict(edge=(58.4,-10.6), hook=(35.4,-10.6), poll=(48.,7.2), haft=(8.,0.))     # x and z of the part that lands
@@ -120,6 +120,18 @@ class Kurokiba(HeavyCostume):
                  cheek=(48,44,50), cheekdark=(28,24,29), rim=(20,17,21), steel=(182,186,194), edge=(246,247,248), poll=(66,65,73), polllit=(96,95,104), polldark=(40,39,45),
                  pollrim=(214,188,138), tusk=(240,222,184), tusklit=(252,242,216), ember=(255,98,30), eye=(250,246,232))
     UNLIT = ('ember','eye')
+
+    def way(self, held, slide=0):
+        """As for every weapon, but the head is held clear of the deck the way it is turned about the haft: the edge that rises lies under it, not over it."""
+        turn = radians(self.at_exposure('roll',0,self.shown))
+        height = self.grip(held.side).z
+        for _ in range(120):
+            s, c = sin(radians(held.aim)), cos(radians(held.aim))
+            low, end = min(((p.x+slide)*s+(p.y*sin(turn)+p.z*cos(turn))*c,p.x+slide) for p in held.solid.vertices)
+            if height+low>=.6*self.ink-.01:
+                break
+            held.aim += (1 if c>=0 else -1)*(1 if end>0 else -1)
+        return super().way(held,slide) if not turn else radial(-radians(held.yaw))*cos(radians(held.aim))+Z*sin(radians(held.aim))
 
     def step(self, frame, travel, cuffs, draw):
         super().step(frame,travel,cuffs,draw)

@@ -5,7 +5,7 @@ namespace Kage
     public sealed partial class NisshokuFx
     {
         static readonly Color Ink = KMath.Hex("#090812"), Night = KMath.Hex("#262a5e"), Silver = KMath.Hex("#c9d6f4"), Pale = KMath.Hex("#f8fbff"),
-            Iron = KMath.Hex("#2a1210"), Fire = KMath.Hex("#d9560e"), Gold = KMath.Hex("#ffab22"), Hot = KMath.Hex("#ffe08c"), Dull = KMath.Hex("#5b5a72");
+            Iron = KMath.Hex("#2a1210"), Fire = KMath.Hex("#d9560e"), Gold = KMath.Hex("#ffab22"), Hot = KMath.Hex("#ffe08c"), Dull = KMath.Hex("#5b5a72"), Steel = KMath.Hex("#c3cbe6");
 
         // =====================================================================================
         //  THE TWO ARCS
@@ -88,7 +88,7 @@ namespace Kage
 
             // the other one, on the far side of the same round and a little inside it: two gaps, never less than a hand wide. Not into the deck
             float open = 360f - Mathf.Abs(span), rest = Mathf.Min(open - 90f, 78f) * left;
-            if (rest < 18f || length < .5f) return;
+            if (rest < 18f || length < .5f || radius > .7f) return;       // on a wide round it would stand far off from him, alone
             float mid = a - Mathf.Sign(span) * open * .5f, thin = depth * .4f, inside = radius * .84f;
             if (c.y - inside * 1.04f < Kage.Floor && Mathf.Abs(Mathf.DeltaAngle(mid, -90f)) < 75f) return;
             if (moon) SunArc(r, c, inside, mid - rest * .5f, mid + rest * .5f, thin, 0f, fade);
@@ -190,6 +190,48 @@ namespace Kage
             });
         }
 
+        /// <summary>
+        /// The moon out there and the sun with him, and what is between them is drawn together: the two halves of one ring, the silver one at the moon and the golden one before him, come in from both sides,
+        /// and the light between them runs to the middle.
+        /// </summary>
+        void Narrows(Ribbon r, int frame)
+        {
+            int from = NisshokuMoves.DrawsIn - 2, shuts = NisshokuMoves.Shuts;
+            if (frame < from || frame >= shuts) return;
+            float u = (frame - from) / (float)(shuts - from), grown = Smooth(0f, .35f, u);
+            Vector2 mid = Kage.Between;
+            float half = Mathf.Max(.55f, Mathf.Abs(Kage.MoonAt.x - mid.x)), to = Kage.MoonAt.x >= mid.x ? 0f : 180f, radius = Mathf.Lerp(half, half * .55f + .12f, u * u);
+            const int streaks = 16;
+            for (int pass = 0; pass < 2; pass++)
+                for (int i = 0; i < streaks; i++)
+                {
+                    float a = (i + .4f * Dice(i * 7)) * 360f / streaks, run = Mathf.Repeat(u * 1.6f + .5f + .5f * Dice(i + 21), 1f), far = Mathf.Lerp(radius * .95f, radius * .2f, run), long_ = radius * .34f * Mathf.Sin(Mathf.PI * run) * grown;
+                    Vector2 d = KMath.Dir(a), p = mid + new Vector2(d.x * far, d.y * far * .8f), n = Across(d) * (pass == 0 ? .03f : .014f);
+                    if (p.y < Kage.Floor + .03f) continue;
+                    Color c = pass == 0 ? Ink : d.x * (to == 0f ? 1f : -1f) > 0f ? Pale : Hot;
+                    r.AddTriangle(p + d * long_ - n, p + d * long_ + n, p - d * (pass == 0 ? .03f : 0f), c, c, c);
+                }
+            float arc = Mathf.Lerp(28f, 74f, grown);
+            MoonArc(r, mid, radius, to - arc, to + arc, .12f * grown, 1f);
+            SunArc(r, mid, radius, to + 180f - arc, to + 180f + arc, .12f * grown, .08f * grown, 1f);
+            Disc(r, mid, .05f + .13f * u, Ink);
+            Hoop(r, mid, .065f + .14f * u, .008f, Hot);
+        }
+
+        /// <summary>They have shut: the two halves are home in a moment, and over the place stands the largest eclipse he has, with a wave along the deck.</summary>
+        void Implode(Vector2 mid, Vector2 span)
+        {
+            float half = Mathf.Max(.5f, Mathf.Abs(span.x)), to = span.x >= 0f ? 0f : 180f;
+            Beat("Nisshoku implosion", 5, (r, u) =>
+            {
+                float radius = Mathf.Lerp(half * .6f, .3f, Out(u)), arc = Mathf.Lerp(74f, 90f, u), fade = 1f - Smooth(.7f, 1f, u);
+                MoonArc(r, mid, radius, to - arc, to + arc, .16f, fade);
+                SunArc(r, mid, radius, to + 180f - arc, to + 180f + arc, .16f, .12f, fade);
+            });
+            Eclipse(mid, new Vector2(Facing, 0f), 1.9f);
+            Wave(mid, 1.75f);
+        }
+
         // =====================================================================================
         //  BLOWS
         // =====================================================================================
@@ -208,10 +250,11 @@ namespace Kage
                 Vector2 near = at - d * apart, far = at + d * apart;
                 if (moon == null)
                 {
-                    // nothing of the weapon in it: two dull arcs
+                    // nothing of the weapon in it: two pale arcs, no light and no metal
                     Sickle(r, far, radius + .014f, lean - wide * .8f, lean + wide * .8f, deep * .7f + .03f, Faded(Ink, fade));
-                    Sickle(r, far, radius, lean - wide * .74f, lean + wide * .74f, deep * .7f, Faded(Dull, fade));
-                    Sickle(r, near, radius, lean + 180f - wide * .4f, lean + 180f + wide * .4f, deep * .45f, Faded(Ink, fade));
+                    Sickle(r, far, radius, lean - wide * .74f, lean + wide * .74f, deep * .8f, Faded(Steel, fade));
+                    Sickle(r, near, radius + .012f, lean + 180f - wide * .44f, lean + 180f + wide * .44f, deep * .5f + .024f, Faded(Ink, fade));
+                    Sickle(r, near, radius, lean + 180f - wide * .4f, lean + 180f + wide * .4f, deep * .5f, Faded(Dull, fade));
                     return;
                 }
                 if (moon.Value)
@@ -286,6 +329,101 @@ namespace Kage
             Glitter(r, fist + KMath.Dir(lean + Mathf.Lerp(-half, half, run) * .86f) * (ring - .015f), KMath.Dir(lean + Mathf.Lerp(-half, half, run) * .86f), .24f * shown * Mathf.Sin(Mathf.PI * run), Ink, Pale);
         }
 
+        /// <summary>
+        /// Two charges: both crescents stand in one unbroken light, each a black disc in a whole ring with rays that flicker round it. Whoever sees it knows that the next blow of both is the total one.
+        /// </summary>
+        void Whole(Ribbon r, float shown)
+        {
+            One(Weapon(0f), Weapon(1f), 0);
+            if (OffWeapon(0f, out var bar) && OffWeapon(1f, out var edge)) One(bar, edge, 7);
+
+            void One(Vector2 a, Vector2 b, int seed)
+            {
+                var (fist, radius, lean) = Crescent(a, b);
+                float ring = radius + .015f, breath = .5f + .5f * Mathf.Sin(clock * 11f + seed);
+                Hoop(r, fist, ring, .024f * shown, Faded(Ink, shown));
+                Hoop(r, fist, ring, (.008f + .005f * breath) * shown, Faded(seed == 0 ? Hot : Pale, shown));
+                const int rays = 10;
+                for (int i = 0; i < rays; i++)
+                {
+                    float at = lean + i * 360f / rays + clock * 60f * (seed == 0 ? 1f : -1f);
+                    float high = (.03f + .07f * Mathf.Abs(Mathf.Sin(clock * 9f + i * 2.1f + seed))) * (i % 2 == 0 ? 1f : .5f) * shown;
+                    Vector2 d = KMath.Dir(at), n = Across(d) * .018f, root = fist + d * ring;
+                    Color c = Faded(seed == 0 ? Gold : Silver, shown);
+                    r.AddTriangle(root - n, root + n, root + d * high, c, c, c);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Corona opens: he hangs in the middle of a great round, and each crescent has drawn one half of it out of the place where they were crossed, the moon the fore half and the sun the hind one. Rays
+        /// stand out of it all round, the longest the way his limbs point. It goes with him for as long as he hangs there, and lies behind both of them where the two halves meet, so nobody's face is under it.
+        /// </summary>
+        void Crown()
+        {
+            float way = Facing;
+            Beat("Nisshoku crown", 13, (r, u) =>
+            {
+                Vector2 sun = Weapon(1f), moon = OffWeapon(1f, out var lead) ? lead : sun + new Vector2(way * 1.6f, 0f);
+                Vector2 at = (sun + moon) * .5f - Vector2.up * .12f;
+                float open = Out(Mathf.Clamp01(u / .3f)), gone = Smooth(.5f, 1f, u), fade = 1f - Smooth(.72f, 1f, u);
+                float radius = Mathf.Max(.95f, (sun - moon).magnitude * .56f) * Mathf.Lerp(.45f, 1.06f, open), deep = .2f * (1f - .7f * gone) * (.4f + .6f * open), half = 86f * open * (1f - .45f * gone);
+                const int rays = 16;
+                for (int pass = 0; pass < 2; pass++)
+                    for (int i = 0; i < rays; i++)
+                    {
+                        float a = i * 360f / rays + 9f + 14f * u * way;
+                        Vector2 d = KMath.Dir(a);
+                        if (at.y + d.y * radius < Kage.Floor + .03f) continue;
+                        float high = (i % 4 == 0 ? .62f : i % 2 == 0 ? .38f : .2f) * open * (1f - gone), wide = .055f * (1f - .5f * gone) + (pass == 0 ? .018f : 0f);
+                        Vector2 n = Across(d) * wide, root = at + d * (radius - .02f);
+                        Color c = Faded(pass == 0 ? Ink : d.x * way > 0f ? Pale : Gold, fade);
+                        r.AddTriangle(root - n, root + n, root + d * (high + (pass == 0 ? .05f : 0f)), c, c, c);
+                    }
+                float fore = way > 0f ? 0f : 180f;
+                MoonArc(r, at, radius, fore - half * way, fore + half * way, deep, fade);
+                SunArc(r, at, radius, fore + 180f - half * way, fore + 180f + half * way, deep, 0f, fade);
+            });
+        }
+
+        /// <summary>
+        /// The wave of a Total Eclipse: one ring that goes out to where it still strikes, <paramref name="reach"/> metres, black outside and burning inside, with long rays thrown ahead of it. The middle stays
+        /// open, so both fighters can be seen through it.
+        /// </summary>
+        void Wave(Vector2 at, float reach)
+        {
+            float way = Facing;
+            Beat("Nisshoku wave", 11, (r, u) =>
+            {
+                float t = Out(Mathf.Clamp01(u * 1.15f)), fade = 1f - Smooth(.6f, 1f, u), radius = Mathf.Lerp(.25f, reach, t), thick = .24f * (1f - .7f * u);
+                const int rays = 26;
+                for (int pass = 0; pass < 2; pass++)
+                    for (int i = 0; i < rays; i++)
+                    {
+                        float a = (i + .3f * Dice(i * 5)) * 360f / rays + 20f * u * way;
+                        Vector2 d = KMath.Dir(a);
+                        if (at.y + d.y * radius < Kage.Floor + .02f) continue;           // nothing of it goes into the deck
+                        float long_ = (.2f + .42f * Mathf.Abs(Dice(i + 60))) * (1f - u) * (i % 2 == 0 ? 1f : .55f), wide = .05f * (1f - .6f * u) + (pass == 0 ? .016f : 0f);
+                        Vector2 n = Across(d) * wide, root = at + d * radius;
+                        Color c = Faded(pass == 0 ? Ink : i % 3 == 0 ? Pale : Gold, fade);
+                        r.AddTriangle(root - n, root + n, root + d * (long_ + (pass == 0 ? .05f : 0f)), c, c, c);
+                    }
+                Ring(radius + thick * .22f, thick * 1.3f + .03f, Faded(Ink, fade));
+                Ring(radius - thick * .1f, thick * .55f, Faded(Fire, fade));
+                Ring(radius - thick * .16f, thick * .3f, Faded(Hot, fade));
+                if (u < .45f) Glitter(r, at, Vector2.right, 1.3f * (1f - u / .45f), Ink, Pale);
+
+                // the part of a ring that stands over the deck
+                void Ring(float radius_, float broad, Color c)
+                {
+                    float under = (at.y - Kage.Floor) / Mathf.Max(.01f, radius_);
+                    if (under >= 1f) { Hoop(r, at, radius_, broad * .5f, c); return; }
+                    float dip = Mathf.Asin(Mathf.Clamp(under, -1f, 1f)) * Mathf.Rad2Deg;
+                    Sickle(r, at, radius_ + broad * .5f, -dip, 180f + dip, broad, c, 1f, 0f);
+                }
+            });
+        }
+
         /// <summary>A moon blow has landed: its light leaves the foe as a small sickle and goes over to the sun crescent.</summary>
         void Lend(Vector2 at)
         {
@@ -340,6 +478,7 @@ namespace Kage
         /// <summary>Guard: a dull edge on both arcs, no light.</summary>
         void Braced(Ribbon r)
         {
+            if (_full > 0f) return;
             if (_lent <= 0f) Edge(Weapon(0f), Weapon(1f), Fire);
             if (OffWeapon(0f, out var bar) && OffWeapon(1f, out var edge)) Edge(bar, edge, Dull);
             void Edge(Vector2 a, Vector2 b, Color c)

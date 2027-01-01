@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: ce365ff052e304542a44bccdc56ed61a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ryujin.blink_00
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 858
+        width: 316
+        height: 162
+      alignment: 9
+      pivot: {x: 0.38132912, y: 0.013271605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70e6102e1766a7146b76636559d7e578
+      internalID: -1551788911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_01
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 858
+        width: 318
+        height: 160
+      alignment: 9
+      pivot: {x: 0.3789308, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68572c003bc43504f96fc4e4cfcf0bbc
+      internalID: 846686066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1044
+        width: 320
+        height: 158
+      alignment: 9
+      pivot: {x: 0.375, y: 0.019936709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 403835ed75c380a4a8bd7da060629bda
+      internalID: 28179247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_03
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 1044
+        width: 322
+        height: 154
+      alignment: 9
+      pivot: {x: 0.36956522, y: 0.017207792}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e86a15ee263be447820d6d8e8cff39a
+      internalID: 7784592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_04
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1044
+        width: 324
+        height: 152
+      alignment: 9
+      pivot: {x: 0.37037036, y: 0.010855263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e58f72fbf8fa4f46aae5e059c56c9cd
+      internalID: 1278262246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_05
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 1044
+        width: 324
+        height: 154
+      alignment: 9
+      pivot: {x: 0.37191358, y: 0.013961039}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed36a35f7a2ad5441bad72006a78bcc0
+      internalID: -1647987190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_06
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1044
+        width: 324
+        height: 156
+      alignment: 9
+      pivot: {x: 0.37345678, y: 0.020192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2360b1b95d333e2428a5f1c5c4b4c0a9
+      internalID: -478586287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_07
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 1044
+        width: 324
+        height: 156
+      alignment: 9
+      pivot: {x: 0.37654322, y: 0.013782051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8771f7d7fa1065419636a007c1f99e0
+      internalID: -1229799129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_08
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 858
+        width: 322
+        height: 160
+      alignment: 9
+      pivot: {x: 0.38819876, y: 0.0165625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d329e3ceab236f4d85c241d80ec2290
+      internalID: -907898329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_09
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 858
+        width: 318
+        height: 164
+      alignment: 9
+      pivot: {x: 0.4056604, y: 0.010060975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b292c7474c9185946a71b152d82f7df4
+      internalID: 1146683320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_10
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 858
+        width: 342
+        height: 172
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.015406976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0953a4fc0f9f9e4a8a2a2511cf0c40c
+      internalID: -1724514483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_11
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 640
+        width: 342
+        height: 184
+      alignment: 9
+      pivot: {x: 0.40643275, y: -0.010054348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 599de0db6a8d9124395e63057c65f223
+      internalID: 687197375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_12
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 324
+        width: 312
+        height: 250
+      alignment: 9
+      pivot: {x: 0.4679487, y: -0.0134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bad4189a8b5f8c4f963581f9979a829
+      internalID: 1830013356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_13
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 324
+        width: 290
+        height: 300
+      alignment: 9
+      pivot: {x: 0.53103447, y: -0.021166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0cda49c35cd79a41b4d6a59d058bee5
+      internalID: 96055815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_14
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 2
+        width: 238
+        height: 316
+      alignment: 9
+      pivot: {x: 0.65966386, y: -0.021677215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2f93e967df923d4ca963a3d8a7ab43e
+      internalID: -1488653632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_15
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 2
+        width: 220
+        height: 316
+      alignment: 9
+      pivot: {x: 0.70454544, y: -0.020094937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64c0b3267e61c5240a0c16c955423044
+      internalID: 1801410852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 318
+      alignment: 9
+      pivot: {x: 0.70681816, y: -0.012106918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfee2c3d375fbfc4da899861e46b8da2
+      internalID: -1383133069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_17
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 220
+        height: 318
+      alignment: 9
+      pivot: {x: 0.7090909, y: -0.007389937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e80faec1248a3a04aba9a2f1b9966b94
+      internalID: -408984739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_18
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 2
+        width: 220
+        height: 318
+      alignment: 9
+      pivot: {x: 0.7090909, y: -0.0026729559}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afddd49a8c3f40f43803c02efc045371
+      internalID: 1105068722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_19
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 2
+        width: 220
+        height: 318
+      alignment: 9
+      pivot: {x: 0.7, y: 0.002044025}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7313eebc7cdb0184391cff6bec3a9ddb
+      internalID: 1411798285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_20
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 2
+        width: 216
+        height: 318
+      alignment: 9
+      pivot: {x: 0.6944444, y: 0.0051886793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c420c07c2a51647859a00da3b6a030
+      internalID: -1308586120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_21
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 2
+        width: 216
+        height: 318
+      alignment: 9
+      pivot: {x: 0.6944444, y: 0.0051886793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee9624a6e1d528b44a2c2643f6dd78db
+      internalID: -412349389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_22
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 2
+        width: 216
+        height: 316
+      alignment: 9
+      pivot: {x: 0.6921296, y: 0.005221519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bdebbcb0e1fded449a80be790fddbda
+      internalID: 1589983228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 324
+        width: 230
+        height: 312
+      alignment: 9
+      pivot: {x: 0.65, y: 0.0068910257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd35d1bc3f341b419c9f091ce8e4804
+      internalID: -1645885698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_24
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 324
+        width: 270
+        height: 292
+      alignment: 9
+      pivot: {x: 0.55, y: 0.009075343}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1306573d6a22b644c95f0b2c081cdb3a
+      internalID: -334915673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_25
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 324
+        width: 280
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5285714, y: 0.011580883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 925c606506213ad489788cadbc0a6a00
+      internalID: 727481374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_26
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 324
+        width: 296
+        height: 238
+      alignment: 9
+      pivot: {x: 0.4966216, y: 0.009033614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea321eaa62329574b97eb37ce59815d7
+      internalID: -1033189263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 640
+        width: 308
+        height: 214
+      alignment: 9
+      pivot: {x: 0.47564936, y: 0.012383178}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4574061caa164034d9a354b8da48b50e
+      internalID: 1494562338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_28
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 324
+        width: 310
+        height: 214
+      alignment: 9
+      pivot: {x: 0.46935484, y: 0.0077102804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23824536afcb94f4a8350f7e90dc514c
+      internalID: -987284485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_29
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 640
+        width: 304
+        height: 210
+      alignment: 9
+      pivot: {x: 0.47697368, y: -0.0016666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c3f70f3493e51441a44c6922c01d738
+      internalID: -1125753629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_30
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 640
+        width: 304
+        height: 204
+      alignment: 9
+      pivot: {x: 0.47532895, y: -0.009068628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed12ad166fe9b44a8d88d8689a46449
+      internalID: 1878436458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_31
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 640
+        width: 300
+        height: 190
+      alignment: 9
+      pivot: {x: 0.475, y: -0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afbce4d07d262404390fb71ad65875a5
+      internalID: 55614695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_32
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 640
+        width: 296
+        height: 186
+      alignment: 9
+      pivot: {x: 0.47635135, y: -0.0018817204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba02a798abe826c4e83f9cbe97dfb287
+      internalID: 1662004970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ryujin.blink_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 858
+        width: 296
+        height: 182
+      alignment: 9
+      pivot: {x: 0.47466215, y: 0.0063186814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b860454a1b46f5841928c22856dea450
+      internalID: -1452502098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 04a3c9b452cfb1840aec316692b85e3c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ryujin.blink_00: -1551788911
+      ryujin.blink_01: 846686066
+      ryujin.blink_02: 28179247
+      ryujin.blink_03: 7784592
+      ryujin.blink_04: 1278262246
+      ryujin.blink_05: -1647987190
+      ryujin.blink_06: -478586287
+      ryujin.blink_07: -1229799129
+      ryujin.blink_08: -907898329
+      ryujin.blink_09: 1146683320
+      ryujin.blink_10: -1724514483
+      ryujin.blink_11: 687197375
+      ryujin.blink_12: 1830013356
+      ryujin.blink_13: 96055815
+      ryujin.blink_14: -1488653632
+      ryujin.blink_15: 1801410852
+      ryujin.blink_16: -1383133069
+      ryujin.blink_17: -408984739
+      ryujin.blink_18: 1105068722
+      ryujin.blink_19: 1411798285
+      ryujin.blink_20: -1308586120
+      ryujin.blink_21: -412349389
+      ryujin.blink_22: 1589983228
+      ryujin.blink_23: -1645885698
+      ryujin.blink_24: -334915673
+      ryujin.blink_25: 727481374
+      ryujin.blink_26: -1033189263
+      ryujin.blink_27: 1494562338
+      ryujin.blink_28: -987284485
+      ryujin.blink_29: -1125753629
+      ryujin.blink_30: 1878436458
+      ryujin.blink_31: 55614695
+      ryujin.blink_32: 1662004970
+      ryujin.blink_33: -1452502098
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

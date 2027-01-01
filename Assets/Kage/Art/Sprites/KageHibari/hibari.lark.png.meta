@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: c17020a8e8619bf4eb8d967c14147dcd
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hibari.lark_00
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 510
+        width: 226
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5165929, y: 0.00881579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc12aedc28873de4c829ec951b3d3647
+      internalID: -452696077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 510
+        width: 194
+        height: 196
+      alignment: 9
+      pivot: {x: 0.59922683, y: -0.011862244}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a65688b077014fb46a32128ed9f5f814
+      internalID: -608329514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_02
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 272
+        width: 198
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6401515, y: -0.036910377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b887a84bfef8db4f9e44a1428d28231
+      internalID: 663801950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_03
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 2
+        width: 200
+        height: 252
+      alignment: 9
+      pivot: {x: 0.66875, y: -0.04890873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08f61b6ba0f0b324db4218c664e7e631
+      internalID: -889112971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_04
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 2
+        width: 190
+        height: 266
+      alignment: 9
+      pivot: {x: 0.6960526, y: -0.07265037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 667f9a7f1ff06524a941e9ab85eb816a
+      internalID: 1689851501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_05
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 2
+        width: 248
+        height: 258
+      alignment: 9
+      pivot: {x: 0.5171371, y: -0.09234496}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1eeee1161316845bac22c63c77fcba
+      internalID: -571447157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_06
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 2
+        width: 272
+        height: 242
+      alignment: 9
+      pivot: {x: 0.4751838, y: -0.13150826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19ed823d0fb801943b9b3994b1d7f9c0
+      internalID: 2029483305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_07
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 2
+        width: 276
+        height: 238
+      alignment: 9
+      pivot: {x: 0.47735506, y: -0.13792017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cac3afa970ed760458baa94af63f6fb9
+      internalID: 2065810525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 272
+        width: 276
+        height: 234
+      alignment: 9
+      pivot: {x: 0.48278984, y: -0.15096153}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2214b5ccc0db4824c9645ae66f4c206f
+      internalID: 2037096396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_09
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 272
+        width: 272
+        height: 230
+      alignment: 9
+      pivot: {x: 0.4990809, y: -0.16228262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df340636578bda047b6b416b88b39efd
+      internalID: 200386311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_10
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 272
+        width: 258
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5397287, y: -0.19170354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbbbe14da8b904c4ba45a0ab073258f3
+      internalID: 282053596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_11
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 2
+        width: 222
+        height: 246
+      alignment: 9
+      pivot: {x: 0.6452703, y: -0.20050813}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0dbbb8c103da5c4998a1278e3e3e2c3
+      internalID: 1087947491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 194
+        height: 266
+      alignment: 9
+      pivot: {x: 0.7590206, y: -0.19671053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8ad9b1e8e621b34d84718cea97d54fc
+      internalID: 1137174052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_13
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 2
+        width: 212
+        height: 238
+      alignment: 9
+      pivot: {x: 0.696934, y: -0.20304622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c84e60763c08d49a5a19ebfca2ad1e
+      internalID: 1253643324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_14
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 272
+        width: 218
+        height: 216
+      alignment: 9
+      pivot: {x: 0.6594037, y: -0.20983796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4ecf34c93f630246b588f0fa1635273
+      internalID: -252522892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_15
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 510
+        width: 208
+        height: 192
+      alignment: 9
+      pivot: {x: 0.6598558, y: -0.19440104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15ba12a061cb6d448f463c2f38170aa
+      internalID: 1006975517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_16
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 510
+        width: 230
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5663043, y: -0.15351124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f533c10e1b34cbe4080e1739fd5abe85
+      internalID: -1882349715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_17
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 510
+        width: 236
+        height: 170
+      alignment: 9
+      pivot: {x: 0.50741524, y: -0.1107353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e95178905c4c1ca469329cbebc4dd4b5
+      internalID: 1332899958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 710
+        width: 224
+        height: 164
+      alignment: 9
+      pivot: {x: 0.4921875, y: -0.06905488}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1fc1f31ab0302f43bc2a0d5c1c3b49e
+      internalID: 540491285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_19
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 710
+        width: 202
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5111386, y: -0.0056506847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f12f5b8b064259041bbf333111b05f62
+      internalID: 1584496831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_20
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 710
+        width: 198
+        height: 134
+      alignment: 9
+      pivot: {x: 0.5189394, y: 0.02369403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 776f0fe2662015847aee6bc9f8cf3e4a
+      internalID: -1388552999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_21
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 710
+        width: 200
+        height: 132
+      alignment: 9
+      pivot: {x: 0.52625, y: 0.02026515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 679b751354c17c84f93fffe74ad77278
+      internalID: -394974652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_22
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 710
+        width: 200
+        height: 132
+      alignment: 9
+      pivot: {x: 0.52625, y: 0.02405303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18063fa5c74e729449193e57614b5c66
+      internalID: 1557326851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_23
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 710
+        width: 194
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5193299, y: 0.023345588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 287a3ce792126134e90789406bd94472
+      internalID: -1171257789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_24
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 710
+        width: 192
+        height: 140
+      alignment: 9
+      pivot: {x: 0.52734375, y: 0.011964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048fb20e6c905884895db09af3ea7087
+      internalID: -1348579487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 710
+        width: 194
+        height: 150
+      alignment: 9
+      pivot: {x: 0.55025774, y: 0.0145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40746178748860c4e915ff6d65842766
+      internalID: -7954973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_26
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 710
+        width: 198
+        height: 160
+      alignment: 9
+      pivot: {x: 0.57449496, y: 0.01671875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be346b65268334f4d99768b6d0cbccd9
+      internalID: -1350109911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_27
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 510
+        width: 204
+        height: 168
+      alignment: 9
+      pivot: {x: 0.58210784, y: 0.009970238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47aa65c5dca0add4a9af6166a553a3af
+      internalID: -1314100711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_28
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 272
+        width: 196
+        height: 202
+      alignment: 9
+      pivot: {x: 0.60841835, y: 0.015717821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84c52a1c774c0634eac2d1c9b84256cc
+      internalID: 1735189842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_29
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 272
+        width: 206
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5764563, y: 0.008210785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9395a580bd423b548ad9f129f1a48f09
+      internalID: -2088945239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_30
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 272
+        width: 206
+        height: 202
+      alignment: 9
+      pivot: {x: 0.57402915, y: 0.013242574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 110fdb6fc14a6594d9063b2e66c56339
+      internalID: -1680240010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_31
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 510
+        width: 226
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5188053, y: 0.01121134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0c25b70933b4764abe032a770024d0d
+      internalID: -1446698651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.lark_32
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 510
+        width: 232
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5032328, y: 0.016536457}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13a40e6fe5dbe84a8c7cf8a28c58a5f
+      internalID: 394388945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7e863a0c8bd02944fa19f136d036c043
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hibari.lark_00: -452696077
+      hibari.lark_01: -608329514
+      hibari.lark_02: 663801950
+      hibari.lark_03: -889112971
+      hibari.lark_04: 1689851501
+      hibari.lark_05: -571447157
+      hibari.lark_06: 2029483305
+      hibari.lark_07: 2065810525
+      hibari.lark_08: 2037096396
+      hibari.lark_09: 200386311
+      hibari.lark_10: 282053596
+      hibari.lark_11: 1087947491
+      hibari.lark_12: 1137174052
+      hibari.lark_13: 1253643324
+      hibari.lark_14: -252522892
+      hibari.lark_15: 1006975517
+      hibari.lark_16: -1882349715
+      hibari.lark_17: 1332899958
+      hibari.lark_18: 540491285
+      hibari.lark_19: 1584496831
+      hibari.lark_20: -1388552999
+      hibari.lark_21: -394974652
+      hibari.lark_22: 1557326851
+      hibari.lark_23: -1171257789
+      hibari.lark_24: -1348579487
+      hibari.lark_25: -7954973
+      hibari.lark_26: -1350109911
+      hibari.lark_27: -1314100711
+      hibari.lark_28: 1735189842
+      hibari.lark_29: -2088945239
+      hibari.lark_30: -1680240010
+      hibari.lark_31: -1446698651
+      hibari.lark_32: 394388945
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

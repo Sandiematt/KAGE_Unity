@@ -3,148 +3,96 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Yamaneko, the wildcat claws (docs/weapon-vfx/yamaneko.md): three parallel curved scratches
-    /// torn open and closing from one end, violet-black with a thin silver edge; a fourth, longer
-    /// set on the chasing air strike. Replaces the shared 0.42 m dual trail on the 0.20 m claws.
+    /// Yamaneko, the wildcat claws (docs/weapon-vfx/yamaneko.md): whatever a glove or a boot does leaves the way it really went, three claws side by side for a glove and one stroke for a
+    /// boot, dark at the rim, violet, and hot along one thin line. When it is drawn and by which hand is read from the move's own windows, so the picture follows the table. The eyes on both
+    /// gauntlets are alight for as long as he may strike in the air (<see cref="YamanekoMoves.StrikesLeft"/>).
     /// </summary>
     public sealed partial class YamanekoFx : Vfx.RareWeaponFx
     {
         public override string WeaponId => "yamaneko";
-        bool _wasReady;
+        /// <summary>Frames of a move a stroke is drawn before its window opens, and after it has shut.</summary>
+        const int Lead = 3, Trail = 4;
+        int _ready;
 
-        public override void Equip() => _wasReady = false;
+        public override void Equip() => _ready = 0;
 
         public override void Unequip()
         {
-            _wasReady = false;
+            _ready = 0;
             base.Unequip();
-        }
-
-        public override void Swing(in SwingFx s)
-        {
-            if (s.Body) KickCut(s.tip, s.dir, s.heavy ? .76f : .54f);
         }
 
         protected override void Draw(Ribbon r, MoveDef move, int frame)
         {
-            Vector2 leadTip = default;
-            bool paired = OffWeapon(0f, out var leadGrip) && OffWeapon(1f, out leadTip);
+            bool paired = OffWeapon(0f, out var leadGrip);
+            Vector2 leadTip = leadGrip;
+            if (paired) OffWeapon(1f, out leadTip);
             Vector2 rearGrip = Weapon(0f), rearTip = Weapon(1f);
 
-            // Chase-ready cue: the golden slit eyes on both gauntlet plates light up when a clean
-            // Rising Rake opens the chase, and stay lit until the extra air strike is used or he lands.
-            bool chaseReady = Kage.moves is YamanekoMoves ym && ym.ChaseReady(Kage);
-            bool airReady = chaseReady || Kage.AirStrikeReady;
-            if (airReady)
-            {
-                Vector2 rearAxis = Axis(rearTip - rearGrip);
-                Vector2 rearPlate = rearGrip - rearAxis * .035f;
-                CatEye(r, rearPlate, rearAxis, chaseReady ? 1.05f : .84f, chaseReady);
-                if (paired)
-                {
-                    Vector2 leadAxis = Axis(leadTip - leadGrip);
-                    Vector2 leadPlate = leadGrip - leadAxis * .035f;
-                    CatEye(r, leadPlate, leadAxis, chaseReady ? 1.05f : .84f, chaseReady);
-                }
-                if (!_wasReady) EyeFlare(rearPlate, rearAxis);
-            }
-            _wasReady = airReady;
-
-            // Guard stance: subtle curved violet-black and silver edge along both raised bracers.
+            Eyes(r, rearGrip, rearTip, leadGrip, leadTip, paired);
             if (move == null)
             {
-                if (Kage.InGuardStance)
-                {
-                    GuardEdge(r, rearGrip, rearTip);
-                    if (paired) GuardEdge(r, leadGrip, leadTip);
-                }
+                if (!Kage.InGuardStance) return;
+                GuardEdge(r, rearGrip, rearTip);
+                if (paired) GuardEdge(r, leadGrip, leadTip);
                 return;
             }
 
-            switch (move.id)
+            NotePivot(move, frame);
+            // the window he is in, or on his way into, or has just left; of two in reach the later one
+            HitWindow at = null;
+            foreach (var w in move.hits) if (frame >= w.from - Lead && frame <= w.to + Trail) at = w;
+            if (at == null) return;
+            float strength = at.knockdown || at.launch ? 1.4f : at.heavy ? 1.22f : 1f;
+            // it swells to the contact, stands while the blow does, and is gone four frames after
+            float life = frame < at.from ? .55f + .45f * (frame - at.from + Lead) / Lead : frame <= at.to ? 1f : 1f - (frame - at.to) / (Trail + 1f);
+            if (!at.sword) { BootStroke(r, at.from - Lead - 1, strength, life); return; }
+            foreach (var p in at.points)
             {
-                case "yamaneko.rake":
-                    if (paired) TrackClaws(r, true, 4, 10, 3, .022f);
-                    break;
-                case "yamaneko.cross":
-                    TrackClaws(r, false, 5, 12, 3, .024f);
-                    break;
-                case "yamaneko.rip":
-                    TrackClaws(r, false, 8, 17, 3, .026f, -1f);
-                    if (paired) TrackClaws(r, true, 8, 17, 3, .026f, 1f);
-                    if (frame is >= 10 and <= 13 && paired)
-                        ScissorFlash(r, (path[0].tip + path[0].lead) * .5f, 1f - (frame - 10) * .25f);
-                    break;
-                case "yamaneko.pounce":
-                    if (frame is >= 6 and <= 14)
-                        PounceWake(r, new Vector2(Kage.SeenHips.x, Kage.Floor), (frame - 6) / 8f);
-                    if (frame is >= 12 and <= 20)
-                    {
-                        TrackClaws(r, false, 12, 20, 3, .025f, -1f);
-                        if (paired) TrackClaws(r, true, 12, 20, 3, .025f, 1f);
-                    }
-                    break;
-                case "yamaneko.slip":
-                    if (frame is >= 2 and <= 8)
-                        SlipLines(r, rearGrip, paired ? leadGrip : rearGrip, (frame - 2) / 6f);
-                    else if (frame is >= 12 and <= 19)
-                        TrackClaws(r, false, 12, 19, 3, .026f);
-                    break;
-                case "yamaneko.gut":
-                    TrackClaws(r, false, 6, 13, 3, .024f);
-                    break;
-                case YamanekoMoves.RiseId:
-                    if (paired) TrackClaws(r, true, 7, 17, 3, .028f);
-                    break;
-                case YamanekoMoves.ChaseId:
-                    // Fourth, longer claw set on the chasing air strike.
-                    TrackClaws(r, false, 4, 13, 4, .027f, 1f, extraReach: true);
-                    break;
-                case YamanekoMoves.DiveId:
-                    TrackClaws(r, false, 7, 25, 3, .024f, -1f);
-                    if (paired) TrackClaws(r, true, 7, 25, 3, .024f, 1f);
-                    break;
-                case "yamaneko.jab":
-                    if (paired) ClawThrust(r, path[0].leadGrip, path[0].lead, frame, 4, 8);
-                    break;
-                case "yamaneko.duck":
-                    if (paired) ClawThrust(r, path[0].leadGrip, path[0].lead, frame, 4, 9);
-                    break;
-                case "yamaneko.stab":
-                    ClawThrust(r, path[0].grip, path[0].tip, frame, 7, 13);
-                    break;
-                case "yamaneko.hook":
-                    TrackClaws(r, false, 5, 12, 3, .023f);
-                    break;
-                case "yamaneko.pin":
-                    TrackClaws(r, false, 7, 15, 3, .024f, -1f);
-                    if (paired) TrackClaws(r, true, 7, 15, 3, .024f, 1f);
-                    break;
-                case YamanekoMoves.SwatId:
-                    TrackClaws(r, false, 4, 11, 3, .022f);
-                    break;
+                if (p == HitPoint.Blade) Claws(r, false, at.from - Lead - 1, strength, life, 1f);
+                else if (p == HitPoint.BladeN && paired) Claws(r, true, at.from - Lead - 1, strength, life, at.points.Length > 1 ? -1f : 1f);
             }
+            // they pass through each other: a spark where they meet, for the ender alone
+            if (at.points.Length > 1 && at.knockdown && paired && frame >= at.from && frame <= at.from + 2)
+                ScissorFlash(r, (rearTip + leadTip) * .5f, 1f - (frame - at.from) * .3f);
+        }
+
+        /// <summary>The sign of the rave: lit the moment a launcher lands, and a little less with every strike he spends.</summary>
+        void Eyes(Ribbon r, Vector2 rearGrip, Vector2 rearTip, Vector2 leadGrip, Vector2 leadTip, bool paired)
+        {
+            int left = Kage.moves is YamanekoMoves set ? set.StrikesLeft : 0;
+            if (left > 0)
+            {
+                float size = .8f + .14f * left;
+                Vector2 rear = Axis(rearTip - rearGrip), plate = rearGrip - rear * .035f;
+                CatEye(r, plate, rear, size, left > 1);
+                if (left > _ready) EyeFlare(plate, rear);
+                if (paired)
+                {
+                    Vector2 lead = Axis(leadTip - leadGrip);
+                    CatEye(r, leadGrip - lead * .035f, lead, size, left > 1);
+                }
+            }
+            _ready = left;
         }
 
         public override bool Hit(in HitInfo info, Vector2 at, Vector2 dir, bool strong)
         {
+            bool ender = info.w.knockdown || info.w.launch;
+            // into the middle of the foe, not where the points first touched him: that is an arm's length nearer, over Kage's own hands
+            if (Kage.opponent is { } foe && foe.isActiveAndEnabled && (foe.SeenHips - at).sqrMagnitude < 1.4f) at = Vector2.Lerp(at, foe.SeenHips + Vector2.up * .12f, .5f);
             if (!info.w.sword)
             {
-                KickCut(at, dir, strong ? .95f : .68f);
+                KickBurst(at, dir, ender ? 1.35f : strong ? 1.05f : .85f);
                 return true;
             }
-            if (info.moveId == YamanekoMoves.ChaseId)
+            if (ender && info.w.points is { Length: > 1 })
             {
-                Rend(at, dir, strong ? 1.18f : 1.04f, 4);
+                Rend(at, KMath.Rot(dir, 30f), 1.3f, 3);
+                Rend(at, KMath.Rot(dir, -30f), 1.3f, 3);
                 return true;
             }
-            if (strong && info.w.points is { Length: > 1 })
-            {
-                Rend(at, KMath.Rot(dir, 26f), 1.02f, 3);
-                Rend(at, KMath.Rot(dir, -28f), .94f, 3);
-                return true;
-            }
-            Rend(at, dir, strong ? 1.12f : .88f, 3);
+            Rend(at, dir, ender ? 1.35f : strong ? 1.12f : .9f, ender ? 4 : 3);
             return true;
         }
 
@@ -160,11 +108,36 @@ namespace Kage
             return true;
         }
 
+        public override bool Trait(string trait, Vector2 at, Vector2 dir, float amount)
+        {
+            switch (trait)
+            {
+                case "leap": Scuff(at, -Facing, 1.1f); return true;
+                case "pull": DragLines(at, dir); return true;
+                case "wall": WallBurst(at, dir); return true;
+            }
+            return false;
+        }
+
+        public override bool MoveFx(FxKind kind, MoveDef move, int frame, Vector2 at)
+        {
+            if (kind == FxKind.AfterImage)
+            {
+                // two of them, four frames apart, in the violet of the claws
+                foreach (var e in move.fx)
+                    if (e.kind == kind && frame >= e.from && frame <= e.to && frame - e.from is 0 or 4) After(.42f);
+                return true;
+            }
+            return base.MoveFx(kind, move, frame, at);
+        }
+
         public override bool Dash(int frame, float dir, bool grounded)
         {
-            if (frame == 0 || frame == 5)
-                DashScrape(Weapon(1f), dir, frame == 0 ? .88f : .66f);
+            if (frame is 0 or 5) After(frame == 0 ? .42f : .28f);
+            if (frame == 0) DashScrape(Weapon(1f), dir, .95f);
             return true;
         }
+
+        void After(float opacity) => V.Ghost(Kage.rig, Mid, 8f / 60f, default, opacity, .4f * Hot);
     }
 }

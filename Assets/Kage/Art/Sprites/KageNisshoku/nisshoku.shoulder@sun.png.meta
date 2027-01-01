@@ -1,0 +1,835 @@
+fileFormatVersion: 2
+guid: 24b815965a1e46f4db9fa06e3bc9e5e3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_00
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 428
+        width: 220
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5738636, y: 0.009441489}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb1afbf9345d5164bbc5b63096bdac4b
+      internalID: -1832512154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_01
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 2
+        width: 216
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6354167, y: -0.0060643563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 551eee0e3837cc140999e777ad0b8ba4
+      internalID: -15735896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_02
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 2
+        width: 216
+        height: 212
+      alignment: 9
+      pivot: {x: 0.65625, y: -0.024646226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b378e9ef7856784caecfb0a2d5cdc74
+      internalID: 1611157177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_03
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 2
+        width: 188
+        height: 216
+      alignment: 9
+      pivot: {x: 0.63962764, y: -0.042708334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f58618ed85a896e43a84c1f71d3de6b1
+      internalID: -1829278867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_04
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 2
+        width: 182
+        height: 216
+      alignment: 9
+      pivot: {x: 0.625, y: -0.04039352}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fab7330d7af8ade46845803a192ed247
+      internalID: -1311253925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_05
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 2
+        width: 180
+        height: 218
+      alignment: 9
+      pivot: {x: 0.6263889, y: -0.042316515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ff57f2871c080c468f3942ccdffbcd1
+      internalID: -1754387729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 182
+        height: 218
+      alignment: 9
+      pivot: {x: 0.62225276, y: -0.04461009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f567ff14965d422449eb335302e9b532
+      internalID: 666200846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_07
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 2
+        width: 180
+        height: 218
+      alignment: 9
+      pivot: {x: 0.62916666, y: -0.04690367}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3eba50f32d343a4c9bc53f7a30b6853
+      internalID: 1984157484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_08
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 2
+        width: 180
+        height: 218
+      alignment: 9
+      pivot: {x: 0.6263889, y: -0.021674313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c204f01087753d345b913a71936f0f55
+      internalID: -1928337804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_09
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 2
+        width: 210
+        height: 204
+      alignment: 9
+      pivot: {x: 0.56785715, y: -0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43a94e3e05b220c4da22c2358d13cfc4
+      internalID: 806654317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_10
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 2
+        width: 226
+        height: 200
+      alignment: 9
+      pivot: {x: 0.57632744, y: 0.011375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13492e14be3b7284f84bb8839d7bcf86
+      internalID: 1760904452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_11
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 428
+        width: 242
+        height: 194
+      alignment: 9
+      pivot: {x: 0.56508267, y: 0.009149484}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef6d89af80628434a8692f84d4a5c56f
+      internalID: 952247201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_12
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 428
+        width: 242
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5733471, y: 0.014158163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ca5d084f16f5d94ebba956fa9047c05
+      internalID: 100304578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_13
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 428
+        width: 240
+        height: 196
+      alignment: 9
+      pivot: {x: 0.58020836, y: 0.009056122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610d1cc5aaddbec46914e7e372d41410
+      internalID: 1421057581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_14
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 224
+        width: 238
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5829832, y: 0.016540404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97bf15409a5b84e45b4a0d63a7ea5fa2
+      internalID: -887254289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_15
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 224
+        width: 236
+        height: 198
+      alignment: 9
+      pivot: {x: 0.58580506, y: 0.014015151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afe9648af58bd354ebf83505ffa82268
+      internalID: 1827657396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_16
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 224
+        width: 234
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5886752, y: 0.014015151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be289b24fe9942a4d9a891730b7dbe26
+      internalID: -1179995063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_17
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 224
+        width: 230
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5967391, y: 0.011489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b94335787745494a8cfc073680a431e
+      internalID: -2105556427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_18
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 224
+        width: 228
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5997807, y: 0.011489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 648f879e6e47d3b4b8e04d64b530c987
+      internalID: -1125219780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_19
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 224
+        width: 226
+        height: 198
+      alignment: 9
+      pivot: {x: 0.6050885, y: 0.008964647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76416637aa7a6b048b6afad3896f9211
+      internalID: 1784864185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 428
+        width: 222
+        height: 198
+      alignment: 9
+      pivot: {x: 0.6137387, y: 0.008964647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20e3bed436aea6245bc665ad815ff760
+      internalID: -310838328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_21
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 428
+        width: 216
+        height: 198
+      alignment: 9
+      pivot: {x: 0.6261574, y: 0.008964647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27794a11501bdd946a21d1143575082c
+      internalID: -1055904846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 224
+        width: 212
+        height: 200
+      alignment: 9
+      pivot: {x: 0.6356132, y: 0.016375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffe15cfc2e1193c4cac93735b41b4364
+      internalID: -1876211082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_23
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 224
+        width: 196
+        height: 200
+      alignment: 9
+      pivot: {x: 0.6721939, y: 0.013875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca0e59236450c145a90c079b34d9ae8
+      internalID: 1922358233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_24
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 224
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.67952126, y: 0.008875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91dd7c91c1a5a5f4cb95e12716d80a83
+      internalID: -1137308412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_25
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 2
+        width: 180
+        height: 202
+      alignment: 9
+      pivot: {x: 0.69027776, y: 0.016212871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ccb792e1307c64490326d3874e1a03
+      internalID: 1248038727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_26
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 428
+        width: 178
+        height: 196
+      alignment: 9
+      pivot: {x: 0.6896067, y: -0.011352041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 016429aa9882fc34988c432a021646de
+      internalID: 712646716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_27
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 428
+        width: 168
+        height: 190
+      alignment: 9
+      pivot: {x: 0.7306548, y: -0.0275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8601dd59c2d0f241950723850e18f26
+      internalID: -1201425213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_28
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 428
+        width: 182
+        height: 186
+      alignment: 9
+      pivot: {x: 0.6744506, y: -0.03077957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3b6221e13c059c47b38791f3819bd31
+      internalID: 1418801647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.shoulder@sun_29
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 428
+        width: 206
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5861651, y: -0.003940217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36237e7eba6a576489d807ce8adf10b2
+      internalID: -336684036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4f365b7905a75d640b4fea21f09b4c0b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nisshoku.shoulder@sun_00: -1832512154
+      nisshoku.shoulder@sun_01: -15735896
+      nisshoku.shoulder@sun_02: 1611157177
+      nisshoku.shoulder@sun_03: -1829278867
+      nisshoku.shoulder@sun_04: -1311253925
+      nisshoku.shoulder@sun_05: -1754387729
+      nisshoku.shoulder@sun_06: 666200846
+      nisshoku.shoulder@sun_07: 1984157484
+      nisshoku.shoulder@sun_08: -1928337804
+      nisshoku.shoulder@sun_09: 806654317
+      nisshoku.shoulder@sun_10: 1760904452
+      nisshoku.shoulder@sun_11: 952247201
+      nisshoku.shoulder@sun_12: 100304578
+      nisshoku.shoulder@sun_13: 1421057581
+      nisshoku.shoulder@sun_14: -887254289
+      nisshoku.shoulder@sun_15: 1827657396
+      nisshoku.shoulder@sun_16: -1179995063
+      nisshoku.shoulder@sun_17: -2105556427
+      nisshoku.shoulder@sun_18: -1125219780
+      nisshoku.shoulder@sun_19: 1784864185
+      nisshoku.shoulder@sun_20: -310838328
+      nisshoku.shoulder@sun_21: -1055904846
+      nisshoku.shoulder@sun_22: -1876211082
+      nisshoku.shoulder@sun_23: 1922358233
+      nisshoku.shoulder@sun_24: -1137308412
+      nisshoku.shoulder@sun_25: 1248038727
+      nisshoku.shoulder@sun_26: 712646716
+      nisshoku.shoulder@sun_27: -1201425213
+      nisshoku.shoulder@sun_28: 1418801647
+      nisshoku.shoulder@sun_29: -336684036
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

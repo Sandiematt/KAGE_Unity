@@ -1,0 +1,582 @@
+fileFormatVersion: 2
+guid: e89299cbbf6fa1c41a7f97df165f173b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hibari.shove_00
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 222
+        width: 236
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5201271, y: -0.034664948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18407fbac8c6274ab3553a515075361
+      internalID: 100004094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_01
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 2
+        width: 246
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5640244, y: -0.03264563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62cd8791ed00173408788c2f2345dc02
+      internalID: -1146375422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_02
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 2
+        width: 246
+        height: 216
+      alignment: 9
+      pivot: {x: 0.62906504, y: -0.033449072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa59ead51879249408fa2ebd6f68d164
+      internalID: -100804796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_03
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 2
+        width: 248
+        height: 214
+      alignment: 9
+      pivot: {x: 0.640121, y: -0.031425234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fcd05cf9a9d9e34185a49f1b4b1923a
+      internalID: -304145740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 222
+        width: 278
+        height: 198
+      alignment: 9
+      pivot: {x: 0.6016187, y: -0.008712121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78d348dcd2917e4479fd9d5fda762f16
+      internalID: -783406216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_05
+      rect:
+        serializedVersion: 2
+        x: 2236
+        y: 222
+        width: 302
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5687086, y: 0.014605263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17aa361d640ed6f4ca8420807923355e
+      internalID: -1272559904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_06
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 222
+        width: 304
+        height: 190
+      alignment: 9
+      pivot: {x: 0.56332237, y: 0.014605263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a66076e25b3cf4242a373cb4c0cd7ebe
+      internalID: 1854619833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_07
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 222
+        width: 304
+        height: 190
+      alignment: 9
+      pivot: {x: 0.56167763, y: 0.014605263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6fd58c428227b64ba69e90c2209140d
+      internalID: 2133513240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_08
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 222
+        width: 306
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5531046, y: 0.017236842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c40d67fb5ca63144900bf190d34d6e6
+      internalID: -1599765867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_09
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 222
+        width: 308
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5430195, y: 0.011848958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c29e87a61198b048b35e9cd59f8c85c
+      internalID: 1393860552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_10
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 2
+        width: 286
+        height: 198
+      alignment: 9
+      pivot: {x: 0.57954544, y: 0.011489899}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64f1702f47209ed4a9d310cb1d47d37d
+      internalID: -610279463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_11
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2
+        width: 246
+        height: 206
+      alignment: 9
+      pivot: {x: 0.6595529, y: 0.013470874}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42473f1a134e00143a92ecbe817da94a
+      internalID: -1706562686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_12
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 2
+        width: 250
+        height: 208
+      alignment: 9
+      pivot: {x: 0.639, y: 0.013341346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e2fa723ec220ce419019f4c7e037954
+      internalID: 694077585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 248
+        height: 216
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.010532407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d217cee72773b8a4c8dc0b0b52115137
+      internalID: -2060397454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_14
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 2
+        width: 236
+        height: 216
+      alignment: 9
+      pivot: {x: 0.59004235, y: 0.012847222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b147c0ecb555004f91c66c9f58df328
+      internalID: -1905616395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_15
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 2
+        width: 230
+        height: 212
+      alignment: 9
+      pivot: {x: 0.58586955, y: 0.008372641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0328c5d83ec96940b756ef5fd1ac9e4
+      internalID: 1959290443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_16
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 2
+        width: 232
+        height: 202
+      alignment: 9
+      pivot: {x: 0.54633623, y: 0.0038366336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc0659f4aeb6ab4a8e3d5039eeccb0f
+      internalID: 1175133982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_17
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 222
+        width: 232
+        height: 196
+      alignment: 9
+      pivot: {x: 0.52693963, y: 0.003954082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846eeec810a5d3c48affdf4873bf846c
+      internalID: 487690286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.shove_18
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 222
+        width: 234
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5053419, y: 0.011848958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42d633830853a134f8e7a6e2f0e9d657
+      internalID: -1068925504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 887107dcd46b99d49adc1150927f546d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hibari.shove_00: 100004094
+      hibari.shove_01: -1146375422
+      hibari.shove_02: -100804796
+      hibari.shove_03: -304145740
+      hibari.shove_04: -783406216
+      hibari.shove_05: -1272559904
+      hibari.shove_06: 1854619833
+      hibari.shove_07: 2133513240
+      hibari.shove_08: -1599765867
+      hibari.shove_09: 1393860552
+      hibari.shove_10: -610279463
+      hibari.shove_11: -1706562686
+      hibari.shove_12: 694077585
+      hibari.shove_13: -2060397454
+      hibari.shove_14: -1905616395
+      hibari.shove_15: 1959290443
+      hibari.shove_16: 1175133982
+      hibari.shove_17: 487690286
+      hibari.shove_18: -1068925504
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
