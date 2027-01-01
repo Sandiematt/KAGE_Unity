@@ -8,9 +8,9 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, resample_poly
 if __package__:
-    from . import epic_weapons, legendary_weapons, rage_arts, rare_weapons
+    from . import epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
 else:
-    import epic_weapons, legendary_weapons, rage_arts, rare_weapons
+    import epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2] / "Assets/Kage/Resources/Audio/SFX"
@@ -754,6 +754,8 @@ def build(root, check=False, arts_only=False, akari_only=False):
         rare_weapons.register(cue, layer)
         epic_weapons.register(cue, layer)
         legendary_weapons.register(cue, layer)
+        for takashi in (takashi_one, takashi_susanoo, takashi_domain):
+            takashi.register(cue, layer)
         # Retain the historical loop key for saved mix trims.
         cue("Ambience", "amb_wind_taiko_loop", 1, -15)
     if not akari_only:

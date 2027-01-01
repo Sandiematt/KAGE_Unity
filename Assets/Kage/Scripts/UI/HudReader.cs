@@ -128,7 +128,13 @@ namespace Kage
             for (int i = 0; i < def.Count; i++)
             {
                 info.PhaseNames[i] = def.phases[i].name ?? "";
-                if (i > 0) marks.Add(def.phases[i].at);
+                bool goesOn = i > 0 && def.phases[i].sameBar;
+                if (goesOn && info.OnBar == null)
+                {
+                    info.OnBar = new int[def.Count];
+                    for (int j = 1, shown = 0; j < def.Count; j++) info.OnBar[j] = def.phases[j].sameBar ? shown : ++shown;
+                }
+                if (i > 0 && !goesOn) marks.Add(def.phases[i].at);
                 if (def.phases[i].lastStand != null) stands.Add(def.phases[i].lastStandAt);
             }
             info.Marks = marks.ToArray();

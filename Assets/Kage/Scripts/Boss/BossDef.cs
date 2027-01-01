@@ -59,6 +59,10 @@ namespace Kage
         /// </summary>
         public string stance;
         /// <summary>
+        /// On the boss bar it goes on the phase before it: no mark on the track, no diamond, no "PHASE II". Its name is on the banner all the same (Takashi draws his sword in the middle of phase I).
+        /// </summary>
+        public bool sameBar;
+        /// <summary>
         /// The wind on both fighters' rigs while the phase lasts (<see cref="FighterRig.wind"/>), in the boss's own frame: +x is the way he faces when
         /// the phase opens. Ramped in from the last phase's wind over <see cref="windRampFrames"/>. Null keeps the wind as it is.
         /// </summary>
@@ -216,6 +220,7 @@ namespace Kage
             Register(Moro.Boss());                 // Moro: Live Line and Short Circuit (SAN-344)
             Register(Nagi.Boss());                 // Nagi: The Toll and The Hush (SAN-345)
             Register(Soma.Boss());                 // Soma: One Cut and Two Breaths (SAN-346)
+            Register(Takashi.Boss());              // Takashi: bare hands, the sword, the Susanoo and the Domain
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

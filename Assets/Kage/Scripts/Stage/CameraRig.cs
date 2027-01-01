@@ -78,6 +78,26 @@ namespace Kage
             if (!useOverride || overrideCenter != _takenCenter || overrideSize != _takenSize) return;
             (useOverride, overrideCenter, overrideSize) = (_wasUsed, _wasCenter, _wasSize);
         }
+        // ---- held further back: something in the fight is too big for the usual framing (Takashi's Susanoo) ----
+        object _backer;
+        float _backBy = 1f, _backUp;
+
+        /// <summary>
+        /// Every framing of the fight is seen from <paramref name="times"/> as far back until <see cref="LetGo"/>, the floor at its height in the picture, or
+        /// <paramref name="up"/> metres lower in it, which leaves that much more room over the fighters. Asked again with another number it goes there. An
+        /// override is shown as it is: a story scene or a rage art frames for itself. Eased by the follow like everything else. One holder at a time, the last who asked.
+        /// </summary>
+        public void HoldBack(object by, float times, float up = 0f) => (_backer, _backBy, _backUp) = (by, Mathf.Max(1f, times), up);
+
+        /// <summary>Whoever held it back lets it come home. Somebody who no longer holds it changes nothing.</summary>
+        public void LetGo(object by)
+        {
+            if (ReferenceEquals(_backer, by)) (_backer, _backBy, _backUp) = (null, 1f, 0f);
+        }
+
+        /// <summary>How many times further back it is held now; 1 when nobody holds it.</summary>
+        public float HeldBack => _backBy;
+
         Vector2 _pos = new(0f, 1.4f);
         Fighter _crossing;
         MoveDef _crossingMove;
@@ -133,6 +153,16 @@ namespace Kage
             _low = 0f;
             _arena = false;
             if (useOverride) { center = overrideCenter; size = overrideSize; return; }
+            Framing(out center, out size);
+            if (_backer is Object held && held == null) LetGo(_backer);      // its holder was destroyed
+            if (_backBy <= 1f) return;
+            center.y = _low + (center.y - _low) * _backBy + _backUp;
+            size *= _backBy;
+            center.x = ClampX(center.x, size * cam.aspect);
+        }
+
+        void Framing(out Vector2 center, out float size)
+        {
             if (_fight?.Floors != null && _bounds is StretchSession { GateClosed: true } road)
             {
                 var arena = road.Data.Encounters[road.EncounterNumber - 1].Arena;

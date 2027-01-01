@@ -48,6 +48,7 @@ namespace KageEditor
             var wanted = new Dictionary<string, Place> { [IndexPath] = new Place(CoreUi, CoreContent.Address, null) };
             foreach (var (path, group) in places) wanted[path] = new Place(group, AddressOf(path), ShipsWithTheGame(group) ? LabelOf(path) : null);
             foreach (var (path, place) in Shared(places)) wanted[path] = place;
+            foreach (var (path, place) in Companions()) wanted[path] = place;
 
             foreach (var pair in wanted.OrderBy(p => p.Key, StringComparer.Ordinal))
             {
@@ -82,6 +83,14 @@ namespace KageEditor
         {
             public readonly string group, address, label;
             public Place(string group, string address, string label) { this.group = group; this.address = address; this.label = label; }
+        }
+
+        /// <summary>Pictures that belong to a boss and are no sprite set: Takashi's Susanoo, its atlas and the places of its joints (<see cref="TakashiSusanooView"/>). They come and go with his fight.</summary>
+        static IEnumerable<(string path, Place place)> Companions()
+        {
+            const string susanoo = "Assets/Kage/Art/Sprites/Susanoo/takashi_susanoo";
+            yield return (susanoo + ".png", new Place(Boss + Takashi.Id, "Susanoo/takashi", null));
+            yield return (susanoo + ".json", new Place(Boss + Takashi.Id, "Susanoo/takashi.places", null));
         }
 
         static bool IsPreview(string path) => path.StartsWith(SpriteFighterSet.PreviewFolder);

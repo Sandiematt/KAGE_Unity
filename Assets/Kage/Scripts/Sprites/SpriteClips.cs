@@ -53,9 +53,9 @@ namespace Kage.CombatLab
         public static string Stance(string id) => id.IndexOf('@') is >= 0 and var at ? id[(at + 1)..] : null;
         /// <summary>
         /// The stance another one is drawn over, or null: Akari's last phase stands in "demon", and what has no drawing of its own there is the one of "crimson", not the plain one
-        /// with a fan folded.
+        /// with a fan folded. Takashi's "domain" lies over "drawn" in the same way, his sword out.
         /// </summary>
-        public static string Under(string stance) => stance == "demon" ? "crimson" : null;
+        public static string Under(string stance) => stance switch { "demon" => "crimson", "domain" => "drawn", _ => null };
 
         public static bool IsAttack(string id) => !IsState(Base(id));
         static bool IsState(string id) => !(Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&

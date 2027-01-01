@@ -49,6 +49,12 @@ namespace Kage
         public virtual float BandSeconds => 1.05f;
         /// <summary>Its knock-out has no star of light and no rings over it, only what the art itself shows there.</summary>
         public virtual bool QuietKnockOut => false;
+        /// <summary>It is a boss's: the HUD's band and word are not shown for it, and it says its name itself (<see cref="SayWord"/>). Kage's all leave it off.</summary>
+        public virtual bool OwnTitles => false;
+        /// <summary>The finisher has landed: the word on the screen.</summary>
+        protected virtual void SayWord(Hud hud) => hud.ArtWord(this);
+        /// <summary>The damage of a blow of <paramref name="dmg"/> on <paramref name="foe"/>: times his weapon and his gear.</summary>
+        internal virtual int Weigh(Fighter by, Fighter foe, int dmg) => DamageCalc.For(by, foe, dmg, false, true);
         /// <summary>On the deck the clip's travel moves him with it. Turn it off for a clip whose travel is only drift.</summary>
         protected virtual bool Strides => true;
 
@@ -90,7 +96,7 @@ namespace Kage
         /// <summary>The ends of the stage.</summary>
         protected float StageLeft => Kage.StageLeft;
         protected float StageRight => Kage.StageRight;
-        protected WeaponLook Look => WeaponLook.For(WeaponId);
+        protected virtual WeaponLook Look => WeaponLook.For(WeaponId);
         /// <summary>The effects, or null where nothing is shown.</summary>
         protected static Vfx V => Vfx.I;
 
@@ -226,7 +232,7 @@ namespace Kage
             Kage.ArtWorldRuns();
             Killed = Live && Kage.ArtFinish(this, Foe, dmg, push, where);
             Kage.ArtFellSpared(this);
-            Kage.Guarded(() => { if (Screen is { } hud) hud.ArtWord(this); });       // the picture never costs the fight its end
+            Kage.Guarded(() => { if (Screen is { } hud) SayWord(hud); });       // the picture never costs the fight its end
             GameFeel.Flash(Look.hot.WithA(.2f), .13f);
             GameFeel.Hitstop(hitstop);
             GameFeel.Shake(shake);

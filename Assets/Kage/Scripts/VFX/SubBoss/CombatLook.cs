@@ -42,6 +42,9 @@ namespace Kage
         /// </summary>
         public virtual void Strike(Fighter attacker, HitWindow w) { }
 
+        /// <summary>A blow has run off <paramref name="f"/>'s armour: it hurt and did not stop him. Nothing by default.</summary>
+        public virtual void Armoured(Fighter f, in HitInfo info) { }
+
         /// <summary>A move of <paramref name="f"/>'s shakes the deck at <paramref name="ground"/> (<see cref="FxKind.Shockwave"/>). False: draw the generic <see cref="Vfx.Shockwave"/>.</summary>
         public virtual bool Quake(Fighter f, Vector2 ground) => false;
 
@@ -92,6 +95,7 @@ namespace Kage
                 [Moro.Id] = new MoroLook(),             // sub-boss III: the current in his cables
                 [Nagi.Id] = new NagiLook(),             // sub-boss IV: rings of bronze, and the hush
                 [Soma.Id] = new SomaLook(),             // sub-boss V: one hair of light, after the edge has passed
+                [Takashi.Id] = new TakashiLook(),       // the Act III boss: dry ink and air, then gold-edged ink, then the giant's amber, then the sun (Vfx.Takashi.cs)
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }

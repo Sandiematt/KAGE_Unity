@@ -53,7 +53,7 @@ namespace Kage
         public bool HasRageArt => isPlayer && CharacterId == KageCharacter.Id && !SwordBroken && !WeaponLeft && RageArt.Has(WeaponId);
 
         /// <summary>The Rage Art button would start his rage art now, or have it turned aside.</summary>
-        public bool RageArtReady => HasRageArt && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch && ArtTarget(opponent) && ArtHasTheFloor(opponent);
+        public bool RageArtReady => HasRageArt && !TakashiAbilities.InVerdict(opponent) && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch && ArtTarget(opponent) && ArtHasTheFloor(opponent);
 
         /// <summary>
         /// The arts are staged on the stage's own floor, with him and his foe on it. On a stage with ledges neither may be on one: the bar stays full until both are down
@@ -80,11 +80,22 @@ namespace Kage
         /// <summary>Starts the art of the weapon in his hands if he may. True when the press is spent.</summary>
         bool TryRageArt()
         {
-            if (_art != null || ctx == null || !Grounded || IsBound || !HasRageArt || meter < 100f || !ArtTarget(opponent) || !ArtHasTheFloor(opponent)) return false;
+            if (_art != null || ctx == null || !Grounded || IsBound || !HasRageArt || meter < 100f || TakashiAbilities.InVerdict(opponent) || !ArtTarget(opponent) || !ArtHasTheFloor(opponent)) return false;
             var art = RageArt.For(WeaponId);
             if (art == null) return false;
             if (opponent.WouldTurnAside(this)) RageArtTurnedAside(opponent, art.Id);
             else StartArt(art, opponent);
+            return true;
+        }
+
+        /// <summary>
+        /// A boss begins an art of his own on a Kage he has caught (Takashi's Sovereign Eclipse). Everything round it is as in Kage's: the world is held but for him, and whatever ends it gives all of it back.
+        /// False when it may not begin.
+        /// </summary>
+        internal bool CastArt(RageArt art, Fighter victim)
+        {
+            if (art == null || _art != null || ctx == null || ctx.FightPaused || state == FState.KO || !ArtTarget(victim) || !ArtHasTheFloor(victim)) return false;
+            StartArt(art, victim);
             return true;
         }
 
@@ -102,8 +113,11 @@ namespace Kage
             HoldPhases();
             ctx.Clock.SlowWorld(0f, art.Total + 60, this);      // it runs out by itself, should nothing ever end the art
             _artWorld = true;
-            Guarded(() => { if (ArtHud is { } hud) hud.ArtBegins(art); });
-            ArtSfx("art_cutin_freeze", SfxKind.Ultimate);
+            if (!art.OwnTitles)
+            {
+                Guarded(() => { if (ArtHud is { } hud) hud.ArtBegins(art); });
+                ArtSfx("art_cutin_freeze", SfxKind.Ultimate);
+            }
             try { art.Start(this, foe); }
             catch (Exception e) { Debug.LogException(e, this); LeaveArt(true); }
         }
@@ -151,7 +165,7 @@ namespace Kage
             if (_artCamera != null) _artCamera.Give(this);
             _artCamera = null;
             Guarded(() => art.Stop(cut));
-            Guarded(() => { if (ArtHud is { } hud) hud.ArtEnds(cut); });
+            if (!art.OwnTitles) Guarded(() => { if (ArtHud is { } hud) hud.ArtEnds(cut); });
             Guarded(() => ReleasePhases(fightGoesOn));
         }
 
@@ -227,7 +241,7 @@ namespace Kage
 
         HitInfo ArtHit(RageArt art, Fighter foe, int dmg, Vector2 kb, bool launch, Vector2 at, int stun) => new()
         {
-            attacker = this, dmg = DamageCalc.For(this, foe, dmg, false, true), kb = kb, zone = HitZone.Body, contact = at, moveId = art.Id, window = -1,
+            attacker = this, dmg = art.Weigh(this, foe, dmg), kb = kb, zone = HitZone.Body, contact = at, moveId = art.Id, window = -1,
             // heavy: no armour takes its reel away. The hold and the shake are the art's own.
             w = new HitWindow { dmg = dmg, level = HitLevel.Unblockable, kb = kb, stun = stun, knockdown = launch, heavy = true, sword = true, hitstop = 0, shake = 0f, radius = .12f },
         };

@@ -21,6 +21,17 @@ namespace Kage.Rules
             SubBoss("soma", "Soma", "the Silent Blademaster", "boss", 520, 0.12, 1.36,
                 "No guard has heard him speak. Answer the first draw cleanly — few get a second breath.",
                 "One Cut", "Two Breaths", noGrab: true),
+            // The boss. Of his four phases the bar shows three: he draws his sword in the middle of the first.
+            new JsEnemy
+            {
+                Id = "takashi", Name = "Takashi", Title = "the Master's Flow", Type = "boss", Ai = "boss", Hp = 680, Def = 0.14, Dmg = 1.15, NoGrab = true, Defeat = "finisher", Accent = "#DFAC4F",
+                Taunt = "You came all this way with my stance under your feet. Show me what is yours.",
+                Phases = new[]
+                {
+                    new JsPhase { Name = "The Silent War Hero", At = 1 }, new JsPhase { Name = "The Master's Flow", At = 0.80, Aggressive = true },
+                    new JsPhase { Name = "The Echo Susanoo", At = 0.66, Aggressive = true }, new JsPhase { Name = "Infinite Silence", At = 0.33, Aggressive = true },
+                },
+            },
             OrderFoe("order_halberdier", "Order Halberdier", "Archive Pike", "defensive", 210, 0.08, 1.00),
             OrderFoe("order_stalker", "Eaves Stalker", "Rafter Scout", "agile", 140, 0.02, 1.10, 1.18),
             OrderFoe("order_powder", "Powder Bearer", "Conduit Sapper", "ranged", 150, 0.04, 1.30),

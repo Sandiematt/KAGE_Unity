@@ -25,6 +25,7 @@ namespace Kage
         {
             bool resists = false;
             ArmourCheck(info, ref resists);
+            if (resists && PresentsCombat) Look?.Armoured(this, info);
             return resists;
         }
 

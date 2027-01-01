@@ -129,7 +129,7 @@ namespace Kage
         /// Act II's own sprite fighters, and Act III's sub-bosses who are made as they are. What reads their drawing and not the hidden rig asks this first, because Act I's fighters and Kage keep what they had:
         /// the picture in the HUD medal, the contact shadow and the ash of a body that dissolves, and the trail of the left hand's weapon.
         /// </summary>
-        internal static bool IsActTwos(string id) => id is Akari.Id or Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id or Gonryu.Id or Shizune.Id or Moro.Id or Nagi.Id or Soma.Id;
+        internal static bool IsActTwos(string id) => id is Akari.Id or Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id or Gonryu.Id or Shizune.Id or Moro.Id or Nagi.Id or Soma.Id or Takashi.Id;
 
         /// <summary>
         /// The set of a character, or null when he is drawn by his part set, for a caller without a <see cref="StageSprites"/>. Where the game can't wait for a file
@@ -228,6 +228,7 @@ namespace Kage
             ["shiden"] = (114, 51),
             ["shizune"] = (197, 88),
             ["soma"] = (188, 84),
+            ["takashi"] = (300, 135),
             ["tsugumi"] = (131, 59),
             ["utsushi"] = (116, 52),
             ["young_kage"] = (42, 19),

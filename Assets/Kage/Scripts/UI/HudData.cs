@@ -106,6 +106,9 @@ namespace Kage
         public float[] LastStands = new float[0];
         /// <summary>The phases' names, in order (the JS phase names).</summary>
         public string[] PhaseNames = new string[0];
-        public int PhaseCount => PhaseNames != null && PhaseNames.Length > 0 ? PhaseNames.Length : Marks.Length + 1;
+        /// <summary>The phase of the bar each phase is shown as, 0 the first, where they are not one and the same (<see cref="PhaseDef.sameBar"/>); null: they are.</summary>
+        public int[] OnBar;
+        public int BarIndex(int phase) => OnBar is { Length: > 0 } ? OnBar[Mathf.Clamp(phase, 0, OnBar.Length - 1)] : phase;
+        public int PhaseCount => OnBar is { Length: > 0 } ? OnBar[OnBar.Length - 1] + 1 : PhaseNames != null && PhaseNames.Length > 0 ? PhaseNames.Length : Marks.Length + 1;
     }
 }

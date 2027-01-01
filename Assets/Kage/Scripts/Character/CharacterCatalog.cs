@@ -69,6 +69,7 @@ namespace Kage
             Add(Moro.Def());               // the third (SAN-344)
             Add(Nagi.Def());               // the fourth (SAN-345)
             Add(Soma.Def());               // the fifth (SAN-346)
+            Add(Takashi.Def());            // the boss of Act III
             Add(FootmanBoss.Def());        // dev only: the two-phase test boss (SAN-102)
             Add(YoungKage.Def());          // the Interlude spar's player: fixed, ignores the loadout (SAN-158)
             Add(YoungRem.Def());           // the Interlude spar's foe (SAN-158)
@@ -113,6 +114,7 @@ namespace Kage
             Add(new MoroPartSet());
             Add(new NagiPartSet());
             Add(new SomaPartSet());
+            Add(new TakashiPartSet());
             Add(new YoungPartSet(YoungKage.Id, YoungPartSet.KageTones));   // SAN-158
             Add(new YoungPartSet(YoungRem.Id, YoungPartSet.RemTones));     // SAN-158
             Add(new SurvivorPartSet());    // a speaker's look: no character entry here, he never fights (SAN-136)

@@ -177,6 +177,8 @@ namespace Kage
         /// reach, and the carry then runs from this frame. -1: the grab is tried on <see cref="grabFrame"/> only (every other throw).
         /// </summary>
         public int grabTo = -1;
+        /// <summary>The grab also takes a foe who reels: what a counter stance does to the arm it has just caught (Takashi's Whose Son). Off: nobody is thrown out of a stagger.</summary>
+        public bool grabsReeling;
         /// <summary>A hazard (ADR-0007) the move lays down on <see cref="hazardFrame"/>, standing <see cref="hazardAhead"/> metres in front of the fighter's feet (Storm Fist's shock area).</summary>
         public HazardDef hazard;
         public int hazardFrame = -1;

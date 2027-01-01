@@ -800,7 +800,9 @@ namespace Kage
             _model.Handle(e, perfectParry);
             if (e.Type == CombatEventType.BossPhaseChanged && _boss != null && e.TargetId == _model.Boss.Id && e.Index > 0)
             {
-                _phaseBanner = "PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant();
+                int shown = _model.BarIndex(e.Index);
+                string name = (e.Name ?? "").ToUpperInvariant();
+                _phaseBanner = shown == _model.BarIndex(e.Index - 1) ? name : "PHASE " + FightHudModel.Roman(shown + 1) + "  ·  " + name;
                 if (_lFighter == null || _lFighter.Art == null) ShowPhaseBanner();      // else it waits until the rage art is over, as the phase does
             }
             if (e.Type == CombatEventType.MoveStarted && _boss != null && e.MoveId == AkariFight.RequiemId) _bannerT = _bannerDur;     // its own title takes the place of a phase's banner

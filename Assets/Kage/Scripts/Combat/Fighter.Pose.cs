@@ -327,6 +327,7 @@ namespace Kage
                 case Moro.Id: return second ? _secondStance ??= MoroMoves.Reared() : _firstStance ??= MoroMoves.Slack();
                 case Nagi.Id: return second ? _secondStance ??= NagiMoves.Hushed() : _firstStance ??= NagiMoves.Stilled();
                 case Soma.Id: return second ? _secondStance ??= SomaMoves.Open() : _firstStance ??= SomaMoves.Still();
+                case Takashi.Id: return second && Phases.Current.stance != TakashiAbilities.SusanooStance ? _secondStance ??= TakashiMoves.Drawn() : _firstStance ??= TakashiMoves.Sheathed();
                 default: return null;
             }
         }

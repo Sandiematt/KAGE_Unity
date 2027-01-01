@@ -6,10 +6,9 @@ namespace Kage
     /// <summary>
     /// Takashi's Susanoo: the great spectral samurai of his second phase, put together out of one atlas. It stands on the point of the deck under the middle of his hips, and looks to the right while this
     /// transform is not mirrored. The back of it lies behind his own sprite and the front before it, and the lacquer of the front is thin, so he is seen inside.
-    /// <para>This is the figure alone: its pieces on their bones, in the stance they were drawn for, with a slow stir of the fire and the hair. Whoever moves it later turns the bones
-    /// (<see cref="Bone"/>). What is where comes from the layout that Tools/kage_combat/takashi_susanoo_proof.py writes beside the atlas; assembled() in there draws the same from the same numbers.</para>
+    /// <para>This is the figure alone: its pieces on their bones, in the stance they were drawn for. What moves it is in TakashiSusanooView.Motion.cs, in step with the fight. What is where comes from the layout that Tools/kage_combat/takashi_susanoo_proof.py writes beside the atlas; assembled() in there draws the same from the same numbers.</para>
     /// </summary>
-    public sealed class TakashiSusanooView : MonoBehaviour
+    public sealed partial class TakashiSusanooView : MonoBehaviour
     {
         public enum Hand { Fist, Open, Grip }
 
@@ -25,8 +24,6 @@ namespace Kage
         [Tooltip("The hand on his side of the picture. The one that grips holds the wave blade; where both do, this one has it.")]
         [SerializeField] Hand nearHand = Hand.Grip;
         [SerializeField] Hand farHand = Hand.Fist;
-        [Tooltip("The slow stir of the fire and the hair.")]
-        [SerializeField] bool stir = true;
 
         // The layout as it is written. Millimetres, x ahead and y up; turns are degrees clockwise.
         [System.Serializable] class File { public Group[] groups; public Joint[] bones; public Piece[] sprites; public Part[] parts; }
@@ -40,7 +37,8 @@ namespace Kage
             public SpriteRenderer on;
             public int order;
             public string hand;
-            public bool fill, held;
+            public bool fill, held, front, under;
+            public Quaternion turn;
         }
 
         const string Weapon = "WeaponGrip", FillName = "susanoo_torso_front_fill";
@@ -50,10 +48,9 @@ namespace Kage
         readonly List<Sprite> _sprites = new();
         Drawn[] _drawn;
         File _file;
-        Transform _hair, _skirt;
-        Vector3 _hairRest, _skirtRest;
-        float _clock;
-        int _baseOrder, _layer;
+        Material _paint;        // one for the whole figure, so that it is one batch and flashes as one
+        float _veil = 1f;
+        int _baseOrder, _underOrder, _layer;
 
         /// <summary>A joint by its name: ChestCore, Neck, Hair, Skirt, PauldronL/R, ShoulderL/R, ElbowL/R, WristL/R or WeaponGrip. R is the near arm. Null when there is none, or nothing is built.</summary>
         public Transform Bone(string name) => _bones.TryGetValue(name, out var bone) ? bone : null;
@@ -64,11 +61,10 @@ namespace Kage
             set { frontFill = Mathf.Clamp01(value); Dress(); }
         }
 
-        public bool Stir { get => stir; set { stir = value; Settle(); } }
-
         /// <summary>What each hand does. The wave blade goes to the one that grips.</summary>
         public void Hold(Hand near, Hand far)
         {
+            if (near == nearHand && far == farHand) return;
             nearHand = near;
             farHand = far;
             Dress();
@@ -114,6 +110,7 @@ namespace Kage
                 _sprites.Add(sprite);
             }
 
+            _paint = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha, "Kage Susanoo", atlas);
             _drawn = new Drawn[_file.parts.Length];
             for (int i = 0; i < _drawn.Length; i++)
             {
@@ -123,13 +120,11 @@ namespace Kage
                 on.transform.localPosition = new Vector3(0f, 0f, -Step * part.order);
                 on.transform.localRotation = Clockwise(part.turn);
                 on.sprite = cut[part.sprite];
-                _drawn[i] = new Drawn { on = on, order = Order(part.group), hand = part.hand, fill = part.sprite == FillName, held = part.bone == Weapon };
+                on.sharedMaterial = _paint;
+                _drawn[i] = new Drawn { on = on, order = Order(part.group), hand = part.hand, fill = part.sprite == FillName, held = part.bone == Weapon, front = part.group == "front" && (part.bone is "ChestCore" or "Skirt"), under = part.group == "back" && part.bone == "ChestCore", turn = on.transform.localRotation };
             }
 
-            _hair = Bone("Hair");
-            _skirt = Bone("Skirt");
-            _hairRest = _hair.localPosition;
-            _skirtRest = _skirt.localPosition;
+            Measure();
             Dress();
             Sort();
         }
@@ -139,38 +134,23 @@ namespace Kage
             foreach (var bone in _bones.Values)
                 if (bone != null && bone.parent == transform) MeshKit.DestroySafe(bone.gameObject);
             foreach (var sprite in _sprites) MeshKit.DestroySafe(sprite);
+            MeshKit.DestroySafe(_paint);
             _bones.Clear();
             _sprites.Clear();
             _drawn = null;
             _file = null;
-            _hair = _skirt = null;
+            _paint = null;
         }
 
-        void OnDestroy() => Clear();
+        void OnDestroy()
+        {
+            Clear();
+            if (_f is not null) SusanooArt.Release();
+        }
 
         void OnValidate()
         {
             if (_drawn != null) Dress();
-        }
-
-        void LateUpdate()
-        {
-            if (_drawn == null) return;
-            if (body != null && (body.sortingOrder != _baseOrder || body.sortingLayerID != _layer)) Sort();
-            if (!stir) return;
-            _clock += Time.deltaTime;
-            _skirt.localPosition = _skirtRest + new Vector3(.5f * Mathf.Sin(_clock * .9f), .9f * Mathf.Sin(_clock * 1.7f), 0f) * MetresPerMm;
-            _hair.localRotation = Quaternion.Euler(0f, 0f, 1.5f * Mathf.Sin(_clock * 1.3f));
-            _hair.localPosition = _hairRest + new Vector3(0f, .4f * Mathf.Sin(_clock * 1.3f + .8f), 0f) * MetresPerMm;
-        }
-
-        /// <summary>The fire and the hair back where they were drawn.</summary>
-        void Settle()
-        {
-            if (_drawn == null || stir) return;
-            _skirt.localPosition = _skirtRest;
-            _hair.localPosition = _hairRest;
-            _hair.localRotation = Quaternion.identity;
         }
 
         /// <summary>The hands it has now, the blade in the one that grips, and the lacquer as thin as it is asked for.</summary>
@@ -182,11 +162,10 @@ namespace Kage
             bool nearHolds = nearHand == Hand.Grip;
             foreach (var d in _drawn)
             {
-                d.on.enabled = d.hand.Length == 0 || d.hand == near || d.hand == far && !(d.held && nearHolds);
-                if (d.fill) d.on.color = new Color(1f, 1f, 1f, frontFill);
+                d.on.enabled = (_out || _f is null) && (d.hand.Length == 0 || d.hand == near || d.hand == far && !(d.held && nearHolds));
+                d.on.color = new Color(1f, 1f, 1f, (d.fill ? frontFill : 1f) * (d.front ? _veil : 1f));
             }
             if (nearHolds || farHand == Hand.Grip) Grip(nearHolds ? "WristR" : "WristL", nearHolds ? "near grip" : "far grip");
-            Settle();
         }
 
         /// <summary>Lays the joint of the weapon into a closed hand. That hand is turned in its wrist, and the hilt goes round with it.</summary>
@@ -204,14 +183,20 @@ namespace Kage
 
         void Sort()
         {
-            _baseOrder = body != null ? body.sortingOrder : 0;
+            _baseOrder = HisOrder;
+            _underOrder = UnderOrder;
             _layer = body != null ? body.sortingLayerID : 0;
             foreach (var d in _drawn)
             {
                 d.on.sortingLayerID = _layer;
-                d.on.sortingOrder = _baseOrder + d.order;
+                d.on.sortingOrder = d.under ? _underOrder : _baseOrder + d.order;
             }
         }
+
+        int HisOrder => _f != null && _f.rig != null ? _f.rig.baseOrder : body != null ? body.sortingOrder : 0;
+
+        /// <summary>The back of its armour lies behind both of them: a duel lifts whoever strikes over the other one, and Kage would be lost under it.</summary>
+        int UnderOrder => _f != null && _f.rig != null ? Vfx.BehindBoth(_f, 5) : HisOrder - 5;
 
         int Order(string group)
         {

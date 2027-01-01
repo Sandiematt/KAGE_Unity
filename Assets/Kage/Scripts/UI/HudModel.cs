@@ -240,13 +240,16 @@ namespace Kage
             }
         }
 
+        /// <summary>The phase of the bar that a phase of the boss's is shown as.</summary>
+        public int BarIndex(int phase) => _boss != null ? _boss.BarIndex(phase) : phase;
+
         void SetPhase(int index)
         {
-            int n = Mathf.Max(1, Boss.PhaseCount);
-            index = Mathf.Clamp(index, 0, n - 1);
+            int n = Mathf.Max(1, Boss.PhaseCount), phase = Mathf.Max(0, index);
+            index = Mathf.Clamp(BarIndex(index), 0, n - 1);
             Boss.PhaseIndex = index;
             Boss.PhaseLabel = "PHASE " + Roman(index + 1);
-            Boss.PhaseName = _boss != null && _boss.PhaseNames != null && index < _boss.PhaseNames.Length ? _boss.PhaseNames[index].ToUpperInvariant() : "";
+            Boss.PhaseName = _boss != null && _boss.PhaseNames != null && phase < _boss.PhaseNames.Length ? _boss.PhaseNames[phase].ToUpperInvariant() : "";
             var dots = new HudPhaseDot[n];
             for (int i = 0; i < n; i++) dots[i] = i < index ? HudPhaseDot.Done : i == index ? HudPhaseDot.On : HudPhaseDot.Upcoming;
             Boss.Dots = dots;
