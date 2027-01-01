@@ -6,7 +6,7 @@ The contract for Act III's tickets: names, ids, order and scope. A ticket that n
 
 **In:** the nine weapons of the final acts and their combat, a prelude in which Kage loses his weapons and meets a merchant, an Armory in two phases, eight checkpoints with climbing arenas, eight new mini-bosses and a new rank and file, five sub-bosses, a light yellow look, and a "Coming soon" place for Takashi.
 
-**Not now, by the owner's order:** rage arts and finishers for the new weapons, Takashi's fight, story scenes, and painted backgrounds beyond a yellow sky with a sun. A new weapon behaves as Mumei does for the first (no art, no prompt), and kills with the mixed finishers that any weapon without its own falls back on.
+**Not now, by the owner's order:** finishers for the new weapons, Takashi's fight, story scenes, and painted backgrounds beyond a yellow sky with a sun. A new weapon kills with the mixed finishers that any weapon without its own falls back on. Their rage arts came on 2027-01-01 ([below](#their-rage-arts)).
 
 ## The map
 
@@ -135,6 +135,22 @@ The source is [the owner's page](reference/final-act-weapons/index.html) with it
 
 The merchant sells all nine, and all nine can be used in Act III (the owner, 2026-12-31; his page had kept the legendary three for Act IV). The legendary ones are meant to be dear: a first clear of the act pays about 3,700 to 5,600 coins, so one of them takes savings.
 
+### Their rage arts
+
+Asked for by the owner on 2027-01-01. Same rules and tiers as the first phase's ([weapon-styles.md](weapon-styles.md#the-rage-arts)), no sheets of their own: each is cut out of the weapon's clips.
+
+| Weapon | Art | Word | Frames | Damage | Backdrop | A kill on the screen |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kannuki | Iron Gate 鉄門 (`IronGateArt`) | GATEBREAK | 162 | 30 | the arena, dimmed | none |
+| Hibari | Lark's Turn 雲雀返 (`LarksTurnArt`) | VERDICT | 156 | 30 | the arena, dimmed | none |
+| Tetsugan | Oni Bulwark 鬼岩 (`OniBulwarkArt`) | BEDROCK | 174 | 31 | the arena, dimmed | none |
+| Yamaneko | Night Prowl 夜狩 (`NightProwlArt`) | FERAL | 240 | 36 | almost black, violet motes | none |
+| Shiranui | Hundred Lanterns 百灯 (`HundredLanternsArt`) | SHIRANUI | 258 | 36 | marsh teal, jade motes | none |
+| Kurokiba | Boar's Snare 黒牙罠 (`BoarsSnareArt`) | BLACK FANG | 264 | 37 | forge charcoal, embers | none |
+| Nisshoku | Total Eclipse 皆既日蝕 (`TotalEclipseArt`) | ECLIPSE | 348 | 42 | `TotalEclipseScene` | `Hud.CrescentShutter.cs` |
+| Ryūjin | Storm Sovereign 龍神降臨 (`StormSovereignArt`) | RYUJIN | 360 | 42 | `StormSovereignScene` | `Hud.StormSplit.cs` |
+| Tenkai | Severed Horizon 天開断 (`SeveredHorizonArt`) | TENKAI | 372 | 44 | `SeveredHorizonScene` | `Hud.ScreenCleave.cs` |
+
 ### What a player can pay (SAN-358)
 
 Reckoned with the game's own rules, each stage won once with a B. A road of the act then pays 215 coins and a sub-boss 470, and everything before the act 4,920 with the 250 of a new save. (All C: 195, 430 and 4,480. All S: 295, 645 and 6,610.) A lost fight still pays a quarter of the base. Every weapon of the second phase, the legendary ones too, is raised for the same coins: 320, 480, 630, 770, 930, 1,080, 1,230, together 5,440.
@@ -157,7 +173,7 @@ Coins in the purse when he spends nothing in the act but the 1,200 for Kannuki. 
 ## Two phases of weapons
 
 - **First phase**: the nine weapons of today. **Second phase**: the nine above.
-- In `act3.*` only second-phase weapons can be held. Everywhere else both can.
+- In `act3.*` only second-phase weapons can be held, and in every stage before it, the interludes included, only first-phase ones (the owner, 2027-01-01; until then the earlier acts took both). The Armory shows both phases everywhere, and buys and upgrades in both.
 - Each phase remembers its own equipped weapon. Going into Act III and back never unequips anything.
 - The soldier of the prelude takes the first-phase weapons for the story. The save keeps them: they stay owned and work in the earlier acts.
 - With no second-phase weapon owned, Kage fights Act III with his bare hands. Whoever reaches the merchant can afford at least one rare weapon: he fills a short purse up to the price of the cheapest.

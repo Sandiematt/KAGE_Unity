@@ -126,3 +126,39 @@ The takes' own hips and shoulders carry him; his feet stand where the plan below
 - **Poses and steps:** `KurokibaMoves.Poses.cs` was solved from the drawings, so that the lead hand and the part that lands are where the picture has them, and he steps as far as his feet do. A clip that is drawn again needs its lines solved again, and a step that is changed in only one of the two places slides. Take `Way` from the set as it lies in the project (`shipped` in `plant_feet.plant`): `optimize_sheets.py` leaves drawings out, and a step that goes on while a drawing is held slides too.
 - **Contact:** the first live frame shows a drawing just after the strike exposure. Pick that exposure while the axe is still in front of him; two source frames later a rising blow is over his head and meets nobody. The wind-up exposure before it holds the axe behind him: a rising blow whose axe already lies at the foe's feet hits before it is seen to swing.
 - **Sheets** are thinned and halved by `optimize_sheets.py` as every set of the game.
+
+## The rage art
+
+**Boar's Snare** (黒牙罠), `Combat/RageArts/BoarsSnareArt.cs`, its pictures `VFX/Weapons/Vfx.KurokibaArt.cs`. 264 frames (4.4 s) without the hit-stops, 37 damage, word `BLACK FANG`. The trait, told once more and larger: the hook bites, the foe is hauled in, and the slowest blow he has is sure to land. It has no clip of its own: these are his moves, each with the drawing that strikes on the frame of its blow. The clips' travel does not move him, the art does.
+
+| Frame | Kage | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0–21 | From 6 into the windup of `kurokiba.hook`, and to 2.0 m before the foe by 18 | From 13 the stage goes forge-charcoal with 16 sparks, and two tusks grow out of the deck on either side of the foe, open. The ember wakes along the blade | |
+| 22–27 | The hook, .25 m in, to 1.75 m | The jaws shut from 25 on | |
+| 28 | `kurokiba.hook`, the head over the foe | The points cross behind its head, as tall as the foe and more. One tusk lies along the way the edge came | 4, bound |
+| 50–65 | The same clip, home: he leans back .25 m | The near jaw goes back into the deck. The far one pushes the foe .8 m across the deck, to .95 m from where he stands. A blazing tusk lies under its heels, its bow wave curls up before them, splinters of the same shape stand up behind. The groove is dark by 90 and gone by 106 | |
+| 66–73 | `kurokiba.haul`, back in those .25 m | Two tusks over and under the haft close on its chest | |
+| 74 | The haft lands | They come out behind it | 5 |
+| 86–97 | `kurokiba.rise`, down to the deck | The ember wakes again | |
+| 98 | The edge comes up | One tusk from his boots up through the foe, 2.9 m. It is thrown to 1.75 m and back to where the snare was, by 114 | 5 |
+| 117–141 | One arched leap after it, `kurokiba.wedge` lifted | Two after-images | |
+| 142 | The edge comes down on it in the air | A tusk in over the shoulder and out into the deck, as fast as both fall | 6 |
+| 148 | Down, 1.25 m short of it | Two low slivers torn out of the deck | |
+| 160–179 | `kurokiba.hew`, lifted, and .2 m in | The ember runs up to white | |
+| 180 | The hew, both feet on the deck | One tusk of ivory and ember, 3.75 m tall, out of the deck before his boots and through the foe: its root lies over it, the rest behind it. Whole in four frames of real time, through the hit-stop. BLACK FANG | 17, thrown (7.0, 4.8); 8 on everybody else within 2.2 m |
+| 212–238 | Out of the hew, and from 230 the stance | The ember goes out, and the tusk goes from the root up, its point last | |
+
+**At the end of the stage** the snare is laid at least 1.5 m from it, and he stands at least 1.1 m from it: the foe is carried in over frames 6 to 21. Where that would be more than .9 m and the other side is nearer, he goes past the foe and throws from there.
+
+Cut short, everything is gone within eight frames. With fewer flashes the edge keeps its orange and has no pale core, and the added light is at .35.
+
+| Sound | Frames |
+| --- | --- |
+| `art_kurokiba_rouse`, `art_kurokiba_lash` | 13, 22 |
+| `art_kurokiba_trap` | 28 |
+| `art_kurokiba_drag` | 50 |
+| `art_kurokiba_haul`, `art_kurokiba_rise` | 74, 98 |
+| `art_kurokiba_leap`, `art_kurokiba_wedge`, `art_kurokiba_deck` | 117, 142, 148 |
+| `art_kurokiba_wake` | 164: two strokes of a bellows, shut off on 180 |
+| `art_kurokiba_tusk` | 180 |
+| `art_kurokiba_cool` | 212 |

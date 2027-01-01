@@ -45,7 +45,7 @@ python Tools/sfx/foley/preview.py --rage-arts
 python Tools/sfx/foley/preview.py --rage-arts --kill
 ```
 
-The scoped bake writes the 73 keys in `rage_arts.py` (102 mono 48 kHz clips). It leaves the original masters and the two older Requiem recipes alone. A temporary file ending in `~` is closed before the baker replaces a WAV, so the editor can import complete files as they appear. Use the full `--check` above to include the rest of the bank.
+The scoped bake writes the 180 keys in `rage_arts.py` (226 mono 48 kHz clips), 107 of them (124 clips) for the nine arts of Act III's weapons. It leaves the original masters and the two older Requiem recipes alone. A temporary file ending in `~` is closed before the baker replaces a WAV, so the editor can import complete files as they appear. Use the full `--check` above to include the rest of the bank.
 
 Each preview goes to `AudioReview/RageArts-<Name>.wav`. The knockout pass adds `-Kill` before the extension. The reels play the common freeze at frame 0, the art's centred Attack voices and, for a kill, the game's KO cue. They cycle variants in order, use the authored intensities, pitches and trims at full SFX volume, and apply the listener limiter. Hit-stop and slow motion delay subsequent triggers while the playing clips run at normal speed. The Earthsplitter waves assume a foe close to the impact. These are isolated effects without stage ambience, music or other fighters. Update the event lists in `preview.py` alongside changes to the art classes.
 
@@ -61,6 +61,15 @@ The table gives new key suffixes and fight frames at 60 Hz. For example, `line` 
 | CrimsonMoon | `art_kagetsu_` | guard 14, draw 21, stroke 27/44, slide 54, click 68/150, breath 74, lunge 90, moon 96 |
 | ThousandSwallows | `art_tsubame_` | ground 4/13/22, arc 6/12/16/20/24/28, strike 32/41/50/59/68/77, static 99, cross 104 |
 | HeavenlyWheel | `art_nichirin_` | plant 16, spokes 20, rip 48, launch 68, braid 90/110/126/140, pass and turn 96/116/132/146, zenith 168, vault 216, breath 242, dive 255, hub 263, slam and pillar 267, eclipse 267 on a kill, sunset 293 |
+| IronGate | `art_kannuki_` | plant 7, shut 18, jab 46, elbow 62, drive 78, spring 94, break 104 |
+| LarksTurn | `art_hibari_` | step 6, bite 18, pass 29/50/65, first 42, second 58, third 72, taut 89, bell 102 |
+| OniBulwark | `art_tetsugan_` | plant 6, clamp 18, shove 44, drive 58, wall 74, wind 98, break 108, rubble 132 |
+| NightProwl | `art_yamaneko_` | creep 4, launch 24, dark 36, dart 48/76/102, rip 64/92/116, gaze 139, plunge 156, slam 170, shut 170 |
+| HundredLanterns | `art_shiranui_` | kindle 5, whirl 17/39/61/83, strike 26/48/70/92/102, lantern 26/48/70/92/102, hush 109, dart 122, crown 127, surge 145, pin 156, domino 160, lotus 178, snuff 192, spark 220 |
+| BoarsSnare | `art_kurokiba_` | rouse 13, lash 22, trap 28, drag 50, haul 74, rise 98, leap 117, wedge 142, deck 148, wake 164, tusk 180, cool 212 |
+| TotalEclipse | `art_nisshoku_` | raise 6, hook 30, haul 46, flare 58, launch 86, bounce 112, wane 126, flip 130, wheel 144, wax 154, leap 179, dive 206, deck 212, click 222/229/236, turn 238, totality 252, corona 252, shutter 252 on a kill |
+| StormSovereign | `art_ryujin_` | slide 3, haul 26, prongs 32, under 62, fork 84, catch 88, rain 88, awake 107, jaws 124, rungs 124/150/176, lever 214, floor 226, back 228, part 240, drive 252, claim 258, pillars 258, split 258 on a kill |
+| SeveredHorizon | `art_tenkai_` | raise 8, breach 34, tear 34, lunge 82, pierce 86, swallow 96, orbit 105, rails 126/158/186, widen 126/158/186, return 245, shears 256, sever 268, cleft 268 on a kill, point 282 |
 
 - The Requiem retains dark at 0, chains at 75, clone cuts at 110/130/151 and the finisher at 209. The eclipse folds inward over the first 17.5 real frames after the guillotine.
 - Earthsplitter plays the 66-frame rise once at 16. The four short slab cracks clear the hold at 88. The original smash and screen crack land at 159, waves at 172/188, then the smash again at 271 with screen shatter on a kill.

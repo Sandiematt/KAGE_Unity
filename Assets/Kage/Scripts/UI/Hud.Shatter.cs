@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace Kage
 {
@@ -53,26 +55,39 @@ namespace Kage
             _shatterIn -= dt;
             if (_shatterIn > 0f) return;
             _shatterIn = -1f;
-            // A camera that draws into a texture holds the frame already, and the end of a frame never comes in the editor's own renders.
-            if (_cam != null && _cam.targetTexture != null) { Break(GlassFrame(_cam.targetTexture), false); return; }
             _breaking = true;
-            StartCoroutine(BreakAtEndOfFrame());
+            TakeFrame(() => _breaking, (frame, upsideDown) =>
+            {
+                _breaking = false;
+                GlassPane().Begin(GlassPoint(_shatterAt), _shatterLook, frame, upsideDown);
+                WordIsInTheFrame();
+            });
         }
 
-        IEnumerator BreakAtEndOfFrame()
+        /// <summary>
+        /// The whole frame, HUD and all, as it stands on the screen, for a knock-out that takes it apart. It comes at the end of this frame, and not at all
+        /// when <paramref name="wanted"/> is false by then. Whoever gets it releases and destroys it. <c>true</c> with it: it is upside down.
+        /// </summary>
+        void TakeFrame(Func<bool> wanted, Action<RenderTexture, bool> then)
+        {
+            // A camera that draws into a texture holds the frame already, and the end of a frame never comes in the editor's own renders.
+            if (_cam != null && _cam.targetTexture != null) then(GlassFrame(_cam.targetTexture), false);
+            else StartCoroutine(TakeFrameAtItsEnd(wanted, then));
+        }
+
+        static IEnumerator TakeFrameAtItsEnd(Func<bool> wanted, Action<RenderTexture, bool> then)
         {
             yield return new WaitForEndOfFrame();
-            if (!_breaking) yield break;
-            _breaking = false;
+            if (!wanted()) yield break;
             var frame = GlassTexture(Screen.width, Screen.height);
             ScreenCapture.CaptureScreenshotIntoRenderTexture(frame);
-            Break(frame, SystemInfo.graphicsUVStartsAtTop);         // there the captured frame comes in upside down
+            then(frame, SystemInfo.graphicsUVStartsAtTop);          // there the captured frame comes in upside down
         }
 
-        void Break(RenderTexture frame, bool upsideDown)
+        /// <summary>The word was taken with the frame and goes with it: its own text is put away.</summary>
+        void WordIsInTheFrame()
         {
-            GlassPane().Begin(GlassPoint(_shatterAt), _shatterLook, frame, upsideDown);
-            _wordT = WordSeconds;               // the word is in the frame and breaks with it
+            _wordT = WordSeconds;
             if (_word != null) _word.gameObject.SetActive(false);
         }
 
@@ -109,15 +124,21 @@ namespace Kage
         Glass GlassPane()
         {
             if (_glass != null) return _glass;
-            var node = ArtNode("Glass", _root, Vector2.zero, Vector2.zero, new Vector2(.5f, .5f));
+            _glass = ScreenPane("Glass").gameObject.AddComponent<Glass>();
+            _glass.Build();
+            return _glass;
+        }
+
+        /// <summary>A node over the whole screen on a canvas of its own, for what a knock-out does to the frame.</summary>
+        RectTransform ScreenPane(string name)
+        {
+            var node = ArtNode(name, _root, Vector2.zero, Vector2.zero, new Vector2(.5f, .5f));
             Stretch(node);
             var canvas = node.gameObject.AddComponent<Canvas>();
             canvas.overrideSorting = true;
             // over every panel of the HUD (100) and under the menus (200); where the HUD hangs on a camera, over the fighters
             canvas.sortingOrder = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? 150 : 30000;
-            _glass = node.gameObject.AddComponent<Glass>();
-            _glass.Build();
-            return _glass;
+            return node;
         }
 
         // =====================================================================================================

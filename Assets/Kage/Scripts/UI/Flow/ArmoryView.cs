@@ -291,9 +291,8 @@ namespace Kage
             v.Boxes = boxes.ToArray();
 
             v.Primary = PrimaryButton(save, kind, item, owned, max);
-            // A loadout can choose the other phase's remembered weapon without changing either slot.
-            bool canSwitch = equipped && kind == GearKind.Weapons && (stageId != null || phase == WeaponPhase.First)
-                && GameRules.HeldWeapon(save, stageId) != id;
+            // In the menus he can take up the other phase's remembered weapon without changing either slot.
+            bool canSwitch = equipped && kind == GearKind.Weapons && GameRules.HeldWeapon(save, stageId) != id;
             if (v.PhaseRestricted) v.Equip = new ArmoryButton { Label = "Unavailable" };
             else if (canSwitch) v.Equip = new ArmoryButton { Label = "Use", Enabled = true };
             else if (equipped) v.Equip = new ArmoryButton { Label = "Equipped" };

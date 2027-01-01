@@ -111,6 +111,33 @@ The **Special** comes out of every landed blow on the floor, out of the Breach f
 
 In code: the marks, their number, height and time and the presses are the shared hooks (`Fighter.Style.Hooks.cs`, `placeMarks`, `placeMax` and `placeAnswers`), and the holds are `Fighter.HeldBlows.cs`, all set in `TenkaiStyle`. `Fighter.OpenRift` tears one for a check or a picture. The leap, the turn, the hanging cut and the closing are in `TenkaiMoves.Fighter.cs`. The shared hook's own step (`stepFrom`, `stepTo`) is not used, because it does not know the ends of a ledge.
 
+## The rage art
+
+**Severed Horizon** (天開断), `TENKAI`: 372 frames (6.2 s), 44 damage. `Combat/RageArts/SeveredHorizonArt.cs`; its effects are `VFX/Weapons/Vfx.TenkaiArt.cs` and `Vfx.TenkaiArtCuts.cs`, its void `Stage/ArtScenes/SeveredHorizonScene.cs`, its knock-out `UI/Hud.ScreenCleave.cs`. It has no clip of its own yet: it is made of the clips below, each with its striking exposure on the frame of its blow.
+
+Every cut in it is **two parallel rails**, gold-cracked obsidian over prismatic pearl, and between them nothing at all.
+
+| Frame | What Kage does | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0–33 | `tenkai.breach`, and a low spring up to the foe from 12 | Two hairs of light climb from the deck where the air will tear. A foe too near an end of the stage is drawn in to it (8–28) | |
+| 34 | Both swords into the deck | The air tears from the deck to the sky behind the foe, gold on his side and white on the far one. The void opens: a pearl half behind him, an obsidian one behind the tear, mirror shards drifting into the seam between them | 6, stop 7 |
+| 82–96 | `tenkai.step` through the foe into the tear, and he is gone on 96 | The tear opens wider, the foe is lifted before it, and shards begin to go round it | 4 on 86, stop 5 |
+| 126 | `tenkai.split`, low on his own side, seen 124–128 | Two rails through the whole picture, rising. The tear becomes a black hole | 5, stop 4 |
+| 158 | `tenkai.rise`, in the air behind the foe, seen 156–160 | Two rails, steep. The hole grows | 5, stop 4 |
+| 186 | `tenkai.cleave`, over the foe, seen 184–188 | Two rails, falling. The hole is 1.3 m in radius | 6, stop 6 |
+| 221–244 | Nobody is there | **Silence.** Nothing moves, in the void either | |
+| 245–255 | `tenkai.step` out of the tear, past the foe to where he struck first | The foe comes down, the tear draws itself together | |
+| 256–267 | He turns, `tenkai.close` | | |
+| 268 | Both swords shut on the horizon | Two level rails from end to end. The tear is shorn in two and its halves slip past each other | **Finisher** 18, throws (4.0, 2.2), stop 12; 12 to everybody else within 3.2 m |
+| 275–282 | | Both halves run into one white point, and it bursts into mirror shards. The halves of the void part | |
+| 318–372 | `Idle` | | |
+
+For each of the three cuts he comes out of a rift of the fight's own kind (`Vfx.RiftFx`), eight frames before. 6 + 4 + 5 + 5 + 6 + 18 = 44.
+
+**The knock-out** (`Hud.CleaveScreen`, .2 s after the finisher, in real time): the whole frame is cut by the two rails into three strips. The middle one slides 95 units along the cut and the two others give way by 30, and under them is black with mirror shards in it. It stands dead still for .45 s, snaps shut on a white hairline, and that goes out as the tear's two ends meet.
+
+Sounds, all `art_tenkai_…`: `raise` 8, `breach` and `tear` 34, `lunge` 82, `pierce` 86, `swallow` 96, `orbit` 105, `rails` and `widen` 126, 158 and 186, none from 187 to 244, `return` 245, `shears` 256, `sever` 268, `point` 282; a knock-out adds `cleft` on 268.
+
 ## Where the motion comes from
 
 All of it is real motion from the Combat Library for the trunk and the arms. The feet follow one plan of his steps, which writes both the drawings' feet and hips (`kage_tenkai_feet.json`, `planted` in `render.py`) and the travel in `TenkaiMoves.cs`: in the windup he skips in or steps, from the first live frame the foot he stands on stays where it is, and home into the stance he goes in one low hop. The Breach springs off the deck and comes down over the front leg; Tearing Sky goes from a coil over the rear leg through a deep lunge up off the deck. GREAT is `Great Sword Pack/great sword …`, MAGIC is `Pro Magic Pack/Standing …`, SHIELD is `Pro Sword and Shield Pack/sword and shield …`.

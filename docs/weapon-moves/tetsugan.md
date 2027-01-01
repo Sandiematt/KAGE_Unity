@@ -139,6 +139,23 @@ No `planted`, no feet nailed to the deck in a blow: the takes' own hips and shou
 
 The brace's clip is called `IronGuard` because only a clip with one of the contract's fixed names may have no blow. `SpriteBridge` also plays a set's `IronGuard` when Kage has won, so with this weapon he ends a fight braced.
 
+## The rage art
+
+**Oni Bulwark · 鬼岩 · BEDROCK** is Tetsugan's Rare art. Its four blows deal 31 damage over 174 fight frames (2.9 seconds before hit-stop and slow motion). At either end of the stage he sets the brace farther in to leave room for the two-metre carry and the wall behind it. A narrower cage shortens the run.
+
+| Frame | What Kage does | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0–5 | Slides into Stone Brace (`IronGuard`) from wherever he stood | The view settles on the place he will plant. A cornered foe moves in with him | — |
+| 6–38 | Plants facing the foe and holds the brace | A horned basalt mask looms behind him. At 18 the jaws clamp the cap of the club and the eyes burn vermilion | — |
+| 39–49 | Steps into Stone Shove (`tetsugan.shove`) | Stone chips fly from the cap. The foe slides back the first 0.6 m | 5 at 44, exposure 3 |
+| 50–73 | Drives the club end first (`tetsugan.drive`) | Two red streaks trail the ram as he carries the foe another 1.4 m | 6 at 58, exposure 4 |
+| 74–84 | Stops with the foe pinned | A jagged wall of basalt locks together against the foe's back | 4 at 74 |
+| 85–107 | Draws back for Millstone (`tetsugan.sweep`) | The splits in the wall brighten as he turns | — |
+| 108–143 | Sweeps across the foe and follows through | The whole wall flies apart in five-sided pieces. BEDROCK | 16 at 108, exposure 4. Push 9.5 m/s away and 2.8 up. Other foes on the deck within 2.6 m take 9 |
+| 144–174 | Settles into `Idle` | The last pieces bounce and crumble | — |
+
+The shared `art_cutin_freeze` plays at 0. The weapon's cues are `art_tetsugan_plant` at 6, `art_tetsugan_clamp` at 18, `art_tetsugan_shove` at 44, `art_tetsugan_drive` at 58, `art_tetsugan_wall` at 74, `art_tetsugan_wind` at 98, `art_tetsugan_break` at 108 and `art_tetsugan_rubble` at 132.
+
 ## Proof in the fight
 
 `Kage.Tests.WeaponFeelReport`, with hit-stop: press to first contact 16 f, then a blow every 40.1 f (longest wait 49), 0 of 68 presses met nobody, longest helpless 52 f. In the first pass: first contact 10, a blow every 22.9. `WeaponTrickCheck`: 19 of 19 hold. No EditMode or PlayMode test was run, and nobody has played it by hand.

@@ -35,10 +35,16 @@ namespace Kage.Rules
             return Array.IndexOf(SecondPhaseWeapons, weaponId) >= 0 ? WeaponPhase.Second : WeaponPhase.First;
         }
 
-        /// <summary>Whether weapons of a phase can be held in a stage: Act III takes only the second, every other stage and the menus (null) both.</summary>
+        /// <summary>The one phase whose weapons a stage takes: the second in Act III, the first everywhere before it.</summary>
+        public static WeaponPhase PhaseAt(string stageId)
+        {
+            return stageId.StartsWith(SecondPhaseOnly, StringComparison.Ordinal) ? WeaponPhase.Second : WeaponPhase.First;
+        }
+
+        /// <summary>Whether weapons of a phase can be held in a stage. Only the menus (null) take both.</summary>
         public static bool StageAllows(string stageId, WeaponPhase phase)
         {
-            return phase == WeaponPhase.Second || stageId == null || !stageId.StartsWith(SecondPhaseOnly, StringComparison.Ordinal);
+            return stageId == null || phase == PhaseAt(stageId);
         }
 
         /// <summary>The merchant sells the second phase once the prelude is cleared. Dev mode opens it at once.</summary>
@@ -61,31 +67,27 @@ namespace Kage.Rules
 
         /// <summary>
         /// The weapon in Kage's hands in a stage, and the only answer to that question: the loadout, the fight, the sheets that are read for it and
-        /// every retry ask here. In Act III it is the second phase's, or <see cref="BareHands"/> while he owns none. Elsewhere, and in the menus
-        /// (null), it is the weapon of the phase he last chose from.
+        /// every retry ask here. In Act III it is the second phase's, or <see cref="BareHands"/> while he owns none, and in the earlier acts the
+        /// first's. In the menus (null) it is the weapon of the phase he last chose from.
         /// </summary>
         public static string HeldWeapon(SaveData save, string stageId = null)
         {
-            if (!StageAllows(stageId, WeaponPhase.First)) return EquippedWeapon(save, WeaponPhase.Second) ?? BareHands;
+            if (stageId != null)
+                return PhaseAt(stageId) == WeaponPhase.First ? EquippedWeapon(save, WeaponPhase.First) : EquippedWeapon(save, WeaponPhase.Second) ?? BareHands;
             string second = save.equipped?.phase == (int)WeaponPhase.Second ? EquippedWeapon(save, WeaponPhase.Second) : null;
             return second ?? EquippedWeapon(save, WeaponPhase.First);
         }
 
         /// <summary>
-        /// Puts an owned weapon in its phase's slot; the other phase keeps its own. A first-phase weapon is then in his hands wherever that phase is
-        /// allowed. One of the second is in his hands in Act III, and in the earlier acts only when it was chosen for one of their stages:
-        /// what he picks for Act III, or in the Armory from the title, leaves his old choice there.
+        /// Puts an owned weapon in its phase's slot; the other phase keeps its own. He holds it in the acts of its phase, and in the menus until he
+        /// chooses from the other.
         /// </summary>
-        static void EquipWeaponInPhase(SaveData save, string id, string stageId)
+        static void EquipWeaponInPhase(SaveData save, string id)
         {
-            if (PhaseOf(id) == WeaponPhase.First)
-            {
-                save.equipped.weapon = id;
-                save.equipped.phase = (int)WeaponPhase.First;
-                return;
-            }
-            save.equipped.weapon2 = id;
-            if (stageId != null && StageAllows(stageId, WeaponPhase.First)) save.equipped.phase = (int)WeaponPhase.Second;
+            var phase = PhaseOf(id);
+            if (phase == WeaponPhase.First) save.equipped.weapon = id;
+            else save.equipped.weapon2 = id;
+            save.equipped.phase = (int)phase;
         }
 
         /// <summary>A loaded save's weapon slots: each holds an owned weapon of its own phase, the starter (first) or null (second) otherwise.</summary>

@@ -113,6 +113,28 @@ In code: `HoldBlow.into` (`Fighter.HeldBlows.cs`) for the press, `Fighter.Triden
 
 25 Rage. He leaps with the fork behind his head, and nothing stops him from frame 5 to 20, and is still in the air, stretched out behind the shaft, as the points go through the foe; then he drops into the widest lunge he has. It is the largest picture of the set and the most any single blow of this weapon does. It throws the foe up, and Weapon catches him.
 
+## The rage art
+
+**Storm Sovereign** (龍神降臨), 360 frames, 42 damage before his weapon and gear. `RageArts/StormSovereignArt.cs` has the beats and the places; the effects are `Vfx.RyujinArt.cs`, `Vfx.RyujinArtDragon.cs` and `Vfx.RyujinArtShapes.cs`, the backdrop is `StormSovereignScene.cs` and the knock-out `Hud.StormSplit.cs`. It has no clip of its own: the moves' clips stand in. Dark and dry until the catch, as with every blow of this weapon; the storm is what the catch sets free. The dragon is a head from the front, and it has no body: nothing coils or dives.
+
+| Frame | Kage | Seen | Blow |
+| --- | --- | --- | --- |
+| 3 to 31 | The Tidal Surge's slide in (`ryujin.impale`) where there is way to go, then the spin of the Prong Sweep. With a wall close behind him he goes through to the foe's other side | The stage as it was | – |
+| 32 | `ryujin.prongs`, its strike; he stands 1.55 m off | Three dry lanes. The backdrop opens: a great gate in black surf, cliffs, a low ceiling of cloud. The foe flies to 2.25 m | 5 |
+| 56 to 87 | In under it, on the deck; `ryujin.fork` held low | The foe falls | – |
+| 88 | `ryujin.fork`, its strike; the next drawing is held | The horns have it at 1.25 m. The first bolt, straight down into the fork; the sky goes off and it rains | 5 |
+| 107 | Holds | A dragon's head, as high as the gate, comes out of the cloud; its jaws fall open | – |
+| 124, 150, 176 | The fork sinks for 7 frames (the first drawings of `ryujin.claim`) and is thrown up again | The jaws shut. Five rungs run up each gap of a great fork; bolts go out from the four long fangs, each side the mirror of the other | 4, 4, 4 |
+| 214 to 226 | Levers it down: the windup of `ryujin.claim` | The head draws back into the cloud | – |
+| 228 to 239 | Slides back on his knees to 1.75 m (`ryujin.impale`) | – | – |
+| 240 to 251 | Waits, 12 frames | The clouds part over the foe and the rain stops | – |
+| 258 | `ryujin.claim`, its strike | Three ruled pillars, 0.84 m apart: an ivory lance, and two frames later a violet horn on either side. RYUJIN | 20; 12 on everybody else on the deck within 3.2 m |
+| 306 to 360 | Comes up, `Idle` | The pillars have thinned away in 46 real frames | – |
+
+**A knock-out** takes the frame 0.20 s after the last blow. Two seams run down it in ink and violet, the middle is thrown down 70 and the sides up 45, lightning goes across the two gaps for 0.45 s, and it runs down the screen as rain: 1.2 s in all. With flashes reduced the glow and the flashes are at 0.4 or less and the bolts hardly jump.
+
+**Sounds** (`art_ryujin_...`): `slide` 3, `haul` 26, `prongs` 32, `under` 62, `fork` 84, `catch` and `rain` 88, `awake` 107, `jaws` 124, `rungs` 124, 150 and 176, `lever` 214, `floor` 226, `back` 228, `part` 240, `drive` 252, `claim` and `pillars` 258, and with a knock-out `split` 258, which waits for the screen by itself.
+
 ## Drawings and takes
 
 No `planted`, no hips held still: the takes' own feet, hips and shoulders carry him. No two blows show the same stretch of a take.

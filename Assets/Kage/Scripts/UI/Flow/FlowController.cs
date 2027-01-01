@@ -169,7 +169,7 @@ namespace Kage
         /// <summary>Picks the weapon Kage takes into the fight. Only owned weapons of a phase the stage allows can be picked. Saved at once.</summary>
         public bool EquipWeapon(string id)
         {
-            if (!GameRules.StageAllows(StageId, GameRules.PhaseOf(id)) || !GameRules.EquipItem(Save, GearKind.Weapons, id, StageId)) return false;
+            if (!GameRules.EquipItem(Save, GearKind.Weapons, id, StageId)) return false;
             Persist();
             Raise();
             return true;
@@ -362,7 +362,7 @@ namespace Kage
             Armory = new ArmoryController(Save, s => persist(s), Raise, (e, t) => Toast(e, t), Screen == FlowScreen.Loadout ? StageId : null);
             if (phase.HasValue) Armory.LimitToPhase(phase.Value, title);
             // the Upgrade button of a lost fight: the weapons he fought it with
-            else if (Screen == FlowScreen.Results && !GameRules.StageAllows(StageId, WeaponPhase.First)) Armory.OpenOn(WeaponPhase.Second);
+            else if (Screen == FlowScreen.Results && StageId != null) Armory.OpenOn(GameRules.PhaseAt(StageId));
             armoryClosed = onClose;
             askedToLeave = false;
             Screen = FlowScreen.Armory;

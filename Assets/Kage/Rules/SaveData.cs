@@ -22,7 +22,7 @@ namespace Kage.Rules
     {
         /// <summary>The weapon chosen from the first phase. What he holds in a stage is <see cref="GameRules.HeldWeapon"/>, not this.</summary>
         public string weapon = GameRules.StarterWeaponId;
-        // Unity additions (SAN-313): the second phase's own weapon, and the phase he holds where both are allowed (WeaponPhase, 1 or 2)
+        // Unity additions (SAN-313): the second phase's own weapon, and the phase he last chose from, which the menus show (WeaponPhase, 1 or 2)
         /// <summary>The weapon chosen from the second phase; null while he has chosen none.</summary>
         public string weapon2;
         public int phase = (int)WeaponPhase.First;

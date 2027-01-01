@@ -57,7 +57,7 @@ namespace Kage
         /// <summary>The art begins: its band slides across.</summary>
         internal void ArtBegins(RageArt art)
         {
-            ClearGlass();
+            ClearKnockOuts();
             _wordT = WordSeconds;
             var tier = ArtTier.Of(art.WeaponId);
             ShowBand(art.Name.ToUpperInvariant(), art.Kanji, tier.Title + "  ·  " + WeaponName(art.WeaponId), WeaponLook.For(art.WeaponId), tier, art.BandSeconds);
@@ -81,9 +81,26 @@ namespace Kage
             if (!cut) return;
             _bandT = _bandDur;
             _wordT = WordSeconds;
-            ClearGlass();
+            ClearKnockOuts();
             TickArt(0f);
         }
+
+        /// <summary>What a Legendary's knock-out does to the whole screen goes at once, with the frame it took.</summary>
+        void ClearKnockOuts()
+        {
+            ClearGlass();
+            ClearCrescentShutter();
+            ClearStormSplit();
+            ClearScreenCleave();
+        }
+
+        // Hud.CrescentShutter.cs (Nisshoku), Hud.StormSplit.cs (Ryūjin), Hud.ScreenCleave.cs (Tenkai)
+        partial void TickCrescentShutter(float dt);
+        partial void ClearCrescentShutter();
+        partial void TickStormSplit(float dt);
+        partial void ClearStormSplit();
+        partial void TickScreenCleave(float dt);
+        partial void ClearScreenCleave();
 
         static string WeaponName(string id) => (JsTables.Weapon(id)?.Name ?? id ?? "").ToUpperInvariant();
 
@@ -132,6 +149,9 @@ namespace Kage
             TickBand(dt);
             TickWord(dt);
             TickGlassWait(dt);
+            TickCrescentShutter(dt);
+            TickStormSplit(dt);
+            TickScreenCleave(dt);
         }
 
         // =====================================================================================================

@@ -22,8 +22,7 @@ namespace Kage
         public ArmoryController(SaveData save, Action<SaveData> persist, Action changed, Action<string, string> toast = null, string stageId = null)
         {
             this.stageId = stageId;
-            Phase = GameRules.StageAllows(stageId, WeaponPhase.First)
-                ? GameRules.PhaseOf(GameRules.HeldWeapon(save, stageId)) : WeaponPhase.Second;
+            Phase = stageId != null ? GameRules.PhaseAt(stageId) : GameRules.PhaseOf(GameRules.HeldWeapon(save));
             this.toast = toast ?? ((a, b) => { });
             this.save = save;
             this.persist = persist ?? (_ => { });

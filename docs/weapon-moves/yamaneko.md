@@ -113,3 +113,26 @@ No `planted`, no hips held still: the takes' own feet, hips and shoulders carry 
 The poses of the C# are solved from the finished drawings, so hit and picture agree: 0.06 m apart on average, 0.32 m at the most.
 
 **Feet.** The steps in the C# (`Way`) follow the foot that stands, frame by frame, on the pictures the game shows. In the world it moves 14 cm at most while he winds up, all frames together, and 5 cm at most from the first live frame until he starts back into his stance. Where a take begins on the other foot he springs into it: both boots are 6 cm off the deck while they change places (`ground` 2.5 in the clip). Then he goes back into his stance: where his feet have to change places for it, they pass under him in one low hop (`steps` in the clip: Body Cross, Whirling Rake, Nine Lives, Claw Jab, Rear Stab, Pinning Claws, Hammer Kick, Low Sweep), and after the Hammer Kick and the Pinning Claws his hips go forward over the foot that stands. The standing foot moves 22 cm at most there, 12 or less in those eight. Change a drawing or a frame, and the steps have to be worked out again.
+
+## The rage art
+
+**Night Prowl** 夜狩, word `FERAL`: 240 frames, 36 damage. `Combat/RageArts/NightProwlArt.cs` with its `NightProwlTint`, effects in `VFX/Weapons/Vfx.YamanekoArt.cs`. It has no sheet of its own; the clips are the ones above, and the third drawing of each, the one that strikes, is up on the frame of its blow.
+
+| Frame | Kage | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0 | `rise`, its crouch: from frame 8 to 20 he slides in to 0.75 m from the foe | A foe in the air is drawn down, one at a wall is drawn off it | |
+| 24 | `rise` strikes | Three claws go up through the foe; it flies to 1.65 m and hangs there, 1.75 m or more from a wall | 5 |
+| 36 | Gone | The stage goes almost black in three frames. Two golden eyes flare where his face was | |
+| 48 | | The eyes dart up to the far corner | |
+| 64 | `chase` from beyond the foe, seen for 4 frames (62 to 65) | Three marks stay open in the air | 4 |
+| 76, 92 | `chase` from his own side (90 to 93) | The eyes dart low and near; three more marks, behind the foe | 4 |
+| 102, 116 | `rip` from beyond it (114 to 117) | The eyes dart low and far; the last three, level. Nine in all: a cage | 5 |
+| 139 | | Eyes as wide as the cage open over it. At 149 their pupils narrow | |
+| 156 | `dive` out of the eyes, which close | | |
+| 163 | `dive` strikes and takes the foe down with him | The cage hangs empty | |
+| 170 | `pin` strikes, on the deck | The light comes back, all nine marks shut like zips in a sixth of a second, and the deck keeps three scores | 18, throws (2.8, 4.2) |
+| 212 | `Idle` | | |
+
+**Darkness.** The first blow opens the backdrop as in every art. `NightProwlTint` keeps it out of sight until the art says `LightsOut`, so the hit-stop cannot move the moment.
+
+**Sounds** (`art_yamaneko_...`): `creep` 4, `launch` 24, `dark` 36, `dart` 48, 76 and 102, `rip` 64, 92 and 116, `gaze` 139 (a purr), `plunge` 156, `slam` and `shut` 170.

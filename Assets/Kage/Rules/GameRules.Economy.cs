@@ -52,7 +52,7 @@ namespace Kage.Rules
             save.coins -= it.Price;
             save.gems -= it.Gems;
             OwnedOf(save, kind)[id] = 1;
-            if (kind == GearKind.Weapons && PhaseOf(id) == WeaponPhase.Second) EquipWeaponInPhase(save, id, null);
+            if (kind == GearKind.Weapons && PhaseOf(id) == WeaponPhase.Second) EquipWeaponInPhase(save, id);
             return true;
         }
 
@@ -74,13 +74,13 @@ namespace Kage.Rules
             return !string.IsNullOrEmpty(id) && Owns(save, kind, id);
         }
 
-        /// <summary>Equips an owned item. A weapon goes to the slot of its phase; <paramref name="stageId"/> is the stage it is chosen for, null in the menus.</summary>
+        /// <summary>Equips an owned item. A weapon goes to the slot of its phase, and is refused for a stage that does not take it; <paramref name="stageId"/> is null in the menus.</summary>
         public static bool EquipItem(SaveData save, GearKind kind, string id, string stageId = null)
         {
-            if (!CanEquip(save, kind, id)) return false;
+            if (!CanEquip(save, kind, id) || (kind == GearKind.Weapons && !StageAllows(stageId, PhaseOf(id)))) return false;
             switch (kind)
             {
-                case GearKind.Weapons: EquipWeaponInPhase(save, id, stageId); break;
+                case GearKind.Weapons: EquipWeaponInPhase(save, id); break;
                 case GearKind.Hairstyles: save.equipped.hairstyle = id; break;
                 default:
                     save.equipped.armor = id;

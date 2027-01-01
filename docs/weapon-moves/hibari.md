@@ -144,6 +144,23 @@ The poses of the C# are solved from the finished drawings, so hit and picture ag
 | Parting Kick | 0.03 | 0.06 |
 | Low Reap | 0.16 | 0.17 |
 
+## The rage art
+
+**Lark's Turn · 雲雀返 · VERDICT** is Hibari's Rare art. It takes 156 fight frames (2.6 seconds before hit-stop and slow motion) and deals 30 damage to one foe. At a wall he brings the foe inward to leave room for all three passes.
+
+| Frame | What Kage does | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0–17 | Closes in behind Fork Catch (`IronGuard`), then takes the bind at 12 | Two blue steel eyelids open around the foe | — |
+| 18–28 | Bites down with `hibari.bind` | The eye snaps shut and the lids ring out on either side of the seam. The arena dims | Bind, 3 at 18 |
+| 29–49 | Slips past and turns back to strike (`hibari.turn`) | A fine line of steel edged in ink runs from above the foe to the far foot | 4 at 42 |
+| 50–64 | Switches back | The line bends sharply and runs low across the deck | 4 at 58 |
+| 65–81 | Passes a third time, faster again | The line turns up and meets its start. All three sides tremble | 4 at 72 |
+| 82–100 | Draws back into `hibari.lunge` and holds still for 12 frames from 89 | The triangle tightens around the closed eye | — |
+| 101–126 | Drives the point straight through the middle and recovers | The three hinges part together. The sides spring away as VERDICT lands | 15 at 102, push 3.2 m/s away and 1.8 up |
+| 127–156 | Settles into `Idle` | The last of the steel disappears | — |
+
+The shared `art_cutin_freeze` plays at 0. Then come `art_hibari_step` at 6, the ringing grind of `art_hibari_bite` at 18 and `art_hibari_pass` at 29, 50 and 65, higher each time. The hinges strike with `art_hibari_first` at 42, `art_hibari_second` at 58 and `art_hibari_third` at 72. The steel draws tight with `art_hibari_taut` at 89 and breaks on `art_hibari_bell` at 102.
+
 ## Checked
 
 - **Feel** (`WeaponFeelReport`, real time with hit-stop): first contact on 6, then a blow every 13.9 frames (longest wait 17), none of 68 presses met nobody, 27 frames helpless at the longest. Before: 9, 20.7 (50), 18 of 68, 62. Every string lands whole from 0.9 and from 1.25 m.

@@ -81,7 +81,7 @@ Frames are the game's, 60 a second. *Links* is the first frame the next blow may
 | Down + Kick | **Low Sweep** | `nisshoku.sweep` | 7 / 7-8 / 24 | 12 | Low 3 | 4 | +0.36 | 2 + 3 | knocks down, hits a lying foe |
 | Kick in the air | **Orbit Kick** | `nisshoku.airKick` | 5 / 5-8, 13-16 / 30 | – | Overhead 2 + 3 | 3/4 | – | 2 + 3 | knocks down |
 
-**Damage** is at level 1, without a charge. The Crossing Eclipse, the Overlapping Dive, the Armada, the Low Sweep and the second turn of the Orbit Kick knock down, the Sun Launcher and Corona throw up. The Total Eclipse's own 8 are for whoever stands at his chest; the 36 are what shuts. Corona costs 25 rage. **Levels** make him heavier and quicker in like parts (`levelSpeed` .6). The throw, the roll, the back step, the kunai and Kage's three great kicks (Up + Kick, Kick again, Dash + Kick) are as with every weapon. There is no rage art and no finisher of its own.
+**Damage** is at level 1, without a charge. The Crossing Eclipse, the Overlapping Dive, the Armada, the Low Sweep and the second turn of the Orbit Kick knock down, the Sun Launcher and Corona throw up. The Total Eclipse's own 8 are for whoever stands at his chest; the 36 are what shuts. Corona costs 25 rage. **Levels** make him heavier and quicker in like parts (`levelSpeed` .6). The throw, the roll, the back step, the kunai and Kage's three great kicks (Up + Kick, Kick again, Dash + Kick) are as with every weapon. There is no finisher of its own. [The rage art](#the-rage-art) is below.
 
 ### Links
 
@@ -122,6 +122,39 @@ After a blow that landed. A held direction branches a link to that direction's m
 - **Down + Weapon, Weapon, Weapon:** the moon low, the sun high, and both on his way down.
 - **Weapon held, Forward + Weapon, Weapon:** the moon out behind him, the sun from in front, and shut.
 - **Weapon, Back + Weapon, Weapon:** in, out over his own back, and in again with both charges in hand.
+
+## The rage art
+
+**Total Eclipse, 皆既日蝕** (Legendary; the word is ECLIPSE). 348 frames, 5.8 seconds, 42 damage. Not to be confused with the Total Eclipse of his two charges, which is the wave of a move. The code is `Combat/RageArts/TotalEclipseArt.cs`, the effects `VFX/Weapons/Vfx.NisshokuArt.cs`, `Vfx.NisshokuArtBlows.cs` and `Vfx.NisshokuArtShapes.cs`, the sky `Stage/ArtScenes/TotalEclipseScene.cs`, the knock-out `UI/Hud.CrescentShutter.cs`. It has no clip of its own yet: it is played in the clips named below, each timed so that its striking drawing is on screen on the frame of the blow.
+
+| Frame | What Kage does | What is seen | Blow |
+| --- | --- | --- | --- |
+| 1 to 13 | Lifts the moon to the sky (`launch`) | A glint on both crescents | |
+| 14 to 29 | Skips in (`hook`) | | |
+| **30** | Moon Hook. He draws the foe along with him | The sky opens: indigo night with the silver crescent to the left, burnt amber with the feathered one to the right, a seam of twilight between. A silver crescent begins to run round the foe | 4 |
+| **58** | Sun Uppercut (`upper`) | A feathered arc of gold, and a golden crescent runs round the foe against the silver one | 5 |
+| **86** | Sun Launcher (`launch`) | The foe goes up 1.55 m | 5 |
+| 112 | | It meets the deck and bounces. Two crescents skate out over the deck, silver to the left and gold to the right | |
+| **126** | Moon Retreat (`retreat`) takes it out of the bounce, and carries him off | Splinters of every colour. The rings are drawn in | 4 |
+| **154** | Sun Wheel (`shoulder`), a leap back in | The foe goes up and hangs at 1.35 m | 5 |
+| 179 | Leaps over it (`dive`) | The camera goes up with him | |
+| **206** | Overlapping Dive, both crescents | Silver and gold arcs side by side | 4 |
+| 212 | Lands in a low lunge | The foe is on the deck. The two rings stand up round it as the halves of one | |
+| 222, 229, 236 | Stands still, and so does everything else | The sky shuts by three notches and the rings with it, a light where the horns meet | |
+| 238 | Turns once round himself (`eclipse`) | Silver and gold run round him | |
+| **252** | Crossing Eclipse | Both arcs shut into a black disc with a corona as thin as a hair, overhead and behind the foe. A sunset stands all along the horizon. A crescent runs 2.8 m along the deck each way. The foe flies | 15, and 10 to everybody else within 2.8 m |
+| 252 to 317 | Holds the end of the blow and comes up | The disc stands for half a second, parts along the seam into two thin crescents, and is gone | |
+| 318 to 348 | His stance (`Idle`) | | |
+
+**How near the sky is** goes by the blows, 0 to 1: .13, .27, .41, .54, .67, .79, then .86, .93 and .985 in the stillness, and 1 (`TotalEclipseArt.Progress`).
+
+**Knock-out.** 0.2 seconds after the last blow the whole frame is cut along an S of two crescents through the place of the blow. The left half is cold, the right half warm. Each turns 24 degrees against the other, with the dark between them and a rim of every colour. They hang for a third of a second, swing home and fade: 1 second in all.
+
+**Walls.** The foe is pulled in far enough that Kage has room behind him for the back flip: he stays 1.25 m from the end of the stage, and the foe 1.6 m from the other end from the bounce on.
+
+**Sound** (`art_nisshoku_*`, recipes in `Tools/sfx/foley/rage_arts.py`): `raise` 6, `hook` 30, `haul` 46, `flare` 58, `launch` 86, `bounce` 112, `wane` 126, `flip` 130, `wheel` 144, `wax` 154, `leap` 179, `dive` 206, `deck` 212, `click` 222, 229 and 236, each higher, `turn` 238, `totality` and `corona` 252, and `shutter` 252 with a knock-out only.
+
+Nobody has seen it running yet.
 
 ## Drawings and takes
 

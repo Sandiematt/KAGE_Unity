@@ -59,13 +59,39 @@ namespace Kage.Tests
         }
 
         [TestCaseSource(nameof(Ids))]
-        public void Each_has_a_style_effects_of_its_own_and_no_art_or_finisher(string id)
+        public void Each_has_a_style_effects_and_a_rage_art_of_its_own_and_no_finisher(string id)
         {
             Assert.AreEqual(id, WeaponStyles.Of(id)?.weaponId);
             Assert.IsNotNull(WeaponFx.For(null, id));
-            Assert.IsFalse(RageArt.Has(id));
+            Assert.AreEqual(id, RageArt.For(id)?.WeaponId);
             Assert.AreEqual(FinisherWeapon.Bare, Finishers.WeaponOf(id, WeaponFamilies.FamilyIdOf(id)));
             Assert.IsFalse(Finishers.LeavesWeapon(id));
+        }
+
+        /// <summary>A stand-in that names a clip the set does not have shows nothing: he would stand as the blow before left him.</summary>
+        [TestCaseSource(nameof(Ids))]
+        public void Its_rage_art_is_cut_out_of_clips_that_its_set_has(string id)
+        {
+            var any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var (loop, kage, _, press) = Fight(WeaponStyles.Of("mumei"), -.85f, .85f);
+            kage.EquipWeapon(id);
+            kage.meter = 100f;
+            press.Add(1, buttons: "R").Add(2000);
+            Run(loop, 2);
+            Assert.IsNotNull(kage.Art, id);
+            var clips = SpriteRoster.Get(SpriteRoster.KageSet(id)).Clips;
+            Assert.IsFalse(clips.ContainsKey(kage.Art.Clip), "it has no clip of its own, so the stand-ins show it");
+            var cuts = (List<(int from, int frames, string clip, float first, float last)>)typeof(RageArt).GetField("_standIns", any).GetValue(kage.Art);
+            Assert.IsNotEmpty(cuts);
+            int from = 0;
+            foreach (var cut in cuts)
+            {
+                Assert.IsTrue(clips.TryGetValue(cut.clip, out var clip), cut.clip);
+                Assert.That(cut.first, Is.InRange(0f, clip.frameCount), cut.clip);
+                Assert.That(cut.last, Is.InRange(0f, clip.frameCount), cut.clip);
+                Assert.That(cut.from, Is.InRange(from, kage.Art.Total), cut.clip + ": in the order of their frames");
+                from = cut.from;
+            }
         }
 
         [TestCaseSource(nameof(Ids))]

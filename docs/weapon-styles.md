@@ -1,5 +1,7 @@
 # Weapon styles and rage arts
 
+> **2027-01-01:** the nine weapons of Act III have rage arts too.
+>
 > **2026-12-29:** all eight weapons above common have a rage art, on a button of its own, and how great it is goes by the weapon's tier ([The rage arts](#the-rage-arts)). Yari is Legendary now and Yamigama Epic.
 >
 > **2026-12-25 (SAN-261):** every weapon has effects of its own ([What each weapon looks like](#what-each-weapon-looks-like)). The old arts of November and their effects are kept below as history: the code they name is gone.
@@ -60,7 +62,7 @@ Each weapon gets one or two traits, chosen so no two weapons win the same way (`
 
 ### Second phase (Act III)
 
-All nine have their own style and move files (`Combat/Styles/<Name>Style.cs` and `<Name>Moves.cs`), built over the family each starts from (`WeaponFamilies.RootFamily`). None has a rage art or custom finisher yet.
+All nine have their own style and move files (`Combat/Styles/<Name>Style.cs` and `<Name>Moves.cs`), built over the family each starts from (`WeaponFamilies.RootFamily`). Each has a [rage art](#the-rage-arts); none has a finisher of its own yet.
 
 | Weapon | Style | How it wins | Traits (numbers) |
 | --- | --- | --- | --- |
@@ -134,6 +136,20 @@ Pictures of the game with every weapon are in the [review pictures](../Screensho
 | | Mizuchi | Rising Water Dragon 水龍 | MIZUCHI | 4.2 | 37 | Water runs in along the deck and winds up the spear. The dragon bursts out of the point, coils round the foe, over it and behind it, and carries it up. Then it turns over and dives into the deck with it. [Frames](#rising-water-dragon) |
 | **Rare** | Kagetsu | Crimson Moon 紅月 | MOONFALL | 2.7 | 30 | Two strokes of the brush, the blade goes home, and the last draw takes him past the foe. A full moon stands behind the cut and comes apart along it. [Frames](#crimson-moon) |
 | | Tsubame | Thousand Swallows 雷燕 | RAIJIN | 2.75 | 30 | Arcs jump from fang to fang. Six strikes from six places round the foe, each a bolt through it, each leaving a torn shade of him. He lands behind it, and all the shades strike at once. [Frames](#thousand-swallows) |
+
+The nine of the second phase (2027-01-01), cut out of the clips each weapon already has:
+
+| Tier | Weapon | Art | Word | Seconds | Damage | What happens |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Legendary** | Nisshoku | Total Eclipse 皆既日蝕 | ECLIPSE | 5.8 | 42 | A paper sky, night on one side and the sun on the other. Moon and sun strike in turn, and every blow draws the two crescents closer. They click shut overhead, and the full turn closes them on the foe as a black disc. A kill splits the screen along a crescent and turns the halves apart. [Frames](weapon-moves/nisshoku.md#the-rage-art) |
+| | Ryūjin | Storm Sovereign 龍神降臨 | RYUJIN | 6 | 42 | A dark, dry coast. He sweeps the foe up and catches it between the horns, and only then does the storm break. A dragon's head shuts on it through three shocks, and three pillars of thunder come down. A kill splits the screen in three. [Frames](weapon-moves/ryujin.md#the-rage-art) |
+| | Tenkai | Severed Horizon 天開断 | TENKAI | 6.2 | 44 | He tears the sky open behind the foe and steps into it. Three cuts come out of nowhere, each in two rails. Silence, then he steps out and one level cut shears the rift itself. A kill slides the middle of the screen out of its place. [Frames](weapon-moves/tenkai.md#the-rage-art) |
+| **Epic** | Yamaneko | Night Prowl 夜狩 | FERAL | 4 | 36 | The lights go out, and only a cat's eyes are left. Three pounces out of the dark, and the claw marks stay open in the air round the foe. He comes down from above, and all nine shut. [Frames](weapon-moves/yamaneko.md#the-rage-art) |
+| | Shiranui | Hundred Lanterns 百灯 | SHIRANUI | 4.3 | 36 | Every turn of the staff throws off ghost fires, until twelve circle the foe. They lean in, he strikes, and they go off one after the other. [Frames](weapon-moves/shiranui.md#the-rage-art) |
+| | Kurokiba | Boar's Snare 黒牙罠 | BLACK FANG | 4.4 | 37 | Two tusks shut behind the foe like a trap, and he drags it across the deck to his boots. Up, down, and one tusk as tall as two men goes through it. [Frames](weapon-moves/kurokiba.md#the-rage-art) |
+| **Rare** | Kannuki | Iron Gate 鉄門 | GATEBREAK | 2.7 | 30 | Two leaves of a fortress gate shut on the foe. Three blows drive bolts through them, and the kick blows both off the screen. [Frames](weapon-moves/kannuki.md#the-rage-art) |
+| | Hibari | Lark's Turn 雲雀返 | VERDICT | 2.6 | 30 | One blue line, bent three times, closes round the foe as he turns past it. A pause, and the lunge through the middle snaps it. [Frames](weapon-moves/hibari.md#the-rage-art) |
+| | Tetsugan | Oni Bulwark 鬼岩 | BEDROCK | 2.9 | 31 | A mask of basalt stands behind him. He drives the foe into a wall that comes up out of the deck, and sweeps the wall away with it. [Frames](weapon-moves/tetsugan.md#the-rage-art) |
 
 Damage is the art's own, before the weapon's factor.
 
@@ -422,6 +438,6 @@ A move that a style names in `into`, `shove` or `PlaceAnswer.move` is a static `
 
 The effects of these hooks are traits (`WeaponFx.Trait`): `opening`, `brace`, `charge`, `spend`, `chargeLost`, `place`, `placeCut`, `catch`, `pull`. One the weapon does not draw shows a small shared sign; `chargeLost` shows none.
 
-None of the nine has a rage art or a finisher. The Rage Art key does nothing, as with Mumei. A beaten foe gets the mixed finishers, and a chained execution the bare hands' kills (`Finishers.WeaponOf`, `ChainExecutions.FamilyOf`).
+None of the nine has a finisher of its own. A beaten foe gets the mixed finishers, and a chained execution the bare hands' kills (`Finishers.WeaponOf`, `ChainExecutions.FamilyOf`).
 
 Not played and not tested yet: `SecondPhaseWeaponTests` covers the registries and most of the hooks, and nobody has run it.

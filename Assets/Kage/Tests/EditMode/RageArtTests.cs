@@ -14,13 +14,14 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The rage arts (docs/weapon-styles.md, docs/legendary-arts.md): one button at a full Rage bar, an art for each of the eight weapons that are sold and none
+    /// The rage arts (docs/weapon-styles.md, docs/legendary-arts.md): one button at a full Rage bar, an art for each of the seventeen weapons above common that are sold and none
     /// for the plain starter and bare hands, the bosses' answer to it, how great an art is by its weapon's tier, and that one cut short gives everything back.
     /// Headless fights on a manual clock, and for what is seen the stage of the picture tool (<see cref="KageGalleryStage"/>).
     /// </summary>
     public class RageArtTests
     {
-        static readonly string[] Legendary = { "nichirin", "iwakudaki" }, Epic = { "yamigama", "shizuka", "onikiri", "mizuchi" }, Rare = { "kagetsu", "tsubame" };
+        static readonly string[] Legendary = { "nichirin", "iwakudaki", "nisshoku", "ryujin", "tenkai" },
+            Epic = { "yamigama", "shizuka", "onikiri", "mizuchi", "yamaneko", "shiranui", "kurokiba" }, Rare = { "kagetsu", "tsubame", "kannuki", "hibari", "tetsugan" };
         static readonly string[] Armed = Legendary.Concat(Epic).Concat(Rare).ToArray(), Without = { "mumei", "fists" };
         const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
@@ -415,6 +416,48 @@ namespace Kage.Tests
             Assert.IsTrue(word.GetComponentsInChildren<Text>().Any(t => t.text == RageArt.For(weapon).Word));
             foreach (var part in new[] { band, word })
                 foreach (var r in part.GetComponentsInChildren<Rainbow>(true)) Assert.AreEqual(rainbow, r.enabled, $"{part.name}, {r.name}: the rainbow is the Legendary's alone");
+        }
+
+        /// <summary>What a Legendary's knock-out does to the whole screen holds a picture of it. An art that is cut, and one that begins, let go of it.</summary>
+        [Test]
+        public void A_knock_out_that_takes_the_screen_apart_gives_its_frame_back(
+            [Values("CleaveScreen", "SplitCrescentShutter", "SplitStorm")] string start, [Values("ArtEnds", "ArtBegins")] string clears)
+        {
+            Fight("tenkai");
+            var go = new GameObject("HUD", typeof(RectTransform));
+            _roots.Add(go);
+            var cam = new GameObject("Camera").AddComponent<Camera>();
+            cam.orthographic = true;
+            _roots.Add(cam.gameObject);
+            var screen = new RenderTexture(320, 180, 0);
+            try
+            {
+                cam.targetTexture = screen;         // the frame is there at once
+                var hud = go.AddComponent<Hud>();
+                hud.Build(cam);
+                hud.Bind(_kage);
+                static int Frames() => Resources.FindObjectsOfTypeAll<RenderTexture>().Count(t => t.name == "Glass");
+                int before = Frames();
+                var (begins, shows, second) = start switch
+                {
+                    "CleaveScreen" => (start, nameof(Hud.ScreenCleft), (object)1f),
+                    "SplitStorm" => (start, nameof(Hud.StormSplitShowing), WeaponLook.For("ryujin")),
+                    _ => (start, nameof(Hud.CrescentShutterShowing), (object)WeaponLook.For("nisshoku")),
+                };
+                bool Shows() => (bool)typeof(Hud).GetProperty(shows).GetValue(hud);
+                typeof(Hud).GetMethod(begins, Any).Invoke(hud, new[] { Vector2.up, second, 0f });
+                Assert.IsTrue(Shows());
+                Assert.AreEqual(before + 1, Frames(), "one picture of the screen, and no second one");
+                typeof(Hud).GetMethod(clears, Any).Invoke(hud, new object[] { clears == "ArtEnds" ? true : RageArt.For("tenkai") });
+                Assert.IsFalse(Shows());
+                Assert.AreEqual(before, Frames());
+            }
+            finally
+            {
+                cam.targetTexture = null;
+                screen.Release();
+                Object.DestroyImmediate(screen);
+            }
         }
 
         [Test]

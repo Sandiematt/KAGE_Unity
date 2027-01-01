@@ -977,8 +977,8 @@ namespace Kage
 
         static void Place(Transform s, Fighter f)
         {
-            // no shadow under nobody: a sprite fighter out of sight (Raikon's Zenith Guillotine, his blinks) takes his with him
-            if (f == null || !f.gameObject.activeInHierarchy || (f.Sprites != null && (f.Vanished || f.Sprites.Body.forceRenderingOff))) { if (s != null) s.gameObject.SetActive(false); return; }
+            // no shadow under nobody: a sprite fighter out of sight (Raikon's Zenith Guillotine, his blinks, Kage hidden by a rage art) takes his with him
+            if (f == null || !f.gameObject.activeInHierarchy || (f.Sprites != null && (f.Vanished || f.rig.VisibleAlpha <= 0f || f.Sprites.Body.forceRenderingOff))) { if (s != null) s.gameObject.SetActive(false); return; }
             s.gameObject.SetActive(true);
             Vector2 hips = f.SeenHips;
             float h = Mathf.Max(0f, hips.y - f.Floor - 0.6f);

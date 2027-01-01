@@ -42,7 +42,7 @@ These match the **Controls** screen inside the Pause menu (**Esc** or **P**, gam
 | Guard / Parry | **O** or **B** (low guard: **↓ + Guard**) | **RB** or **RT** |
 | Dash / Dodge | **Shift** | **LB** or **LT** |
 | Special / Kunai | **U** or **V** (Kunai: **↓ + U** or **↓ + V**) | **B** (Kunai: **↓ + B**) |
-| Rage Art | **I** (does nothing on the nine new weapons yet) | **R3** |
+| Rage Art | **I**, with a full Rage bar | **R3** |
 | Switch Armory tabs and weapon phases | **Q** and **E** | Shoulder buttons |
 | Skip a talk scene | **Tab** or **Backspace** | **View** |
 
@@ -50,7 +50,7 @@ These match the **Controls** screen inside the Pause menu (**Esc** or **P**, gam
 
 These parts are still being made. Do not look for them in this build yet:
 
-- Rage arts and weapon finishers for the nine new weapons — the Rage Art button does nothing, and knock-outs use Kage's mixed unarmed finishers.
+- Weapon finishers for the nine new weapons: knock-outs use Kage's mixed unarmed finishers.
 - **Takashi's** fight (Stage 14) — shown as Coming Soon on the map.
 
 ---
@@ -63,7 +63,7 @@ Start the short road right after Akari.
 2. **The walk:** fight two **Fortress Guards** with bare hands, one after the other. They are softer here than on Act III's roads (60% health and slower to attack).
 3. **The merchant:** walk on to the stall under the yellow awning. Talking to the merchant (or skipping the talk) clears the road and opens **The Merchant's Catalogue**. There is no coin reward, but if you have less than 1,200 coins he fills your purse up to 1,200, once, so that you can always buy a rare weapon.
 4. **Check leaving empty-handed:** if you have enough coins to buy a weapon and press Back, he should ask once before letting you leave empty-handed.
-5. **The Act III map:** leaving goes straight to the new light-yellow map with its sun and 14 stages. Open the Armory from the title or a loadout: you should now see a **First Phase** / **Second Phase** switch above the weapon details. In Act III only Second Phase weapons (or bare hands) can be equipped; in Acts I and II you can use either phase.
+5. **The Act III map:** leaving goes straight to the new light-yellow map with its sun and 14 stages. Open the Armory from the title or a loadout: you should now see a **First Phase** / **Second Phase** switch above the weapon details. In Act III only Second Phase weapons (or bare hands) can be equipped, and in every act before it only First Phase ones.
 
 ---
 

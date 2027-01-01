@@ -24,7 +24,6 @@ namespace Kage
             public RectTransform root;
             public CanvasGroup group;
             public RadialGlow darkHalo;
-            public ShapeGraphic ink;
             public RadialGlow accentGlow;
             public RawImage shadowImg;
             public RawImage mainImg;
@@ -77,18 +76,12 @@ namespace Kage
             v.group.blocksRaycasts = false;
             v.group.interactable = false;
 
-            if (BrightSky.On)
-            {
-                v.ink = MessageWash(rt, -3f);
-                v.ink.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 5f);
-            }
-
-            // Soft radial ink behind the brush lettering.
+            // Soft radial ink contrast behind the brush lettering (no hard box edges, keeps lettering sharp over sparks)
             var darkRt = CenteredChild(rt, "InkHalo", 0f, 0f, 180f, 76f);
             v.darkHalo = darkRt.gameObject.AddComponent<RadialGlow>();
             v.darkHalo.raycastTarget = false;
-            v.darkHalo.power = 2f;
-            v.darkHalo.color = Ui.PanelA(.52f);
+            v.darkHalo.power = 2.0f;
+            v.darkHalo.color = new Color(0.02f, 0.01f, 0.015f, 0.52f);
 
             // Warm / accent glow aura (brightest on PERFECT PARRY)
             var glowRt = CenteredChild(rt, "AccentGlow", 0f, 0f, 190f, 84f);
@@ -215,7 +208,7 @@ namespace Kage
                 // Impact aura glow (strongest golden burst on PERFECT PARRY, subtle on other actions)
                 float glowBase = e.Kind == CombatCalloutKind.PerfectParry ? 0.34f : 0.14f;
                 float glowA = glowBase * (0.35f + 0.65f * pulse);
-                v.accentGlow.color = A(spec.GlowColor, v.ink != null ? glowA * .35f : glowA);
+                v.accentGlow.color = A(spec.GlowColor, glowA);
 
                 // Subtle impact brightness pulse on the callout dots
                 if (v.hasDots && spec.GoldDots)
@@ -257,7 +250,6 @@ namespace Kage
             v.width = w;
             v.height = h;
             v.root.sizeDelta = new Vector2(w, h);
-            if (v.ink != null) FitWash(v.ink, w * 1.26f, h * 1.35f);
             v.darkHalo.rectTransform.sizeDelta = new Vector2(w * 1.28f, h * 1.55f);
             v.accentGlow.rectTransform.sizeDelta = new Vector2(w * 1.38f, h * 1.75f);
 

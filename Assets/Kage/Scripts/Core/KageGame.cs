@@ -520,7 +520,7 @@ namespace Kage
         /// <summary>Dev (F8): equips the player's next weapon of a registered family, at level 1.</summary>
         public void CycleWeapon()
         {
-            // an Act III road takes only the second phase here too
+            // a road takes only the weapons of its own phase here too
             var list = System.Array.FindAll(WeaponFamilies.PlayableWeapons(), id => Rules.GameRules.StageAllows(Stretch?.Data.Id, Rules.GameRules.PhaseOf(id)));
             if (list.Length == 0) return;
             int i = System.Array.IndexOf(list, player.WeaponId);

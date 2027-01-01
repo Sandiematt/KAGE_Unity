@@ -146,3 +146,20 @@ The clips also carry the twin family's move names, because the game's set test p
 ## Cues for the effects
 
 `KannukiFx` reads them off the move: a smear from three frames before a window to five after it. The length and the way of each blow's crack are in `CrackOf`. Nothing there has to be typed again when a frame moves.
+
+## The rage art
+
+**Iron Gate · 鉄門 · GATEBREAK** is Kannuki's Rare art. It lasts 162 fight frames (2.7 seconds before hit-stop and slow motion) and deals 30 damage to its foe. Each of the four strikes lands on exposure 2 of its clip.
+
+| Frame | What Kage does | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0–17 | Slides in behind Cross Guard (`IronGuard`) and plants his feet | Two iron leaves run in from either side. Copper bolts slide along both bars | — |
+| 18–36 | Holds the guard | The leaves slam shut around the foe. The bolts seat in the keepers on his arms | Bind, 4 |
+| 37–53 | Steps in with Bolt Jab (`kannuki.jab`) | A brass bolt shoots across the foe at chest height. The view tightens with each bolt | 4 at 46 |
+| 54–69 | Crowds in with Rear Elbow (`kannuki.elbow`) | The second bolt goes through above the first | 4 at 62 |
+| 70–88 | Drives the rear bar straight ahead (`kannuki.drive`) | The third bolt locks below the first. Copper chips fly | 4 at 78 |
+| 89–103 | Draws up his knee for Opened Gate (`kannuki.kick`) | Both keepers spring free at 94 | — |
+| 104–135 | Kicks through the gate and recovers | Both leaves tear away past the edges of the screen. GATEBREAK | 14 at 104, push 8.5 m/s away and 3.2 up. Other foes on the deck within 2.4 m take 8 |
+| 136–162 | Settles into `Idle` | The view settles back on him | — |
+
+The shared `art_cutin_freeze` plays at 0. The weapon's cues are `art_kannuki_plant` at 7, `art_kannuki_shut` at 18, `art_kannuki_jab` at 46, `art_kannuki_elbow` at 62, `art_kannuki_drive` at 78, `art_kannuki_spring` at 94 and `art_kannuki_break` at 104.

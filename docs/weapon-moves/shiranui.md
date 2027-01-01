@@ -146,3 +146,37 @@ The clips also carry the spear family's move names, because the game's set test 
 ## Cues for the effects
 
 `ShiranuiFx` reads them off the move: a crescent from three frames before a window to five after it, by the end that the window names, and the flame on the next end from the frame a window shuts. Nothing there has to be typed again when a frame moves.
+
+## The rage art
+
+**Hundred Lanterns** (百灯), `Combat/RageArts/HundredLanternsArt.cs`, its pictures `VFX/Weapons/Vfx.ShiranuiArt.cs` and `Vfx.ShiranuiArtLotus.cs`. 258 frames (4.3 s) without the hit-stops, 36 damage, word `SHIRANUI`. Ghost fire is wound up into a ring round the foe, and the ring closes. It has no clip of its own: these are his moves, each with the drawing that strikes on the frame of its blow. The clips' travel does not move him; he steps in with each blow and back again.
+
+| Frame | Kage | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0–25 | The stance, then one dash to 1.15 m before the foe into the windup of `shiranui.cut`. A foe at the end of the stage is swept in, up to 2.9 m from the wall when Kage has it at his back | The stage goes dark marsh teal, 18 motes of jade rise. Three after-images | |
+| 26 | `shiranui.cut`, front end | Crescents along the way both ends go. The foe is lifted .28 m. Two lanterns leave the point (26, 30) and take their places in a ring of 1.45 m | 4 |
+| 48 | `shiranui.quick`, rear end | Two more (48, 51). The ring goes round faster with each blow | 4 |
+| 70 | `shiranui.reverse`, front end | Two more (70, 73) | 4 |
+| 92, 102 | `shiranui.turn`, front end and rear end | Three with each (92, 94, 96, 102, 104, 106): twelve | 3, 3 |
+| 109–121 | A step back to 1.75 m and into `shiranui.hook`, held with the rear end before the foe | The ring all but stands | |
+| 122–144 | Held | A flame runs down the shaft in five frames. On 127 a crown with two curled horns stands on the rear end, and the lanterns lean in | |
+| 145–155 | `shiranui.pin`, in to 1.15 m | The crown runs over to the front end, which strikes next. The foe comes down on its feet | |
+| 156 | The point goes in at its feet, and stays | The lanterns begin to wind inwards | 4 |
+| 160–177 | Held | They go off from the oldest to the newest: 160, 163, 165, 167, 169, and from 171 one on every frame. A thread of each is drawn to the middle | |
+| 178 | Held | A lotus of twelve petals opens out of the deck, white and then jade, in real time through the hit-stop. SHIRANUI | 14, thrown (5.5, 4.2) |
+| 192–226 | Out of the pin, and from 220 the stance | The petals go out one by one, every second frame, in the order of the lanterns | |
+| 220–254 | | One spark drifts up and goes out | |
+
+Cut short, everything is gone within eight frames, the oldest lantern first. With fewer flashes the pale edge is greener, the white of the lotus and the added light are at .35.
+
+| Sound | Frames |
+| --- | --- |
+| `art_shiranui_kindle` | 5 |
+| `art_shiranui_whirl` | 17, 39, 61, 83 |
+| `art_shiranui_strike`, `art_shiranui_lantern` | 26, 48, 70, 92, 102 |
+| `art_shiranui_hush` | 109 |
+| `art_shiranui_dart`, `art_shiranui_crown` | 122, 127 |
+| `art_shiranui_surge`, `art_shiranui_pin` | 145, 156 |
+| `art_shiranui_domino` | 160: one take with all twelve in it, on the frames above |
+| `art_shiranui_lotus` | 178 |
+| `art_shiranui_snuff`, `art_shiranui_spark` | 192, 220 |

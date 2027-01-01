@@ -155,7 +155,7 @@ def raikon(start, before=None):
 
 
 def rage_arts(kill=False):
-    """The eight art classes in fight frames. Hit-stop and slow motion only delay later triggers."""
+    """The seventeen art classes in fight frames. Hit-stop and slow motion only delay later triggers."""
     global mix
     folder = ROOT / "RageArts"
 
@@ -250,6 +250,70 @@ def rage_arts(kill=False):
         *((f, "turn", .32 + .09*i, 1.2 - .11*i) for i, f in enumerate(passes)),
         (168, "zenith", .79), (216, "vault", .8), (242, "breath", .66), (255, "dive", .72), (263, "hub", .77),
         (267, "slam"), (267, "pillar", .82), (293, "sunset", .65), *([(267, "eclipse", .72)] if kill else [])])
+
+    # ---- kannuki: Iron Gate ----
+    render("IronGate", "kannuki", 162, {18: 5, 46: 3, 62: 4, 78: 5, 104: 9}, (.3, 21), [
+        (7, "plant", .75), (18, "shut", .91), (46, "jab", .8), (62, "elbow", .86),
+        (78, "drive", .92), (94, "spring", .83), (104, "break")])
+
+    # ---- hibari: Lark's Turn ----
+    render("LarksTurn", "hibari", 156, {18: 4, 42: 3, 58: 3, 72: 4, 102: 8}, (.3, 21), [
+        (6, "step", .63), (18, "bite", .86), (29, "pass", .6, .92), (42, "first", .76),
+        (50, "pass", .6, 1.04), (58, "second", .81), (65, "pass", .6, 1.18),
+        (72, "third", .88), (89, "taut", .67), (102, "bell")])
+
+    # ---- tetsugan: Oni Bulwark ----
+    render("OniBulwark", "tetsugan", 174, {44: 4, 58: 5, 74: 6, 108: 10}, (.3, 24), [
+        (6, "plant", .76), (18, "clamp", .84), (44, "shove", .83), (58, "drive", .9),
+        (74, "wall", .95), (98, "wind", .83), (108, "break"), (132, "rubble", .59)])
+
+    # ---- yamaneko: Night Prowl ----
+    stalks = [64, 92, 116]
+    render("NightProwl", "yamaneko", 240, {24: 5, 64: 4, 92: 4, 116: 5, 170: 10}, (.3, 30), [
+        (4, "creep", .58), (24, "launch", .82), (36, "dark", .82),
+        *((f, "dart", .5 + .06*i, .94 + .08*i) for i, f in enumerate([48, 76, 102])),
+        *((f, "rip", .72 + .07*i, .94 + .07*i) for i, f in enumerate(stalks)),
+        (139, "gaze", .72), (156, "plunge", .78), (170, "slam"), (170, "shut", .78)])
+
+    # ---- shiranui: Hundred Lanterns ----
+    wheel = [26, 48, 70, 92, 102]
+    render("HundredLanterns", "shiranui", 258, {26: 4, 48: 4, 70: 4, 92: 3, 102: 4, 156: 6, 178: 10}, (.3, 27), [
+        (5, "kindle", .62), *((f - 9, "whirl", .52 + .05*i, .92 + .09*i) for i, f in enumerate(wheel[:4])),
+        *((f, "strike", .66 + .05*i, (1.08 if i in (1, 4) else .96) + .03*i) for i, f in enumerate(wheel)),
+        *((f, "lantern", .42 + .05*i, .9 + .07*i) for i, f in enumerate(wheel)),
+        (109, "hush", .55), (122, "dart", .66), (127, "crown", .76), (145, "surge", .74), (156, "pin", .8),
+        (160, "domino", .74), (178, "lotus"), (192, "snuff", .6), (220, "spark", .4)])
+
+    # ---- kurokiba: Boar's Snare ----
+    render("BoarsSnare", "kurokiba", 264, {28: 6, 74: 4, 98: 5, 142: 6, 180: 10}, (.3, 27), [
+        (13, "rouse", .66), (22, "lash", .72), (28, "trap", .86), (50, "drag", .8), (74, "haul", .82),
+        (98, "rise", .84), (117, "leap", .7), (142, "wedge", .88), (148, "deck", .78), (164, "wake", .72),
+        (180, "tusk"), (212, "cool", .58)])
+
+    # ---- nisshoku: Total Eclipse ----
+    render("TotalEclipse", "nisshoku", 348, {30: 4, 58: 6, 86: 7, 126: 4, 154: 8, 206: 7, 252: 12}, (.3, 30), [
+        (6, "raise", .7), (30, "hook", .8), (46, "haul", .62), (58, "flare", .84), (86, "launch", .9), (112, "bounce", .68),
+        (126, "wane", .8, 1.06), (130, "flip", .5), (144, "wheel", .72), (154, "wax", .9), (179, "leap", .78),
+        (206, "dive", .9), (212, "deck", .86), *((f, "click", .6 + .12*i, 1 + .12*i) for i, f in enumerate([222, 229, 236])),
+        (238, "turn", .78), (252, "totality"), (252, "corona", .78), *([(252, "shutter", .8)] if kill else [])])
+
+    # ---- ryujin: Storm Sovereign ----
+    shocks = [124, 150, 176]
+    render("StormSovereign", "ryujin", 360, {32: 7, 88: 9, 124: 5, 150: 6, 176: 7, 258: 12}, (.3, 30), [
+        (3, "slide", .7), (26, "haul", .78), (32, "prongs", .82), (62, "under", .6), (84, "fork", .74),
+        (88, "catch", .86), (88, "rain", .62), (107, "awake", .8), (124, "jaws", .84),
+        *((f, "rungs", .72 + .08*i, 1.05 - .07*i) for i, f in enumerate(shocks)),
+        (214, "lever", .7), (226, "floor", .8), (228, "back", .58), (240, "part", .72), (252, "drive", .8),
+        (258, "claim"), (258, "pillars", .88), *([(258, "split", .8)] if kill else [])])
+
+    # ---- tenkai: Severed Horizon ----
+    cuts = [126, 158, 186]
+    render("SeveredHorizon", "tenkai", 372, {34: 7, 86: 5, 126: 4, 158: 4, 186: 6, 268: 12}, (.3, 30), [
+        (8, "raise", .7), (34, "breach", .84), (34, "tear", .74), (82, "lunge", .74), (86, "pierce", .75),
+        (96, "swallow", .76), (105, "orbit", .5), *((f, "rails", .7 + .07*i, 1.06 - .07*i) for i, f in enumerate(cuts)),
+        *((f, "widen", .5 + .08*i, 1.1 - .1*i) for i, f in enumerate(cuts)),
+        (245, "return", .62), (256, "shears", .7), (268, "sever"), (282, "point", .8),
+        *([(268, "cleft", .78)] if kill else [])])
 
 
 def akari():
