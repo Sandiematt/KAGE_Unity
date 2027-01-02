@@ -97,13 +97,14 @@ namespace Kage.Rules
             return Find(armorById, id);
         }
 
-        /// <summary>The foe with this id in the JS or Act III rows, or null.</summary>
+        /// <summary>The foe with this id in the JS, Act III or Act IV rows, or null.</summary>
         public static JsEnemy Enemy(string id)
         {
             if (enemyById == null)
             {
                 enemyById = Index(Enemies, e => e.Id);
                 foreach (var e in ActThreeEnemies) enemyById.Add(e.Id, e);
+                foreach (var e in ActFourEnemies) enemyById.Add(e.Id, e);
             }
             return Find(enemyById, id);
         }

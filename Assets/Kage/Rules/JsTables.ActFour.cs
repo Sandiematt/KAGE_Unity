@@ -1,0 +1,31 @@
+namespace Kage.Rules
+{
+    public static partial class JsTables
+    {
+        // Act IV, Hollow Point (docs/act4-design.md). The three echoes keep the numbers of the bosses they repeat, and Tuning/health.json raises their health for
+        // this act. Their fights are those bosses' own (HollowEchoes.cs). The Witness is a name on the map and nothing else.
+        static readonly JsEnemy[] ActFourEnemies =
+        {
+            Echo("hollow_raikon", "Hollow Raikon", "Echo of the Lightning Ascendant", 640, 0.16, 1.30, 0.90, "The storm remembers you. It does not remember why it stopped."),
+            Echo("hollow_akari", "Hollow Akari", "Echo of the Memory Blade", 600, 0.20, 1.55, 1.12, "Ten rings. Count them with me, as you did the last time."),
+            Echo("hollow_takashi", "Hollow Takashi", "Echo of the Master's Flow", 680, 0.14, 1.30, 1.00, "You have beaten this stance once. I only know the part before that."),
+            new JsEnemy
+            {
+                Id = "corrupted_rem", Name = "Corrupted Rem", Title = "Echo of a Brother", Type = "boss", Ai = "boss", Hp = 720, Def = 0.12, Dmg = 1.20, Speed = 1.18, Defeat = "finisher", Accent = "#C79BFF",
+                Taunt = "First one down loses. You remember the rule, brother. I don't remember the rest.",
+                Phases = new[]
+                {
+                    new JsPhase { Name = "Half-Corrupted", At = 1 }, new JsPhase { Name = "Borrowed Scars", At = 0.66, Aggressive = true },
+                    new JsPhase { Name = "Full Hollow Singularity", At = 0.33, Aggressive = true },
+                },
+            },
+            new JsEnemy { Id = "witness", Name = "The Witness", Title = "Architect of Echoes", Type = "boss", Ai = "boss", Hp = 1, Accent = "#C79BFF" },
+        };
+
+        static JsEnemy Echo(string id, string name, string title, int hp, double def, double dmg, double speed, string taunt) =>
+            new JsEnemy
+            {
+                Id = id, Name = name, Title = title, Type = "sub", Ai = "boss", Hp = hp, Def = def, Dmg = dmg, Speed = speed, NoGrab = true, Taunt = taunt, Defeat = "finisher", Accent = "#9A6BFF",
+            };
+    }
+}
