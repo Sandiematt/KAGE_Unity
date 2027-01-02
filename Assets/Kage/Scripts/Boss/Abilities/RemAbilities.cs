@@ -291,7 +291,7 @@ namespace Kage
         /// <summary>Metres over the deck that have to be in the picture for what he does now: himself where he hangs, and whatever he has put into the sky. 0: as ever.</summary>
         float Tall() => !_f.IsAttacking || _f.move == null || _over ? 0f : _f.move.id switch
         {
-            TenfoldEclipse or TenfoldBeats => 5.9f, TenfoldSpent or TenfoldBroken => _f.MoveTime < 30f ? 5.9f : 0f, FivefoldVerdict => 4.8f, VoidRain or EclipseVerdict => 4.9f, AbyssalGuillotine => 4.7f,
+            TenfoldEclipse or TenfoldBeats => 5f, TenfoldSpent or TenfoldBroken => _f.MoveTime < 30f ? 5f : 0f, FivefoldVerdict => 3.9f, VoidRain or EclipseVerdict => 4.9f, AbyssalGuillotine => 4.7f,
             ShadowTitanClaw => 4.3f, ShadowLeap => 4.4f, EclipseCollapse => 3.9f, VoidSpearCage => 3.4f, _ => 0f,
         };
 

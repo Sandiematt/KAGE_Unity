@@ -14,6 +14,8 @@ namespace Kage
         {
             ("hollow_akari", "demon") => "Portraits/hollow_akari_demon",
             ("hollow_takashi", "domain") => "Portraits/hollow_takashi_domain",
+            ("corrupted_rem", "arise") => "Portraits/corrupted_rem_arise",
+            ("corrupted_rem", "eclipse") => "Portraits/corrupted_rem_eclipse",
             ("corrupted_rem", _) => "Portraits/corrupted_rem",
             _ when HollowEchoes.Is(id) => "Portraits/" + id,
             (Akari.Id, "demon") => "Portraits/akari_demon",

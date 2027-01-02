@@ -14,7 +14,7 @@ namespace Kage.Tests
     /// What broke on the way is in Logs/rem-phases.txt.
     /// <code>py Tools/kage_unity.py rem -executeMethod Kage.Tests.RemPhasesReview.Render -quit -only rem.clawRend,rem.voidRain:2:3.5:8:60 [-backdrop bright]</code>
     /// A take is id[:phase[:metres apart[:frames between two pictures[:frames after the move that are shown as well]]]]. The phase is the first that has the move unless it says so. With +parry after the id Kage's
-    /// guard goes up just before each blow, with +jump he jumps then, with +cut he strikes at any goblin that comes near. Two ids with > between them: the second as soon as the first is over. Without -only every move of his is taken, eight pictures each.
+    /// guard goes up just before each blow, with +jump he jumps then, with +cut he strikes at any goblin that comes near, and with +camera the picture is the game's own, as its camera moves. Two ids with > between them: the second as soon as the first is over. Without -only every move of his is taken, eight pictures each.
     /// </summary>
     public static class RemPhasesReview
     {
@@ -97,8 +97,9 @@ namespace Kage.Tests
             for (int i = 0; i < 1200; i++)
             {
                 S.Step();
+                if (does == "camera") { S.Game(); S.Rig.Follow(1f / 60f); }
                 bool plays = R.IsAttacking && R.move != null && R.move.id.StartsWith("rem.");
-                if (does != "" && plays) foreach (var w in R.move.hits) if (R.moveFrame >= w.from - 3 && R.moveFrame < w.from && met != R.move.hits.IndexOf(w))
+                if (does is "parry" or "jump" or "cut" && plays) foreach (var w in R.move.hits) if (R.moveFrame >= w.from - 3 && R.moveFrame < w.from && met != R.move.hits.IndexOf(w))
                 {
                     met = R.move.hits.IndexOf(w);
                     K.input = does == "jump" ? new ScriptedInput().Add(8, dy: 1).Add(3000) : new ScriptedInput().Add(10, buttons: "G").Add(3000);
@@ -116,6 +117,7 @@ namespace Kage.Tests
                 if (over >= 0 && i - over > after) break;
                 if (i % every != 0) continue;
                 said.Add(plays ? $"{R.move.id[4..]} {R.moveFrame}" : "after");
+                if (does == "camera") { tiles.Add(S.Shoot(W, H)); if (tiles.Count >= 48) break; continue; }
                 float wide = Mathf.Clamp(Mathf.Abs(R.Pos.x - K.Pos.x) * .34f + 1.2f, 1.75f, 3.2f);
                 S.Look(new Vector2((R.Pos.x + K.Pos.x) * .5f, R.Floor + Mathf.Lerp(1.3f, 2.1f, (wide - 1.75f) / 1.45f)), wide);
                 S.Rig.Snap();
