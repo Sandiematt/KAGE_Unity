@@ -86,14 +86,14 @@ namespace Kage
             new() { id = "act3.stretch6", rest = 3, hitRest = 11, damage = 1.30f },
             new() { id = "act3.stretch7", rest = 6, hitRest = 21, damage = 1.12f },
             new() { id = "act3.stretch8", rest = 4, hitRest = 14, damage = 1.15f },
-            new() { id = "act4.stretch1", rest = 8, hitRest = 24, damage = 1.95f },
-            new() { id = "act4.stretch2", rest = 6, hitRest = 19, damage = 1.95f },
-            new() { id = "act4.stretch3", rest = 6, hitRest = 19, damage = 2.60f },
-            new() { id = "act4.stretch4", rest = 4, hitRest = 14, damage = 2.40f },
-            new() { id = "act4.stretch5", rest = 6, hitRest = 19, damage = 1.30f },
-            new() { id = "act4.stretch6", rest = 4, hitRest = 14, damage = 1.28f },
-            new() { id = "act4.stretch7", rest = 5, hitRest = 17, damage = 1.60f },
-            new() { id = "act4.stretch8", rest = 3, hitRest = 12, damage = 1.42f },
+            new() { id = "act4.stretch1", rest = 8, hitRest = 24, always = 1.77f, damage = 1.10f },
+            new() { id = "act4.stretch2", rest = 6, hitRest = 19, always = 2.20f, damage = 1.10f },
+            new() { id = "act4.stretch3", rest = 6, hitRest = 19, always = 2.26f, damage = 1.15f },
+            new() { id = "act4.stretch4", rest = 3, hitRest = 12, always = 2.80f, damage = 1.20f },
+            new() { id = "act4.stretch5", rest = 8, hitRest = 24, always = 1.57f, damage = 1.10f },
+            new() { id = "act4.stretch6", rest = 6, hitRest = 19, always = 1.75f, damage = 1.10f },
+            new() { id = "act4.stretch7", rest = 5, hitRest = 17, always = 1.77f, damage = 1.15f },
+            new() { id = "act4.stretch8", rest = 3, hitRest = 12, always = 1.95f, damage = 1.15f },
         };
 
         [System.Serializable]
@@ -103,7 +103,12 @@ namespace Kage
             public string id;
             /// <summary>Frames nobody begins a blow after one has ended, and after one that landed. Nobody raises his guard for having no turn in them either: they are Kage's.</summary>
             public int rest, hitRest;
-            /// <summary>What a blow costs, against what it costs from a foe who is alone.</summary>
+            /// <summary>
+            /// What every blow of an ordinary foe costs on this road, alone or in company. Act IV's has the Hollows of Act II on it, who would hit there as they did in Act II. Not an echo's
+            /// (<see cref="Fighter.IsEcho"/>): a mini-boss of Act III strikes hard enough, and has his own number (<see cref="HollowEchoes"/>).
+            /// </summary>
+            public float always = 1f;
+            /// <summary>What a blow costs in company, on top of <see cref="always"/>, against what it costs from a foe who is alone.</summary>
             public float damage = 1f;
         }
 

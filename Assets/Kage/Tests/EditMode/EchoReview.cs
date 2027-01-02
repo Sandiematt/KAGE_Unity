@@ -266,7 +266,7 @@ namespace Kage.Tests
             var blow = F.moves.All.First(m => m.hits.Count > 0 && !m.airborne && !m.isThrow && !m.hits[0].unguardable && m.hits[0].level is HitLevel.Mid or HitLevel.High);
             foreach (string how in new[] { "guard", "parry", "broken" })
             {
-                Stand(0, 1.3f);
+                Stand(0, F.CharacterId == Raikon.Id ? 1f : 1.3f);
                 var kage = S.Hero;
                 if (how == "broken") kage.AddPosture(kage.PostureMax * .99f, F);
                 if (how != "parry") kage.input = new ScriptedInput().Add(600, buttons: "G");

@@ -44,7 +44,7 @@ namespace Kage
                 float k = .005f + .052f * H(i) * Mathf.Abs(wave);
                 Line(r, new Vector2(x, y - k * .6f), new Vector2(x, y + k), .0033f, light.WithA(.92f));
             }
-            Line(r, new Vector2(-_wide, y), new Vector2(_wide, y), .0048f, Gold);
+            Line(r, new Vector2(-_wide, y), new Vector2(_wide, y), .0048f, Foe.IsEcho ? EchoPalette.Of(Gold) : Gold);
             foreach (var (x, time, power) in _rings)
             {
                 float t = (Age - time) * .75f;

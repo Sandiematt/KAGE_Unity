@@ -6,9 +6,17 @@ namespace Kage
     {
         // The verdict uses the same small colour table as Akari's changes of dress.
         // The light is in the blade, not in a full-screen pass on the camera.
-        Material _grey, _greyEcho;       // Kage's, and the master's where he is an echo: black and white with violet in it
+        Material _grey;
         Texture3D _table;
         readonly Drawing _master = new(), _son = new();
+
+        /// <summary>The verdict takes the violet of his echo's sky as it takes the gold of his own.</summary>
+        void Bleach(bool on)
+        {
+            if (Foe == null || !Foe.IsEcho) return;
+            using var voice = Vfx.As(!on);
+            foreach (var r in _screen.GetComponentsInChildren<MeshRenderer>(true)) r.sharedMaterial = MeshKit.Alpha;
+        }
 
         void PrepareInk()
         {
@@ -35,19 +43,18 @@ namespace Kage
             _grey.SetTexture("_PaintTwo", _table);
             _grey.SetTexture("_PaintThree", _table);
             _grey.SetFloat(AkariPaint.LevelId, 1);
-            if (Foe.IsEcho) _greyEcho = CombatLab.SpriteFighterView.Violet(new Material(_grey) { name = "Black and violet" });
         }
 
         void Ink()
         {
             if (_grey == null) return;
-            _master.Show(Foe, _greyEcho != null ? _greyEcho : _grey);
+            _master.Show(Foe, _grey);
             _son.Show(Kage, _grey);
         }
 
         void Restore()
         {
-            _master.Restore(_greyEcho != null ? _greyEcho : _grey);
+            _master.Restore(_grey);
             _son.Restore(_grey);
         }
 
@@ -111,7 +118,6 @@ namespace Kage
             _master.Dispose();
             _son.Dispose();
             MeshKit.DestroySafe(_grey);
-            MeshKit.DestroySafe(_greyEcho);
             MeshKit.DestroySafe(_table);
         }
     }

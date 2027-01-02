@@ -65,8 +65,8 @@ namespace Kage
         /// </summary>
         internal bool Rests(Fighter f) => Coordinated && _token == null && _rest > 0 && Limits(f);
 
-        /// <summary>What a blow of <paramref name="f"/> costs just now (<see cref="EngagementTuning.Breath.damage"/>): 1 for everybody but one of several foes on a road that has a breath.</summary>
-        internal float GroupDamage(Fighter f) => Breath != null && Coordinated && Limits(f) ? Breath.damage : 1f;
+        /// <summary>What a blow of <paramref name="f"/> costs just now: 1 but for a foe on a road that has a breath (<see cref="EngagementTuning.Breath.always"/>, and <see cref="EngagementTuning.Breath.damage"/> in company).</summary>
+        internal float GroupDamage(Fighter f) => Breath == null || !Limits(f) ? 1f : (f.IsEcho ? 1f : Breath.always) * (Coordinated ? Breath.damage : 1f);
 
         int _sinceBystander = 9999;          // frames since a foe last began a blow at a Kage in a chained execution
 

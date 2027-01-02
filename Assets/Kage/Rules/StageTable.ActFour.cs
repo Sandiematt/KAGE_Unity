@@ -25,7 +25,7 @@ namespace Kage.Rules
                 Road("act4.stretch3", "The Shattered Courtyard", 1090,
                     Flat(W(Mimic, Shade), W(Shade, Ward), W(Mimic, Shade, Mimic)),
                     Flat(W(Ward, Mimic), W(Shade, Mimic, Shade), W(Ward, Shade, Ward)),
-                    Flat(W(Mimic, Ward, Shade), W(Shade, Ward, Mimic), W(Ward, Mimic, Mimic, Shade))),
+                    Flat(W(Mimic, Ward, Shade), W(Shade, Ward, Mimic), W(Ward, Mimic, Ward, Shade))),
                 Road("act4.stretch4", "The Ringed Abyss", 1115,
                     Flat(W(Dancer), W(Mimic, Dancer), W(Flicker, Mimic, Flicker)),
                     Flat(W(Flicker, Dancer), W(Mimic, Dancer, Mimic), W(Flicker, Mimic)),

@@ -105,8 +105,23 @@ class Cloth:
                     p = np.moveaxis(np.tensordot(catmull(LINKS,27),p,axes=(1,1)),0,1)
                     p = self.before_him(p,1.5-.6*n)
                     # The outer side of the cloth is the one its faces look to.
-                    self.sheet(f'{side} coat tail {n}',self.on_deck(p if side=='Right' else p[::-1]),cell,turn=side=='Right')
+                    p = self.heaped(p,down,n+2*(side=='Left'))
+                    self.sheet(f'{side} coat tail {n}',p if side=='Right' else p[::-1],cell,turn=side=='Right')
                     self.tail_grids[side,n] = p
+
+    @staticmethod
+    def heaped(p, down, seed):
+        """Cloth that comes to the deck lies on it in a low heap, one edge of it over the other, and not cut off along a line: its torn end is seen. What would be under the deck is pushed along it."""
+        m, n, _ = p.shape
+        i, t = np.meshgrid(np.linspace(0,1,m),np.linspace(0,1,n),indexing='ij')
+        edge = i if seed%2 else 1-i
+        floor = .5+np.clip(t*1.6,0,1)*(3.3*edge+.7*np.sin(9*t+4*i+1.9*seed))+.25*np.sin(13*t+seed)
+        floor = np.maximum(.4,floor)
+        under = np.maximum(0,floor-p[...,2])
+        p[...,2] += under
+        way = down.y if abs(down.y)>.3 else 1.
+        p[...,1] += under*(.30 if way>0 else -.30)*t
+        return p
 
     def before_him(self, p, gap=.7):
         """Cloth on our side of him lies before his legs and his trunk, cloth on his far side behind them, however full his trousers are: it is moved along the camera's axis alone."""

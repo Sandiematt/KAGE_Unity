@@ -89,6 +89,7 @@ namespace Kage
             _mono = on;
             if (on) PrepareInk();
             else Restore();
+            Bleach(on);
             PaintSky();
         }
         internal void Crack()

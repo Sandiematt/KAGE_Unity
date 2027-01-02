@@ -11,7 +11,7 @@ what changes. Everything between two lines is filled in here, an exposure for ev
   sh=(x, z)       where his shoulders are on this line, where the sum below does not find them      ln   the degrees the take bows him by itself, where LEANS does not know
   b y r       blade, weapon_yaw, roll (1: the edge is up)
   F B R       stand: front, back, reach         p  1: his feet are planted so. 0: the take has his legs, as in a kick, a spin or a leap
-  K           head_yaw: where he looks, for a turn in which he cannot keep his eyes on Kage
+  K           head_yaw: where he looks. 2 is at Kage, 180 behind him: his head is a painted profile, so nothing between. A turn of more than 60 is made in one exposure
   H C L N nod hips and chest toward us, Spine and Neck bowed, head bowed. H, C or nod None: as the take has it
   ra rf la lf upper arm and forearm, right and left, degrees up from forward. None lets the take have the arm
   rt rs rb lt ls lb   thigh, shin and foot, the same
@@ -112,10 +112,10 @@ def breaths(since, stay, take):
         pose, full = dict(stay['pose']), i%2
         pose['w'] = pose['w']*.3+.12
         if full:
-            pose['L'] -= 3.5
-            pose.update({limb:pose[limb]+by for limb,by in (('ra',-2),('rf',-3.5),('la',-2),('lf',-4)) if pose[limb] is not None})
+            pose['L'] -= 5
+            pose.update({limb:pose[limb]+by for limb,by in (('ra',-2.5),('rf',-4.5),('la',-2.5),('lf',-5)) if pose[limb] is not None})
             if pose['nod'] is not None:
-                pose['nod'] -= 4
+                pose['nod'] -= 5
         rows.append(dict(at=since+(stay['at']-since)*i/n,e='s',hold=False,src=(take[0],round(take[1]+.8*full,3)),cut=False,pose=pose))
     return rows
 
@@ -229,6 +229,8 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
                 out.append(v if t>=1 or field in ('l','rr') and t>.5 else u)
             elif u is None or v is None:
                 out.append(u if v is None else v)
+            elif field=='K' and abs(v-u)>60:         # he looks at Kage as long as he can, and then his head is round: always a profile
+                out.append(v if t>.5 else u)
             else:
                 out.append(round(u+(v-u)*t,4))
         return out

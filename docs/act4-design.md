@@ -92,18 +92,21 @@ SAN-394, 2027-01-02. **On paper only: nobody has played it and nothing was simul
 | Road | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Strain before | 0.88 | 0.90 | 0.66 | 0.72 | 1.42 | 1.53 | 1.23 | 1.45 |
-| Strain now | 1.55 | 1.57 | 1.59 | 1.59 | 1.66 | 1.72 | 1.78 | 1.83 |
-| A blow costs, when two or more stand | x1.95 | x1.95 | x2.60 | x2.40 | x1.30 | x1.28 | x1.60 | x1.42 |
-| Heaviest blow, of his bar | 14 % | 14 % | 14 % | 22 % | 11 % | 9 % | 19 % | 17 % |
+| Strain now | 1.54 | 1.56 | 1.59 | 1.59 | 1.66 | 1.72 | 1.77 | 1.82 |
+| Every blow of an old Hollow costs | x1.77 | x2.20 | x2.26 | x2.80 | x1.57 | x1.75 | x1.77 | x1.95 |
+| In company, on top, for everybody | x1.10 | x1.10 | x1.15 | x1.20 | x1.10 | x1.10 | x1.15 | x1.15 |
+| Heaviest blow, of his bar | 14 % | 13 % | 14 % | 16 % | 12 % | 14 % | 15 % | 16 % |
 
-The five Hollows of Act II hit as they did there, and their health is shared with Act II, so on roads 1 to 4 the damage has to make up for it. The 22 % is the Dancer's slow heel, the 19 and 17 % the Breaker's leap.
+- **The five Hollows of Act II** hit as they did there, and their health is shared with Act II, so this act's damage has to make up for it. It counts for every blow of theirs on that road, whoever stands beside them (`always` in `engagement.json`). Company adds a tenth to a fifth (`damage`), as in Act III.
+- **Act III's mini-bosses** don't get it: with it the Dancer's heel would take 22 % and the Breaker's leap 19 %. They cost a fifth more than in Act III everywhere (`FoeDamage`), and the Dancer, road 4's only one, has more health (2.70) so that road 4 holds the line.
+- **The last wave of road 3 is not its hardest on paper** (2.4 bars, the sixth wave 3.0), because the Mimic is a mild foe. A Ward in place of one of its two Mimics would mend it. It was so before, too.
 
 **Coins, XP and jade** stay: the rule for Act IV gives 265 coins a road, 580 an echo and 900 for Rem with a B (Act III: 215 and 470). He has about 3,200 left before Rem, enough for a second rare weapon and some of its levels. A legendary one still needs savings.
 
 **What only the owner's playing can settle**
 
 - How fast a good player really is. If Hollow Raikon takes him under 2:00 or over 2:45, all four healths move by the same share.
-- Whether roads 3 and 4 feel unfair: a foe alone hits as in Act II, and two and a half times as hard once a second one stands. If so, one more foe in their waves is better than more damage.
+- Whether an old Hollow's blow feels too dear on road 4, and whether anybody notices that a Ward hits softer on road 5 than on road 3, and a Mimic softer on road 6 than on road 4, where the mini-bosses do the work. If the first, one more foe in road 4's waves is better than more damage.
 - Akari's rings: how long they keep a player off her. The sum knows nothing of it.
 - Rem's late guard, which fills again when he is left alone, and the Chorus: how much time they add.
 - Whether the echoes' longer guard bars (a fifth more) are felt as harder or only as longer.
