@@ -580,11 +580,10 @@ namespace Kage
             if (move == moves.getUp || move == moves.getUpFront)
                 return Has(GetUp, out var rise) ? Part(rise, part) : Part(Death, 1f - part);
             var clip = Set.ForMove(move.id);
-            if (move.id == RemAbilities.HollowRewind && RemMemory.Peek(_f)?.Undoes == RemAbilities.CorruptionCrush && Has(SpriteSplices.CrushRewound, out var undone)) clip = undone;
             if (clip == null && move == moves.roll && !Has("Roll", out clip)) return Steps(Set.Clips[SpriteClips.Run], moved);
             if (clip == null && move == moves.backflip) return Guard(_clock);       // straight back, as a dash back: his guard up, not a run in reverse
             if (clip == null && move == SparHands.Drop) Has(SpriteClips.DropWeapon, out clip);
-            if (clip == null && move.id == RemAbilities.MaskFalls) return Knelt(move);
+            if (clip == null && move.id == RemAbilities.TenfoldBroken) return Knelt(move);
             clip ??= Closest(move);
             if (clip == null || clip.id == SpriteClips.Block) return Guard(_clock);
             // moveFrame rounds a time a hair short of a frame up to it, and the hit windows go by moveFrame.
@@ -596,7 +595,7 @@ namespace Kage
             return (clip, clip.Exposure(move, frame));
         }
 
-        /// <summary>Corrupted Rem with his mask broken (RemAbilities.Finale.cs): down on his knee at the pace of the clip, held there, and up again in the last frames of the move. Without that clip, as deep as a fall has him.</summary>
+        /// <summary>Corrupted Rem with his mask broken (RemAbilities.Finale.cs), as long as that has no clip of its own: down on his knee at the pace of the clip, held there, and up again in the last frames of the move. Without that clip, as deep as a fall has him.</summary>
         (SpriteClip, float) Knelt(MoveDef move)
         {
             float time = Mathf.Min(_f.MoveTime, (move.total - _f.MoveTime) * 2f) / 60f;

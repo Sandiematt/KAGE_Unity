@@ -8,10 +8,11 @@ namespace Kage
     /// How Corrupted Rem fights (docs/act4-sprite-moves/corrupted_rem.md, "How he chooses"). Every blow of his is an ability pressed by a rule here or by a string of his (<see cref="BossTuning"/>); the shared AI
     /// keeps his guard and his parry. He answers first what Kage has just done, and only then does what he likes:
     /// <list type="bullet">
-    /// <item><b>I</b> As in the spar: near, in short strings, and a step back behind his blade after them. The claw comes to whoever waits.</item>
-    /// <item><b>II</b> A little further off, where the scars are long. Something borrowed, and then something that was not there a moment ago.</item>
-    /// <item><b>III</b> He hangs over the deck and is never far. The rests are the shortest, and the openings are after his long blows.</item>
+    /// <item><b>I</b> An animal at arm's length: short strings on top of one another, and then, for half a second and more, nothing. He walks. Out of that walk he comes from further off than anybody reaches.</item>
+    /// <item><b>II</b> He calls something out of the deck, and is somewhere else by the time it is there: round him, behind him, out of one of them.</item>
+    /// <item><b>III</b> One boss's trap shut by another's: the cage, and the threads across it. He never stops, but the openings after his long ones are the longest.</item>
     /// </list>
+    /// He begins nothing whose blows would come down together with something else of his (<see cref="RemMind.Fair"/>).
     /// </summary>
     public sealed class CorruptedRemStyle : FoeStyle
     {
@@ -24,41 +25,52 @@ namespace Kage
         public override bool SharedPunish => false;
 
         // ---------------------------------------------------------------- by phase: how sure he is of what he sees, one roll for each thing Kage does
-        static readonly float[] JumpRoll = { .56f, .64f, .74f }, PunishRoll = { .58f, .68f, .78f }, MashRoll = { .36f, .42f, .46f }, ParryRoll = { .50f, .54f, .38f };
+        static readonly float[] JumpRoll = { .56f, .64f, .74f }, PunishRoll = { .62f, .70f, .80f }, MashRoll = { .42f, .48f, .52f }, ParryRoll = { .48f, .50f, .38f };
         const float ParryPerRepeat = .10f;
-        static readonly float[] ParryCap = { .76f, .78f, .66f };
+        static readonly float[] ParryCap = { .74f, .76f, .66f };
         /// <summary>Frames after a blow of his before he wants the next one that no string brings: Kage's turn.</summary>
-        static readonly int[] Rests = { 20, 17, 13 };
+        static readonly int[] Rests = { 18, 16, 13 };
         /// <summary>Where he wants to stand, and from where he comes nearer.</summary>
-        static readonly float[] Near = { 1.45f, 1.65f, 1.60f };
-        const int GuardRead = 26;
+        static readonly float[] Near = { 1.25f, 1.55f, 1.60f };
+        const int GuardRead = 24;
         const float Unseen = 4f, Opens = 3.5f;
+
+        // ---------------------------------------------------------------- the stalk: how often after a string, how long, and for how long after it he is ready to spring
+        static readonly float[] StalkRoll = { .46f, .36f, .28f };
+        static readonly int[] StalkFrom = { 28, 26, 25 }, StalkTo = { 45, 42, 36 }, StalkEvery = { 300, 360, 420 };
+        const int Springs = 26;
+        const float StalkNear = 1.5f, StalkFar = 5.5f;
+        /// <summary>What he goes for him with out of it.</summary>
+        static readonly string[][] OutOfAStalk =
+        {
+            new[] { PhantomStep, FlyingKnee, Takedown, FlipCrush, ClawRend }, new[] { GoblinBlink, ShadowLeap, PhantomStep, FlyingKnee, MutantPunch }, new[] { HollowMirage, VoidBlinkFlurry, VoidNodeBlitz, AbyssalGuillotine },
+        };
 
         // ---------------------------------------------------------------- what he has for what, by phase, the best first
         static readonly string[][] MeetsAJump =
         {
-            new[] { ArmadaSweep, SwallowRush }, new[] { HollowEchoCut, MemoryShards, ThunderStep }, new[] { RiftRend, PhantomPredation },
+            new[] { FlipCrush, MmaChain, QuadFlurry }, new[] { WispVolley, ShadowLeap, MmaChain, TwinImpale }, new[] { EclipseVerdict, VoidNodeBlitz, TwinImpale },
         };
         static readonly string[][] Punishes =
         {
-            new[] { SwallowRush, HollowSnare, HiltCheck, CrescentVault }, new[] { ThunderStep, VioletSkyfall, HollowEchoCut, HiltCheck }, new[] { ZeroPointFlurry, RiftRend, PhantomPredation },
+            new[] { ClawRend, FlyingKnee, KneeExecution, SpiderSweep }, new[] { MutantPunch, ClawRend, GoblinBlink, FlyingKnee }, new[] { VoidBlinkFlurry, TwinImpale, ShadowTitanClaw, ClawRend },
         };
-        /// <summary>For one button pressed over and over: a stance that catches it, or a blow it does not stop.</summary>
+        /// <summary>For one button pressed over and over: out from under it, and back before it has ended.</summary>
         static readonly string[][] ToAMasher =
         {
-            new[] { BrothersCounter, HiltCheck, CrescentVault }, new[] { SakuraGlitch, BlinkCancel, HiltCheck }, new[] { PhantomPredation, CorruptionCrush, HiltCheck },
+            new[] { BackflipUpper, PhantomStep, Headbutt }, new[] { PhantomStep, BackflipUpper, VoidRoar }, new[] { HollowMirage, HollowUpper, VoidRoar },
         };
         static readonly string[][] OpensAGuard =
         {
-            new[] { SplitDiscipline, HollowSnare, ArmadaSweep }, new[] { MemoryRewind, VioletSkyfall, HollowEchoCut, BlinkCancel }, new[] { CorruptionCrush, ZeroPointFlurry },
+            new[] { ChokeSlam, SpiderSweep, FlipCrush, ElbowRush, Takedown }, new[] { AriseAmbush, ChokeSlam, MutantPunch, WispMaw, SpiderSweep }, new[] { VoidThreads, AbyssalGuillotine, ShatteredAbyss, VoidSpearCage },
         };
         static readonly string[][] OpensALowGuard =
         {
-            new[] { CrescentVault, SplitDiscipline, HollowSnare }, new[] { MemoryRewind, VioletSkyfall }, new[] { PhantomPredation, CorruptionCrush },
+            new[] { ChokeSlam, FlipCrush, KneeExecution }, new[] { ChokeSlam, ShadowLeap, AriseAmbush }, new[] { AbyssalGuillotine, VoidThreads, VoidBlinkFlurry },
         };
         /// <summary>What may be begun over a Kage who lies there: it is not out before he is on his feet, and he sees all of it.</summary>
-        static readonly string[] WhileHeIsDown = { MemoryShards, CorruptedFrames };
-        static readonly string[][] AfterHis = { new[] { HiltCheck, SwallowRush }, new[] { ThunderStep, HollowEchoCut }, new[] { ZeroPointFlurry, RiftRend } };
+        static readonly string[] WhileHeIsDown = { AriseWave, AriseStampede, WispVolley, VoidRain, EclipsePrison, VoidSpearCage };
+        static readonly string[][] AfterHis = { new[] { Headbutt, KneeExecution, ClawRend }, new[] { ClawRend, TwinImpale, MutantPunch }, new[] { TwinImpale, ClawRend } };
 
         static StyleResponse Play(string id) => StyleResponse.Ability(id);
 
@@ -74,27 +86,29 @@ namespace Kage
             foreach (string id in all) { string it = id; Read("one button: " + it, Play(it), v => _mash && Kages(v) && Best(v, ToAMasher) == it); }
 
             // ---- what he does himself
+            foreach (string id in all) { string it = id; Read("springs: " + it, Play(it), v => _springs && Kages(v) && Best(v, OutOfAStalk) == it); }
             foreach (string id in all) { string it = id; Read("presses: " + it, Play(it), v => Press(v) == it); }
 
             // ---- and between two of them he takes the ground he wants
+            Rule("he stalks him", StyleResponse.StepIn(9)).When(v => Update(v) && Stalks(v));
             Rule("near enough", StyleResponse.String(StyleStep.Wait(3))).When(v => Update(v) && v.Distance <= Near[Tier(v)] && v.Self.state == FState.Run);
             Rule("he runs him down", StyleResponse.StepIn(30)).When(v => Update(v) && v.Distance > CorruptedRem.RunsInBeyond);
             Rule("a step in", StyleResponse.StepIn(5)).When(v => Update(v) && v.Distance > Near[Tier(v)]);
-            Rule("behind his guard", StyleResponse.Guard(14)).When(v => Update(v) && v.Phase < Singularity).Within(0f, 1.7f).Chance(.35f).Cooldown(70);
+            Rule("behind his guard", StyleResponse.Guard(12)).When(v => Update(v) && v.Phase < Eclipse).Within(0f, 1.6f).Chance(.28f).Cooldown(80);
             // a decision always ends in a rule of his
             Rule("at his distance", StyleResponse.String(StyleStep.Wait(3)));
         }
 
         // ---------------------------------------------------------------------------------------------- what he sees, once a frame
-        int _frame = -1, _guardSince = -1, _swingFrame, _spent, _mashes;
-        bool _inJump, _jumpRoll, _punish, _mash, _struck;
+        int _frame = -1, _guardSince = -1, _swingFrame, _spent, _mashes, _stalkTo = -999, _stalkAgain;
+        bool _inJump, _jumpRoll, _punish, _mash, _struck, _stalkAsked, _springs;
         MoveDef _swing;
         string _press, _last, _before;
         readonly List<(string id, float weight)> _open = new();
 
         static int Now(StyleView v) => v.Self.ctx != null ? v.Self.ctx.Clock.Frame : 0;
         /// <summary>The phase he is seen in: until its entry has begun he has the last one's moves.</summary>
-        static int Tier(StyleView v) => Mathf.Clamp(v.Self.Phases?.Worn ?? 0, Half, Singularity);
+        static int Tier(StyleView v) => Mathf.Clamp(v.Self.Phases?.Worn ?? 0, Predator, Eclipse);
         static bool Down(StyleView v) => v.Kage.IsDown || v.Kage.state == FState.Launched;
         static bool Kages(StyleView v) => !v.Kage.IsDown && v.Kage.state is not (FState.Launched or FState.Thrown or FState.Hitstun or FState.KO);
 
@@ -121,10 +135,30 @@ namespace Kage
             _mashes = mash;
 
             // he is free and was not: a blow of his is over
-            if (_struck) _spent = now;
+            if (_struck) (_spent, _stalkAsked) = (now, false);
             _struck = false;
+            Stalking(v, now, t);
             return true;
         }
+
+        // ---------------------------------------------------------------------------------------------- the quiet before it
+        /// <summary>
+        /// After a string he may stop, and only walk: no blow of his own accord until it is over. Whatever Kage does meanwhile he answers as ever. When it ends he springs: for some frames he wants nothing but what
+        /// comes from far off.
+        /// </summary>
+        void Stalking(StyleView v, int now, int t)
+        {
+            _springs = now >= _stalkTo && now < _stalkTo + Springs;
+            if (now < _stalkTo) return;
+            if (_stalkAsked || now < _stalkAgain || now - _spent < 6 || !Kages(v) || v.Distance < StalkNear || v.Distance > StalkFar) return;
+            _stalkAsked = true;
+            if (!v.Chance(StalkRoll[t])) return;
+            int frames = StalkFrom[t];
+            while (frames < StalkTo[t] && v.Chance(.9f)) frames++;
+            (_stalkTo, _stalkAgain, _springs) = (now + frames, now + StalkEvery[t], false);
+            Shows(v.Self, RemCues.Stalks, v.Self.Pos, frames / 60f, follow: v.Self.transform);
+        }
+        bool Stalks(StyleView v) => Now(v) < _stalkTo && v.Distance > Near[Tier(v)] * .8f;
 
         bool Jumps(StyleView v) => _jumpRoll && v.KageAirborne && Kages(v);
 
@@ -143,7 +177,7 @@ namespace Kage
             var a = AbilityCatalog.Get(id);
             if (a == null || v.Distance < a.range.x || v.Distance > a.range.y) return false;
             int slot = AIInputSource.SlotOf(v.Self, id);
-            return slot > 0 && v.Self.AbilityReady(slot);
+            return slot > 0 && v.Self.AbilityReady(slot) && RemMind.Of(v.Self)?.Fair(a.move) != false;
         }
 
         /// <summary>Kage would cut into it.</summary>
@@ -156,10 +190,22 @@ namespace Kage
             (_bestFor, _bestAt, _best) = (byPhase, _frame, "");
             _open.Clear();
             var ids = byPhase[Tier(v)];
-            for (int i = 0; i < ids.Length; i++) if (Ready(v, ids[i])) _open.Add((ids[i], (ids[i] == _last ? .15f : 1f) / (1f + .5f * i)));
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var a = AbilityCatalog.Get(ids[i]);
+                // an escape or a shove has its own test for the shared AI; here it is the answer that was asked for
+                if (!Ready(v, ids[i]) || a.when != null && !a.reactive && !a.when(v.Self, v.Kage)) continue;
+                _open.Add((ids[i], (ids[i] == _last ? .15f : 1f) * (v.Self.AbilitySeen(ids[i]) ? 1f : 2f) / (1f + .5f * i)));
+            }
             int k = Weighted(v);
             if (k < 0) return _best;
             (_before, _last) = (_last, _open[k].id);
+            if (byPhase == OutOfAStalk)
+            {
+                _springs = false;
+                _stalkTo = -999;
+                Shows(v.Self, RemCues.Ambush, v.Self.Pos, .3f, follow: v.Self.transform);
+            }
             return _best = Taken(_open[k].id);
         }
         string[][] _bestFor;
@@ -176,7 +222,7 @@ namespace Kage
             if (_press != null) return _press;
             _press = "";
             int t = Tier(v), now = Now(v);
-            if (now - _spent < Rests[t] || v.Kage.state is FState.KO or FState.Thrown) return _press;
+            if (now < _stalkTo || now - _spent < Rests[t] || v.Kage.state is FState.KO or FState.Thrown) return _press;
             bool down = Down(v), waits = Waits(v);
             _open.Clear();
             foreach (string id in v.Self.Phases.Boss.phases[t].abilities)
@@ -184,7 +230,7 @@ namespace Kage
                 var a = AbilityCatalog.Get(id);
                 if (a == null || a.pushAway || a.reactive || id == _last && id == _before || down && !Has(WhileHeIsDown, id) || !Ready(v, id)) continue;
                 if (a.when != null && !a.when(v.Self, v.Kage) || Cut(v, a)) continue;
-                float weight = a.weight * (v.Self.AbilitySeen(id) ? 1f : Unseen) * (id == _last ? .35f : 1f);
+                float weight = a.weight * (v.Self.AbilitySeen(id) ? 1f : Unseen) * (id == _last ? .30f : 1f);
                 if (waits) weight *= Has((v.Kage.LowGuard ? OpensALowGuard : OpensAGuard)[t], id) ? Opens : .5f;
                 _open.Add((id, weight));
             }

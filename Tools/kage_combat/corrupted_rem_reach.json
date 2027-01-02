@@ -2,138 +2,133 @@
  "character": "corrupted_rem",
  "bodyScale": 1.0,
  "moves": {
-  "rem.p1.swallowRush": {
-   "total": 80,
+  "rem.clawRend": {
+   "total": 56,
    "hits": [
     {
-     "from": 14,
-     "to": 17,
+     "from": 13,
+     "to": 16,
      "points": [
-      "Blade"
+      "Claw"
      ],
-     "point": "Blade",
-     "frame": 15,
-     "reach": 1.8,
+     "point": "Claw",
+     "frame": 14,
+     "reach": 1.55,
+     "height": 1.25
+    },
+    {
+     "from": 28,
+     "to": 32,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 30,
+     "reach": 1.75,
+     "height": 1.05
+    }
+   ]
+  },
+  "rem.quadFlurry": {
+   "total": 88,
+   "hits": [
+    {
+     "from": 10,
+     "to": 12,
+     "points": [
+      "Fist"
+     ],
+     "point": "Fist",
+     "frame": 11,
+     "reach": 0.9,
+     "height": 1.35
+    },
+    {
+     "from": 19,
+     "to": 21,
+     "points": [
+      "Fist"
+     ],
+     "point": "Fist",
+     "frame": 20,
+     "reach": 0.9,
      "height": 1.2
     },
     {
      "from": 28,
-     "to": 31,
+     "to": 30,
      "points": [
-      "Blade"
+      "Fist"
      ],
-     "point": "Blade",
+     "point": "Fist",
      "frame": 29,
-     "reach": 1.8,
-     "height": 1.1
+     "reach": 0.95,
+     "height": 1.5
     },
     {
      "from": 50,
-     "to": 53,
+     "to": 54,
      "points": [
-      "Blade"
+      "Claw"
      ],
-     "point": "Blade",
-     "frame": 51,
-     "reach": 1.85,
-     "height": 1.45
+     "point": "Claw",
+     "frame": 52,
+     "reach": 1.8,
+     "height": 1.2
     }
    ]
   },
-  "rem.p1.splitDiscipline": {
-   "total": 88,
+  "rem.elbowRush": {
+   "total": 78,
    "hits": [
     {
      "from": 12,
      "to": 15,
      "points": [
-      "Blade"
+      "Elbow"
      ],
-     "point": "Blade",
+     "point": "Elbow",
      "frame": 13,
-     "reach": 1.8,
-     "height": 1.25
+     "reach": 0.72,
+     "height": 1.3
     },
     {
-     "from": 26,
-     "to": 29,
+     "from": 25,
+     "to": 28,
      "points": [
-      "Blade"
+      "Elbow"
      ],
-     "point": "Blade",
-     "frame": 27,
-     "reach": 1.8,
+     "point": "Elbow",
+     "frame": 26,
+     "reach": 0.72,
      "height": 1.5
     },
     {
-     "from": 52,
-     "to": 56,
+     "from": 44,
+     "to": 48,
      "points": [
-      "Claw"
+      "Fist"
      ],
-     "point": "Claw",
-     "frame": 54,
-     "reach": 1.75,
-     "height": 0.2
-    }
-   ]
-  },
-  "rem.p1.crescentVault": {
-   "total": 56,
-   "hits": [
-    {
-     "from": 24,
-     "to": 28,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 26,
-     "reach": 1.6,
-     "height": 0.7
-    }
-   ]
-  },
-  "rem.p1.armadaSweep": {
-   "total": 64,
-   "hits": [
-    {
-     "from": 14,
-     "to": 18,
-     "points": [
-      "Foot"
-     ],
-     "point": "Foot",
-     "frame": 16,
-     "reach": 1.05,
-     "height": 0.2
-    },
-    {
-     "from": 34,
-     "to": 39,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 36,
-     "reach": 1.55,
-     "height": 1.9
-    }
-   ]
-  },
-  "rem.p1.hiltCheck": {
-   "total": 46,
-   "hits": [
-    {
-     "from": 11,
-     "to": 14,
-     "points": [
-      "Hilt"
-     ],
-     "point": "Hilt",
-     "frame": 12,
+     "point": "Fist",
+     "frame": 46,
      "reach": 0.8,
-     "height": 1.25
+     "height": 1.65
+    }
+   ]
+  },
+  "rem.kneeExecution": {
+   "total": 82,
+   "hits": [
+    {
+     "from": 9,
+     "to": 12,
+     "points": [
+      "Fist"
+     ],
+     "point": "Fist",
+     "frame": 10,
+     "reach": 0.85,
+     "height": 1.15
     },
     {
      "from": 24,
@@ -143,422 +138,580 @@
      ],
      "point": "Knee",
      "frame": 25,
-     "reach": 0.6,
-     "height": 1.1
-    }
-   ]
-  },
-  "rem.p1.clawRiposte": {
-   "total": 44,
-   "hits": [
-    {
-     "from": 14,
-     "to": 18,
-     "points": [
-      "Claw"
-     ],
-     "point": "Claw",
-     "frame": 16,
-     "reach": 1.3,
-     "height": 1.15
-    }
-   ]
-  },
-  "rem.p1.counterStab": {
-   "total": 40,
-   "hits": [
-    {
-     "from": 10,
-     "to": 13,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 11,
-     "reach": 1.95,
-     "height": 1.2
-    }
-   ]
-  },
-  "rem.p2.violetSkyfall": {
-   "total": 100,
-   "hits": [
-    {
-     "from": 18,
-     "to": 22,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 20,
-     "reach": 2.05,
-     "height": 1.2
-    }
-   ]
-  },
-  "rem.p2.thunderStep": {
-   "total": 66,
-   "hits": [
-    {
-     "from": 16,
-     "to": 19,
-     "points": [
-      "Foot"
-     ],
-     "point": "Foot",
-     "frame": 17,
-     "reach": 1.0,
-     "height": 1.15
-    },
-    {
-     "from": 34,
-     "to": 39,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 36,
-     "reach": 1.95,
-     "height": 1.15
-    }
-   ]
-  },
-  "rem.p2.reversalHeel": {
-   "total": 48,
-   "hits": [
-    {
-     "from": 14,
-     "to": 18,
-     "points": [
-      "Foot"
-     ],
-     "point": "Foot",
-     "frame": 16,
-     "reach": 0.95,
-     "height": 1.45
-    }
-   ]
-  },
-  "rem.p2.hollowEchoCut": {
-   "total": 80,
-   "hits": [
-    {
-     "from": 16,
-     "to": 20,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 18,
-     "reach": 1.9,
-     "height": 1.5
+     "reach": 0.62,
+     "height": 1.05
     },
     {
      "from": 46,
      "to": 50,
      "points": [
-      "Foot"
+      "Fist"
      ],
-     "point": "Foot",
+     "point": "Fist",
      "frame": 48,
-     "reach": 1.05,
-     "height": 0.2
+     "reach": 0.78,
+     "height": 1.7
     }
    ]
   },
-  "rem.p2.blinkCancel": {
-   "total": 68,
-   "hits": [
-    {
-     "from": 14,
-     "to": 17,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 15,
-     "reach": 1.85,
-     "height": 1.2
-    },
-    {
-     "from": 37,
-     "to": 41,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 39,
-     "reach": 1.85,
-     "height": 1.25
-    }
-   ]
-  },
-  "rem.p2.memoryRewind": {
-   "total": 66,
-   "hits": [
-    {
-     "from": 26,
-     "to": 31,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 28,
-     "reach": 1.8,
-     "height": 0.7
-    }
-   ]
-  },
-  "rem.p2.rewound": {
+  "rem.flyingKnee": {
    "total": 74,
-   "hits": [
-    {
-     "from": 34,
-     "to": 38,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 36,
-     "reach": 1.75,
-     "height": 0.25
-    }
-   ]
-  },
-  "rem.p2.corruptedFrames": {
-   "total": 86,
-   "hits": [
-    {
-     "from": 32,
-     "to": 35,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 33,
-     "reach": 1.8,
-     "height": 1.2
-    },
-    {
-     "from": 50,
-     "to": 53,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 51,
-     "reach": 1.8,
-     "height": 1.2
-    }
-   ]
-  },
-  "rem.p2.glitchPush": {
-   "total": 40,
-   "hits": [
-    {
-     "from": 13,
-     "to": 17,
-     "points": [
-      "Palm"
-     ],
-     "point": "Palm",
-     "frame": 15,
-     "reach": 0.85,
-     "height": 1.25
-    }
-   ]
-  },
-  "rem.p3.riftRend": {
-   "total": 52,
    "hits": [
     {
      "from": 20,
      "to": 25,
      "points": [
-      "Blade"
+      "Knee"
      ],
-     "point": "Blade",
+     "point": "Knee",
      "frame": 22,
-     "reach": 1.9,
-     "height": 1.4
+     "reach": 0.7,
+     "height": 1.25
+    },
+    {
+     "from": 42,
+     "to": 45,
+     "points": [
+      "Fist"
+     ],
+     "point": "Fist",
+     "frame": 43,
+     "reach": 0.9,
+     "height": 1.45
     }
    ]
   },
-  "rem.p3.phantomPredation": {
-   "total": 106,
+  "rem.spiderSweep": {
+   "total": 76,
    "hits": [
     {
-     "from": 18,
-     "to": 21,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 19,
-     "reach": 1.8,
-     "height": 1.2
-    },
-    {
-     "from": 36,
-     "to": 39,
+     "from": 16,
+     "to": 20,
      "points": [
       "Foot"
      ],
      "point": "Foot",
-     "frame": 37,
-     "reach": 1.2,
+     "frame": 18,
+     "reach": 1.15,
+     "height": 0.15
+    },
+    {
+     "from": 42,
+     "to": 47,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 44,
+     "reach": 1.05,
+     "height": 1.55
+    }
+   ]
+  },
+  "rem.mmaChain": {
+   "total": 112,
+   "hits": [
+    {
+     "from": 12,
+     "to": 14,
+     "points": [
+      "Shin"
+     ],
+     "point": "Shin",
+     "frame": 13,
+     "reach": 0.95,
+     "height": 0.4
+    },
+    {
+     "from": 25,
+     "to": 27,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 26,
+     "reach": 1.0,
+     "height": 1.0
+    },
+    {
+     "from": 39,
+     "to": 42,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 40,
+     "reach": 1.0,
+     "height": 1.6
+    },
+    {
+     "from": 55,
+     "to": 58,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 56,
+     "reach": 1.1,
+     "height": 1.15
+    },
+    {
+     "from": 78,
+     "to": 83,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 80,
+     "reach": 1.05,
+     "height": 1.5
+    }
+   ]
+  },
+  "rem.backflipUpper": {
+   "total": 86,
+   "hits": [
+    {
+     "from": 48,
+     "to": 52,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 50,
+     "reach": 1.25,
+     "height": 1.75
+    }
+   ]
+  },
+  "rem.flipCrush": {
+   "total": 70,
+   "hits": [
+    {
+     "from": 32,
+     "to": 37,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 34,
+     "reach": 0.95,
+     "height": 0.55
+    }
+   ]
+  },
+  "rem.headbutt": {
+   "total": 46,
+   "hits": [
+    {
+     "from": 11,
+     "to": 14,
+     "points": [
+      "Head"
+     ],
+     "point": "Head",
+     "frame": 12,
+     "reach": 0.55,
+     "height": 1.5
+    }
+   ]
+  },
+  "rem.phantomStep": {
+   "total": 76,
+   "hits": [
+    {
+     "from": 44,
+     "to": 48,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 46,
+     "reach": 1.55,
+     "height": 1.2
+    }
+   ]
+  },
+  "rem.goblinBlink": {
+   "total": 78,
+   "hits": [
+    {
+     "from": 40,
+     "to": 45,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 42,
+     "reach": 1.75,
+     "height": 1.15
+    }
+   ]
+  },
+  "rem.mutantPunch": {
+   "total": 70,
+   "hits": [
+    {
+     "from": 30,
+     "to": 35,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 32,
+     "reach": 1.95,
+     "height": 1.2
+    }
+   ]
+  },
+  "rem.shadowLeap": {
+   "total": 88,
+   "hits": [
+    {
+     "from": 42,
+     "to": 47,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 44,
+     "reach": 1.05,
+     "height": 0.45
+    }
+   ]
+  },
+  "rem.voidRoar": {
+   "total": 60,
+   "hits": [
+    {
+     "from": 22,
+     "to": 28,
+     "points": [
+      "Palm"
+     ],
+     "point": "Palm",
+     "frame": 25,
+     "reach": 1.3,
+     "height": 1.15
+    }
+   ]
+  },
+  "rem.twinImpale": {
+   "total": 90,
+   "hits": [
+    {
+     "from": 13,
+     "to": 15,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 14,
+     "reach": 1.35,
+     "height": 1.25
+    },
+    {
+     "from": 23,
+     "to": 25,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 24,
+     "reach": 1.4,
+     "height": 1.05
+    },
+    {
+     "from": 33,
+     "to": 35,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 34,
+     "reach": 1.4,
+     "height": 1.45
+    },
+    {
+     "from": 56,
+     "to": 60,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 58,
+     "reach": 1.85,
+     "height": 1.2
+    }
+   ]
+  },
+  "rem.voidBlinkFlurry": {
+   "total": 124,
+   "hits": [
+    {
+     "from": 20,
+     "to": 23,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 21,
+     "reach": 1.7,
+     "height": 0.3
+    },
+    {
+     "from": 52,
+     "to": 55,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 53,
+     "reach": 1.75,
+     "height": 1.25
+    },
+    {
+     "from": 88,
+     "to": 93,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 90,
+     "reach": 1.15,
+     "height": 0.5
+    }
+   ]
+  },
+  "rem.eclipseVerdict": {
+   "total": 132,
+   "hits": [
+    {
+     "from": 88,
+     "to": 92,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 90,
+     "reach": 1.0,
+     "height": 1.1
+    }
+   ]
+  },
+  "rem.voidSpearCage": {
+   "total": 136,
+   "hits": [
+    {
+     "from": 58,
+     "to": 62,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 60,
+     "reach": 1.7,
+     "height": 1.2
+    },
+    {
+     "from": 92,
+     "to": 96,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 94,
+     "reach": 1.7,
+     "height": 1.2
+    }
+   ]
+  },
+  "rem.abyssalGuillotine": {
+   "total": 124,
+   "hits": [
+    {
+     "from": 78,
+     "to": 83,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 80,
+     "reach": 1.0,
+     "height": 0.4
+    }
+   ]
+  },
+  "rem.hollowMirage": {
+   "total": 100,
+   "hits": [
+    {
+     "from": 70,
+     "to": 74,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 72,
+     "reach": 1.75,
+     "height": 1.2
+    }
+   ]
+  },
+  "rem.eclipsePrison": {
+   "total": 172,
+   "hits": [
+    {
+     "from": 66,
+     "to": 69,
+     "points": [
+      "Fist"
+     ],
+     "point": "Fist",
+     "frame": 67,
+     "reach": 0.95,
      "height": 1.3
     },
     {
-     "from": 60,
-     "to": 65,
+     "from": 102,
+     "to": 105,
      "points": [
-      "Blade"
+      "Foot"
      ],
-     "point": "Blade",
-     "frame": 62,
-     "reach": 1.6,
+     "point": "Foot",
+     "frame": 103,
+     "reach": 1.0,
+     "height": 1.5
+    },
+    {
+     "from": 140,
+     "to": 145,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 142,
+     "reach": 0.95,
      "height": 0.6
     }
    ]
   },
-  "rem.p3.zeroPointFlurry": {
+  "rem.voidNodeBlitz": {
    "total": 126,
    "hits": [
     {
-     "from": 14,
-     "to": 17,
+     "from": 18,
+     "to": 22,
      "points": [
-      "Blade"
+      "Knee"
      ],
-     "point": "Blade",
-     "frame": 15,
-     "reach": 1.8,
+     "point": "Knee",
+     "frame": 20,
+     "reach": 0.7,
      "height": 1.2
     },
     {
-     "from": 28,
-     "to": 31,
+     "from": 46,
+     "to": 50,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 48,
+     "reach": 1.55,
+     "height": 1.2
+    },
+    {
+     "from": 76,
+     "to": 81,
      "points": [
       "Foot"
      ],
      "point": "Foot",
-     "frame": 29,
+     "frame": 78,
      "reach": 1.0,
      "height": 1.5
+    }
+   ]
+  },
+  "rem.voidCyclone": {
+   "total": 110,
+   "hits": [
+    {
+     "from": 20,
+     "to": 23,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 21,
+     "reach": 1.0,
+     "height": 1.2
+    },
+    {
+     "from": 32,
+     "to": 35,
+     "points": [
+      "Foot"
+     ],
+     "point": "Foot",
+     "frame": 33,
+     "reach": 1.0,
+     "height": 1.2
     },
     {
      "from": 44,
      "to": 47,
      "points": [
-      "Blade"
+      "Foot"
      ],
-     "point": "Blade",
+     "point": "Foot",
      "frame": 45,
-     "reach": 1.8,
-     "height": 0.3
-    },
-    {
-     "from": 62,
-     "to": 65,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 63,
-     "reach": 1.85,
+     "reach": 1.0,
      "height": 1.2
     },
     {
-     "from": 82,
-     "to": 87,
+     "from": 58,
+     "to": 63,
      "points": [
-      "Claw"
+      "Foot"
      ],
-     "point": "Claw",
-     "frame": 84,
-     "reach": 1.6,
-     "height": 1.15
-    }
-   ]
-  },
-  "rem.p3.corruptionCrush": {
-   "total": 74,
-   "hits": [
-    {
-     "from": 36,
-     "to": 40,
-     "points": [
-      "Claw"
-     ],
-     "point": "Claw",
-     "frame": 38,
-     "reach": 0.9,
-     "height": 0.35
-    }
-   ]
-  },
-  "rem.p3.hollowRewind": {
-   "total": 66,
-   "hits": [
-    {
-     "from": 30,
-     "to": 34,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 32,
-     "reach": 2.05,
-     "height": 1.2
-    }
-   ]
-  },
-  "rem.p3.voidShove": {
-   "total": 38,
-   "hits": [
-    {
-     "from": 12,
-     "to": 16,
-     "points": [
-      "Knee"
-     ],
-     "point": "Knee",
-     "frame": 14,
-     "reach": 0.65,
-     "height": 1.05
-    }
-   ]
-  },
-  "rem.p3.chorus": {
-   "total": 176,
-   "hits": [
-    {
-     "from": 140,
-     "to": 144,
-     "points": [
-      "Blade"
-     ],
-     "point": "Blade",
-     "frame": 142,
-     "reach": 1.9,
+     "point": "Foot",
+     "frame": 60,
+     "reach": 1.05,
      "height": 1.5
     }
    ]
   },
-  "rem.p3.clash": {
-   "total": 64,
+  "rem.hollowUpper": {
+   "total": 80,
    "hits": [
     {
-     "from": 36,
-     "to": 41,
+     "from": 46,
+     "to": 51,
      "points": [
-      "Blade"
+      "Claw"
      ],
-     "point": "Blade",
-     "frame": 38,
-     "reach": 1.7,
-     "height": 0.6
+     "point": "Claw",
+     "frame": 48,
+     "reach": 1.35,
+     "height": 1.7
+    }
+   ]
+  },
+  "rem.shadowTitanClaw": {
+   "total": 110,
+   "hits": [
+    {
+     "from": 28,
+     "to": 32,
+     "points": [
+      "Claw"
+     ],
+     "point": "Claw",
+     "frame": 30,
+     "reach": 1.6,
+     "height": 1.2
     }
    ]
   }

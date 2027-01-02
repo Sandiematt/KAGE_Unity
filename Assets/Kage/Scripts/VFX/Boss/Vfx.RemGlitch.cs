@@ -6,20 +6,17 @@ using C = Kage.RemCues;
 namespace Kage
 {
     /// <summary>
-    /// Corrupted Rem's time, where it stutters (docs/act4-spec.md, 6.3). He sticks fast, torn into slices; he is gone, and a few of them hang there yet; they come together behind Kage. Ghosts of him stand where
-    /// he will be, with the line he goes along between them. And the static off his palm. Time that runs back is in Vfx.RemRewind.cs. Lavender and violet: magenta is for what nothing stops, and none of this strikes.
+    /// What is left of Corrupted Rem where he has just been: he tips over and sticks fast, torn into slices; he is gone, and a few of them hang there yet; they come together behind Kage; and on a way he takes too
+    /// fast, three of him stay behind and twitch. Orchid, amethyst and indigo: none of this strikes, so none of it is pale or magenta.
     /// </summary>
     public partial class Vfx
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         internal static void RegisterRemGlitch()
         {
-            RmOn(C.BlinkFreeze, "blink_freeze", (_, f, _, _) => RemTime.Of(f).Sticks());
+            RmOn(C.PhantomQuiet, "blink_freeze", (_, f, _, _) => { RemTime.Of(f).Sticks(); RemTime.Of(f).Trails(22); });
             RmOn(C.BlinkOut, "blink_out", (_, f, _, _) => RemTime.Of(f).Goes());
             RmOn(C.BlinkIn, "blink_in", (_, f, _, _) => RemTime.Of(f).Comes());
-            RmOn(C.GhostPin, "ghost_pin", (_, f, at, a) => RemTime.Of(f).Pins(at, a.dir.x, Mathf.RoundToInt(a.seconds * 60f)));
-            RmOn(C.GhostSnap, "ghost_snap", (_, f, _, _) => RemTime.Of(f).Snaps());
-            RmOn(C.StaticTorn, null, (_, f, _, _) => RemTime.Of(f).Bursts());
         }
 
         /// <summary>
@@ -214,14 +211,11 @@ namespace Kage
                 {
                     Freeze(ref hides);
                     Gone(ref hides);
-                    Lines();
-                    Static();
-                    Rewinds();
+                    Twitches();
                 }
                 _behind.End(); _front.End();
                 for (int i = _used; i < Most; i++) _plates[i]?.Off();
                 Hide(hides && _used > 0);
-                Keep();
             }
 
             /// <summary>His drawing off the screen while his slices are on it.</summary>
@@ -239,8 +233,7 @@ namespace Kage
             void Forget()
             {
                 _of = null;
-                _stuck = _left = _came = _burst = _ran = _there = Never;
-                _pins[0].at = _pins[1].at = Never;
+                _stuck = _left = _came = _trails = Never;
                 _trailed = 0;
             }
 
@@ -340,115 +333,28 @@ namespace Kage
                 }
             }
 
-            // ============================================================ the pinned ghosts
-            const int SnapsFor = 6, FadesFor = 11;
-            /// <summary>A ghost that stands at the end of a line: the line, since when, and when he goes along it.</summary>
-            struct Pinned { internal Shot shot; internal float from, to; internal int at, due; }
-            readonly Pinned[] _pins = { new() { at = Never }, new() { at = Never } };
+            // ============================================================ what stays on the way
+            const int TrailEvery = 4, TwitchFor = 22;
             readonly Shot[] _trail = new Shot[3];
-            int _trailed;
+            int _trailed, _trails, _trailTo;
 
-            internal void Pins(Vector2 end, float way, int frames)
+            /// <summary>For so many frames he leaves himself behind, three times at the most.</summary>
+            internal void Trails(int frames) { Begins(); (_trailed, _trails, _trailTo) = (0, Beat, Beat + frames); }
+
+            /// <summary>Each stands where he was for a third of a second. It jerks every other frame, and comes apart.</summary>
+            void Twitches()
             {
-                Begins();
-                int n = _pins[0].at == Never ? 0 : 1;
-                float face = Mathf.Abs(way) > .05f ? Mathf.Sign(way) : _f.facing;
-                int due = Beat + frames;
-                // he stands there in the cut that he will bring
-                float cut = _f.move.hits.Count > n ? _f.move.hits[n].from + 1 : _f.moveFrame;
-                TakeAhead(cut, end.x, face, out var shot);
-                _pins[n] = new Pinned { shot = shot, from = end.x - way, to = end.x, at = Beat, due = due };
-            }
-
-            /// <summary>He goes: what he leaves on the way is kept from his drawings (<see cref="Lines"/>).</summary>
-            internal void Snaps() { Begins(); _trailed = 0; }
-
-            void Lines()
-            {
-                for (int n = 0; n < 2; n++)
-                {
-                    ref var p = ref _pins[n];
-                    int age = Age(p.at), since = age < 0 ? 0 : Beat - p.due;
-                    if (age < 0 || since > SnapsFor + FadesFor) continue;
-                    bool next = n == 0 || Age(_pins[0].at) < 0 || Beat - _pins[0].due >= 0;            // the second waits for the first, and lower
-                    float y = Floor(_f) + (next ? 1.20f : .86f), floor = Floor(_f) + .02f, way = Mathf.Sign(p.to - p.from);
-                    Vector2 a = new(p.from, y), b = new(p.to, y);
-                    if (since < 0)
-                    {
-                        float u = 1f - (-since) / (float)Mathf.Max(1, p.due - p.at), grown = TkQuick(age / 6f), w = (next ? Mathf.Lerp(.034f, .070f, u * u) : .020f);
-                        Vector2 tip = Vector2.Lerp(a, b, grown);
-                        Color body = next ? RmLight : RemLook.Late;
-                        TkBar(_front, a, tip, w + .016f, RmInk);
-                        TkBar(_front, a, tip, w, body);
-                        if (next) TkBar(_front, a, tip, w * .36f, RmPale);
-                        // the same on the deck, for who looks at his feet
-                        TkBar(_behind, new Vector2(p.from, floor), new Vector2(tip.x, floor), .042f, RmInk);
-                        TkBar(_behind, new Vector2(p.from, floor), new Vector2(tip.x, floor), .026f, body);
-                        // which way: marks that run along it, faster as the time comes
-                        float far = Mathf.Abs(p.to - p.from), run = age * (.045f + .10f * u);
-                        for (int i = 0; i < 5; i++)
-                        {
-                            float at = Mathf.Repeat(run + i * far / 5f, Mathf.Max(.5f, far));
-                            if (at > far * grown - .1f) continue;
-                            float x = p.from + way * at, s = next ? .17f : .10f;
-                            for (int side = -1; side <= 1; side += 2)
-                            {
-                                Vector2 point = new(x + way * s, y), tail = new(x - way * s * .35f, y + side * s);
-                                Brush.Splinter(_front, tail, point, 0f, s * .30f + .012f, .5f, RmInk);
-                                Brush.Splinter(_front, tail, point, 0f, s * .30f, .5f, next ? RmPale : RmLight);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        // gone along: it flares, and draws after him
-                        float u = Mathf.Clamp01(since / (float)(SnapsFor + FadesFor)), w = .075f * (1f - u) * (1f - u);
-                        Vector2 tail = Vector2.Lerp(a, b, Brush.Smooth(.15f, 1f, u));
-                        Brush.Splinter(_front, tail, b, 0f, w + .016f * (1f - u), .5f, RmInk);
-                        Brush.Splinter(_front, tail, b, 0f, w, .5f, RmLight);
-                        Brush.Splinter(_front, tail, b, 0f, w * .42f, .5f, RmPale);
-                        if (since <= SnapsFor && since % 2 == 0 && _trailed < _trail.Length && (_trailed == 0 || _trail[_trailed - 1].beat != Beat) && Take(out var here)) _trail[_trailed++] = here;
-                    }
-                    int beat = p.at + age / 4 * 61, over = since - SnapsFor + 1;
-                    float come = Mathf.Clamp01(age / 5f), go = Mathf.Clamp01(over / (float)FadesFor);
-                    bool slips = TkDie(beat) < .45f;
-                    Show(p.shot, new Torn
-                    {
-                        shift = .5f * (1f - come) + (slips ? .16f : .03f) + .7f * go, share = come < 1f || go > 0f ? 1f : slips ? .35f : .12f, gone = .4f * (1f - come) + go, flat = .5f * (1f - come) + .5f * go,
-                        alpha = (next ? 1f : .72f) * (1f - .5f * go), violet = 1f, fill = next ? .58f : .62f, with = next ? RmMid : RemLook.Late, seed = beat,
-                    }, Back + n);
-                }
+                if (_trails == Never) return;
+                if (_trailed < _trail.Length && Beat < _trailTo && Beat >= _trails + TrailEvery * (_trailed + 1) && Take(out var here)) _trail[_trailed++] = here;
                 for (int i = 0; i < _trailed; i++)
                 {
-                    float u = (Beat - _trail[i].beat) / 12f;
+                    float u = (Beat - _trail[i].beat) / (float)TwitchFor;
                     if (u < 0f || u >= 1f) continue;
-                    Show(_trail[i], new Torn { shift = .10f + .35f * u, share = .7f, gone = .15f + .8f * u, flat = .5f * u, alpha = .8f * (1f - u), violet = 1f, fill = .55f, with = i == 0 ? RmMid : RmLight, seed = _trail[i].beat * 13 }, Back + 3 + i);
+                    int deal = _trail[i].beat * 13 + Beat / 2 * 7;
+                    bool jerks = TkDie(deal) < .4f;
+                    Show(_trail[i], new Torn { shift = (jerks ? .22f : .05f) + .30f * u, share = jerks ? .7f : .3f, gone = .10f + .8f * u * u, flat = .5f * u, alpha = .9f * (1f - u * u), violet = 1f, fill = .70f, with = i == 0 ? RmInk : i == 1 ? RmMid : RmLight, seed = deal,
+                        off = new Vector2(jerks ? .05f * (TkDie(deal + 3) * 2f - 1f) : 0f, 0f) }, Back + 3 + i);
                 }
-            }
-
-            // ============================================================ the static off his palm
-            const int BurstFor = 15;
-            int _burst;
-            Shot _pushed;
-
-            internal void Bursts()
-            {
-                Begins();
-                Take(out _pushed);
-                _burst = Beat;
-            }
-
-            /// <summary>His own picture is thrown off him, in slices, and a wall of static with it. The bent lines are Vfx.RemHollow.cs's (RemPushes).</summary>
-            void Static()
-            {
-                int age = Age(_burst);
-                if (age < 0 || age >= BurstFor) return;
-                float u = age / (float)BurstFor, go = TkQuick(u * 1.3f), face = _f.facing;
-                for (int i = 0; i < 2; i++)
-                    Show(_pushed, new Torn { shift = .10f + .40f * go, share = .9f, gone = .10f + .75f * u * u, flat = .10f + .6f * u, alpha = 1f - .5f * u, violet = 1f, fill = .65f, with = i == 0 ? RmLight : RmMid, seed = _burst + i * 37,
-                        off = new Vector2(face * (i == 0 ? 1.15f : .60f) * go, 0f) }, _pushed.order + (i == 0 ? 1 : -1));
-                Vector2 at = new(_f.Pos.x + face * (.55f + .75f * go), _f.Pos.y + 1.15f);
-                Noise(_front, Floor(_f), at, .45f + .30f * go, .85f, 20, _burst + age / 2 * 71, 1f - u * u);
             }
         }
     }

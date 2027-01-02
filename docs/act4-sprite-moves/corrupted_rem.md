@@ -1,34 +1,85 @@
 # Corrupted Rem: the move sheet
 
-The contract between his fight, his drawings and his effects. Who he is and how he looks is in [act4-design.md](../act4-design.md), what the owner asked for in [act4-spec.md](../act4-spec.md), section 5. **The tables below are written by `py Tools/kage_combat/characters/corrupted_rem_contract.py`** out of the table in that file, which also gives the sprites their timing (`corrupted_rem_timing.py`, `corrupted_rem_reach.json`) and says where the C# differs from it. To change a frame, change it there and in the C#, and run it.
+The contract between his fight, his drawings and his effects (the owner, 2027-01-02, evening: the sword and everything he did with it are scrapped). Who he is and how he looks is in [act4-design.md](../act4-design.md). **The tables below are written by `py Tools/kage_combat/characters/corrupted_rem_contract.py`** out of the table in that file, which also gives the sprites their timing and says where the C# differs from it. To change a frame, change it there and in the C#, and run it.
+
+**What the player should feel:** hunted. Predatory speed, the movement of something that is not quite a man, dead silence just before the worst of it, and then a slow walk in which nothing happens. And never cheated: each assault has a sign of its own and an answer.
 
 ## Phases
 
-| | Health | Stance | `PhaseDef` | How it feels |
-| --- | --- | --- | --- | --- |
-| I, Half-Corrupted | 100–66 % | plain | 0 | The spar from their childhood, grown up, with something else on his left hand |
-| II, Borrowed Scars | 66–33 % | `siphon` | 1 | Each boss again for one blow, and time that stutters |
-| III, Full Hollow Singularity | 33–0 % | `hollow` | 2 | He hangs over the deck and never stops. Once, at 15 %: Chorus of Hollows |
+| | Health | Stance | `PhaseDef` | Body (clip field `phase`) | How it feels |
+| --- | --- | --- | --- | --- | --- |
+| I, The Hollow Predator | 100–65 % | plain | 0 | 1 | Bare hands, close, and a claw that reaches further than it should |
+| II, Arise | 65–30 % | `arise` | 1 | 2 | The same, longer. What he calls crawls out of the deck, and can be struck back at him |
+| III, Hollow Eclipse | 30–0 % | `eclipse` | 2 | 3 | The last phases of Raikon, Akari and Takashi, one shut by another. Once, at 15 %: Tenfold Eclipse |
 
-720 health before its multiplier, defence .12, speed 1.18, sword 1.05 m from fist to point, the claw as far as 1.85 m. His guard bar is 110, 130 and 150 by phase. He cannot be thrown from phase II on. Meant to last 3 to 3.5 minutes.
+720 health before its multiplier, defence .12. He has no sword: `WeaponFamilies.Fists`, `bladeLength` 0. Phase II plays his moves at 1.08, the others at 1. From phase II on he cannot be thrown. `showWholeKit` is on in all three. Meant to last 3 to 3.5 minutes.
+
+## Signs and colours
+
+| Colour | Hex | What it says | Nothing else may have it |
+| --- | --- | --- | --- |
+| Pale lavender-white | `#F1DEFF` | A star with four points, 10 frames before the blow: **guard it, parry it**. Also on a goblin that is about to leap | yes, as a warning. As the heart of a slash that can be parried it may stand |
+| Magenta | `#FF4FD8` | Torn rim, no white in it, 20 frames and more before the blow: **nothing stops it**. Jump, roll, leave | yes |
+| Ivory | `#FAF6F3` | A calm ring on the deck: **nothing strikes here** | yes |
+| Orchid `#D8B4FE`, amethyst `#A855F7`, necrotic violet `#6D28D9`, indigo `#2E0F4F`, abyss `#08040C` | | Everything else of his. Flat shapes with black ink round them | |
+
+They are `CorruptedRemPartSet.Pale`, `.Doom`, `.Safe`, `.Orchid`, `.Amethyst`, `.Necrotic`, `.Indigo`, `.Abyss`. Effects borrowed from the three bosses are drawn inside `using var voice = Vfx.As(true);`, which turns them violet (Vfx.HollowOverride.cs); a mark of something nothing stops inside `Vfx.As(Vfx.Voices.Warning)`.
 
 ## Rules every move keeps
 
-- Frames are fight frames. All phases play at speed 1.
-- **Lavender-white** (`#F1DEFF`) can be stopped: guarded and parried, whatever strikes. **Magenta** (`#FF4FD8`) can't, by a guard or by a parry: it is jumped, rolled through or left. The colour belongs to the blow and not to what it is made with. Every blow of the claw is magenta, and so are the edge of Memory Rewind's overhead, the bolt of Violet Skyfall and the heel of Hollow Reversal. All his other steel and his other kicks are lavender-white.
-- **Hollow Reversal:** nothing stops the heel. The magenta is there on the frame the rings shut, 22 frames before the heel: 8 in which the fight stands still, and 14. Kage reels for 5 and is free from frame 7. A roll or a back step begun by frame 12 goes through it, and so does a dash away from him by frame 13. The heel goes at his head: a jump on the spot does not clear it.
+- Frames are fight frames, at speed 1.
+- `RemLines` writes a blow: **`Blow`** his body, **`Rend`** the claw of light, both pale; **`Doom`** what nothing stops. Each sets its own sign and the cue of the blow, so colour and blow cannot disagree.
+- **No unfair overlap.** Two things of his that strike independently are never nearer than `RemMind.Apart` = 12 frames. Whatever strikes by itself books its frame (`RemMind.Books`), asks for the first free one if it can wait (`FirstFree`), and he begins no move that would break it (`Fair`). Within one move the table has the frames, 14 and more apart.
 - After the last blow of a string he is open for as long as the table's clip goes on.
-- **Blink Cancel:** 6 frames stuck fast with a chime, then behind Kage. A parry turns him by itself, and costs Rem much guard.
-- **Memory Rewind:** only when Kage got out of the overhead. At most once in 14 s, in phase III 12 s.
-- **Memory Shards:** all three parried costs him 35 guard.
-- **Phantom Predation:** all three parried and he falls out of the air, open for 60 frames.
-- **Corruption Shell** (phase III): if Kage neither hurts nor parries him for 3.5 s, his guard bar empties itself by 8 a second.
-- **Below half** of his health: Siphon Chain, two scars in a row and 38 frames open after them.
-- **Chorus of Hollows:** once, at 15 %. The clash parried breaks the mask, and he kneels for 90 frames.
+- What he lays on the deck or hangs in the air is a `Hazard`, what flies a `Projectile`, and both are gone when a phase, a round or the fight ends (`RemAbilities.Clear`).
+- **The grabs** (`chokeSlam`, `takedown`) are magenta, and go through `isThrow`, so Kage can break them as he breaks any throw. Nobody in the air, in a roll or behind him is caught, and then he lies open to the end of the clip.
+- **Dead silence:** `CombatAudio.Vacuum()` before `phantomStep` comes up, before the word in `ariseEntry`, before the domain opens, in `voidThreads` between the last line and the snap.
+- **Shock flash:** on a heavy blow that lands, and as all three threads open, two frames of inverted or drained colour. `GameFeel.reduceFlash` turns it into a soft one. No camera and no render texture is made for it.
 
-## The moves
+## Phase II: what crawls out of the deck
 
-`Blade` is Zankyō's long point, `Claw` his left hand with the live claw on it. *GS* is Great Sword Pack/great sword, *SS* Pro Sword and Shield Pack/sword and shield, *Axe* Pro Melee Axe Pack/standing, *Magic* Pro Magic Pack/Standing.
+The heart of the phase, and the best part of the fight for the player. `RemMind` keeps the goblins (RemAbilities.Goblins.cs), at most **four** alive, from a pool made once: no allocation on a spawn.
+
+| Stage | Frames | What is seen | What Kage can do |
+| --- | --- | --- | --- |
+| Pool | 18 | The deck bubbles violet, no wider than .9 m | Move on |
+| Rises | 14 | It drags itself out by its hands, two violet eyes | Cut it: it is cut in half at once |
+| Crawls | until it is 1.9 m off, and until a frame is free | Low, on all fours, 3.4 m/s, in jerks | Cut it |
+| Sign | 16 | It crouches, still, with the pale star on it | Cut it, or wait for it |
+| Leaps | 20 at the most | At his chest, 8.5 m/s | **Parry: it is thrown back into Rem.** Guard it, roll, jump over it low |
+| Bites | | 4 damage and 16 frames, once; then it clings for 20 frames and is gone | |
+
+- **Parried**, it flies back at Rem at 15 m/s and follows him: 14 damage before his multipliers (real health, about one good blow of Kage's), **22 % of his guard**, it stops whatever he is casting (not the entry, not Tenfold Eclipse), and bursts. A ring and a clang on the parry, hit-stop 9.
+- **Cut** (any blow of Kage's that touches it while it is not in the pool), it falls in two halves: hit-stop 5, ink, 4 % of Kage's rage, and 3 % of his guard bar given back.
+- **Arise: Pack** calls two, or three under half of Rem's health, ahead of Kage and behind him. **Swarm Surge** calls four, 14 frames apart. He calls none while three are alive.
+- **Arise: Snare** is no goblin but two hands out of a magenta pool under Kage's feet, 26 frames after it opens. They hold him for 34 frames if he is on the deck there, 3 damage. Jump, roll, walk off it, or cut them as they come.
+- **Out of the Shadow** needs a live goblin within 4 m of Kage: Rem is gone from where he was and bursts out of that one's back. It is spent. The one he takes flickers pale from the moment he sinks.
+- Goblins never leap within 12 frames of one another or of a blow of Rem's. They fade when he is knocked down, and all of them when the phase ends.
+
+## Phase III: whose it was
+
+| Rem's | It was | Where the original is | What changes |
+| --- | --- | --- | --- |
+| `voidBlinkFlurry` | Raikon's Blink Flurry | RaikonAscendant.cs | Three claws; the line he blinked along goes off 18 frames after each blow |
+| `eclipseVerdict` | Heavens' Verdict | RaikonAscendant.cs | Three rifts that follow Kage for 22 frames and then stand; he dives between the second bolt and the third |
+| `voidSpearCage` | Tempest Cage | RaikonAscendant.Expansion.cs | Four spears, 5 m, until frame 124. There pale, back magenta |
+| `abyssalGuillotine` | Zenith Guillotine | RaikonAscendant.Expansion.cs | Magenta; two waves along the deck, jumped |
+| `hollowMirage` | Mirage Severance, Afterimage Feint | RaikonAscendant.Expansion.cs, RaikonAscendant.cs | The false one has no eyes and no halo. Also his way out of a flurry |
+| `eclipsePrison` | Hannya's Prison | AkariFight.Demon.cs | Pulses on 48, 84 and 120, pale. **Two parried break it and he reels** (60 frames) |
+| `voidNodeBlitz` | Ring-Node Blitz | AkariFight.Demon.cs | Three passes; the rings snap shut on 34, 62 and 94, pale |
+| `voidCyclone` | Orbiting Cyclone | AkariFight.Orbit.cs | Four heels, and two rings that go out and come back after the last, pale |
+| `hollowUpper` | Demon Backflip Upper | AkariFight.Demon.cs | Magenta. His other way out |
+| `eclipseCollapse` | Heart of Ten, Falling Star | AkariFight.Orbit.cs, .Rings.cs | Ivory ring, 1.1 m to each side, within 2.6 m of Kage, from frame 32. Everything else at 108 |
+| `voidThreads` | Infinite Cuts, The Last Click | TakashiAbilities.Domain.cs | Three lines, then 24 frames of nothing, then all three: magenta, a step out of them |
+| `shatteredAbyss` | Fractured Horizon | TakashiAbilities.Domain.cs | Spires under Kage three times, magenta, each where he stood 16 frames before |
+| `voidRain` | Sword Rush | TakashiAbilities.SwordRush.cs | Eleven: five at him and parried, five in his ways out, one great one |
+| `fivefoldVerdict` | The Five Judgments | TakashiAbilities.Verdict.cs | Five, pale, faster and faster; all five parried bring him down and open |
+| `shadowTitanClaw` | the Susanoo | TakashiAbilities.Susanoo.cs | Two arms of ink, live and not drawn: a slam (pale, parried) and a sweep along the deck (magenta, jumped) |
+| `tenfoldEclipse` | Tenfold Judgment | AkariFight.Requiem.cs, AkariDirector.cs | Once, at 15 %. Her beats: 0, 28, 54, 78, 90, 112, 123, 134, 154, 188 from frame 40. **All ten parried: the mask breaks, his guard with it, 120 frames on his knees and a critical blow for Kage** |
+
+No line of the three originals changes. What can be called is called; what belongs to their fighters alone is written again for him.
+
+**The domain** is `Stage/ArtScenes/AbyssalEclipse*.cs`, after `TakashiDomain*.cs` and with the same way in (`Open`, `Close`, `IsOpen`, `Flare`, `Crack`, `Ripple`): a black and violet mirror under them, one great black eclipse ringed with amethyst fire, monoliths of ink, and eyes far off that open and shut. It opens on frame 74 of `eclipseDomain` and closes when he falls. Rem has to stay readable before it: the sky behind the fighters is no darker than `#3A1D5C` in the band they fight in.
 
 ## How he chooses
 
@@ -36,94 +87,119 @@ The contract between his fight, his drawings and his effects. Who he is and how 
 
 | What Kage does | How sure he is | What he has for it, the likeliest first |
 | --- | --- | --- |
-| Jumps | 56, 64, 74 % | I: Family Wheel, Swallow Rush. II: Hollow Echo Cut, Memory Shards, Violet Thunder Step. III: Rift Rend, Phantom Predation |
-| Misses a blow | 58, 68, 78 % | I: Swallow Rush, Hollow Snare, Hilt Check, Crescent Vault. II: Violet Thunder Step, Violet Skyfall, Hollow Echo Cut, Hilt Check. III: Zero-Point Flurry, Rift Rend, Phantom Predation |
-| One button, three times or more | 36, 42, 46 %, rolled for each press | I: Brother's Counter, Hilt Check, Crescent Vault. II: Hollow Reversal, Blink Cancel, Hilt Check. III: Phantom Predation, Corruption Crush, Hilt Check |
-| Holds his guard for 26 frames | these 3.5 times as likely, all others half | I: Split Discipline, Hollow Snare, Family Wheel. II: Memory Rewind, Violet Skyfall, Hollow Echo Cut, Blink Cancel. III: Corruption Crush, Zero-Point Flurry |
-| Holds it low | the same | I: Crescent Vault, Split Discipline, Hollow Snare. II: Memory Rewind, Violet Skyfall. III: Phantom Predation, Corruption Crush |
-| Crowds him | the shove every boss has | I: Claw Riposte. II: Static Burst. III: Void Implosion. Beside it Hilt Check, in all three |
-| Lies on the deck | – | nothing but Memory Shards and Corrupted Frames, which he sees coming while he gets up |
-| Strikes | parries 50, 54, 38 %, and 10 more for each time the same blow came, to 76, 78, 66 at the most | Blows too quick to be seen: 50, 54, 40 % (`boss.json`, `deflects`). In the first two phases Takashi has .62 and .66 |
-| None of it | – | anything of the phase that is ready and in reach and that Kage would not cut into, by weight |
+| Jumps | 56, 64, 74 % | I: Flip Crush, Whip Chain. II: Three Small Fires, Void Leap. III: Eclipse Verdict, Void-Node Blitz |
+| Misses a blow | 62, 70, 80 % | I: Claw Rend, Flying Knee, Jaw Execution. II: The Long Arm, Claw Rend, Out of the Shadow. III: Blink Flurry, Twin Impale |
+| One button, three times or more | 42, 48, 52 %, rolled for each press | I: Backflip Upper, Phantom Step. II: Phantom Step, Backflip Upper. III: Hollow Mirage, Hollow Upper |
+| Holds his guard for 24 frames | these 3.5 times as likely, all others half | I: Throat Grasp, Spider Sweep. II: Snare, Throat Grasp. III: Void Threads, Guillotine, Shattered Abyss |
+| Crowds him | the shove every boss has | I: Skull-Crack. II and III: Void Pressure |
+| Strikes | parries 48, 50, 38 %, and 10 more for each time the same blow came | |
+| None of it | – | anything of the phase that is ready, in reach and fair, by weight |
 
-- What has not been seen in this phase is four times as likely. What he has just done is a third as likely, and nothing comes three times running.
-- After a blow that no string follows he rests 20, 17 and 13 frames. That is Kage's turn, on top of the end of the clip.
-- Strings (`boss.json`, `strings`): 62, 74 and 86 % to go on, after 10, 8 and 5 frames. Met nobody, a quarter of that.
-- A parry of his is answered after 13 frames, so that the answer can be guarded.
-- **Brother's Counter** and **Hollow Reversal** have only what comes at them from the front with a blade or a limb. Neither goes into a string.
-- **Siphon Chain** comes at most once in 9 s. Within 2.3 m it is Hollow Echo Cut and Blink Cancel, further off Memory Shards and Violet Skyfall.
+- What has not been seen in this phase is four times as likely. Nothing comes three times running.
+- After a blow that no string follows he rests 18, 16 and 13 frames: Kage's turn, on top of the end of the clip.
+- **The stalk:** after a string, 46, 36 and 28 % of the time and at most once in 5 to 7 seconds, he only walks, 25 to 45 frames, embers off his claw. Then for 26 frames he wants nothing but what comes from far off. His `Walk` is that walk.
+- Strings are in RemAbilities.Strings.cs.
+
+## Drawings
+
+One clip for each move, one for each state, and each again for every phase that has it, on that phase's body: `rem.clawRend`, `rem.clawRend@arise`, `Idle@eclipse`. Written by `corrupted_rem_lines.py`, one line for each moment that counts; proofs by `py Tools/kage_combat/corrupted_rem_strip.py FOLDER Clip ...`.
+
+- The takes named in the table are to be used, and the weight, the speed and the twist in them kept. Nothing stiff, no two moves with the same silhouette, nobody who holds an invisible sword.
+- **Uncanny:** his head arrives after his body or before it, he looks out of a crouch from below, a hand stays where it was a moment too long, he stops dead where a man would sway.
+- The blow lands where the table says. The claw of light covers up to .95 m beyond his drawn hand, everything else has to be there.
+- Live and in no drawing: the claw of light, embers, wisps, halo, the arms of ink, afterimages, every flash.
+- 384 px cells, 30 drawings a second and 34 in a blow, no sheet over 4096. All of him at most 130 MiB in ASTC 6x6, so that the stage stays under 256.
+
+## The moves
+
+*Magic* is Pro Magic Pack/Standing. `Claw` is the claw of light, every other word the limb that lands.
 
 <!-- tables: written by corrupted_rem_contract.py -->
 
-### Phase I, Half-Corrupted (100 to 66 %)
+### Phase I, The Hollow Predator (100 to 65 %)
 
 | Move | Frames | Blows: frames, level, damage | Lands: ahead, up | Step | Beats | Takes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rem.p1.swallowRush`<br>**Swallow Rush** | 80 | Blade 14–17 Mid 7<br>Blade 28–31 Mid 7<br>Blade 50–53 High 9 | 1.80, 1.20<br>1.80, 1.10<br>1.85, 1.45 | +0.40, +0.40, +0.55 | **38** held back: the third comes late | SS slash (2), Agile/Thrust Slash |
-| `rem.p1.splitDiscipline`<br>**Split Discipline** | 88 | Blade 12–15 Mid 6<br>Blade 26–29 High 6<br>Claw 52–56 Low 11 | 1.80, 1.25<br>1.80, 1.50<br>1.75, 0.20 | +0.30, +0.25, +0.30 | **34** his left hand goes back: 18 frames of warning | SS slash, Axe melee attack backhand, Bosses/Mutant Swiping |
-| `rem.p1.crescentVault`<br>**Crescent Vault** | 56 | Blade 24–28 Overhead 12 | 1.60, 0.70 | +2.60 | **8** off the deck; **10** over Kage, nothing touches him, until 18; **22** down behind him | Capoeira/au, Bosses/Flip Kick(1), Axe melee run jump attack |
-| `rem.p1.hollowSnare`<br>**Hollow Snare** | 66 | none of his own | – | 0 | **8** the magenta glint, his left hand low and back; **26** the claw closes 2.4 m ahead along the deck, until 30; **36** nothing in it: open until the end | Magic 1H Magic Attack 01 |
-| `rem.p1.snareThrow`<br>**What the Claw Holds** | 56 | none of his own | – | 0 | **2** the claw has Kage and drags him in; **20** Kage goes over him; **32** he strikes the deck 1.2 m behind him | Magic 2H Magic Attack 02 |
-| `rem.p1.armadaSweep`<br>**Family Wheel** | 64 | Foot 14–18 Low 6<br>Blade 34–39 Mid 10 | 1.05, 0.20<br>1.55, 1.90 | +0.30, +0.35 | – | Capoeira/meia lua de compasso, GS slash (4) |
-| `rem.p1.hiltCheck`<br>**Hilt Check** | 46 | Hilt 11–14 Mid 4<br>Knee 24–27 Mid 6 | 0.80, 1.25<br>0.60, 1.10 | +0.25, +0.30 | – | GS attack, Unarmed/Flying Knee Punch Combo |
-| `rem.p1.clawRiposte`<br>**Claw Riposte** | 44 | Claw 14–18 Mid 4 | 1.30, 1.15 | +0.15 | **4** armoured until 13 | Bosses/Mutant Swiping |
-| `rem.p1.brothersCounter`<br>**Brother's Counter** | 54 | none of his own | – | 0 | **4** the family Kasumi guard, the blade level at his eyes: a counter stance until 24 | GS blocking |
-| `rem.p1.counterStab`<br>**First One Down** | 40 | Blade 10–13 Mid 11 | 1.95, 1.20 | +0.45 | – | Agile/Stabbing |
+| `rem.clawRend`<br>**Void Claw Rend** | 56 | Claw 13–16 Mid 7<br>Claw 28–32 Mid 8 | 1.55, 1.25<br>1.75, 1.05 | +0.35, +0.40 | – | Bosses/Mutant Swiping |
+| `rem.quadFlurry`<br>**Predator Quad Flurry** | 88 | Fist 10–12 Mid 4<br>Fist 19–21 Mid 4<br>Fist 28–30 High 4<br>Claw 50–54 Mid 10 | 0.90, 1.35<br>0.90, 1.20<br>0.95, 1.50<br>1.80, 1.20 | +0.25, +0.15, +0.15, +0.45 | **38** dead still, the claw drawn back: the fourth comes late | Unarmed/Quad Punch, Bosses/Mutant Swiping |
+| `rem.elbowRush`<br>**Bone-Break Elbow Rush** | 78 | Elbow 12–15 Mid 6<br>Elbow 25–28 High 6<br>Fist 44–48 High 11 | 0.72, 1.30<br>0.72, 1.50<br>0.80, 1.65 | +0.65, +0.35, +0.35 | – | Takashi/Illegal Elbow Punch, Unarmed/Elbow Uppercut Combo |
+| `rem.kneeExecution`<br>**Knee and Jaw Execution** | 82 | Fist 9–12 Mid 5<br>Knee 24–27 Mid 7<br>Fist 46–50 High 11 | 0.85, 1.15<br>0.62, 1.05<br>0.78, 1.70 | +0.25, +0.30, +0.20 | **36** sunk under his guard, before the uppercut | Takashi/Body Jab Cross, Takashi/Illegal Knee, Takashi/Knee Jabs To Uppercut |
+| `rem.chokeSlam`<br>**Throat Grasp** | 66 | none of his own | – | +1.10 | **6** the magenta tear, his left hand open and low behind him; **26** the hand closes on a throat 0.9 m ahead, until 31; **38** nothing in it: open until the end | Takashi/Superhuman Choke Lift |
+| `rem.chokeHold`<br>**What the Hand Holds** | 100 | none of his own | – | 0 | **2** he has Kage by the throat; **14** at arm's length, off the deck, and looked at; **30** the fissures run through Kage; **46** again; **58** over his head; **66** the deck, 0.9 m ahead of him | Takashi/Superhuman Choke Lift |
+| `rem.takedown`<br>**Pounce** | 70 | none of his own | – | +2.30 | **4** on all fours, the magenta tear; **14** off the deck like a beast, flat; **22** his arms close, until 30; **40** down on his hands, nothing under them: open until the end | Bosses/Double Leg Takedown - Attacker |
+| `rem.takedownSlam`<br>**Carried Off** | 76 | none of his own | – | 0 | **2** he has him round the legs; **18** Kage is over his shoulder; **36** the deck, 1.0 m ahead of him; **50** he crouches over him, his head on one side | Bosses/Double Leg Takedown - Attacker, Bosses/Flying Shoulder Throw |
+| `rem.flyingKnee`<br>**Predatory Flying Knee** | 74 | Knee 20–25 Mid 9<br>Fist 42–45 High 7 | 0.70, 1.25<br>0.90, 1.45 | +2.50, +0.35 | **9** off the deck | Unarmed/Flying Knee Punch Combo |
+| `rem.spiderSweep`<br>**Spider Sweep** | 76 | Foot 16–20 Low 7<br>Foot 42–47 High 10 | 1.15, 0.15<br>1.05, 1.55 | +0.45, +0.35 | **8** down on one hand, his head turned up at Kage; **32** over his hands, upside down | Capoeira/rasteira 1, Capoeira/meia lua de compasso |
+| `rem.mmaChain`<br>**Crescent Whip Chain** | 112 | Shin 12–14 Low 4<br>Foot 25–27 Mid 5<br>Foot 39–42 High 6<br>Foot 55–58 Mid 6<br>Foot 78–83 High 10 | 0.95, 0.40<br>1.00, 1.00<br>1.00, 1.60<br>1.10, 1.15<br>1.05, 1.50 | +0.30, +0.25, +0.25, +0.35, +0.40 | **66** he stands on one leg, still: the last comes late | Bosses/Mma Kick(1), Bosses/Mma Kick(2), Takashi/Inside Crescent Kick, Takashi/Side Kick, Unarmed/Roundhouse Kick, Bosses/Mma Kick(3) |
+| `rem.backflipUpper`<br>**Uncanny Backflip Upper** | 86 | Claw 48–52 High 12 | 1.25, 1.75 | -1.40, +2.00 | **2** under the blow and backwards: nothing touches him until 22; **24** down on all fours; **36** coiled | Capoeira/esquiva 2, Capoeira/macaco side, Unarmed/Back Flip To Uppercut |
+| `rem.flipCrush`<br>**Feral Flip Crush** | 70 | Foot 32–37 Overhead 13 | 0.95, 0.55 | +1.80 | **12** off the deck; **22** head down over it, his heel coming round | Bosses/Flip Kick, Capoeira/martelo 3, Unarmed/Drop Kick |
+| `rem.headbutt`<br>**Skull-Crack** | 46 | Head 11–14 High 5 | 0.55, 1.50 | +0.30 | **3** armoured until 10 | Takashi/Headbutt, Takashi/Body Block |
+| `rem.phantomStep`<br>**Stalking Phantom Step** | 76 | Claw 44–48 Mid 10 | 1.55, 1.20 | 0 | **6** he tips over sideways as if cut off a string; **10** through Kage, close over the deck: nothing touches him until 26; **28** behind him, crouched, still; **34** his head comes up first | Agile/Stand To Roll, Capoeira/au to role, Agile/Dodging, Unarmed/Hook Punch |
 
-### Phase II, Borrowed Scars (66 to 33 %)
-
-| Move | Frames | Blows: frames, level, damage | Lands: ahead, up | Step | Beats | Takes |
-| --- | --- | --- | --- | --- | --- | --- |
-| `rem.t2.siphon`<br>**Borrowed Scars** | 76 | none of his own | – | 0 | **8** folded over his left hand; **28** the first wisp goes into him, then one every 10 frames; **62** thrown open; **72** he stands, three wisps round him | Akari Magic 2H Magic Area Attack 02 |
-| `rem.p2.violetSkyfall`<br>**Raikon's Scar: Violet Skyfall** | 100 | Blade 18–22 Mid 10 | 2.05, 1.20 | +2.20 | **30** the sword goes up over his head: the mark under Kage, 34 frames of warning; **64** it comes down and the bolt falls, until 70 | Agile/Thrust Slash, GS casting |
-| `rem.p2.thunderStep`<br>**Raikon's Scar: Violet Thunder Step** | 66 | Foot 16–19 Mid 7<br>Blade 34–39 Mid 11 | 1.00, 1.15<br>1.95, 1.15 | +1.80, +0.60 | – | Unarmed/Punch To Elbow Combo, GS kick (2), Axe melee attack horizontal |
-| `rem.p2.memoryShards`<br>**Akari's Scar: Memory Shards** | 76 | none of his own | – | 0 | **10** three shards round him, his left hand before him; **26** the first leaves his hand; **38** the second; **48** the third | Akari Magic 1H Magic Attack 02, Akari Magic 1H Magic Attack 03, Akari Magic 2H Magic Attack 01 |
-| `rem.p2.sakuraGlitch`<br>**Akari's Scar: Hollow Reversal** | 50 | none of his own | – | 0 | **4** two rings turn before him: a counter stance until 20 | Akari Magic 2H Magic Attack 03 |
-| `rem.p2.reversalHeel`<br>**Hollow Reversal, the heel** | 48 | Foot 14–18 High 12 | 0.95, 1.45 | 0 | **0** the magenta ring, before the fight stands still for the catch: no guard and no parry stops the heel; **1** the rings have the blow, he goes over Kage backwards; **7** Kage is free again; **9** down behind him; **14** the heel: rolled through or left | Akari/Backflip, Akari/Hurricane Kick |
-| `rem.p2.hollowEchoCut`<br>**Takashi's Scar: Hollow Echo Cut** | 80 | Blade 16–20 High 9<br>Foot 46–50 Low 8 | 1.90, 1.50<br>1.05, 0.20 | +0.45, +0.30 | **4** the blade runs out of his left fist: he has no scabbard; **20** the cut hangs in the air; **36** the back of the blade home in his left fist: the click; **46** the hanging cut tears open | Takashi/Withdrawing Sword, Takashi/Stable Sword Inward Slash, Takashi/Sheathing Sword, Takashi/Leg Sweep |
-| `rem.p2.blinkCancel`<br>**Blink Cancel** | 68 | Blade 14–17 Mid 8<br>Blade 37–41 Mid 10 | 1.85, 1.20<br>1.85, 1.25 | +0.35 | **18** stuck fast in static until 24: the chime; **24** gone until 27, then behind Kage | Takashi/Stable Sword Outward Slash, SS slash (3) |
-| `rem.p2.memoryRewind`<br>**Memory Rewind** | 66 | Blade 26–31 Overhead 14 | 1.80, 0.70 | +0.50 | **10** the sword over his head, magenta along its edge: no guard stops this one | GS casting |
-| `rem.p2.rewound`<br>**Memory Rewind, once more** | 74 | Blade 34–38 Low 10 | 1.75, 0.25 | 0 | **0** the same blow backwards, until 18: a splice of the clip before; **20** low | GS slash (5) |
-| `rem.p2.corruptedFrames`<br>**Corrupted Frames** | 86 | Blade 32–35 Mid 9<br>Blade 50–53 Mid 9 | 1.80, 1.20<br>1.80, 1.20 | +3.20, +3.20 | **8** the first pose-ghost is pinned across the arena; **16** the second: both lines are seen; **20** coiled | Takashi/Great Sword High Spin Attack |
-| `rem.p2.glitchPush`<br>**Static Burst** | 40 | Palm 13–17 Mid 4 | 0.85, 1.25 | +0.12 | **3** armoured until 12 | Magic 2H Magic Area Attack 01, Takashi/Illegal Elbow Punch |
-
-### Phase III, Full Hollow Singularity (33 to 0 %)
+### Phase II, Arise (65 to 30 %)
 
 | Move | Frames | Blows: frames, level, damage | Lands: ahead, up | Step | Beats | Takes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rem.t3.hollow`<br>**Full Hollow Singularity** | 90 | none of his own | – | 0 | **14** the three wisps break; **36** both hands to his face: the mask closes; **58** the roar, until 80; **84** he hangs over the deck | GS power up, Takashi/Susanoo/Mutant Roaring |
-| `rem.p3.riftRend`<br>**Rift Rend** | 52 | Blade 20–25 High 11 | 1.90, 1.40 | +0.40 | **24** the crescent leaves along the deck, 9.5 m/s | GS slash (2), Takashi/Domain Expansion Cast/Floating |
-| `rem.p3.phantomPredation`<br>**Phantom Predation** | 106 | Blade 18–21 Mid 8<br>Foot 36–39 Mid 8<br>Blade 60–65 Overhead 12 | 1.80, 1.20<br>1.20, 1.30<br>1.60, 0.60 | 0 | **9** gone until 12, then at his left; **27** gone until 30, then at his right; **46** gone until 49, then over him | GS jump attack, Akari/Flying Kick, Takashi/Susanoo/Mutant Jump Attack |
-| `rem.p3.zeroPointFlurry`<br>**Zero-Point Flurry** | 126 | Blade 14–17 Mid 5<br>Foot 28–31 High 6<br>Blade 44–47 Low 6<br>Blade 62–65 Mid 8<br>Claw 82–87 Mid 13 | 1.80, 1.20<br>1.00, 1.50<br>1.80, 0.30<br>1.85, 1.20<br>1.60, 1.15 | +0.35, +0.55, +0.30, +0.40 | **50** gone until 53, then behind Kage; **68** his left hand goes back: 14 frames of warning | Axe melee combo attack ver. 2, Capoeira/chapa giratoria 2, Bosses/Mutant Swiping |
-| `rem.p3.corruptionCrush`<br>**Corruption Crush** | 74 | Claw 36–40 Overhead 15 | 0.90, 0.35 | +1.80 | **10** off the deck; **28** 2.4 m up, his left hand over his head; **36** the hand in the deck: the rift opens, 2.2 m wide, for 3 s | Takashi/Domain Expansion Cast/Floating, GS casting, SS casting, Takashi/Domain Expansion Cast/Stomp |
-| `rem.p3.hollowRewind`<br>**Singularity Rewind** | 66 | Blade 30–34 Mid 11 | 2.05, 1.20 | +2.20 | **0** the blow before, backwards, until 16: a splice | Agile/Thrust Slash |
-| `rem.p3.voidShove`<br>**Void Implosion** | 38 | Knee 12–16 Mid 4 | 0.65, 1.05 | +0.15 | **3** armoured until 11 | Magic 2H Magic Area Attack 02, Takashi/Illegal Knee |
-| `rem.p3.chorus`<br>**Chorus of Hollows** | 176 | Blade 140–144 High 9 | 1.90, 1.50 | +0.45 | **4** the arena goes dark; **20** Raikon's: the sword up, the mark under Kage; **54** the bolt, until 60; **72** Akari's: three shards round him; **84** the first leaves; **96** the second; **106** the third; **124** Takashi's: the blade home in his left fist, and still; **170** the hanging cut tears open | GS casting, Akari Magic 1H Magic Attack 02, Takashi/Withdrawing Sword, Takashi/Domain Expansion Cast/Pointing |
-| `rem.p3.clash`<br>**Chorus of Hollows, his own** | 64 | Blade 36–41 Overhead 14 | 1.70, 0.60 | +2.60 | **14** off the deck, both hands on the sword; **34** down | GS jump attack |
+| `rem.ariseEntry`<br>**Arise** | 124 | none of his own | – | 0 | **10** hunched over his left hand; **26** the claw goes into the deck; **34** dead silence, until 52; **54** the word: a wave runs out along the deck; **66** the first pool tears open, then one every 10 frames; **92** the roar, until 108; **114** he stands, three wisps round him | Takashi/Stomp, Takashi/Susanoo/Wide Arm Spell Casting, Takashi/Susanoo/Mutant Roaring |
+| `rem.ariseWave`<br>**Arise: Pack** | 78 | none of his own | – | 0 | **10** his left hand sinks, palm up; **24** the word, his hand comes up as if it lifted them; **28** a pool ahead of him; **38** one behind Kage; **48** below half his health a third; **60** he points at Kage | Magic 2H Cast Spell 01, Takashi/Pointing |
+| `rem.ariseAmbush`<br>**Arise: Snare** | 64 | none of his own | – | 0 | **8** one foot up; **20** it comes down: the magenta pool under Kage's feet; **46** the hands come out of it, until 54 | Takashi/Stomp, Magic 1H cast spell 01 |
+| `rem.ariseStampede`<br>**Arise: Swarm Surge** | 96 | none of his own | – | 0 | **14** both arms wide; **30** he throws them forward: the first of four; **44** the second; **58** the third; **72** the fourth | Magic 2H Magic Area Attack 01, Magic 2H Magic Attack 05 |
+| `rem.goblinBlink`<br>**Out of the Shadow** | 78 | Claw 40–45 Mid 11 | 1.75, 1.15 | 0 | **6** he sinks into his own shadow; **14** gone until 26; **26** out of a live goblin's back, beside Kage, still folded; **32** unfolded, the claw behind him | Magic 1H Magic Attack 02, Bosses/Mutant Swiping |
+| `rem.wispVolley`<br>**Three Small Fires** | 84 | none of his own | – | 0 | **10** his hand up, the three wisps stand still; **26** the first goes; **40** the second; **54** the third | Magic 1H Magic Attack 01, Magic 1H Magic Attack 03, Magic 2H Magic Attack 01 |
+| `rem.wispMaw`<br>**Three Become One** | 86 | none of his own | – | 0 | **12** the three run together between his hands; **46** he lets it go along the deck: magenta, jumped; **58** his hands stay out | Magic 2H Magic Attack 02, Magic 2H Magic Attack 04 |
+| `rem.mutantPunch`<br>**The Long Arm** | 70 | Claw 30–35 Mid 14 | 1.95, 1.20 | +0.60 | **16** the arm far behind him, longer than it was | Takashi/Susanoo/Mutant Punch |
+| `rem.shadowLeap`<br>**Void Leap** | 88 | Claw 42–47 Overhead 14 | 1.05, 0.45 | +2.40 | **14** off the deck; **30** high, both hands over his head; **42** the deck: spikes run out to both sides of him from 46 | Takashi/Susanoo/Mutant Jump Attack |
+| `rem.voidRoar`<br>**Void Pressure** | 60 | Palm 22–28 Mid 5 **magenta** | 1.30, 1.15 | 0 | **4** armoured until 21, the magenta tear; **14** folded over himself; **22** thrown open | Takashi/Susanoo/Mutant Flexing Muscles, Takashi/Susanoo/Mutant Roaring |
+| `rem.twinImpale`<br>**Twin Claw Impale** | 90 | Claw 13–15 Mid 5<br>Claw 23–25 Mid 5<br>Claw 33–35 High 5<br>Claw 56–60 Mid 11 | 1.35, 1.25<br>1.40, 1.05<br>1.40, 1.45<br>1.85, 1.20 | +0.35, +0.20, +0.20, +0.45 | **42** both hands behind him, still | Akari/Double Dagger Stab, Bosses/Mutant Swiping |
+
+Again, from the phases before: `rem.clawRend`, `rem.quadFlurry`, `rem.elbowRush`, `rem.chokeSlam`, `rem.chokeHold`, `rem.flyingKnee`, `rem.spiderSweep`, `rem.mmaChain`, `rem.backflipUpper`, `rem.phantomStep`.
+
+### Phase III, Hollow Eclipse (30 to 0 %)
+
+| Move | Frames | Blows: frames, level, damage | Lands: ahead, up | Step | Beats | Takes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rem.eclipseDomain`<br>**Domain Expansion: Abyssal Eclipse** | 150 | none of his own | – | 0 | **10** palms together; **40** off the deck; **62** dead silence: the world goes dark, until 74; **74** the domain is there; **96** the roar, until 116; **132** he hangs over the mirror | Takashi/Praying, Takashi/Floating, Takashi/Susanoo/Mutant Roaring |
+| `rem.voidBlinkFlurry`<br>**Void Blink Flurry** | 124 | Claw 20–23 Low 7<br>Claw 52–55 Mid 8<br>Claw 88–93 Overhead 12 | 1.70, 0.30<br>1.75, 1.25<br>1.15, 0.50 | 0 | **6** gone until 9; **38** gone until 41, then behind Kage; **70** gone until 73, then over him | Agile/Dodging, Bosses/Mutant Swiping, Takashi/Susanoo/Mutant Jump Attack |
+| `rem.eclipseVerdict`<br>**Eclipse Verdict** | 132 | Foot 88–92 Mid 10 | 1.00, 1.10 | +2.20 | **12** the first rift over Kage; **24** the second; **36** the third; **50** a bolt, then one every 24 frames; **74** out of his stance, between the second bolt and the third | Magic 2H Cast Spell 01, Akari/Flying Kick, Unarmed/Drop Kick |
+| `rem.voidSpearCage`<br>**Void Spear Cage** | 136 | Claw 58–62 Mid 9<br>Claw 92–96 Mid 12 **magenta** | 1.70, 1.20<br>1.70, 1.20 | 0 | **18** his foot comes down: four spears round Kage; **46** gone until 50, then across the cage; **80** gone until 84, then back across it | Takashi/Stomp, Bosses/Mutant Swiping |
+| `rem.abyssalGuillotine`<br>**Abyssal Guillotine** | 124 | Claw 78–83 Overhead 15 **magenta** | 1.00, 0.40 | 0 | **12** straight up; **18** gone until 70: only the storm eye overhead; **58** the mark under Kage stands still; **83** two waves run out along the deck | Akari/Jump, Takashi/Susanoo/Mutant Jump Attack |
+| `rem.hollowMirage`<br>**Hollow Mirage** | 100 | Claw 70–74 Mid 12 | 1.75, 1.20 | 0 | **12** there are two of him; **30** the one without eyes goes for Kage and breaks; **48** gone until 52, then behind Kage | Agile/Dodging, Bosses/Mutant Swiping |
+| `rem.eclipsePrison`<br>**Eclipse Prison** | 172 | Fist 66–69 Mid 6<br>Foot 102–105 High 7<br>Foot 140–145 Overhead 13 | 0.95, 1.30<br>1.00, 1.50<br>0.95, 0.60 | +0.60, +0.50, +0.90 | **22** four rings stand round Kage; **48** the first pulse, then one every 36 frames | Magic 2H Magic Attack 01, Unarmed/Quad Punch, Bosses/Mma Kick(1), Bosses/Flip Kick |
+| `rem.voidNodeBlitz`<br>**Void-Node Blitz** | 126 | Knee 18–22 Mid 7<br>Claw 46–50 Mid 7<br>Foot 76–81 High 10 | 0.70, 1.20<br>1.55, 1.20<br>1.00, 1.50 | 0 | **8** through Kage, and a ring stays where he was; **36** back through him, and a second; **64** over him, and a third | Unarmed/Flying Knee Punch Combo, Akari/Run Forward, Bosses/Flip Kick(1) |
+| `rem.voidCyclone`<br>**Void Cyclone** | 110 | Foot 20–23 Mid 5<br>Foot 32–35 Mid 5<br>Foot 44–47 Mid 5<br>Foot 58–63 High 10 | 1.00, 1.20<br>1.00, 1.20<br>1.00, 1.20<br>1.05, 1.50 | +3.40 | **72** two rings leave him, and come back | Akari/Hurricane Kick, Takashi/Hurricane Kick |
+| `rem.hollowUpper`<br>**Hollow Upper** | 80 | Claw 46–51 High 13 **magenta** | 1.35, 1.70 | -1.60, +2.10 | **2** over backwards: nothing touches him until 24; **26** the magenta tear | Unarmed/Back Flip To Uppercut |
+| `rem.eclipseCollapse`<br>**Eclipse Collapse** | 156 | none of his own | – | 0 | **16** he rises; **24** everything runs into his breast, until 104; **32** the ivory ring opens; **108** the whole arena but the ring | Magic 2H Magic Attack 03, Takashi/Floating |
+| `rem.voidThreads`<br>**Void Threads** | 112 | none of his own | – | 0 | **10** his long hand points; **20** the first line hangs, then one every 8 frames; **60** his hand snaps shut: all three open | Takashi/Pointing, Magic 1H cast spell 01 |
+| `rem.shatteredAbyss`<br>**Shattered Abyss** | 104 | none of his own | – | 0 | **20** his foot comes down: veins run out in the mirror; **48** spires under Kage, then twice more, one every 18 frames | Takashi/Stomp |
+| `rem.voidRain`<br>**Void Rain** | 168 | none of his own | – | 0 | **18** both hands up: eleven spears in the sky; **48** he points: they come; **78** the first strikes, one every 13 frames; **158** the great one | Magic 2H Cast Spell 01, Takashi/Pointing |
+| `rem.fivefoldVerdict`<br>**Fivefold Verdict** | 176 | none of his own | – | 0 | **14** off the mirror, 2.2 m up by 36; **48** he points; **64** the first rend, then on 82, 97, 110 and 122; **140** down again, open until the end | Takashi/Floating, Takashi/Pointing |
+| `rem.shadowTitanClaw`<br>**The Arms Behind Him** | 110 | Claw 28–32 Mid 8 | 1.60, 1.20 | +0.40 | **40** two great arms of ink stand behind him; **62** the first comes down 2.4 m ahead of him; **84** the second sweeps along the deck | Takashi/Susanoo/Mutant Punch, Takashi/Susanoo/Wide Arm Spell Casting |
+| `rem.tenfoldEclipse`<br>**Tenfold Eclipse** | 90 | none of his own | – | 0 | **9** he sinks; **24** out of reach, 2.6 m up by 30; **36** the sky shuts | Takashi/Floating |
+| `rem.tenfoldBeats`<br>**Tenfold Eclipse, the ten** | 250 | none of his own | – | 0 | **40** the first: one arm falls on each, the left one and the right one in turn. Then on 68, 94, 118, 130, 152, 163, 174, 194 and 228 | Takashi/Floating, Magic 1H Magic Attack 02, Takashi/Pointing |
+| `rem.tenfoldSpent`<br>**Tenfold Eclipse, over** | 110 | none of his own | – | 0 | **14** down on the mirror, one knee, until 60; **98** he hangs again | Action/hard landing |
+| `rem.tenfoldBroken`<br>**The Mask Breaks** | 170 | none of his own | – | 0 | **2** his head is thrown back, the mask splits; **16** he falls out of the air; **30** on his knees, his face bare, until 150 | Action/hard landing, Magic React Large From Front |
+
+Again, from the phases before: `rem.clawRend`, `rem.twinImpale`, `rem.voidRoar`.
 
 ### States
 
 | Clip | Takes |
 | --- | --- |
-| `Idle` | GS idle |
-| `Idle@siphon` | SS idle (4) |
-| `Idle@hollow` | Takashi/Domain Expansion Cast/Floating |
-| `Walk` | SS walk |
-| `Walk@hollow` | Takashi/Domain Expansion Cast/Strut Walking |
-| `Run` | SS run |
-| `Run@siphon` | Magic Sprint Forward |
-| `Crouch` | SS crouch idle |
-| `Jump` | Action Adventure Pack/jumping up |
+| `Idle` | Magic Idle 03, Capoeira/ginga sideways 1, Takashi/Floating |
+| `Walk` | Takashi/Strut Walking, Action/crouched sneaking right |
+| `Run` | Action/running, Magic Sprint Forward |
+| `Crouch` | Pro Magic Pack/Crouch Idle |
+| `Jump` | Magic Jump |
 | `Roll` | Agile/Stand To Roll |
-| `BackStep` | Akari/Backflip, Agile/Standing Dodge Backward |
-| `Block` | GS blocking (3) |
-| `Parry` | GS impact |
-| `HitRecoil` | GS impact (3) |
+| `BackStep` | Agile/Standing Dodge Backward, Agile/Dodging Back |
+| `Block` | Takashi/Body Block |
+| `Parry` | Capoeira/esquiva 1, Magic Block React Large |
+| `HitRecoil` | Magic React Large From Front |
 | `Death` | Magic React Death Backward |
 | `Launched` | Magic React Death Backward |
-| `GetUp` | Takashi/Kip Up, Pro Melee Axe Pack/crouch to standing idle |
-| `KnockOutLoser` | Magic React Death Backward |
-| `Impaled` | SS death (2) |
-| `Kneel` | SS death (2) |
+| `GetUp` | Takashi/Kip Up, Akari/Kip Up |
+| `KnockOutLoser` (only on the last body) | Magic React Death Backward |
+| `Impaled` (only on the last body) | Magic React Death Forward |
+| `Kneel` (only on the last body) | Action/hard landing |
 
 <!-- end of tables -->

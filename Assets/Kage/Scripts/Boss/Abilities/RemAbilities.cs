@@ -1,41 +1,46 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Kage
 {
     /// <summary>
-    /// Corrupted Rem, Kage's brother, boss of Act IV (docs/act4-sprite-moves/corrupted_rem.md). One <see cref="Fighter"/> in three <see cref="PhaseDef"/>s:
+    /// Corrupted Rem, Kage's brother, boss of Act IV (docs/act4-sprite-moves/corrupted_rem.md). He has no sword. One <see cref="Fighter"/> in three <see cref="PhaseDef"/>s:
     /// <list type="number">
-    /// <item><b>Half-Corrupted</b> (100 to 66 %): family steel, which is guarded and parried, and a Hollow claw on his left hand, which is neither. RemAbilities.Family.cs.</item>
-    /// <item><b>Borrowed Scars</b> (66 to 33 %): a blow of each of the three bosses, and time that stutters. RemAbilities.Siphon.cs and .Rewind.cs.</item>
-    /// <item><b>Full Hollow Singularity</b> (33 to 0 %): all of it at once. RemAbilities.Hollow.cs, and Chorus of Hollows at 15 % in .Finale.cs.</item>
+    /// <item><b>The Hollow Predator</b> (100 to 65 %): fists, elbows, knees, heels, and a claw that reaches further than it should. RemAbilities.Predator.cs.</item>
+    /// <item><b>Arise</b> (65 to 30 %): the same, longer, and what crawls out of the deck when he calls it. RemAbilities.Arise.cs and .Goblins.cs.</item>
+    /// <item><b>Hollow Eclipse</b> (30 to 0 %): the last phases of Raikon (.Storm.cs), Akari (.Rings.cs) and Takashi (.Severance.cs), made his own. Once, at 15 %: Tenfold Eclipse, .Finale.cs.</item>
     /// </list>
     /// Every frame, reach and height is in Tools/kage_combat/characters/corrupted_rem_contract.py, by which his drawings are made too. Run it after a change: it says where this code and the table differ.
+    /// What he keeps in mind from one move to the next is a <see cref="RemMind"/>.
     /// </summary>
     public static partial class RemAbilities
     {
         // ---------------------------------------------------------------- ids. Clips, cues and sounds go by them.
-        /// <summary>Phase I. The last two of each pair are only ever come to out of another: what the snare has caught, and what the counter stance answers with.</summary>
-        public const string SwallowRush = "rem.p1.swallowRush", SplitDiscipline = "rem.p1.splitDiscipline", CrescentVault = "rem.p1.crescentVault", HollowSnare = "rem.p1.hollowSnare",
-            SnareThrow = "rem.p1.snareThrow", ArmadaSweep = "rem.p1.armadaSweep", HiltCheck = "rem.p1.hiltCheck", ClawRiposte = "rem.p1.clawRiposte", BrothersCounter = "rem.p1.brothersCounter",
-            CounterStab = "rem.p1.counterStab";
-        /// <summary>Phase II. <see cref="SiphonChain"/> is an ability without a clip: two others in a row.</summary>
-        public const string SiphonEntry = "rem.t2.siphon", VioletSkyfall = "rem.p2.violetSkyfall", ThunderStep = "rem.p2.thunderStep", MemoryShards = "rem.p2.memoryShards",
-            SakuraGlitch = "rem.p2.sakuraGlitch", ReversalHeel = "rem.p2.reversalHeel", HollowEchoCut = "rem.p2.hollowEchoCut", BlinkCancel = "rem.p2.blinkCancel", MemoryRewind = "rem.p2.memoryRewind",
-            Rewound = "rem.p2.rewound", CorruptedFrames = "rem.p2.corruptedFrames", GlitchPush = "rem.p2.glitchPush", SiphonChain = "rem.p2.siphonChain";
-        /// <summary>Phase III, and the four borrowed blows at 15 %.</summary>
-        public const string HollowEntry = "rem.t3.hollow", RiftRend = "rem.p3.riftRend", PhantomPredation = "rem.p3.phantomPredation", ZeroPointFlurry = "rem.p3.zeroPointFlurry",
-            CorruptionCrush = "rem.p3.corruptionCrush", HollowRewind = "rem.p3.hollowRewind", VoidShove = "rem.p3.voidShove", Chorus = "rem.p3.chorus", Clash = "rem.p3.clash";
+        /// <summary>Phase I. <see cref="ChokeHold"/> and <see cref="TakedownSlam"/> are only ever come to out of the grab before them.</summary>
+        public const string ClawRend = "rem.clawRend", QuadFlurry = "rem.quadFlurry", ElbowRush = "rem.elbowRush", KneeExecution = "rem.kneeExecution", ChokeSlam = "rem.chokeSlam", ChokeHold = "rem.chokeHold",
+            Takedown = "rem.takedown", TakedownSlam = "rem.takedownSlam", FlyingKnee = "rem.flyingKnee", SpiderSweep = "rem.spiderSweep", MmaChain = "rem.mmaChain", BackflipUpper = "rem.backflipUpper",
+            FlipCrush = "rem.flipCrush", Headbutt = "rem.headbutt", PhantomStep = "rem.phantomStep";
+        /// <summary>Phase II.</summary>
+        public const string AriseEntry = "rem.ariseEntry", AriseWave = "rem.ariseWave", AriseAmbush = "rem.ariseAmbush", AriseStampede = "rem.ariseStampede", GoblinBlink = "rem.goblinBlink",
+            WispVolley = "rem.wispVolley", WispMaw = "rem.wispMaw", MutantPunch = "rem.mutantPunch", ShadowLeap = "rem.shadowLeap", VoidRoar = "rem.voidRoar", TwinImpale = "rem.twinImpale";
+        /// <summary>Phase III: Raikon's five, Akari's five and Takashi's five.</summary>
+        public const string EclipseDomain = "rem.eclipseDomain",
+            VoidBlinkFlurry = "rem.voidBlinkFlurry", EclipseVerdict = "rem.eclipseVerdict", VoidSpearCage = "rem.voidSpearCage", AbyssalGuillotine = "rem.abyssalGuillotine", HollowMirage = "rem.hollowMirage",
+            EclipsePrison = "rem.eclipsePrison", VoidNodeBlitz = "rem.voidNodeBlitz", VoidCyclone = "rem.voidCyclone", HollowUpper = "rem.hollowUpper", EclipseCollapse = "rem.eclipseCollapse",
+            VoidThreads = "rem.voidThreads", ShatteredAbyss = "rem.shatteredAbyss", VoidRain = "rem.voidRain", FivefoldVerdict = "rem.fivefoldVerdict", ShadowTitanClaw = "rem.shadowTitanClaw";
+        /// <summary>Once, at 15 %: he rises, the ten, and then one of two: over, or all ten turned aside and the mask broken.</summary>
+        public const string TenfoldEclipse = "rem.tenfoldEclipse", TenfoldBeats = "rem.tenfoldBeats", TenfoldSpent = "rem.tenfoldSpent", TenfoldBroken = "rem.tenfoldBroken";
 
         /// <summary>His phases by index, and the stances of the last two (<see cref="PhaseDef.stance"/>).</summary>
-        public const int Half = 0, Siphon = 1, Singularity = 2;
-        public const string SiphonStance = "siphon", HollowStance = "hollow";
-        /// <summary>Health fractions: the two later phases, the two scars in a row, and Chorus of Hollows.</summary>
-        public const float SiphonAt = .66f, ChainBelow = .50f, HollowAt = .33f, ChorusAt = .15f;
+        public const int Predator = 0, Arise = 1, Eclipse = 2;
+        public const string AriseStance = "arise", EclipseStance = "eclipse";
+        /// <summary>Health fractions: the two later phases, the third goblin of a pack, and Tenfold Eclipse.</summary>
+        public const float AriseAt = .65f, ThirdBelow = .50f, EclipseAt = .30f, TenfoldAt = .15f;
 
         // ---------------------------------------------------------------- what the phases are opened and closed with. Each is set by the Register of its file, null until somebody has written it.
-        public static MoveDef SiphonMove { get; private set; }
-        public static MoveDef HollowMove { get; private set; }
-        public static MoveDef ChorusMove { get; private set; }
+        public static MoveDef AriseMove { get; private set; }
+        public static MoveDef EclipseMove { get; private set; }
+        public static MoveDef TenfoldMove { get; private set; }
 
         static readonly List<string>[] Kits = { new(), new(), new() };
         static bool _registered;
@@ -57,7 +62,12 @@ namespace Kage
         /// <summary>He is in <paramref name="phase"/> and its entry has begun.</summary>
         public static bool In(Fighter f, int phase) => f?.Phases != null && f.Phases.Index == phase && f.Phases.InStance;
         public static bool IsRem(Fighter f) => f != null && f.CharacterId == CorruptedRem.Id;
+        /// <summary>He is in a move with this id.</summary>
+        public static bool Plays(Fighter f, string id) => f != null && f.IsAttacking && f.move != null && f.move.id == id;
+        /// <summary>The ten are coming: nothing Kage turns aside ends it, and only the last of it is open to him.</summary>
+        public static bool InTenfold(Fighter f) => Plays(f, TenfoldEclipse) || Plays(f, TenfoldBeats);
 
+        // ---------------------------------------------------------------- how an ability of his is registered
         /// <summary>
         /// One of his arts in a phase: its beats (.windup on frame 1, .release on <paramref name="release"/>, .contact, .contact2 ... on each blow, .fade after the last), and when he may want it. The same move may be
         /// given to more than one phase with <see cref="Also"/>.
@@ -78,40 +88,215 @@ namespace Kage
         }
 
         /// <summary>An ability that is registered already is his in this phase too.</summary>
-        static void Also(int phase, string id) { if (!Kits[phase].Contains(id)) Kits[phase].Add(id); }
+        static void Also(int phase, params string[] ids) { foreach (string id in ids) if (!Kits[phase].Contains(id)) Kits[phase].Add(id); }
 
-        /// <summary>Builds and registers everything he has, once.</summary>
+        /// <summary>Builds and registers everything he has, once. The order is the order of his slots.</summary>
         public static void Register()
         {
             if (_registered) return;
             _registered = true;
             RemCues.Register();
-            RegisterFamily();
-            RegisterSiphon();
-            RegisterRewind();
-            RegisterHollow();
+            RegisterPredator();
+            RegisterArise();
+            RegisterGoblins();
+            RegisterStorm();
+            RegisterRings();
+            RegisterSeverance();
             RegisterFinale();
             RegisterStrings();
         }
 
-        static partial void RegisterFamily();
-        static partial void RegisterSiphon();
-        static partial void RegisterRewind();
-        static partial void RegisterHollow();
+        static partial void RegisterPredator();
+        static partial void RegisterArise();
+        static partial void RegisterGoblins();
+        static partial void RegisterStorm();
+        static partial void RegisterRings();
+        static partial void RegisterSeverance();
         static partial void RegisterFinale();
-        /// <summary>What he goes straight into from what (<see cref="BossTuning.Chain"/>), once every phase's moves are there.</summary>
-        static partial void RegisterStrings();
-        /// <summary>Phase III's own strings (RemAbilities.Hollow.cs): called at the end of <see cref="RegisterStrings"/>.</summary>
-        static partial void HollowStrings(System.Action<string, string[]> from);
 
         /// <summary>A phase opens, or with the first one a round begins (<see cref="PhaseDef.onEnter"/>).</summary>
         internal static void Enters(Fighter f, int phase)
         {
-            BrokenTimeEnters(f, phase);
-            HollowEnters(f, phase);
+            if (f?.ctx == null) return;
+            Clear(f);
+            RemMind.Of(f).Enters(phase);
         }
-        static partial void BrokenTimeEnters(Fighter f, int phase);
-        /// <summary>For phase III and the finale: whatever they keep about him starts again here. Called for every phase, and with 0 when a round begins.</summary>
-        static partial void HollowEnters(Fighter f, int phase);
+
+        /// <summary>Nothing of his lies on the deck, hangs in the air or flies any more. What is striking on this very frame may be what has won it for him: it ends by itself, and has nobody left to strike.</summary>
+        internal static void Clear(Fighter f)
+        {
+            if (f?.ctx == null) return;
+            bool won = f.opponent != null && f.opponent.state == FState.KO;
+            foreach (var h in new List<Hazard>(f.ctx.Hazards)) if (h != null && h.Owner == f && !(won && h.Phase == HazardPhase.Strike)) h.Kill();
+            foreach (var p in new List<Projectile>(f.ctx.Projectiles)) if (p != null && p.Owner == f) p.Kill();
+        }
+
+        // ---------------------------------------------------------------- what moves of more than one phase need
+        /// <summary>Metres he keeps from a wall wherever he puts himself.</summary>
+        const float FromTheWall = .40f;
+        /// <summary>A place on the floor he stands on, never in a wall or past the edge of a ledge.</summary>
+        internal static float Standing(Fighter f, float x)
+        {
+            float lo = f.StandMin + FromTheWall, hi = f.StandMax - FromTheWall;
+            return lo > hi ? (lo + hi) * .5f : Mathf.Clamp(x, lo, hi);
+        }
+
+        /// <summary>To the other side of Kage, <paramref name="away"/> metres off and looking at him, or back to his own where a wall is. True when he is behind him.</summary>
+        internal static bool Beside(Fighter f, float away)
+        {
+            var kage = f.opponent;
+            if (kage == null) return false;
+            float side = Mathf.Abs(kage.Pos.x - f.Pos.x) > .02f ? Mathf.Sign(kage.Pos.x - f.Pos.x) : f.facing, x = Standing(f, kage.Pos.x + side * away);
+            bool behind = (x - kage.Pos.x) * side >= .70f;
+            if (!behind) x = Standing(f, kage.Pos.x - side * away);
+            f.Warp(new Vector2(x, f.Pos.y), kage.Pos.x);
+            return behind;
+        }
+
+        internal static void TurnsToHim(Fighter f)
+        {
+            if (f.opponent != null && Mathf.Abs(f.opponent.Pos.x - f.Pos.x) > .05f) f.SetFacing(f.opponent.Pos.x - f.Pos.x, true);
+        }
+
+        /// <summary>His feet follow these heights over the deck, in metres at these frames of the move, and gravity waits. Whatever ends the move lets him fall.</summary>
+        static MoveDef Floats(this MoveDef m, params (int frame, float up)[] way)
+        {
+            int from = way[0].frame, to = way[^1].frame;
+            m.Hang(from, to);
+            for (int k = from; k <= to; k++) m.Step(k, f => TakashiAbilities.FliesAt(f, HeightAt(way, f.MoveTime)));
+            return m;
+        }
+
+        /// <summary>Fastest off the deck, slowest at the top, and faster and faster down.</summary>
+        static float HeightAt((int frame, float up)[] way, float t)
+        {
+            for (int i = 1; i < way.Length; i++)
+            {
+                if (t > way[i].frame) continue;
+                float u = Mathf.InverseLerp(way[i - 1].frame, way[i].frame, t), a = way[i - 1].up, b = way[i].up;
+                return Mathf.Lerp(a, b, b > a ? 1f - (1f - u) * (1f - u) : u * u);
+            }
+            return way[^1].up;
+        }
+
+        /// <summary>A step that does not run past Kage: he stops this far before him.</summary>
+        static MoveDef NoNearer(this MoveDef m, int from, int to, float metres)
+        {
+            for (int k = from; k <= to; k++)
+                m.Step(k, f =>
+                {
+                    if (f.opponent == null || f.rb == null) return;
+                    float ahead = (f.opponent.Pos.x - f.Pos.x) * f.facing;
+                    if (ahead > 0f && ahead < metres) f.rb.linearVelocity = new Vector2(0f, f.rb.linearVelocity.y);
+                });
+            return m;
+        }
+
+        /// <summary>A cue of his at a place, for what no move plays by itself.</summary>
+        internal static void Shows(Fighter f, string cue, Vector2 at, float seconds = 0f, Vector2 size = default, Transform follow = null)
+        {
+            if (f != null && f.PresentsCombat) EffectCues.Play(cue, at, new CueArgs { owner = f, dir = new Vector2(f.facing, 0f), scale = 1f, seconds = seconds, size = size, follow = follow });
+        }
+    }
+
+    /// <summary>
+    /// What he keeps in mind from one move to the next, one for each Rem and fight, in the fight's late tick: his goblins (RemAbilities.Goblins.cs), what of the three bosses' he has hung in the air or laid on the
+    /// deck (.Storm.cs, .Rings.cs, .Severance.cs), and the ten (.Finale.cs). Each of those files has its own part of this class: fields of its own, and the partial methods below it needs.
+    /// </summary>
+    public sealed partial class RemMind : ILateTick
+    {
+        readonly Fighter _f;
+        readonly FightContext _ctx;
+        bool _over;
+
+        RemMind(Fighter f)
+        {
+            (_f, _ctx) = (f, f.ctx);
+            _ctx.LateTicks.Add(this);
+            _ctx.Events.Published += Hears;
+        }
+
+        public static RemMind Peek(Fighter f)
+        {
+            if (f?.ctx == null) return null;
+            var ticks = f.ctx.LateTicks;
+            for (int i = 0; i < ticks.Count; i++) if (ticks[i] is RemMind m && m._f == f) return m;
+            return null;
+        }
+        /// <summary>His, made when it is first asked for; null outside a fight.</summary>
+        internal static RemMind Of(Fighter f) => f?.ctx == null ? null : Peek(f) ?? new RemMind(f);
+
+        /// <summary>The fight's frame.</summary>
+        int Now => _ctx.Clock.Frame;
+        Fighter Kage => _f.opponent;
+
+        /// <summary>A phase opens; with <see cref="RemAbilities.Predator"/> a round does.</summary>
+        internal void Enters(int phase)
+        {
+            _over = false;
+            EntersGoblins(phase);
+            EntersStorm(phase);
+            EntersRings(phase);
+            EntersSeverance(phase);
+            EntersFinale(phase);
+        }
+
+        void Hears(CombatEvent e)
+        {
+            if (_f == null) return;
+            if (e.Type == CombatEventType.KnockedOut && (e.Target == _f || e.Target == _f.opponent))
+            {
+                _over = true;
+                RemAbilities.Clear(_f);
+                Enters_Over();
+                return;
+            }
+            HearsGoblins(e);
+            HearsStorm(e);
+            HearsRings(e);
+            HearsSeverance(e);
+            HearsFinale(e);
+        }
+
+        /// <summary>Somebody has won: as a phase that opens, but nothing may begin again.</summary>
+        void Enters_Over()
+        {
+            OverGoblins();
+            OverEclipse();
+            OverFinale();
+        }
+
+        public void LateTick()
+        {
+            if (_f == null || _f.ctx == null || _over) return;
+            if (_f.state == FState.KO || _f.health <= 0f) return;
+            TickGoblins();
+            TickStorm();
+            TickRings();
+            TickSeverance();
+            TickFinale();
+        }
+
+        // ---- RemAbilities.Goblins.cs
+        partial void EntersGoblins(int phase);
+        partial void HearsGoblins(CombatEvent e);
+        partial void TickGoblins();
+        partial void OverGoblins();
+        // ---- RemAbilities.Storm.cs, .Rings.cs, .Severance.cs
+        partial void EntersStorm(int phase);
+        partial void EntersRings(int phase);
+        partial void EntersSeverance(int phase);
+        partial void HearsStorm(CombatEvent e);
+        partial void HearsRings(CombatEvent e);
+        partial void HearsSeverance(CombatEvent e);
+        partial void TickStorm();
+        partial void TickRings();
+        partial void TickSeverance();
+        partial void OverEclipse();
+        // ---- RemAbilities.Finale.cs
+        partial void EntersFinale(int phase);
+        partial void HearsFinale(CombatEvent e);
+        partial void TickFinale();
+        partial void OverFinale();
     }
 }

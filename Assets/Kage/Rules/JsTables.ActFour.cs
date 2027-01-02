@@ -12,12 +12,12 @@ namespace Kage.Rules
             new JsEnemy
             {
                 Id = "corrupted_rem", Name = "Corrupted Rem", Title = "Echo of a Brother", Type = "boss", Ai = "boss", Hp = 720, Def = 0.12, Dmg = 1.20, Speed = 1.18, Defeat = "finisher", Accent = "#C79BFF",
-                Tip = "Parry the pale flash of his sword. Dodge the magenta claw.",
-                Taunt = "First one down loses. You remember the rule, brother. I don't remember the rest.",
+                Tip = "Parry the pale stars. Jump or roll from magenta. Strike his goblins back at him.",
+                Taunt = "I left the sword with the boy you knew, brother. These hands are not mine. They remember you.",
                 Phases = new[]
                 {
-                    new JsPhase { Name = "Half-Corrupted", At = 1 }, new JsPhase { Name = "Borrowed Scars", At = 0.66, Aggressive = true },
-                    new JsPhase { Name = "Full Hollow Singularity", At = 0.33, Aggressive = true },
+                    new JsPhase { Name = "The Hollow Predator", At = 1, Aggressive = true }, new JsPhase { Name = "Arise", At = 0.65, Aggressive = true },
+                    new JsPhase { Name = "Hollow Eclipse", At = 0.30, Aggressive = true },
                 },
             },
             new JsEnemy { Id = "witness", Name = "The Witness", Title = "Architect of Echoes", Type = "boss", Ai = "boss", Hp = 1, Accent = "#C79BFF" },

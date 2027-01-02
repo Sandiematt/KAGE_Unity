@@ -328,7 +328,7 @@ namespace Kage
                 case Moro.Id: return second ? _secondStance ??= MoroMoves.Reared() : _firstStance ??= MoroMoves.Slack();
                 case Nagi.Id: return second ? _secondStance ??= NagiMoves.Hushed() : _firstStance ??= NagiMoves.Stilled();
                 case Soma.Id: return second ? _secondStance ??= SomaMoves.Open() : _firstStance ??= SomaMoves.Still();
-                case CorruptedRem.Id: return !second ? _firstStance ??= CorruptedRemMoves.Family() : Phases.Current.stance == RemAbilities.HollowStance ? _thirdStance ??= CorruptedRemMoves.Hovering() : _secondStance ??= CorruptedRemMoves.Scarred();
+                case CorruptedRem.Id: return !second ? _firstStance ??= CorruptedRemMoves.Prowls() : Phases.Current.stance == RemAbilities.EclipseStance ? _thirdStance ??= CorruptedRemMoves.Hangs() : _secondStance ??= CorruptedRemMoves.Looms();
                 case Takashi.Id: return second && Phases.Current.stance != TakashiAbilities.SusanooStance ? _secondStance ??= TakashiMoves.Drawn() : _firstStance ??= TakashiMoves.Sheathed();
                 default: return null;
             }

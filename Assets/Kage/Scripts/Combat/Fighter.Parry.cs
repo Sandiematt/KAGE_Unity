@@ -298,7 +298,7 @@ namespace Kage
         /// </summary>
         bool CarriesOnThrough(in HitInfo info)
         {
-            if (CastingRequiem || RemAbilities.InChorus(this)) return true;      // nothing he turns aside ends that
+            if (CastingRequiem || RemAbilities.InTenfold(this)) return true;      // nothing he turns aside ends that
             if (!ParryT.stringsGoOn || OldRules || isPlayer || info.w == null || state != FState.Attack || move == null || move.id != info.moveId) return false;
             if (input is not AIInputSource { IsProfiled: true, LegacyReplay: false }) return false;
             foreach (var w in move.hits) if (w.from > info.w.to) return true;
@@ -311,7 +311,7 @@ namespace Kage
             var t = ParryT;
             rig.Squash(0.04f);
             rig.Flash(Color.white, 0.35f, 12f);
-            if (CastingRequiem || RemAbilities.InChorus(this)) return 0f;
+            if (CastingRequiem || RemAbilities.InTenfold(this)) return 0f;
             float share = t.PostureShareFor(Tier) * t.stringPostureMul * ParryWeight(by, perfect);
             return AddPosture(PostureMax * share, true, new HitInfo { attacker = by, moveId = info.moveId, window = info.window, contact = by.LastParryContact });
         }
@@ -439,7 +439,7 @@ namespace Kage
         {
             // AkariFight.Keep places a ring tell on a move step for each hit window.
             if (CharacterId == Akari.Id && AkariFight.AllMoves.Contains(m)) return true;
-            // every blow of his has its glint or its claw, seen and heard (RemLines); a second warning would sound over the chime of Blink Cancel
+            // every blow of his has its star, pale or magenta, seen and heard (RemLines): a second warning would sound over it
             if (CharacterId == CorruptedRem.Id) return true;
             return SpriteRoster.IsActTwos(CharacterId) ? m.HasAuthoredTell : m.cues.Count > 0;
         }

@@ -54,26 +54,13 @@ On a road at most 4 foes are up and 2 attack (`EngagementManager`). A cleared ga
 
 ## Corrupted Rem
 
-Kage's brother, or what the Core made of its memory of him. Three phases on one body: family steel and a claw; what the three bosses left in him; then all of it at once. [His move sheet](act4-sprite-moves/corrupted_rem.md) has every frame, and `corrupted_rem_contract.py` is where the numbers live.
+Kage's brother, or what the Core made of its memory of him. Three phases, and a body for each: a predator with bare hands, the one who calls what crawls out of the deck, and what is left when the last phases of the three bosses have gone into him. [His move sheet](act4-sprite-moves/corrupted_rem.md) has the rules, `Tools/kage_combat/characters/corrupted_rem_contract.py` the numbers.
 
-**How he looks** is settled by the owner's pictures, all in `docs/reference`:
-
-| Picture | What it settles |
-| --- | --- |
-| `hollow-rem-front.png` | His proportions and every garment |
-| `hollow-rem.png` | The side view that the game shows, the back with the crescent, both stances |
-| `hollow-rem-parts.png`, `hollow-rem-parts.json` | Each part by itself, and his sword |
-| `zankyo.png` | The sword, Zankyō, close up |
-| `Tools/kage_combat/assets/corrupted_rem/Rem_rigged.fbx` | The owner's 3D model: 24,957 vertices, 1.80 m, Y up in the file, weighted to 25 Mixamo bones, its 4096 px paint inside. It is the same man as `hollow-rem-front.png`, without a sword |
-
-- **The sword is Zankyō** (confirmed by the owner, 2027-01-02), as on the parts sheet: a long silver edge, a shorter black spine with a gold cap, an open slot between them, a crescent guard, a violet ribbon. `hollow-rem.png` is older and shows a plain katana. He has no scabbard.
-- **He has no look at present.** The owner approved one on 2027-01-02 and scrapped it the same day, before it was in the game. Until he has decided on another, the game shows Young Rem's drawings for him in Act IV. The scrapped one is in git up to commit a36ce833f: don't bring it back.
-- **Young Rem is another fighter** (`young_rem`, the spar after Act I) and keeps his own drawings (the owner, 2027-01-02). Nothing of `corrupted_rem` is shown there, and nothing of his is changed for Act IV.
-- **His body is drawn the same in all three phases**, because the pictures show one body. The claw, the three wisps, the static and the mask of phase III are live effects on his left hand, round him and on his face, and in no drawing. So they can grow, glitch and break, and the pictures stay true.
-- **His face** is the black one of the pictures with two white eyes. The mask of phase III is a mask of violet light over it. When it breaks at the end, the face of the pictures is under it.
+- **He has no sword** (the owner, 2027-01-02). His first fight, with Zankyō, and his first two looks are scrapped. They are in git up to commit 910dac0e2; don't bring them back.
+- **His look** is the ivory one, in three phases, built on the owner's own rig: `docs/reference/corrupted-rem-ivory-*.png`, drawn by `characters/corrupted_rem_parts.py`. The mask, the claws, the eye in his shoulder and the black light in his breast are drawn on him. The wisps of phase II and the halo of phase III are live.
+- **Young Rem is another fighter** (`young_rem`, the spar after Act I) and keeps his own drawings. Nothing of `corrupted_rem` is shown there, and nothing of his is changed for Act IV.
 - He is about Kage's height (body scale 1.00).
-
-**His colours of warning:** steel that can be parried glints lavender-white `#F1DEFF`, the claw that nothing stops tears magenta `#FF4FD8`. Never the other way round.
+- **The plain purple scene** is the act's until phase III, when his domain shuts it out (the owner, 2027-01-02, asked for it in this fight alone).
 
 ## Balance
 
@@ -126,11 +113,9 @@ Everybody works in one checkout, on `main`. A file has one owner at a time. In a
 | --- | --- |
 | Map, roads, look, words | `Rules/StageTable.ActFour*.cs`, `GameRules.*`, `JsTables.ActFour.cs`, `engagement.json`, `Stage/Backdrops/HollowPointBackdrop.cs`, `UI/Screens/CampaignScreen.cs`, `UI/Flow/CampaignView.cs`, `UI/HudPortrait.cs`, `GLOSSARY.md` |
 | Echoes | `Shaders` and repainting, `VFX/Vfx.HollowOverride.cs`, `Character/Roster/HollowEchoes.cs`, `CharacterDef.echoOf`, the sprite roster's rows for them |
-| Rem's body and states | `characters/corrupted_rem.py`, `corrupted_rem_parts.py` and its parts, `corrupted_rem_states.py`, `corrupted_rem_proof.py`, packing and import |
-| Rem's attacks, drawn | `characters/corrupted_rem_family.py`, `corrupted_rem_siphon.py`, `corrupted_rem_hollow.py`, `Sprites/SpriteSplices.ActFour.cs` |
-| Rem's fight, I and II | `Character/Roster/CorruptedRem.cs`, `PartSets/CorruptedRemPartSet.cs`, `Combat/Foes/CorruptedRemMoves.cs`, `Combat/CorruptedRemStyle.cs`, `Boss/Abilities/RemAbilities.cs`, `.Family.cs`, `.Siphon.cs`, `.Rewind.cs`, `RemCues.cs` |
-| Rem's fight, III, and its effects | `RemAbilities.Hollow.cs`, `.Finale.cs`, `RemCues.Hollow.cs`, `VFX/Boss/Vfx.RemHollow.cs`, `Vfx.RemFinale.cs` |
-| Rem's effects, I and II | `VFX/Boss/Vfx.RemStrikes.cs`, `Vfx.RemSiphon.cs`, `Vfx.RemGlitch.cs`, `Vfx.RemRewind.cs` |
+| Rem's drawings | `characters/corrupted_rem*.py`, `corrupted_rem_strip.py`, packing and import, `Sprites/SpriteSplices.ActFour.cs` |
+| Rem's fight | `Character/Roster/CorruptedRem.cs`, `PartSets/CorruptedRemPartSet.cs`, `Combat/Foes/CorruptedRemMoves.cs`, `Combat/CorruptedRemStyle.cs`, `Boss/Abilities/RemAbilities*.cs`, `RemCues*.cs` |
+| Rem's effects and his domain | `VFX/Boss/Vfx.Rem*.cs`, `Stage/ArtScenes/AbyssalEclipse*.cs` |
 
 **Cues** are the seam between fight and effects, as with Takashi: whoever makes the fight registers a cue silent (`RemCues.Silent`), whoever makes the effect registers the same name again with what it shows.
 
@@ -138,6 +123,5 @@ Everybody works in one checkout, on `main`. A file has one owner at a time. In a
 
 - No tests, by the owner's order (above).
 - `HollowPalette` in the specification is `EchoPalette` here. The name was taken.
-- The specification draws a claw and a mask on him, and its own placeholder says to follow the pictures. The pictures have neither, so both are live effects (confirmed by the owner, 2027-01-02).
+- Corrupted Rem's fight, look and sword are no longer those of the specification (section 5): see above.
 - The specification tints each boss arena after its first home. The owner wants one plain purple scene instead.
-- `hollowSnare`, `sakuraGlitch` and `brothersCounter` are two clips each, before and after the catch. `memoryRewind` is the blow and `rewound` its second run. `siphonChain` has no clip: it is two others in a row.
