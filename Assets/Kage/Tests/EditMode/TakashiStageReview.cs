@@ -9,7 +9,8 @@ namespace Kage.Tests
     /// <summary>Run through Tools/kage_unity.py with -executeMethod Kage.Tests.TakashiStageReview.Render -quit.</summary>
     public static class TakashiStageReview
     {
-        const string Dir = "Screenshots/review/act3-takashi";
+        /// <summary>-out writes them somewhere else, to lie beside older ones.</summary>
+        static string Dir { get { var a = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(a, "-out"); return i >= 0 && i + 1 < a.Length ? a[i + 1] : "Screenshots/review/act3-takashi"; } }
         const int W = 1600, H = 900;
 
         static void Save(string name, Texture2D picture)

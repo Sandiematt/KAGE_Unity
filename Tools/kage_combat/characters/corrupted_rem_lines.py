@@ -105,6 +105,21 @@ def home(t, e='s', **more):
     return k(t,e=e,home=True,**more)
 
 
+def breaths(since, stay, take):
+    """Instead of one held picture after his last blow: his chest heaves, his arms sink with it, and his clothes come to rest, since the clip's own time runs on."""
+    n, rows = max(1,round((stay['at']-since)/13)), []
+    for i in range(1,n+1):
+        pose, full = dict(stay['pose']), i%2
+        pose['w'] = pose['w']*.3+.12
+        if full:
+            pose['L'] -= 3.5
+            pose.update({limb:pose[limb]+by for limb,by in (('ra',-2),('rf',-3.5),('la',-2),('lf',-4)) if pose[limb] is not None})
+            if pose['nod'] is not None:
+                pose['nod'] -= 4
+        rows.append(dict(at=since+(stay['at']-since)*i/n,e='s',hold=False,src=(take[0],round(take[1]+.8*full,3)),cut=False,pose=pose))
+    return rows
+
+
 HOME = 16       # frames of a move he takes to be back in his stance
 EASE = dict(s=lambda t: t*t*(3-2*t), lin=lambda t: t, out=lambda t: 1-(1-t)**2.2, **{'in':lambda t: t**2.2})
 
@@ -179,6 +194,8 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
         rows.insert(-1,dict(rows[-2],at=rows[-1]['at']-HOME,hold=True,src=None,cut=False))
         if rows[-3]['hold']:
             rows.pop(-3)
+    if len(rows)>2 and ends and rows[-2]['hold']:
+        rows[-2:-1] = breaths(rows[-3]['at'],rows[-2],next(row['src'] for row in reversed(rows[:-1]) if row['src']))
     n = len(at)
     nearest = [min(range(n),key=lambda i:abs(at[i]-row['at'])) for row in rows]
     if nearest[-1]<n-1:

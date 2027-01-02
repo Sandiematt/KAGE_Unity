@@ -327,6 +327,7 @@ namespace Kage
 
         float GetParriedCore(Fighter by, in HitInfo info, Vector2 breakContact, bool perfect)
         {
+            using var voice = Vfx.As(this);
             var t = ParryT;
             var tier = Tier;
             int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0) + (perfect ? t.perfectStaggerBonus : 0) + (by.Style?.parryStagger ?? 0);
@@ -438,6 +439,8 @@ namespace Kage
         {
             // AkariFight.Keep places a ring tell on a move step for each hit window.
             if (CharacterId == Akari.Id && AkariFight.AllMoves.Contains(m)) return true;
+            // every blow of his has its glint or its claw, seen and heard (RemLines); a second warning would sound over the chime of Blink Cancel
+            if (CharacterId == CorruptedRem.Id) return true;
             return SpriteRoster.IsActTwos(CharacterId) ? m.HasAuthoredTell : m.cues.Count > 0;
         }
 

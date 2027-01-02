@@ -161,6 +161,7 @@ namespace Kage
                     return SfxCategory.RingImpact;
                 case "boss_takashi_susanoo_gold": case "boss_takashi_susanoo_glint":
                 case "boss_takashi_domain_dives": case "boss_takashi_domain_line":
+                case "boss_rem_glint": case "boss_rem_claw_warn": case "boss_rem_blink_freeze": case "boss_rem_scar_mark":
                     return SfxCategory.Tell;
                 case "boss_takashi_deflect_palm": case "boss_takashi_deflect_steel":
                 case "boss_akari_blade_catch": return SfxCategory.Parry;

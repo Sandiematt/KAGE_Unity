@@ -9,7 +9,6 @@ from mathutils import Matrix, Vector as V
 from parts import Solid
 from characters.raikon_parts import INNER
 
-SAG = 4.2              # how far the mouth of a sleeve hangs from an arm held level, mm
 FILE = Path(__file__).with_name('corrupted_rem_body.npz')
 SIDES = ('Right','Left')
 
@@ -49,7 +48,6 @@ class Body:
             self.hang[side+'Hand'] = self.hang[side+'ForeArm']
             self.hang[side+'ToeBase'] = self.hang[side+'Foot']
         self.rim = {side:found['rim'][k] for k,side in enumerate(SIDES)}
-        self.sleeve = found['sleeve']
         self.rim_weight = {side:found['rimw'][k] for k,side in enumerate(SIDES)}
         column = lambda *names: self.weight[:,[self.names.index(n) for n in names]].sum(1)
         self.of_foot = {side:np.where(column(side+'Foot',side+'ToeBase')>.5)[0] for side in SIDES}
@@ -140,13 +138,6 @@ class Body:
                 w = np.clip(self.weight[:,[self.names.index(side+n) for n in ('Foot','ToeBase')]].sum(1),0,1)[:,None]
                 at = self.bones_now[side+'Foot'][1]
                 p = p*(1-w)+((p-at)@turn.T+at)*w
-        # His sleeves hang: the lower side of one that is held out sags, most of all toward its mouth.
-        for side in SIDES:
-            w, r = self.weight[:,self.names.index(side+'Arm')]+self.weight[:,self.names.index(side+'ForeArm')], self.bones_now[side+'Arm'][0]
-            along = r@(self.joint[side+'ForeArm']-self.joint[side+'Arm'])
-            level = 1-abs(along[2])/np.linalg.norm(along)
-            under = np.clip(-(self.sleeve[:,1:]@r.T)[:,2],0,1)
-            p[:,2] -= SAG*max(0,level)*self.sleeve[:,0]*under*w
         new = 'Body' not in self.parts
         if new:
             s = self.models['Body'] = Solid()

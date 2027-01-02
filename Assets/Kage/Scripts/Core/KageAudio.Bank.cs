@@ -30,6 +30,7 @@ namespace Kage
             "hud_stage_fail", "hud_wave_clear", "hud_prompt_clear", "boss_phase_shift",
             "wpn_tsubame_storm_max", "ui_splash_reveal", "ui_toast_normal", "ui_toast_alert", "ui_clue_hint", "ui_results_stamp", "amb_wind_taiko_loop",
             "kind_ko", "kind_gong", "kind_counter", "kind_perfectchime",
+            "boss_rem_blink_freeze", "boss_rem_scar_shard",
             AkariRings.RequiemBellKey, AkariRings.RequiemLastBellKey,
         };
 

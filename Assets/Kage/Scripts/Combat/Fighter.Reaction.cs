@@ -110,6 +110,7 @@ namespace Kage
         /// </summary>
         public HitResult ReceiveHit(HitInfo info)
         {
+            using var voice = Vfx.As(this);         // his guard, his parry and his broken guard are his, whoever struck him
             float before = health;
             _absorbedHit = false;
             _hitPosture = 0f;

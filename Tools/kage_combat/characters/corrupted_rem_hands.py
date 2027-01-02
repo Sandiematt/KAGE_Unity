@@ -6,7 +6,7 @@ and 'point', a fist with its first finger out. The open hand of the owner's mode
 from math import cos, radians, sin, tau
 from mathutils import Vector as V
 from costume import X, Z, smooth
-from characters.raikon_parts import Shape, digit, shine
+from characters.raikon_parts import Shape, digit, jointed, shine
 
 SIZE = dict(grip=1.16,fist=1.22,loose=1.12,palm=1.22)          # against the hand as it is written here
 
@@ -26,6 +26,15 @@ def knuckle(solid, frames, at):
 
 class Hands:
     hand_axes = None
+
+    def finger(self, solid, k, root, along, inward, across, bends, apart):
+        """As Raikon's. Those of a spread hand are long and slim."""
+        size, long, slim = self.FINGERS[k][0], 1.32 if apart else 1., .80 if apart else 1.
+        points, joints, folds = jointed(root,along,inward,[b*size*long for b in self.BONES],bends)
+        run = [.52,.55,.52,.50,.49,.51,.48,.46,.45,.46,.43,.41,.38,.32,.15]
+        frames = digit(solid,points,[(b*slim,b*slim*.98) for b in run],across,-inward,() if apart else [s for s,there in ((1,k>0),(-1,k<3)) if there],folds)
+        knuckle(solid,frames,joints[0])
+        return frames
 
     @staticmethod
     def knuckle(solid, frames, first, second, third):
@@ -121,7 +130,7 @@ class Hands:
             if spread=='claw':
                 pose = 'claw'
             bends = dict(claw=((8,44,42),(4,42,44),(6,44,42),(12,48,44)),loose=((20,34,24),(29,42,28),(37,48,32),(45,52,34)),fist=((84,96,74),(84,97,74),(84,97,74),(84,96,72)),open=((4,9,7),(1,7,6),(3,9,7),(8,13,9)))[pose]
-            fan = dict(claw=11.,loose=1.5,fist=0.,open=11.)[pose]
+            fan = dict(claw=13.,loose=1.5,fist=0.,open=17.)[pose]
             for k,(size,aside,ahead) in enumerate(self.FINGERS):
                 t = radians(fan*(1.5-k))
                 way = (along*cos(t)+across*sin(t)).normalized()

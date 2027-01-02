@@ -45,8 +45,8 @@ namespace Kage
             .Key(6, One(Coiled(), -.16f, 1.14f, 176f), Ease.OutQuad).Key(12, One(Tall().LegN(96f, -112f, 10f), -.20f, 1.16f, 176f, .20f, 1.20f))
             .Key(16, One(Leaning().LegN(94f, -5f, 20f), -.22f, 1.20f, 176f, .22f, 1.24f), Ease.OutExpo).Key(21, One(Leaning().LegN(92f, -7f, 20f), -.22f, 1.20f, 176f, .22f, 1.24f)).Key(31, One(Coiled().Chest(-24f), .02f, 1.14f, 200f), Ease.InOutQuad)
             .Key(34, Point(Driven(), 1.95f, 1.15f, 2f), Ease.OutExpo).Key(40, Point(Driven().Chest(-4f), 1.80f, 1.24f, 12f)).Key(52, Point(Driven().Chest(-4f), 1.76f, 1.24f, 13f)).Key(66, Scars, Ease.InOutQuad)
-            .Travel(6, 16, 1.60f).Travel(24, 34, .60f)
-            .Blow(16, 19, HitLevel.Mid, 7, 1.20f, 1.10f, RemWay.Thrust, last: false, posture: 1.3f, push: 1.0f, radius: .14f, stun: 15).Cut(34, 39, HitLevel.Mid, 11, 1.95f, 1.15f, sweep: 25f, down: true, posture: 1.6f, push: 3.0f)
+            .Travel(6, 16, 1.80f).Travel(24, 34, .60f)
+            .Blow(16, 19, HitLevel.Mid, 7, 1.00f, 1.15f, RemWay.Thrust, last: false, posture: 1.3f, push: 1.0f, radius: .14f, stun: 15).Cut(34, 39, HitLevel.Mid, 11, 1.95f, 1.15f, sweep: 25f, down: true, posture: 1.6f, push: 3.0f)
             .Mark(5, RemCues.ThunderStepFx).Fx(6, 16, FxKind.AfterImage).Fx(15, 20, FxKind.TrailFootN).Shines(34, 39).Gust(34, new Vector2(10f, 1f), .2f).Sword();
 
         // ================================================================ Akari's
@@ -56,7 +56,12 @@ namespace Kage
         static readonly int[] ShardsLeave = { 26, 38, 48 };
 
         /// <summary>One volley: what of it Kage has turned aside.</summary>
-        sealed class Volley { public int parried; }
+        sealed class Volley { public int parried, sent; }
+
+        /// <summary>The pitch of the shard that leaves now: three notes that climb, the same three every time.</summary>
+        internal static float ShardNote(Fighter f) => RemMemory.Peek(f)?.Volley is Volley v ? v.sent switch { 1 => 1.2f, 2 => 1.5f, _ => 1f } : 1f;
+        /// <summary>The shard that has met Kage now is the third he turned aside: what is heard is all three breaking.</summary>
+        internal static bool ThirdTurned(Fighter f) => RemMemory.Peek(f)?.Volley is Volley v && v.parried == ShardsLeave.Length - 1 && f.opponent is { state: not (FState.Hitstun or FState.Blockstun or FState.Launched or FState.Down or FState.KO) };
 
         /// <summary>A shard of a ring of hers: guarded, parried, ducked under or jumped.</summary>
         static readonly ProjectileDef Shard = new()
@@ -79,7 +84,8 @@ namespace Kage
         static void SendsShard(Fighter f, int number)
         {
             if (f.ctx == null || f.opponent is { state: FState.KO } || RemMemory.Of(f) is not { } mind) return;
-            if (number == 0 || mind.Volley == null) mind.Volley = new Volley();
+            if (number == 0 || mind.Volley is not Volley) mind.Volley = new Volley();
+            ((Volley)mind.Volley).sent = number;
             Vector2 from = f.Pos + new Vector2(f.facing * (number == 1 ? .55f : .35f), number == 0 ? 1.55f : number == 1 ? 1.20f : .95f);
             Vector2 to = f.opponent != null ? f.opponent.Pos + Vector2.up * 1.05f : from + Vector2.right * f.facing;
             var way = to - from;
@@ -130,7 +136,7 @@ namespace Kage
             .Key(5, One(P().Hip(0f, .34f, 60f).Chest(20f).Head(8f), -.20f, 1.30f, 150f).LegN(60f, -90f).LegF(80f, -96f), Ease.OutQuad).Key(9, One(Deep(), -.22f, 1.02f, 166f), Ease.InQuad).Key(11, One(Tall().LegN(98f, -110f, 10f), -.24f, 1.10f, 170f))
             .Key(14, One(Leaning().LegN(112f, -5f, 30f), -.26f, 1.16f, 172f), Ease.OutExpo).Key(20, One(Leaning().LegN(110f, -6f, 30f), -.26f, 1.16f, 172f)).Key(48, Scars, Ease.InOutQuad)
             .Vault(1, 9, .95f, 1.50f, .70f, .45f).Invuln(0, 9).NoPush(0, 10)
-            .Blow(14, 18, HitLevel.High, 12, 1.20f, 1.40f, down: true, posture: 1.6f, push: 3.0f, radius: .15f).NoStopping(warns: false)
+            .Blow(14, 18, HitLevel.High, 12, .95f, 1.45f, down: true, posture: 1.6f, push: 3.0f, radius: .15f).NoStopping(warns: false)
             .Step(1, LetsGo).Mark(1, RemCues.ReversalCatches).Fx(13, 19, FxKind.TrailFootN).Gust(14, new Vector2(8f, 2f), .18f).Sword(), 12);
 
         /// <summary>Kage reels no longer than is fair. A guard that the catch has broken is another matter.</summary>

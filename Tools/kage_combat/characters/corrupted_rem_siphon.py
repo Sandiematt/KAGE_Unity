@@ -26,10 +26,10 @@ def clip(name, keys, **more):
 
 CLIPS = {
     # He folds over the hand that did this to him. Three times something goes into it. Then he is too small for what he holds.
-    'rem.t2.siphon': drawn('rem.t2.siphon',[k(0,src=(GATHER,1)), k(8,src=(GATHER,19),fist=(.22,1.02),palm=(.24,1.10),b=-72,h='right',l='claw',L=26,F=18,B=20,R=.955,C=40,H=46,nod=20,w=.3), k(22,src=(GATHER,26),L=33,R=.94,nod=26,w=.1),
+    'rem.t2.siphon': drawn('rem.t2.siphon',[k(0,src=(GATHER,1)), k(8,src=(GATHER,19),ra=-130,rf=-112,b=-62,y=-180,palm=(.24,1.10),h='right',l='claw',L=26,F=18,B=20,R=.955,C=40,H=46,nod=20,w=.3), k(22,src=(GATHER,26),L=33,R=.94,nod=26,w=.1),
         k(28,src=(GATHER,30),e='in',L=20,palm=(.30,1.14),nod=6,w=.9), k(34,src=(GATHER,34),L=34,palm=(.20,1.02),nod=26,w=.2), k(38,src=(GATHER,36),e='in',L=18,palm=(.32,1.16),C=30,nod=2,w=1.), k(44,src=(GATHER,40),L=37,palm=(.18,1.00),C=44,nod=30,w=.2),
-        k(48,src=(GATHER,42),e='in',L=16,palm=(.34,1.18),C=26,nod=-2,w=1.1), k(55,src=(GATHER,48),L=42,palm=(.18,.94),fist=(.18,.96),C=48,F=19,B=23,R=.925,nod=34,w=.1), k(62,src=(GATHER,56),e='in',ra=-28,rf=-14,b=20,la=-196,lf=-188,l='open',L=-12,C=56,H=52,F=20,B=23,R=.985,nod=-22,w=1.3),
-        k(65,e='out',src=(GATHER,58),ra=-20,rf=-6,b=28,L=-15,w=.9), k(68,hold=True), home(74)],stance='siphon',start=None,enter=True),
+        k(48,src=(GATHER,42),e='in',L=16,palm=(.34,1.18),C=26,nod=-2,w=1.1), k(55,src=(GATHER,48),L=42,palm=(.18,.94),ra=-128,rf=-104,b=-66,C=48,F=19,B=23,R=.925,nod=34,w=.1), k(62,src=(GATHER,56),e='in',ra=-172,rf=-180,b=8,la=14,lf=30,l='open',L=-12,C=56,H=52,F=17,B=20,R=.988,nod=-22,w=1.3),
+        k(65,e='out',src=(GATHER,58),ra=-176,rf=-186,b=13,la=18,lf=38,L=-15,w=.9), k(68,hold=True), home(74)],stance='siphon',start=None,enter=True),
 
     # ---- Raikon's
     'rem.p2.violetSkyfall': clip('violetSkyfall',[k(0,src=(THRUST,1)), k(8,src=(THRUST,10),p=.5,ra=-174,rf=18,b=6,h='right',la=6,lf=8,l='open',C=62,H=46,L=-4,F=18,B=22,R=.965,w=.4), k(14,src=(THRUST,16),e='out',ra=-178,rf=10,b=3,C=68,L=6,F=20,B=25,R=.95,w=.2),
@@ -48,9 +48,11 @@ CLIPS = {
     'rem.p2.sakuraGlitch': clip('sakuraGlitch',[k(0,src=(RINGS,1)), k(4,src=(RINGS,36),e='out',p=.3,fist=(.52,1.20),palm=(.58,1.24),b=86,h='right',l='open',C=46,H=48,L=2,F=19,B=23,R=.97,nod=-2,w=.9), k(7,src=(RINGS,42),e='out',p=0,C=50,L=4,w=.5), k(20,hold=True,w=.4),
         k(27,src=(RINGS,106),p=.6,fist=(.40,1.00),palm=(.30,1.02),b=24,L=2,w=.3), home(40)]),
     # Backwards over the head of whoever struck the rings, and the heel comes round before he has turned.
-    'rem.p2.reversalHeel': clip('reversalHeel',[k(0,src=(OVER,37),p=0,g='body',air=1,up=2,ra=30,rf=60,b=60,la=60,lf=80,h='right',l='open',H=17,C=5,K=8,nod=None,L=0,w=-.6), k(3,src=(OVER,44),e='lin',ra=90,rf=110,b=150,la=100,lf=120,H=6,C=-1,w=-1.), k(5,src=(OVER,49),e='lin',ra=170,rf=190,b=230,la=180,lf=200,H=-6,C=2),
-        k(7,src=(OVER,54),e='lin',up=0,ra=230,rf=240,b=300,la=240,lf=250,H=-8,C=5,w=-.5), k(9,src=(OVER,60),e='lin',g='foot',air=0,ra=210,rf=220,b=214,la=290,lf=300,l='loose',H=0,C=-2,K=2,L=-34,w=.5), k(12,src=(HEEL,11),e='in',H=128,C=66,K=30,L=2,ra=205,rf=226,b=196,lt=-10,ls=-60,rt=-92,rs=-98,w=.9),
-        k(14,src=(HEEL,13),e='lin',H=88,C=24,K=6,L=-14,la=230,lf=222,lt=29,ls=27,lb=80,w=1.3), k(16.5,src=(HEEL,15),e='lin',H=50,C=-16,lt=30,ls=28), k(22,src=(HEEL,18),e='out',p=.3,H=10,C=-40,lt=-40,ls=-90,lb=-20,L=6,F=18,B=20,R=.95,w=.7), k(28,src=(IDLE,1),p=1,lt=None,ls=None,lb=None,rt=None,rs=None,H=46,C=30,K=2,L=10,F=21,B=25,R=.94,ra=222,rf=250,b=206,la=256,lf=262,nod=None,w=.3), home(48,nod=None,b=322)],
+    'rem.p2.reversalHeel': clip('reversalHeel',[k(0,src=(OVER,37),p=0,g='body',air=1,up=2,ra=30,rf=60,b=60,la=60,lf=80,h='right',l='open',H=17,C=5,K=2,nod=-15,L=0,rt=-36,rs=-58,rb=-30,lt=-92,ls=-112,lb=-90,w=-.6),
+        k(3,src=(OVER,43.5),e='lin',ra=95,rf=112,b=120,la=80,lf=110,H=7,C=1,L=-8,nod=-60,rt=10,rs=6,rb=18,lt=-76,ls=-98,lb=-96,w=-1.), k(5,src=(OVER,47.5),e='lin',ra=150,rf=164,b=152,la=225,lf=258,H=-4,C=-5,L=-12,nod=-114,rt=62,rs=57,rb=68,lt=-32,ls=-56,lb=-62),
+        k(7,src=(OVER,52),e='lin',ra=176,rf=182,b=184,la=270,lf=272,H=-8,C=8,L=-10,nod=-196,rt=146,rs=142,rb=150,lt=48,ls=24,lb=16,w=-.5), k(9,src=(OVER,60),e='lin',up=0,g='foot',air=0,ra=210,rf=220,b=214,la=290,lf=300,l='loose',H=0,C=-2,L=-34,nod=-350,**dict.fromkeys(('rt','rs','rb','lt','ls','lb')),w=.5),
+        k(12,src=(HEEL,11),e='in',H=128,C=66,K=30,L=2,nod=-356,ra=205,rf=226,b=196,lt=-10,ls=-60,rt=-92,rs=-98,w=.9), k(14,src=(HEEL,13),e='lin',H=88,C=24,K=6,L=-14,la=230,lf=222,lt=29,ls=27,lb=80,w=1.3), k(16.5,src=(HEEL,15),e='lin',H=50,C=-16,lt=30,ls=28),
+        k(22,src=(HEEL,18),e='out',p=.3,H=10,C=-40,lt=-40,ls=-90,lb=-20,L=6,F=18,B=20,R=.95,w=.7), k(28,src=(IDLE,1),p=1,lt=None,ls=None,lb=None,rt=None,rs=None,H=46,C=30,K=2,L=10,F=21,B=25,R=.94,ra=222,rf=250,b=206,la=256,lf=262,w=.3), k(33,hold=True), home(48,nod=-355,b=322)],
         limbs={0:FOOT},enter=False),
 
     # ---- Takashi's

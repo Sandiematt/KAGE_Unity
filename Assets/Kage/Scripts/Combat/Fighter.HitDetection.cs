@@ -728,7 +728,7 @@ namespace Kage
                     if (moves is BokkenMoves && w.sword) BokkenImpact.Play(this, blockContact, -dir, .57f);
                     else
                     {
-                        if (!_fxShown && !inked && (Look == null || !Look.Block(this, blockContact, dir, w))) Vfx.I?.BlockBurst(blockContact, -dir);
+                        if (!_fxShown && !inked && (Look == null || !Look.Block(this, blockContact, dir, w))) { using var voice = Vfx.As(t as Fighter); Vfx.I?.BlockBurst(blockContact, -dir); }      // the spark is off his guard
                         PlayBlockSfx(info, blockContact, t as Fighter);
                     }
                 }

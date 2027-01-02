@@ -19,7 +19,7 @@ namespace Kage
             RmOn(C.MaskCloses, "phase3_mask", (v, f, _, _) => { Vector2 p = RmFace(f); v.RemRound(p, .85f, .16f, .034f, .24f, RmLight); v.RemSpark(p, .50f, 14f, RmPale, 0f); });
             RmOn(C.HollowRoars, "phase3_roar", (v, f, _, _) => v.RemRoar(f));
             RmOn(C.HollowHangs, "phase3_hang", (v, f, _, _) => v.RemDeckRing(f, f.Pos.x, 1.7f, .5f));
-            RmOn(C.RiftLeaves, "rift_leaves", (v, f, _, _) => { float x = f.Pos.x + f.facing * 1.2f; v.RemDeckRing(f, x, 1.1f, .3f); v.RemDeckBurst(f, x, .5f, .45f, RmLight); });
+            RmOn(C.RiftLeaves, null, (v, f, _, _) => { float x = f.Pos.x + f.facing * 1.2f; v.RemDeckRing(f, x, 1.1f, .3f); v.RemDeckBurst(f, x, .5f, .45f, RmLight); });
             RmOn(C.RiftRuns, "rift_runs", (v, f, at, a) => v.RemRiftRuns(f, a.follow, a.dir.x));
             RmOn(C.RiftMeets, "rift_hit", (v, f, at, a) => { v.RemSpark(at, .6f, 11f, RmPale, 30f); v.RemFlecks(at, Vector2.up, 9, .2f, 83, .08f, 1.3f, RmLight); });
             RmOn(C.RiftSpent, null, (v, f, at, a) => v.RemDeckBurst(f, at.x, .35f, .40f, RmMid));
@@ -33,7 +33,7 @@ namespace Kage
                 v.RemFlecks(new Vector2(x, Floor(f) + .2f), Vector2.right, 16, .8f, 29, .11f, 1.6f, RmLight);
                 GameFeel.Shake(.42f);
             });
-            RmOn(C.RiftFloor, "rift_floor", (v, f, at, a) => v.RemRiftFloor(f, a.follow != null ? a.follow.GetComponent<Hazard>() : null));
+            RmOn(C.RiftFloor, null, (v, f, at, a) => v.RemRiftFloor(f, a.follow != null ? a.follow.GetComponent<Hazard>() : null));
             RmOn(C.RiftBurns, "rift_burns", (v, f, at, _) => v.RemDeckBurst(f, at.x, .35f, .8f, RmClaw));
             RmOn(C.VoidPush, "void_push", (v, f, _, _) => v.RemPushes(f, true));
             RmOn(C.ShellCloses, "shell", (v, f, _, _) => v.RemRound(Chest(f), 1.35f, .80f, .026f, .30f, RmLight));

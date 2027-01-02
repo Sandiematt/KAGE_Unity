@@ -323,6 +323,7 @@ namespace Kage
         void OnEvent(CombatEvent e)
         {
             if (Akari == null) return;
+            using var voice = Vfx.As(Akari);
             // on the frame she falls: the knock-out's slow motion skips the late ticks that follow, and a ring still on its way could strike the Kage who has won
             if (e.Type == CombatEventType.KnockedOut && e.Target == Akari) { _fell = true; Cleanup(); return; }
             bool hers = e.Source == Akari && e.Window >= 0, turned = e.Target == Akari && e.Type == CombatEventType.Parried;

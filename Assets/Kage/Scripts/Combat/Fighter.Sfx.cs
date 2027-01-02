@@ -125,6 +125,7 @@ namespace Kage
             if (move?.id == "shiranui.quick" && weapon == "shiranui") return "swing_shiranui_quick";
             if (move?.id == KurokibaMoves.HookId && weapon == "kurokiba") return w == move.hits[KurokibaMoves.HookWindow] ? "swing_kurokiba_haul" : "swing_kurokiba_reach";
             if (LegendSwing(weapon, heavy) is { } legend) return legend;
+            if (CharacterId == CorruptedRem.Id && RemCues.OwnsSwing(move, w)) return null;
             if (CharacterId == Raikon.Id && weapon == "tachi")
             {
                 if (RaikonAscendant.OwnsSwing(move, w)) return null;

@@ -52,6 +52,13 @@ namespace Kage
             EchoClick, StaticBurst, ChainBegins, BlinkFreeze, BlinkOut, BlinkIn, GhostPin, GhostSnap, RewindWarns, RewindRuns, RewindEnds, TimeKept, StaticTorn,
         };
 
+        /// <summary>A cut or a tear that has a sound of its own on its first frame: the sword's ordinary pass is not heard under it.</summary>
+        internal static bool OwnsSwing(MoveDef m, HitWindow w)
+        {
+            if (m != null) foreach (var c in m.cues) if (c.frame == w.from && c.cue is SteelArc or ClawTear) return true;
+            return false;
+        }
+
         /// <summary>A cue nobody has given a picture or a sound yet. One that has them keeps them.</summary>
         internal static string Silent(string cue)
         {

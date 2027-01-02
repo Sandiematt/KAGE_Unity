@@ -553,6 +553,7 @@ namespace Kage
         void Hears(CombatEvent e)
         {
             if (_f == null) return;
+            using var voice = Vfx.As(_f);
             switch (e.Type)
             {
                 // on the frame somebody falls: the knock-out's slow motion skips the late ticks that follow, and a line still hanging could open on the Kage who has won

@@ -29,6 +29,7 @@ from characters.soma_parts import SomaCostume
 from characters.corrupted_rem import BEHIND, CHARACTER, PAINT, TONES, UNLIT
 from characters.corrupted_rem_body import Body, matrix
 from characters.corrupted_rem_cloth import BELT, Cloth
+from characters.corrupted_rem_garments import Garments
 from characters.corrupted_rem_hands import Hands
 from characters.corrupted_rem_head import BAND, TIE, at as head_at, band, crescent, face, hair, knot, skin, tail
 from characters.corrupted_rem_sword import LINE, zankyo
@@ -48,7 +49,7 @@ def boot():
     return s
 
 
-class RemCostume(Hands, Body, Cloth, SomaCostume):
+class RemCostume(Hands, Garments, Body, Cloth, SomaCostume):
     legs, shins, torso = 1.074, .890, 1.307       # the owner's model at 51 mm a metre. His hips and ankles stand where the rig's do, his trunk is longer
 
     def __init__(self, rig, body, emission, who):
@@ -199,6 +200,7 @@ class RemCostume(Hands, Body, Cloth, SomaCostume):
         if not draw:
             return
         self.body_drawn()
+        self.collar()
         self.head_drawn(swing)
         for side in SIDES:
             _, elbow, hand, haft = self.arms_now[side]
@@ -208,6 +210,7 @@ class RemCostume(Hands, Body, Cloth, SomaCostume):
             cuff = Shape()
             cuff.cord([hand-low*d for d in (5.0,4.7,3.4,2.2,1.9)],[1.45,1.62,1.60,1.50,1.30],'glovelit' if side=='Left' else lambda i,j: 'bandage' if i==1 else 'glovelit',n=14)
             self.articulated(side+' cuff',side+'ForeArm',cuff)
+            self.bell(side)
         ob = self.parts['Held weapon']
         hull = ob.modifiers['Ink contour']
         if not hull.vertex_group:

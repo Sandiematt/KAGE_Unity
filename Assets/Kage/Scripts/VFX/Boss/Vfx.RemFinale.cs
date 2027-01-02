@@ -16,7 +16,7 @@ namespace Kage
         internal static void RegisterRemFinale()
         {
             RmOn(C.FinaleStart, "finale_start", (v, f, _, _) => { v.RemDeckRing(f, f.Pos.x, 4.2f, .9f); v.RemGathers(f, 20f, 2.1f, RmLight); GameFeel.Shake(.2f); });
-            RmOn(C.ClashLeaps, "clash_leaps", (v, f, _, _) => { v.RemDeckRing(f, f.Pos.x, 1.6f, .4f); v.RemBloom(f, Hips(f), 1.3f, 9, 67, .34f); v.RemFallMark(f, 36f, 1.35f, .8f, false); });
+            RmOn(C.ClashLeaps, "crush_leaps", (v, f, _, _) => { v.RemDeckRing(f, f.Pos.x, 1.6f, .4f); v.RemBloom(f, Hips(f), 1.3f, 9, 67, .34f); v.RemFallMark(f, 36f, 1.35f, .8f, false); });
             RmOn(C.ClashLands, "clash_lands", (v, f, _, _) =>
             {
                 float x = f.Pos.x + f.facing * 1.35f;

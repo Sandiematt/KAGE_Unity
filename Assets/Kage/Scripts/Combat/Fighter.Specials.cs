@@ -56,7 +56,7 @@ namespace Kage
             }
             else if (answer.id == "hibari.bind") CombatAudio?.PlayAt(info.contact, "wpn_hibari_bind", SfxKind.Counter);
             else if (answer.id == "kannuki.answer") CombatAudio?.PlayAt(info.contact, "def_block_kannuki", SfxKind.Counter);
-            else CombatAudio?.Play("def_counter_catch", SfxKind.Counter);
+            else if (answer.id != RemAbilities.ReversalHeel) CombatAudio?.Play("def_counter_catch", SfxKind.Counter);      // his rings have a sound of their own, and on this frame the heel's warning
         }
 
         /// <summary>The Crimson Crescent as data for the generic projectile (SAN-75): the numbers it always had.</summary>

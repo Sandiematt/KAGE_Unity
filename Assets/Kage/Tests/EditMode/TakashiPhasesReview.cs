@@ -15,7 +15,8 @@ namespace Kage.Tests
     /// </summary>
     public static class TakashiPhasesReview
     {
-        const string Dir = "Screenshots/review/act3-takashi";
+        /// <summary>-out writes them somewhere else, to lie beside older ones.</summary>
+        static string Dir { get { var a = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(a, "-out"); return i >= 0 && i + 1 < a.Length ? a[i + 1] : "Screenshots/review/act3-takashi"; } }
         const int W = 640, H = 360;
 
         static ActTwoGalleryStage S;

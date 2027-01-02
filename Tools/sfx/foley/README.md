@@ -21,6 +21,14 @@ Run `python Tools/sfx/combat/generate_all.py --polish` for the focused bake and 
 
 Run `python Tools/sfx/combat/audit_mix.py` with FFmpeg on PATH. It scans both banks with 4x interpolation, checks full-clip crest and time to 75% peak on the contact set, and mixes four six-second sequences using the category levels and pool sizes in the shipped asset. These are nominal centre-panned estimates. They omit hitstop gaps, unrelated voices, device codecs and runtime scheduling. The Takashi scenes have no score in the current catalog. An optional `--limiter` command can process raw stereo float blocks at 48 kHz for normal and 3x overload checks.
 
+## Corrupted Rem
+
+`corrupted_rem.py` holds all of his `boss_rem_*` keys. `python Tools/sfx/foley/bake.py --rem` bakes only them, in about 13 seconds, and `--rem --check` compares them and flags WAVs of his that have no recipe. Steel has a second, thin ring at 46 ms. The claw and its warning have no pitch. What he has borrowed is made of its first owner's material.
+
+- `boss_rem_blink_freeze` is the chime of Blink Cancel, which the player parries by. It is one take, in `KageAudio`'s `Steady` set, with strokes at 2093 and 3139.5 Hz. `boss_rem_steel` leaves those two bands out. Keep them free in whatever else can sound on frames 14 to 24 of that move.
+- `boss_rem_scar_shard` is one take too. The game plays it at 1, 1.2 and 1.5 (`RemAbilities.ShardNote`).
+- Where two of his cues fall on one frame, `Vfx.RmHushed` says which is quiet. A cue that never sounds has `null` for a sound where it is registered.
+
 ## Edit a sound
 
 Find the key in `bake.py`. Each cue has a folder, key, variant count, target sample peak in dBFS and a list of layers. The layer controls in order are the source cut, relative dB, playback rate, delay in ms, lower and upper filter frequencies in Hz, maximum length in ms and optional peak position in ms. Negative rates reverse the cut. `CUTS` holds the source windows in ms. Use mono for positioned spots and preserve the short stereo exceptions in SfxImportSettings.

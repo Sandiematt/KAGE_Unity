@@ -24,7 +24,7 @@ namespace Kage
             RmOn(C.SkyfallBolt, "scar_bolt", (v, f, at, a) => v.RemSkyBolt(f, at, a.size.x * .5f));
             RmOn(C.ThunderStepFx, "scar_step", (v, f, _, _) => v.RemThunderStep(f));
             RmOn(C.ShardsRise, "scar_shards", (v, f, _, _) => v.RemShardsRise(f));
-            RmOn(C.ShardFlies, "scar_shard", (v, f, at, a) => v.RemShardFlies(f, a.follow, a.dir.x));
+            RmOn(C.ShardFlies, "scar_shard", (v, f, at, a) => v.RemShardFlies(f, a.follow, a.dir.x), RemAbilities.ShardNote);
             RmOn(C.ShardMeets, "scar_shard_hit", (v, f, at, a) => v.RemShardBreaks(at, a.dir.x, true));
             RmOn(C.ShardGone, null, (v, f, at, a) => v.RemShardBreaks(at, a.dir.x, false));
             RmOn(C.ShardsBroken, "scar_shards_broken", (v, f, _, _) => { v.RemRound(Chest(f), .15f, 1.1f, .040f, .34f, RmPale); v.RemFlecks(Chest(f), Vector2.up, 14, .3f, 71, .09f, 1.6f, RmLight); });

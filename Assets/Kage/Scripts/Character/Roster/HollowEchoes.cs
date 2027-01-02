@@ -23,7 +23,7 @@ namespace Kage
         };
 
         /// <summary>The bosses' guard bars against the originals'. A mini-boss's guard, his damage, and what he shrugs off on top of the original's.</summary>
-        const float BossGuard = 1.2f, FoeGuard = 1.25f, FoeDamage = 1.2f, FoeDefence = .03f;
+        const float BossGuard = 1.2f, FoeGuard = 1.25f, FoeDamage = 1.1f, FoeDefence = .03f;
 
         /// <summary>Every echo's id, the three bosses first.</summary>
         public static IEnumerable<string> Ids => Originals.Keys;

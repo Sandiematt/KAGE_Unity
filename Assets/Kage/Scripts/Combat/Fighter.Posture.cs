@@ -78,6 +78,7 @@ namespace Kage
         /// <summary>The bar is full: the guard breaks. The fighter is helpless for breakFrames, and the next hit is a critical.</summary>
         void BreakGuard(in HitInfo source)
         {
+            using var voice = Vfx.As(this);
             var t = Tuning.Get<GuardTuning>();
             Posture = PostureMax * Mathf.Clamp01(t.postureAfterBreak);
             if (_victim != null) ReleaseVictim(false);

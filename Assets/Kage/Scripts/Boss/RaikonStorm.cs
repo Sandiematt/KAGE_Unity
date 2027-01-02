@@ -305,6 +305,7 @@ namespace Kage
         {
             var v = Vfx.I;
             if (v == null || e.Source != _f || _f == null) return;
+            using var voice = Vfx.As(_f);
             if (e.Type != CombatEventType.Hit && e.Type != CombatEventType.Blocked) return;
             Vector2 at = e.Contact != Vector2.zero ? e.Contact : (e.Target != null ? e.Target.Pos + Vector2.up * 1.0f : _f.Pos + new Vector2(_f.facing * 0.8f, 1f));
             Vector2 dir = e.Knockback.sqrMagnitude > 1e-4f ? e.Knockback.normalized : new Vector2(_f.facing, 0.2f);

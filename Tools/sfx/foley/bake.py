@@ -8,9 +8,9 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, resample_poly
 if __package__:
-    from . import arena_gadgets, boss_mix, epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
+    from . import arena_gadgets, boss_mix, corrupted_rem, epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
 else:
-    import arena_gadgets, boss_mix, epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
+    import arena_gadgets, boss_mix, corrupted_rem, epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2] / "Assets/Kage/Resources/Audio/SFX"
@@ -743,12 +743,14 @@ def akari():
         bronze(146, 1710, -4), bronze(391, 1170, -9, 11), layer("shards", -8, .76, 78))
 
 
-def build(root, check=False, arts_only=False, akari_only=False, polish_only=False):
+def build(root, check=False, arts_only=False, akari_only=False, polish_only=False, rem_only=False):
     BANK.clear()
     expected = set()
-    if not arts_only:
+    if not arts_only and not rem_only:
         akari()
     if not arts_only and not akari_only:
+        corrupted_rem.register(cue, layer)
+    if not arts_only and not akari_only and not rem_only:
         for group in (defence, swings, hits, movement, bosses, core, interface, stage):
             group()
         rare_weapons.register(cue, layer)
@@ -760,7 +762,7 @@ def build(root, check=False, arts_only=False, akari_only=False, polish_only=Fals
         arena_gadgets.register(cue, layer)
         # Retain the historical loop key for saved mix trims.
         cue("Ambience", "amb_wind_taiko_loop", 1, -15)
-    if not akari_only:
+    if not akari_only and not rem_only:
         rage_arts.register(cue, layer)
     files = 0
     game = root.resolve() == ROOT.resolve()
@@ -791,7 +793,7 @@ def build(root, check=False, arts_only=False, akari_only=False, polish_only=Fals
             files += 1
     # SAN-261 standalone masters have no recipes. Check the delivered files
     # in place. Never overwrite them or require them in a scratch bake.
-    if game and check and not arts_only and not akari_only:
+    if game and check and not arts_only and not akari_only and not rem_only:
         for stem in (
             "Defence/def_rage_countered", "HUD/hud_rage_ready", "RageArts/art_cutin_freeze",
             "RageArts/art_earth_rise", "RageArts/art_earth_smash", "RageArts/art_earth_wave_01",
@@ -810,6 +812,10 @@ def build(root, check=False, arts_only=False, akari_only=False, polish_only=Fals
         extra = set((root / "Boss").glob("boss_akari_*.wav")) - expected
         if extra:
             raise ValueError(f"Unmanaged Akari WAVs: {extra}")
+    elif check and rem_only:
+        extra = set((root / "Boss").glob("boss_rem_*.wav")) - expected
+        if extra:
+            raise ValueError(f"Unmanaged Rem WAVs: {extra}")
     elif check and not arts_only and not polish_only:
         extra = (set(root.rglob("*.wav")) | set(menu.rglob("*.wav"))) - expected
         if extra:
@@ -824,6 +830,7 @@ if __name__ == "__main__":
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--rage-arts", action="store_true", help="Only the added rage-art cues, leaving the original masters alone")
     scope.add_argument("--akari", action="store_true", help="Only Akari's ten rings")
+    scope.add_argument("--rem", action="store_true", help="Only Corrupted Rem's")
     args = parser.parse_args()
-    build(args.out, args.check, args.rage_arts, args.akari)
+    build(args.out, args.check, args.rage_arts, args.akari, rem_only=args.rem)
 

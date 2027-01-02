@@ -300,17 +300,29 @@ namespace Kage
         }
 
         // =====================================================================================  the cues of steel and claw
-        /// <summary>A cue of his: what it sounds like, if there is a sound of that name, and what it shows.</summary>
-        static void RmOn(string cue, string sound, System.Action<Vfx, Fighter, Vector2, CueArgs> show)
+        /// <summary>
+        /// A cue of his: what it sounds like, if there is a sound of that name, and what it shows. It sounds whether or not the move calls it mute: <see cref="GonryuCues.Mark"/> says so of every cue, to keep it out
+        /// of <see cref="MoveDef.HasAuthoredTell"/> (Takashi's are bound the same way). <paramref name="pitch"/>: for what climbs.
+        /// </summary>
+        static void RmOn(string cue, string sound, System.Action<Vfx, Fighter, Vector2, CueArgs> show, System.Func<Fighter, float> pitch = null)
         {
             void Play(Vector2 at, in CueArgs a)
             {
                 if (a.owner == null || a.owner.rig == null) return;
-                if (sound != null && !a.muteSound) a.owner.CombatAudio?.PlayAt(at, "boss_rem_" + sound);
+                if (sound != null && !RmHushed(cue, a.owner)) a.owner.CombatAudio?.PlayAt(at, "boss_rem_" + sound, pitch: pitch?.Invoke(a.owner) ?? 1f);
                 if (I != null) show?.Invoke(I, a.owner, at, a);
             }
             EffectCues.Register(cue, Play);
         }
+
+        /// <summary>Two of his cues on one frame, and the other one speaks: the deck under the claw and under the clash, the click of the scabbard for the foot after it, the glint for him who is there again, three shards for the last of them.</summary>
+        static bool RmHushed(string cue, Fighter f) => (cue, f.move?.id) switch
+        {
+            (C.ClawTear, RemAbilities.CorruptionCrush) or (C.SteelArc, RemAbilities.Clash) or (C.BlinkIn, RemAbilities.BlinkCancel) => true,
+            (C.SteelGlint, RemAbilities.HollowEchoCut) => f.moveFrame > 30,
+            (C.ShardMeets, _) => RemAbilities.ThirdTurned(f),
+            _ => false,
+        };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         internal static void RegisterRemStrikes()
@@ -321,7 +333,7 @@ namespace Kage
             RmOn(C.ClawTear, "claw", (v, f, _, _) => v.RemTears(f));
             RmOn(C.SnareExtend, "snare", (v, f, _, _) => v.RemDeckRing(f, f.Pos.x + f.facing * .45f, .7f, .26f, RmClaw));
             RmOn(C.SnareHolds, "snare_hold", (v, f, _, _) => { if (f.opponent != null) v.RemHolds(f.opponent); });
-            RmOn(C.SnareOver, "snare_over", null);
+            RmOn(C.SnareOver, "vault", null);
             RmOn(C.SnareSlams, "snare_slam", (v, f, _, _) =>
             {
                 float x = f.opponent != null ? f.opponent.Pos.x : f.Pos.x - f.facing * 1.2f;

@@ -71,6 +71,13 @@ namespace Kage.Tests
             yield return ("takashi-verdict", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 3f, TakashiAbilities.JudgmentsMove, .15f, .4f, .65f, .9f)));
             yield return ("takashi-erasure", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 3f, TakashiAbilities.ErasureMove, .2f, .4f, .55f, .7f)));
             yield return ("akari-judgment", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Move(2, 3f, AkariFight.TenfoldJudgment, .2f, .4f, .6f, .85f)));
+            yield return ("takashi-words", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, Words));
+            yield return ("takashi-grey", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, Grey));
+            yield return ("takashi-rage", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Rage(1, 2.4f, 17, 67, 128, 180)));
+            yield return ("takashi-pillar", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Rage(3, 2.4f, 190, 262, 268, 284)));
+            yield return ("takashi-bursts", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(2, 2.6f, TakashiAbilities.AwakeningMove, .2f, .4f, .42f, .47f)));
+            yield return ("raikon-steel", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, Steel));
+            yield return ("takashi-steel", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, Steel));
             yield return ("in-their-stages", InPlace);
             yield return ("foes", Foes);
             yield return ("tears", Tears);
@@ -183,6 +190,103 @@ namespace Kage.Tests
                         Said.AppendLine($"  {F.OwnId}: {m.id}, health {F.maxHealth:0}, guard {F.PostureMax:0}, damage {F.DamageMul:0.00}, set {F.Sprites?.Set.Library.id}, tier {F.Tier}, plays {F.CharacterId}");
                     }
             Save(name, upper, lower);
+        }
+
+        // ---------------------------------------------------------------- what Takashi writes on the screen, and the verdict without colour
+        const System.Reflection.BindingFlags Any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+
+        static List<Texture2D> Words()
+        {
+            var tiles = new List<Texture2D>();
+            Stand(3, 3.4f);
+            S.Game();
+            S.Rig.Snap();
+            S.Step();
+            using var hud = new KageGalleryHud(S.Fight, () => S.Hero, () => F, S.Shoot, S.Rig.cam, W, H);
+            foreach (var (method, frames, args) in new (string, int, object[])[]
+            {
+                ("DomainInvocation", 39, new object[] { 1.1f }), ("TakashiRageWarning", 13, new object[] { .5f }), ("TakashiRageWord", 17, new object[] { "ECLIPSE" }),
+                ("EraseScreen", 27, new object[] { S.Hero.Pos + Vector2.up * 1.2f, 1f }), ("SilenceBreaks", 12, new object[] { F.Pos }), ("NegativeFrames", 1, new object[] { 3 }),
+            })
+            {
+                Object.DestroyImmediate(hud.Over(S.Shoot(W, H)));
+                using (Vfx.As(F)) typeof(Hud).GetMethod(method, Any).Invoke(hud.Hud, args);      // as his own moves ask for them
+                for (int i = 0; i < frames; i++) hud.Tick();
+                tiles.Add(hud.Over(S.Shoot(W, H)));
+                for (int i = 0; i < 90; i++) hud.Tick();
+            }
+            return tiles;
+        }
+
+        static List<Texture2D> Grey()
+        {
+            var tiles = new List<Texture2D>();
+            Stand(3, 2.6f);
+            S.Game();
+            S.Rig.Snap();
+            for (int i = 0; i < 20; i++) S.Step();
+            foreach (bool on in new[] { true, false })
+            {
+                TakashiDomain.Monochrome(F, on);
+                for (int i = 0; i < 12; i++) S.Step();
+                tiles.Add(Game());
+            }
+            return tiles;
+        }
+
+        /// <summary>His rage art from its catch, at these frames of its own clock.</summary>
+        static List<Texture2D> Rage(int phase, float apart, params int[] frames)
+        {
+            var clock = typeof(RageArt).GetProperty("F", Any);
+            var tiles = new List<Texture2D>();
+            Stand(phase, apart);
+            F.StartMove(TakashiAbilities.RageCatchMove);
+            int step = 0;
+            foreach (int frame in frames)
+            {
+                for (; step < 1500 && !(F.Art != null && (int)clock.GetValue(F.Art) >= frame); step++) S.Step();
+                tiles.Add(Game());
+                Said.AppendLine($"  {F.OwnId} art {(F.Art != null ? clock.GetValue(F.Art) : "none")}");
+            }
+            return tiles;
+        }
+
+        // ---------------------------------------------------------------- steel on steel
+        /// <summary>A blow of Kage's that he parries and one that he guards; then one of his that Kage guards, parries, and guards once too often.</summary>
+        static List<Texture2D> Steel()
+        {
+            var tiles = new List<Texture2D>();
+            Texture2D Near() { S.Close(); var shot = S.Shoot(W, H); S.Game(); return shot; }
+            foreach (bool parries in new[] { true, false })
+            {
+                Texture2D shot = null;
+                ActTwoGalleryTake.Defends(S, 0, -1f, parries, i => { if (i == 2) shot = Near(); return i < 2; });
+                if (shot != null) tiles.Add(shot); else Said.AppendLine($"  {F.OwnId} {(parries ? "parried" : "guarded")} nothing");
+            }
+            var blow = F.moves.All.First(m => m.hits.Count > 0 && !m.airborne && !m.isThrow && !m.hits[0].unguardable && m.hits[0].level is HitLevel.Mid or HitLevel.High);
+            foreach (string how in new[] { "guard", "parry", "broken" })
+            {
+                Stand(0, 1.3f);
+                var kage = S.Hero;
+                if (how == "broken") kage.AddPosture(kage.PostureMax * .99f, F);
+                if (how != "parry") kage.input = new ScriptedInput().Add(600, buttons: "G");
+                HitResult? met = null;
+                void Meets(Fighter by, Fighter _, HitResult what) { if (by == F) met ??= what; }
+                S.Met += Meets;
+                F.StartMove(blow);
+                bool pressed = false;
+                for (int i = 0; i < 90 && met == null; i++)
+                {
+                    if (how == "parry" && !pressed && F.moveFrame >= blow.hits[0].from - 3) { pressed = true; kage.input = new ScriptedInput().Add(8, buttons: "G").Add(600); }
+                    S.Step();
+                }
+                S.Met -= Meets;
+                S.Step();
+                S.Step();
+                tiles.Add(Near());
+                Said.AppendLine($"  {F.OwnId} {blow.id}: Kage {how}, {met}, his guard {(kage.GuardBroken ? "broken" : "whole")}");
+            }
+            return tiles;
         }
 
         /// <summary>The three in Hollow Point itself: the first phase above, the last below.</summary>

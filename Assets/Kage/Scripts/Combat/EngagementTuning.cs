@@ -86,14 +86,14 @@ namespace Kage
             new() { id = "act3.stretch6", rest = 3, hitRest = 11, damage = 1.30f },
             new() { id = "act3.stretch7", rest = 6, hitRest = 21, damage = 1.12f },
             new() { id = "act3.stretch8", rest = 4, hitRest = 14, damage = 1.15f },
-            new() { id = "act4.stretch1", rest = 9, hitRest = 27, damage = 1.15f },
-            new() { id = "act4.stretch2", rest = 7, hitRest = 22, damage = 1.15f },
-            new() { id = "act4.stretch3", rest = 8, hitRest = 24, damage = 1.15f },
-            new() { id = "act4.stretch4", rest = 6, hitRest = 19, damage = 1.15f },
-            new() { id = "act4.stretch5", rest = 7, hitRest = 22, damage = 1.15f },
-            new() { id = "act4.stretch6", rest = 5, hitRest = 17, damage = 1.15f },
-            new() { id = "act4.stretch7", rest = 6, hitRest = 20, damage = 1.15f },
-            new() { id = "act4.stretch8", rest = 4, hitRest = 14, damage = 1.15f },
+            new() { id = "act4.stretch1", rest = 8, hitRest = 24, damage = 1.95f },
+            new() { id = "act4.stretch2", rest = 6, hitRest = 19, damage = 1.95f },
+            new() { id = "act4.stretch3", rest = 6, hitRest = 19, damage = 2.60f },
+            new() { id = "act4.stretch4", rest = 4, hitRest = 14, damage = 2.40f },
+            new() { id = "act4.stretch5", rest = 6, hitRest = 19, damage = 1.30f },
+            new() { id = "act4.stretch6", rest = 4, hitRest = 14, damage = 1.28f },
+            new() { id = "act4.stretch7", rest = 5, hitRest = 17, damage = 1.60f },
+            new() { id = "act4.stretch8", rest = 3, hitRest = 12, damage = 1.42f },
         };
 
         [System.Serializable]

@@ -68,6 +68,46 @@ Kage's brother, or what the Core made of its memory of him. Three phases on one 
 
 **His colours of warning:** steel that can be parried glints lavender-white `#F1DEFF`, the claw that nothing stops tears magenta `#FF4FD8`. Never the other way round.
 
+## Balance
+
+SAN-394, 2027-01-02. **On paper only: nobody has played it and nothing was simulated.** The sums are in `output/act4/`, which git leaves out (`balance_gear.py`, `best_armour.py`, `boss_blows.py`, `balance_roads.py`).
+
+**Who is meant.** Every stage won once with a B, all coins in Kannuki, and the best armour he was given (Shiden's). He reaches Takashi at level 11 with 148 health and x1.65 damage, and Rem at level 14 with 153 and x1.89. His weapon is at its highest level from Hollow Akari on.
+
+| Boss | Health | A player who knows his weapon | The machine's pace | A typical blow | Heaviest he can guard | Heaviest he cannot |
+| --- | --- | --- | --- | --- | --- | --- |
+| Takashi, Act III | 1,231 | 2:34 | 2:50 | 9 to 12 % | 21 % | 24 % |
+| Hollow Raikon | 1,159 | 2:19 | 2:33 | 6 to 7 % | 11 % | 14 % |
+| Hollow Akari | 1,164 | 2:18 | 2:32 | 5 to 7 % | 11 % | 13 % |
+| Hollow Takashi | 1,319 | 2:26 | 2:40 | 10 to 13 % | 23 % | 26 % |
+| Corrupted Rem | 1,769 | 3:09 | 3:28 | 11 % | 20 % | 21 % |
+
+- **Time** is health over what defence lets through, over his damage, over a pace. Earlier fights of the machine gave 4.1 (Takashi), 4.8 (Raikon) and 6.5 (Soma) damage a second at x1, 5.1 on average. **5.6 for a player who knows his weapon is a guess**, a tenth more. With the weapon only at level 5 it takes about a sixth longer.
+- **Blows** are one clean hit in per cent of his bar, by phase, without the strings Raikon shares with the long sword. In the starter's armour they cost about one and a half times as much. Takashi's verdict, which kills, is not in the table.
+- **Raikon and Akari strike lightly but often.** With equal gear the machine lost 5.8 bars a minute to Akari and 4.7 to Takashi.
+- **Rem** lets a player who guards badly stand 9 or 10 clean hits, Takashi in Act III 9 to 11. What cannot be guarded costs half as much again as his usual blow.
+
+**The roads.** Strain is the bars of health a road costs the machine's weak player over the bars he has there, 1.00 being Act II's last road. Act III's were walked (0.96 to 1.54). These are reckoned from those walks, kind of foe by kind of foe; the sum finds Act III's own roads again to within a tenth.
+
+| Road | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Strain before | 0.88 | 0.90 | 0.66 | 0.72 | 1.42 | 1.53 | 1.23 | 1.45 |
+| Strain now | 1.55 | 1.57 | 1.59 | 1.59 | 1.66 | 1.72 | 1.78 | 1.83 |
+| A blow costs, when two or more stand | x1.95 | x1.95 | x2.60 | x2.40 | x1.30 | x1.28 | x1.60 | x1.42 |
+| Heaviest blow, of his bar | 14 % | 14 % | 14 % | 22 % | 11 % | 9 % | 19 % | 17 % |
+
+The five Hollows of Act II hit as they did there, and their health is shared with Act II, so on roads 1 to 4 the damage has to make up for it. The 22 % is the Dancer's slow heel, the 19 and 17 % the Breaker's leap.
+
+**Coins, XP and jade** stay: the rule for Act IV gives 265 coins a road, 580 an echo and 900 for Rem with a B (Act III: 215 and 470). He has about 3,200 left before Rem, enough for a second rare weapon and some of its levels. A legendary one still needs savings.
+
+**What only the owner's playing can settle**
+
+- How fast a good player really is. If Hollow Raikon takes him under 2:00 or over 2:45, all four healths move by the same share.
+- Whether roads 3 and 4 feel unfair: a foe alone hits as in Act II, and two and a half times as hard once a second one stands. If so, one more foe in their waves is better than more damage.
+- Akari's rings: how long they keep a player off her. The sum knows nothing of it.
+- Rem's late guard, which fills again when he is left alone, and the Chorus: how much time they add.
+- Whether the echoes' longer guard bars (a fifth more) are felt as harder or only as longer.
+
 ## Files and who owns them
 
 Everybody works in one checkout, on `main`. A file has one owner at a time. In a file that several need, make a small exact edit, read it again just before, and never write it anew.
