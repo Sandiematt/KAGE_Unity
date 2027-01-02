@@ -62,13 +62,13 @@ namespace Kage
             if (m.isThrow) return Stops.Nothing;
             const int Beat = 3;
             int first = int.MaxValue;
-            foreach (var w in m.hits) if (w.to >= f.moveFrame) first = Mathf.Min(first, w.from);
+            foreach (var w in m.hits) if (w.from >= f.moveFrame) first = Mathf.Min(first, w.from);
             if (m.projectile != null && m.projectileFrame >= f.moveFrame) first = Mathf.Min(first, m.projectileFrame);
             foreach (var t in m.extraThrows) if (t.frame >= f.moveFrame) first = Mathf.Min(first, t.frame);
             if (first == int.MaxValue) return Stops.Guard;
             var worst = Stops.Guard;
             void Meet(Stops s) { if (s > worst) worst = s; }
-            foreach (var w in m.hits) if (w.to >= f.moveFrame && w.from <= first + Beat) Meet(StopsOf(w));
+            foreach (var w in m.hits) if (w.from >= f.moveFrame && w.from <= first + Beat) Meet(StopsOf(w));
             if (m.projectile != null && m.projectileFrame >= f.moveFrame && m.projectileFrame <= first + Beat) Meet(StopsOf(m.projectile.hit, m.projectile.parryable));
             foreach (var t in m.extraThrows) if (t.frame >= f.moveFrame && t.frame <= first + Beat) Meet(StopsOf(t.def.hit, t.def.parryable));
             return worst;

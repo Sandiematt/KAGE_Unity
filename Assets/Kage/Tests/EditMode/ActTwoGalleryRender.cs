@@ -32,6 +32,7 @@ namespace Kage.Tests
     /// <c>ward.shut@9:caught</c> is nine frames after the stance caught a light blow of Kage's, <c>mimic.borrowed@69:miss</c> has Kage so far off that what is thrown
     /// passes and ends by itself, <c>guard</c> has him guard, and <c>phase2</c> shows a boss in his second phase, <c>phase3</c> Akari in her third. <c>parry@3</c> and <c>block@3</c> are Kage's
     /// light blow three frames after the foe parried it or took it on his guard (<see cref="ActTwoGalleryPictures.Shots"/>).</item>
+    /// <item><c>-still</c>: the camera doesn't shake. It shakes by the clock on the wall, so without this two runs can't be compared pixel by pixel.</item>
     /// <item><c>-rows</c> guard,miss: strips get a row for the move guarded and one for the move missing. A move that throws has the second one anyway.</item>
     /// <item><c>-wave</c> for wave: who is in it, such as ward,ward,ward,ward. Left out, it is the act's last wave of four. Three moments at 1920 x 1080, everybody fighting.</item>
     /// <item><c>-backdrop</c> dark or bright: a plain ground instead of the stage. <c>-clips</c> for sheet: these clips, every drawing. <c>-roads</c> 1,3.</item>

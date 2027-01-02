@@ -6,9 +6,11 @@
 A pattern is a dict:
   name, picture   what it is called, and the picture it is traced from: side, wide, back (hollow-rem.png), front (hollow-rem-front.png) or parts (hollow-rem-parts.png)
   outline         a polygon round it, in the picture's own pixels. It may run through the paper: the paper is cut away by itself
-  tones           the few flat tones its paint is read down to (TONE). Fewer are better: two for a cloth and the ink, rarely a third
+  tones           the few flat tones its paint is read down to (TONE). Fewer are better: two for a cloth and the ink, rarely a third. 'dusk>slate': read as the one, painted as the other
   under           [(polygon, tone)]: what goes on beneath its neighbours, where the picture shows something else. So no gap opens when one of them moves
   over            the same, laid on top of what is there: to take out a thing of a neighbour's that lies over it
+  paint           as over, but only where the part is: its outline stays
+  middle          for a part that turns with the chest: the line down it that moves across when he turns (the edge of the lapel, or his spine), from the belt up
   line            for a part that hangs or bends by itself: the line it was painted along, from its root to its end
   torn            True for a torn hem: the paper also shows in slits and holes that the outside does not reach
   speck           a spot smaller than so many pixels goes to what lies round it
@@ -31,7 +33,7 @@ TONE = dict(
     ink=(17,12,17), coat=(74,62,74), coatlit=(92,79,92), cloth=(93,81,95), clothlit=(106,93,107), wrap=(82,70,83), slate=(116,106,143), slatedeep=(68,60,90), slatelit=(134,125,163),
     violet=(139,82,148), violetdeep=(70,36,80), violetlit=(184,120,192), linen=(208,188,190), linendeep=(160,138,146), linenlit=(228,213,212),
     wood=(110,96,108), wooddeep=(70,58,69), rim=(152,134,142), rimlit=(198,180,184), obi=(108,94,120), obideep=(62,52,70), hair=(50,39,48), strand=(196,168,178), white=(250,248,250),
-    gold=(200,150,70), golddeep=(120,80,34), goldlit=(245,208,120), steel=(190,186,202), steeldeep=(120,116,134), steellit=(236,234,242), iron=(45,43,54), ironlit=(72,69,84), glow=(160,70,235))
+    dusk=(104,90,122), gold=(200,150,70), golddeep=(120,80,34), goldlit=(245,208,120), steel=(190,186,202), steeldeep=(120,116,134), steellit=(236,234,242), iron=(45,43,54), ironlit=(72,69,84), glow=(160,70,235))
 
 
 # ---- out of the paper ----------------------------------------------------------------------------------------------
@@ -138,7 +140,7 @@ def flat(rgba, tones, speck):
     """The tone each pixel is nearest to, FINE times as fine, and the cover. How near each tone is, is read between the pixels: so an edge runs smoothly and a line one pixel wide stays."""
     h, w = rgba.shape[:2]
     size = round(w*FINE), round(h*FINE)
-    far = ((feel(rgba[...,:3]*255)[...,None,:]-feel(np.array([TONE[t] for t in tones],float)))**2).sum(-1)
+    far = ((feel(rgba[...,:3]*255)[...,None,:]-feel(np.array([TONE[t.split('>')[0]] for t in tones],float)))**2).sum(-1)
     near = np.exp(-np.sqrt(far)/9.)
     near /= near.sum(-1,keepdims=True)
     big = np.stack([np.asarray(Image.fromarray(near[...,i].astype(np.float32)).resize(size,Image.Resampling.BICUBIC)) for i in range(len(tones))],-1)
@@ -169,17 +171,17 @@ def traced(p):
     box = max(0,int(min(xs))-14), max(0,int(min(ys))-14), min(wide,int(max(xs))+15), min(high,int(max(ys))+15)
     q, cover = flat(figure(p['picture'],box,p.get('torn',False)),tones,p.get('speck',7.))
     cover = cover*inside(p['outline'],box,q.shape)
-    for group,top in ((under,False),(over,True)):
+    for group,how in ((p.get('paint',()),'paint'),(under,'under'),(over,'over')):
         for points,tone in group:
             if tone not in tones:
                 tones.append(tone)
             here = inside(points,box,q.shape)
-            here = here if top else here&(cover<.5)
-            q, cover = np.where(here,tones.index(tone),q), np.where(here,1.,cover)
+            here = here if how=='over' else here&(cover<.5) if how=='under' else here&(cover>.05)
+            q, cover = np.where(here,tones.index(tone),q), cover if how=='paint' else np.where(here,1.,cover)
     ys, xs = np.where(cover>.02)
     y0, y1, x0, x1 = max(0,ys.min()-3), ys.max()+4, max(0,xs.min()-3), xs.max()+4
     q, cover = q[y0:y1,x0:x1], cover[y0:y1,x0:x1]
-    colour = np.array([TONE[t] for t in tones],np.uint8)[q]
+    colour = np.array([TONE[t.split('>')[-1]] for t in tones],np.uint8)[q]
     # Its paint goes on a little over its edge, so that the sheet can be read between its pixels.
     known = cover>.35
     for _ in range(6):
@@ -199,13 +201,22 @@ def build(name, out=HERE):
     """Lays the parts of a module into one sheet."""
     module = importlib.import_module('characters.corrupted_rem_'+name)
     laid = []
-    for p in module.PATTERNS:
-        rgba, (x0,y0) = traced(p)
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(min(6,os.cpu_count() or 2)) as pool:
+        cut_out = list(pool.map(traced,module.PATTERNS))
+    for p,(rgba,(x0,y0)) in zip(module.PATTERNS,cut_out):
         k = scale_of(p)
         px, py = p.get('pivot') or p['outline'][0]
         mm = lambda q: [round((q[0]-px)/k,3),round((py-q[1])/k,3)]
+        # The edges of a part that turns with the chest, row by row: how far ahead its first and its last paint are.
+        rows = []
+        if 'middle' in p:
+            for j in range(4,rgba.shape[0]-4,8):
+                on = np.where(rgba[j,:,3]>127)[0]
+                if len(on):
+                    rows.append([round((py-y0-j/FINE)/k,3),round((x0+on[0]/FINE-px)/k,3),round((x0+on[-1]/FINE-px)/k,3)])
         laid.append((p,rgba,dict(picture=p.get('stands',p['picture']),left=round((x0-px)/k,3),top=round((py-y0)/k,3),wide=round(rgba.shape[1]/FINE/k,3),high=round(rgba.shape[0]/FINE/k,3),
-                                 at=[round(px/k,3),round(py/k,3)],line=[mm(q) for q in p.get('line',())])))
+                                 at=[round(px/k,3),round(py/k,3)],line=[mm(q) for q in p.get('line',())],**(dict(middle=[mm(q) for q in p['middle']],rows=rows) if 'middle' in p else {}))))
     width = 2048 if max(r.shape[1] for _,r,_ in laid)<2030 else 4096
     laid.sort(key=lambda t: -t[1].shape[0])
     x = y = 6
@@ -225,12 +236,12 @@ def build(name, out=HERE):
     Image.fromarray(sheet).save(out/f'corrupted_rem_{name}.png',optimize=True)
     (out/f'corrupted_rem_{name}.json').write_text(json.dumps(table,indent=0),encoding='utf-8',newline='\n')
     print(name,len(table),'parts',sheet.shape)
-    return {p['name']:(p,rgba) for p,rgba,_ in laid}
+    return {p['name']:(p,cut) for p,cut in zip(module.PATTERNS,cut_out)}
 
 
 def check(name, made, picture, to):
     """The parts of one picture laid together again, in the order of PATTERNS, beside the picture."""
-    parts = [(p,traced(p)) for p,_ in made.values() if p['picture']==picture]
+    parts = [(p,cut) for p,cut in made.values() if p['picture']==picture]
     order = [p['name'] for p in importlib.import_module('characters.corrupted_rem_'+name).PATTERNS]
     parts.sort(key=lambda t: order.index(t[0]['name']))
     x0, y0 = min(a[1][0] for _,a in parts), min(a[1][1] for _,a in parts)
@@ -251,7 +262,7 @@ def check(name, made, picture, to):
 if __name__=='__main__':
     sys.path.insert(0,str(HERE.parent))
     sys.dont_write_bytecode = True
-    names = [a for a in sys.argv[1:] if not a.startswith('--')] or ['head','trunk','coat','legs']
+    names = [a for a in sys.argv[1:] if not a.startswith('--')] or ['head','trunk','sword']          # the coat and the legs are built by corrupted_rem_prints.py
     for name in names:
         made = build(name)
         if '--check' in sys.argv:

@@ -8,7 +8,7 @@ Three stances, one for each phase, on one and the same body: the claw, the wisps
   Idle@hollow      phase III: he hangs a hand over the deck, his arms fallen open
 
 The sword, +X from the middle of his right hand, edge below, mm. SETTLED, every attack clip leans on it: BUTT, COLLAR and TIP below. From fist to long point it is 1.05 m of the game.
-The left hand holds the grip 5 to 7 mm behind the right one.
+With both hands on it his left one is ahead of the right, by the guard, as the owner's picture has it.
 """
 import importlib
 import os
@@ -27,16 +27,10 @@ METRE = 172/(5.12*1.9/2.98*1.07)        # 49.24: a metre of the game's skeleton 
 SHEET = 51.7/1040                       # mm to a pixel of the sword on hollow-rem-parts.png, whose fist is at x 370
 BUTT, COLLAR, TIP = -10.4, 4.6, (51.7,2.0)
 HOLD = (-7.,-5.)                        # where on the grip his left hand may be
-BEHIND, AHEAD = -6., 3.9                # where it is: behind the right one in a blow, ahead of it, by the guard, as he stands in the owner's picture (with slide 2)
+BEHIND, AHEAD = -6., 3.9                # where it is: ahead of the right one by itself. A clip that wants it behind asks for hold=BEHIND
 
-# Sampled from the owner's pictures. What the model and the cloth are painted with is in corrupted_rem_paint.png and corrupted_rem_cloth.png: body and cloth stand for those two.
-PAINT = dict(seam=(9,7,11), white=(250,247,250), body=(72,59,71), cloth=(72,59,71), coat=(72,59,71), violet=(138,80,148), violetdark=(84,45,96), linen=(206,185,187), bandage=(200,179,182), face=(15,11,15),
-             hair=(40,29,39), hairdark=(17,12,18), hairlit=(58,44,56), strand=(178,132,172), dark=(24,20,26), glove=(65,53,64), glovelit=(92,77,91),
-             black=(45,43,52), spinelit=(66,62,74), steel=(199,193,207), hone=(240,238,245), gold=(190,140,62), goldlit=(240,196,104), wrap=(40,34,42), grip=(146,86,154), glow=(150,52,232))
-# Each paint in four tones: the deepest shade, the shade, (the paint itself,) and the light. Hard edges between them, as in a drawing.
-TONES = dict(coat=((18,14,19),(27,21,27),(84,70,83)), violet=((66,36,78),(96,53,106),(160,98,168)), linen=((108,90,98),(158,137,145),(224,206,206)), hair=((17,12,18),(26,19,26),(56,43,54)), glove=((18,14,19),(34,27,34),(84,70,84)),
-             black=((14,13,18),(28,27,34),(70,66,80)), steel=((120,114,132),(158,151,170),(226,222,232)), gold=((98,64,26),(146,98,42),(236,190,98)), wrap=((12,9,13),(24,20,26),(62,54,64)))
-UNLIT = ('white','bandage','face','hairdark','hairlit','strand','glovelit','violetdark','spinelit','hone','goldlit','grip','glow','dark')    # one flat tone each, whichever way they face
+# What the wardrobe asks for. He is drawn with the flat tones of the sheets his parts lie in: TONE in corrupted_rem_trace.py, sampled from the owner's pictures.
+PAINT = dict(seam=(17,12,17), white=(250,248,250), body=(74,62,74), cloth=(93,81,95))
 
 
 def arms(right, left, weight=.96):
@@ -53,7 +47,7 @@ GREAT, SHIELD, CAST = 'Great Sword Pack/great sword ', 'Pro Sword and Shield Pac
 CALM = dict(loop=True, pendulum=True, fps=12, cancel=0)
 # The family form, as the owner's picture has it: nearly upright over feet that are hardly apart, his head bowed, both hands on the sword and its point low ahead.
 # His left hand is the one by the guard there, so the grip has slid through the right one.
-FAMILY = dict(stance_yaw=43, chest_yaw=34, toes=(30,6), stand=dict(front=7.5,back=6.5,reach=.992,flat=True,splay=(20,40)), bend=dict(Spine=-6), nod=6,
+FAMILY = dict(stance_yaw=43, chest_yaw=34, toes=(30,6), stand=dict(front=7.5,back=6.5,reach=.992,flat=True,splay=(20,40)), bend=dict(Spine=-6), nod=1.5,
               point=arms((-71,-66),(-70,-66)), hands='both', left='fist', right='fist', hold=AHEAD, slide=2., wind=.3)
 # Three strangers in him: he cannot stand still. Lower and leaning in, the sword in one hand, the other one hooked and away from him.
 SIPHON = dict(stance_yaw=40, chest_yaw=wave(24,32,2), toes=(40,8), stand=dict(front=14,back=15,reach=wave(.972,.95,2),flat=True,splay=(14,46)), bend=dict(Spine=wave(4,8.5)), nod=wave(5,11,3),
@@ -80,7 +74,8 @@ CHARACTER = dict(
     canvas=1.9,         # the sword ahead of him and the coat tails behind
     rate=45,
     anchors=True,
-    stance=KAGE,
+    # The painting is the measure of how he stands: less open to us than Kage.
+    stance={**KAGE, 'Idle':(43,34,1), 'Idle@siphon':(40,28,1), 'Idle@hollow':(40,30,1)},
     game='corrupted_rem',
     sub_boss=True,
     played=TIMING,

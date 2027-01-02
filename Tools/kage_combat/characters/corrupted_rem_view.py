@@ -31,7 +31,9 @@ class View(Head, Trunk, Coat, Legs, Figure):
         self.pixels, self.sheets_ = {}, {}
 
     def hang(self, part, path, stiff, drag):
-        return path
+        """As the chain swung when Blender last ran the pose."""
+        swung = self.pose_now.get('swung',{}).get(part,())
+        return [p+np.array(d) for p,d in zip(path,swung)] if len(swung)==len(path) else path
 
     def sword_at(self, hand):
         return self.pose_now['sword']
@@ -42,6 +44,7 @@ class View(Head, Trunk, Coat, Legs, Figure):
     def picture(self, pose, k=11., window=(-48,-2,62,97)):
         """RGBA of a pose, k px to a mm, of the window (ahead, up, ahead, up)."""
         self.J, self.A = {n:np.array(v) for n,v in pose['J'].items()}, pose['A']
+        self.D = pose.get('D') or {n:0. for n in pose['J']}
         self.fields, self.wind, self.now, self.clip, self.sword = pose['fields'], pose['wind'], pose['now'], pose.get('clip',{}), None
         self.pose_now = pose
         self.laid = []
@@ -61,16 +64,31 @@ class View(Head, Trunk, Coat, Legs, Figure):
             # A net of places is carried, and every pixel between them with it.
             n, m = max(2,int(d['wide']/.6)), max(2,int(d['high']/.6))
             gx, gy = np.meshgrid(np.linspace(0,1,n),np.linspace(0,1,m))
-            net = mapping(placed(d,gx.ravel(),gy.ravel())).reshape(m,n,2)
+            net = mapping(placed(d,gx.ravel(),gy.ravel()))
+            net = net.reshape(m,n,net.shape[1])
+            # Where a part is drawn larger than it was traced, a pixel of it fills several.
+            far = np.maximum(np.hypot(*(net[:-1,1:,:2]-net[:-1,:-1,:2]).transpose(2,0,1))*(n-1)/w,np.hypot(*(net[1:,:-1,:2]-net[:-1,:-1,:2]).transpose(2,0,1))*(m-1)/h)*k
             ys, xs = np.where(px[...,3]>107)
-            tx, ty = (xs+.5)/w*(n-1), (ys+.5)/h*(m-1)
+            times = np.clip(np.ceil(far[np.minimum((ys/h*(m-1)).astype(int),m-2),np.minimum((xs/w*(n-1)).astype(int),n-2)]*1.1),1,9).astype(int)
+            sx, sy, rx, ry = [], [], [], []
+            for t in np.unique(times):
+                on = times==t
+                for a in range(t):
+                    for b in range(t):
+                        sx.append(xs[on]), sy.append(ys[on]), rx.append(xs[on]+(a+.5)/t), ry.append(ys[on]+(b+.5)/t)
+            if not sx:
+                continue
+            xs, ys = np.concatenate(sx), np.concatenate(sy)
+            tx, ty = np.clip(np.concatenate(rx)/w*(n-1),0,n-1), np.clip(np.concatenate(ry)/h*(m-1),0,m-1)
             i, j = np.minimum(tx.astype(int),n-2), np.minimum(ty.astype(int),m-2)
             a, b = (tx-i)[:,None], (ty-j)[:,None]
             q = (net[j,i]*(1-a)+net[j,i+1]*a)*(1-b)+(net[j+1,i]*(1-a)+net[j+1,i+1]*a)*b
-            for dx,dy in ((0,0),(.5,0),(0,.5),(.5,.5)):
-                X, Y = ((q[:,0]-f0)*k+dx-.25).astype(int), ((u1-q[:,1])*k+dy-.25).astype(int)
-                on = (X>=0)&(X<W)&(Y>=0)&(Y<H)
-                out[Y[on],X[on]] = np.concatenate([px[ys[on],xs[on],:3],np.full((on.sum(),1),255,np.uint8)],1)
+            if q.shape[1]>2:          # where it folds over itself, the nearer last
+                near = np.argsort(q[:,2],kind='stable')
+                q, ys, xs = q[near], ys[near], xs[near]
+            X, Y = ((q[:,0]-f0)*k).astype(int), ((u1-q[:,1])*k).astype(int)
+            on = (X>=0)&(X<W)&(Y>=0)&(Y<H)
+            out[Y[on],X[on]] = np.concatenate([px[ys[on],xs[on],:3],np.full((on.sum(),1),255,np.uint8)],1)
         return Image.fromarray(out)
 
 

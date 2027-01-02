@@ -2,10 +2,11 @@
 
 The head keeps its shape and turns with the bone. The ponytail hangs on it and bends as a whole; the ribbons leave the knot together, twist once and fly on chains of their own.
 """
-import numpy as np
-from characters.corrupted_rem_flat import JOINTS, Fixed, rot
+from characters.corrupted_rem_flat import JOINTS, Held, place
 
-BOWED = -7.5            # degrees his head is bowed in the side view against the wide stance it is traced from
+# The ribbons as they fly in the side view, px: in his stance they lie along these lines, in the wind of the wide one along their own.
+LULL = {'ribbon a':[(224,175),(205,183),(185,193),(165,194),(145,191),(125,194),(105,202),(85,214),(72,224)], 'ribbon b':[(224,178),(205,190),(185,203),(165,219),(145,235),(125,252),(108,268),(95,285)]}
+UPRIGHT = -1.5          # degrees the painted profile is turned against the rig's head
 
 PATTERNS = [
     dict(name='ribbon b', picture='wide', tones=('violet', 'violetdeep'), torn=True, speck=3.0,
@@ -22,16 +23,34 @@ PATTERNS = [
     dict(name='head', picture='wide', tones=('ink', 'hair', 'violet', 'violetdeep', 'violetlit', 'white'), speck=5.0,
          outline=[(1215,220),(1218,213.5),(1240,200),(1330,197.5),(1330,290),(1300,325),(1270,330),(1257.5,351.2),(1230.5,336.5),(1226.5,345.5),(1215,341),(1201,330.5),(1180,319.5),(1176.5,314.5),(1165,315.5),(1152.5,307.5),(1152.5,294),(1173,289.5),(1174,288),(1174,276.5),(1155.5,277.5),(1150,273.8),(1150,273.8),(1153,269),(1168,252),(1185.5,235),(1205.5,221.5),(1215,220)],
          under=[([(1180.5,318),(1201.5,329),(1227,344.5),(1226.2,357.5),(1187.5,357.5),(1175,332.5)],'ink')]),
+    # In the middle of a turn: from behind, with the knot of his headband, and from the front. Ponytail and hair are one piece there.
+    dict(name='head back', picture='back', tones=('ink', 'hair', 'violet', 'violetdeep', 'violetlit', 'strand'), speck=4.,
+         outline=[(655,89),(668,88),(700,90),(728,116),(740,132),(747,163),(735,170),(733,190),(725,209),(714,206),(712,222),(650,222),(648,206),(652,200),(647,192),(653,186),(650,182),(645,182),(637,183),(631,182),(622,184),(620,168),(600,150),
+                  (604,146),(612,130),(622,100)],
+         paint=[([(640,211),(722,211),(722,240),(640,240)],'ink')], under=[([(650,196),(713,196),(714,236),(650,236)],'ink')], line=[(652,186),(640,190)]),
+    dict(name='head front', picture='front', tones=('ink', 'hair', 'violet', 'violetdeep', 'violetlit', 'white'), speck=14.,
+         outline=[(396,95),(420,70),(430,35),(480,15),(510,5),(540,30),(560,40),(570,60),(612,100),(624,158),(606,200),(584,230),(576,218),(562,232),(547,246),(546,262),(480,262),(480,243),(465,220),(452,214),(441,216),(440,200),(450,186),(440,166),
+                  (414,166),(425,145),(424,130),(430,105)],
+         under=[([(479,236),(547,236),(560,300),(468,300)],'ink')], line=[(448,180),(430,188)]),
 ]
 
 
 class Head:
     def head_parts(self):
-        """Everything from the neck up."""
-        skull, now, turned = JOINTS['wide']['skull'], self.T['skull'], self.T['head_turn']+BOWED
-        on = lambda part: now+rot(self.line_of(part)[0]-skull,turned)
-        # Flying, a ribbon is as it was painted in the wide stance. In his stance it hangs a little lower.
+        """Everything from the neck up. In nearly all of his drawings his head is in profile; between the two ways he can look it is seen from behind or from the front."""
+        now, yaw, lean = self.T['skull'], (self.A['head_yaw']+180)%360-180, self.A['head']
+        flip = 1 if abs(yaw)<=90 else -1
+        past = 'head back' if -140<yaw<-40 else 'head front' if 40<yaw<140 else None
+        if past:
+            skull, turned = JOINTS[past[5:]]['skull'], lean
+            head = Held(skull,now,90.,90.+turned)
+        else:
+            skull, turned = JOINTS['wide']['skull'], lean+UPRIGHT*flip
+            head = Held(skull,now,90.,90.+turned,flip)
+        # They fly on as he turns his head.
         for k,part in enumerate(('ribbon b','ribbon a')):
-            self.loose(part,on(part),turned,7-k,hang=262.,stream=182.,calm=.45,wave=(3.,10.))
-        self.loose('ponytail',on('ponytail'),turned,8,hang=236.,stream=184.,calm=.3,wave=(1.5,5.),stiff=.5,drag=.6)
-        self.lay('head','head',Fixed(skull,now,turned))
+            self.loose(part,head(self.line_of(past or part)[:1])[0],turned,7-k,hang=262.,stream=182.,calm=.62,wave=(2.5,10.),
+                       lull=(.3,[place('side',*p) for p in LULL[part]]))
+        if not past:
+            self.loose('ponytail',head(self.line_of('ponytail')[:1])[0],turned,8,hang=236.,stream=184.,calm=.3,wave=(1.5,5.),stiff=.5,drag=.6,flip=flip,sway=.55)
+        self.lay('head','head' if not past else past,head)

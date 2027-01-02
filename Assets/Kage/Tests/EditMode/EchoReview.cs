@@ -79,6 +79,7 @@ namespace Kage.Tests
             yield return ("raikon-steel", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, Steel));
             yield return ("takashi-steel", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, Steel));
             yield return ("signs", Warned);
+            yield return ("signs-rest", WarnedToo);
             yield return ("in-their-stages", InPlace);
             yield return ("foes", Foes);
             yield return ("tears", Tears);
@@ -151,7 +152,6 @@ namespace Kage.Tests
         static void Warned(string name)
         {
             List<Texture2D> parried = new(), nothing = new();
-            List<Texture2D> At(int phase, float apart, MoveDef m, int frame) => Move(phase, apart, m, frame / (float)m.total);
             using (S = Open("act4.sub1"))
             {
                 S.Enter(HollowEchoes.RaikonId);
@@ -173,6 +173,31 @@ namespace Kage.Tests
                 nothing.AddRange(At(2, 2.6f, AbilityCatalog.Get(TakashiAbilities.TitanGrasp).move, 24));
             }
             Save(name, parried, nothing);
+        }
+
+        static List<Texture2D> At(int phase, float apart, MoveDef m, int frame) => Move(phase, apart, m, frame / (float)m.total);
+
+        /// <summary>The other signs. Above, Raikon's: the eyes before the Thunder Step, which a guard stops too, the eyes before Gale Sever and its crescent, which nothing stops, the line his Crimson Flash leaves, and the bolts of the Thunder Procession. Below, the lane and the wave of the Eclipse Core.</summary>
+        static void WarnedToo(string name)
+        {
+            List<Texture2D> raikons = new(), takashis = new();
+            using (S = Open("act4.sub1"))
+            {
+                S.Enter(HollowEchoes.RaikonId);
+                S.Effects = true;
+                raikons.AddRange(At(1, 2.6f, RaikonAscendant.ThunderStep, 6));
+                raikons.AddRange(At(2, 3f, RaikonAscendant.GaleSever, 8));
+                raikons.AddRange(At(2, 4.4f, RaikonAscendant.GaleSever, 27));
+                raikons.AddRange(At(1, 3f, RaikonAscendant.CrimsonFlashStorm, 54));
+                raikons.AddRange(At(2, 3f, RaikonAscendant.ThunderProcession, 46));
+            }
+            using (S = Open("act4.sub3"))
+            {
+                S.Enter(HollowEchoes.TakashiId);
+                S.Effects = true;
+                takashis.AddRange(Move(2, 4f, TakashiAbilities.EclipseBeam, 50f / 140f, 66f / 140f));
+            }
+            Save(name, raikons, takashis);
         }
 
         /// <summary>The four signs of her rings: what can be parried, what nothing stops, where nothing strikes, and what comes late.</summary>

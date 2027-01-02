@@ -38,7 +38,8 @@ def views():
                     stand=dict(front=apart,back=apart,reach=.998,flat=True,splay=(way,way)),
                     point={**rem.arms(near,far),'LeftUpLeg':(ahead,1.),'RightUpLeg':(-180-ahead,1.),'LeftLeg':(-90,.5),'RightLeg':(-90,.5)},**more)
     out = {name:rem.CLIPS[key] for name,key in STANCES.items()}
-    out['empty'] = dict(idle,stance_yaw=52,chest_yaw=50,stand=dict(front=22,back=25,reach=.865,flat=True,splay=(8,60)),toes=(75,8),point=rem.arms((-142,-12),(-8,16)),
+    out['empty'] = dict(idle,stance_yaw=52,chest_yaw=50,stand=dict(front=22,back=25,reach=.865,flat=True,splay=(8,60)),toes=(75,8),
+                        point=rem.arms((-148,-10),(-9,16)),
                         left='open',right='fist',hands='right',wind=.62,nod=0,bend=dict(Spine=-16))
     fight = dict(idle,hands='right',left='loose',blade=[10]*32)
     out['lunge'] = dict(fight,stand=dict(front=27,back=24,reach=.93,flat=True,splay=(10,20)),point=rem.arms((20,10),(-150,-120)),stance_yaw=10,chest_yaw=5,wind=.9)

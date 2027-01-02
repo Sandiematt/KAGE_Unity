@@ -170,7 +170,7 @@ namespace Kage
                     if (w.to >= f.MoveTime) { red |= w.unguardable; break; }
             // an echo says by the heart of it whether a parry helps, and is half as large again
             var stops = grab || f.move?.id == A.TitanGrasp ? Stops.Nothing : Stops.Parry;
-            Color ring = red ? Within(TakashiLook.Sun, stops) : TakashiLook.Sun, hot = red && Hollow ? stops == Stops.Nothing ? EchoPalette.UnblockableLit : EchoPalette.Rim : TakashiLook.Hot;
+            Color ring = red ? Within(TakashiLook.Sun, stops) : TakashiLook.Sun, hot = red && Hollow ? stops == Stops.Nothing ? EchoPalette.Unblockable : EchoPalette.Rim : TakashiLook.Hot;
             float k = red && Hollow ? 1.5f : 1f;
             Dyn("Master's ring", MeshKit.Alpha, Order + 63, .23f, false, (r, u) =>
             {

@@ -73,6 +73,7 @@ namespace Kage
 
         public Material AddHDR(float k)
         {
+            if (_voice == Voices.Warning) k = Mathf.Min(k, .7f);        // brighter it burns out to white, and white in an echo's magenta says that a parry helps
             int key = Mathf.Max(0, Mathf.RoundToInt(k * 10f));
             if (_hdrAdd.TryGetValue(key, out var m) && m != null) return Voiced(m);
             float q = key * 0.1f;

@@ -8,8 +8,8 @@ corrupted_rem_view.py shows a pose without Blender.
 Clip fields over those of moves.py. One value for the clip, or one per exposure:
   blade    the sword in his right hand. He has no scabbard: with carry 'none' it is not there
   hands    'right', or 'both': his left hand is on the grip where it can reach it
-  hold     mm from his right hand to his left one on the grip: -6 (behind it) by itself, ahead of it in his stance. Between the two it slides along the grip
-  slide    mm the grip has slid forward through his right hand      roll   the sword turned about its haft, in half turns: 1 has the edge up
+  hold     mm from his right hand to his left one on the grip: ahead of it, by the guard, as the owner's picture has it; -6 is behind it. Between the two it slides along the grip
+  slide    mm the grip has slid forward through his right hand: 2 with both hands on it, so that the left one clears the guard      roll   the sword turned about its haft, in half turns: 1 has the edge up
   left, right   what an empty hand does: 'fist', 'loose', 'open', 'claw' (spread and hooked: the live claw sits on it) or 'point'
   wind     0 hangs, .3 is his stance, 1.3 streams straight back, below 0 it blows from behind
   nod      degrees his head is bowed          toes   (right, left): degrees each foot points toward the camera          air   1: the deck does not tip his sword up
@@ -24,7 +24,7 @@ from costume import X, Y, Z
 from wardrobe import SIDES, ArmorCostume
 from characters.raikon_parts import WIND
 from characters.soma_parts import SomaCostume
-from characters.corrupted_rem import BEHIND, TIP
+from characters.corrupted_rem import AHEAD, TIP
 from characters.corrupted_rem_body import Body
 from characters.corrupted_rem_coat import Coat
 from characters.corrupted_rem_flat import HERE, Figure
@@ -36,7 +36,7 @@ from characters.corrupted_rem_trunk import Trunk
 
 CELL = .7               # mm between the places of the net a part is drawn on
 STEP = 1.5              # mm of depth between one part and the next
-NUMBERS = dict(slide=0.,roll=0.,air=0.,hold=BEHIND)
+NUMBERS = dict(slide=0.,roll=0.,air=0.,hold=AHEAD)
 WORDS = dict(hands='right',left='loose',right='fist')
 
 
@@ -129,33 +129,40 @@ class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
         if not self.drawing:
             return
         places, uv, faces = self.net(part)
-        if name not in self.painted_:
+        own = name, part             # a place may have one drawing now and another one then
+        if own not in self.painted_:
             data = bpy.data.meshes.new(name)
             data.from_pydata(np.zeros((len(places),3)).tolist(),[],faces)
             data.materials.append(self.paint_of(self.parts_of[part]['sheet']))
             corner = np.empty(len(data.loops),int)
             data.loops.foreach_get('vertex_index',corner)
             data.uv_layers.new(name='paint').data.foreach_set('uv',uv[corner].astype(np.float32).ravel())
-            ob = self.painted_[name] = bpy.data.objects.new(name,data)
+            ob = self.painted_[own] = bpy.data.objects.new(name,data)
             ob.scale = (.001,)*3
             bpy.context.scene.collection.objects.link(ob)
-        ob = self.painted_[name]
+        ob = self.painted_[own]
+        # A third column is depth within the part, mm nearer to us (0 to 1): where it folds over itself.
         q = mapping(places)
-        ob.data.vertices.foreach_set('co',np.stack([np.full(len(q),(len(ORDER)/2-ORDER.index(name))*STEP),-q[:,0],q[:,1]],1).astype(np.float32).ravel())
+        near = np.full(len(q),(len(ORDER)/2-ORDER.index(name))*STEP)-(q[:,2] if q.shape[1]>2 else 0.)
+        ob.data.vertices.foreach_set('co',np.stack([near,-q[:,0],q[:,1]],1).astype(np.float32).ravel())
         ob.data.update()
         ob.hide_render = False
-        self.shown.add(name)
+        self.shown.add(own)
 
     def hang(self, part, path, stiff, drag):
         guide = [V((0,-p[0],p[1]))+self.travel_now for p in path]
         chain = self.solve('Chain '+part,guide,V((0,.03*(self.wind-.3),0)),stiff,drag,(),.6)
-        return [np.array((-(p-self.travel_now).y,(p-self.travel_now).z)) for p in chain]
+        out = [np.array((-(p-self.travel_now).y,(p-self.travel_now).z)) for p in chain]
+        self.swung[part] = [[round(float(x),2) for x in b-a] for a,b in zip(path,out)]
+        return out
 
     # ---- fields ----
     def asked(self, clip, frame):
         out = {name:float(self.read(clip,name,default,frame)) for name,default in NUMBERS.items()}
         out['wind'] = self.wind_of(clip,frame)
         out.update({name:self.read(clip,name,default,frame) for name,default in WORDS.items()})
+        if out['hands']=='both' and 'slide' not in clip:
+            out['slide'] = 2.
         return out
 
     def wind_of(self, clip, frame):
@@ -179,8 +186,9 @@ class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
 
     # ---- a drawing ----
     def flat_rig(self):
-        """The joints and the lean of hips, chest, head and feet, as the picture sees them: ahead and up, mm, and degrees."""
-        self.J = {n:np.array((-p[1],p[2])) for n,p in self.bones().items()}
+        """The joints and the lean of hips, chest, head and feet, as the picture sees them: ahead and up, mm, and degrees. D: how far from us each joint is, mm."""
+        bones = self.bones()
+        self.J, self.D = {n:np.array((-p[1],p[2])) for n,p in bones.items()}, {n:float(p[0]) for n,p in bones.items()}
         lean = lambda n: -degrees(atan2(-(self.frame(n)@Z).y,(self.frame(n)@Z).z))
         up = self.J['Neck']-self.J['Spine1']
         self.A = dict(hips=lean('Hips'),chest=-degrees(atan2(*up)),head=lean('Head'),RightFoot=lean('RightFoot'),LeftFoot=lean('LeftFoot'),
@@ -208,7 +216,7 @@ class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
     def step(self, frame, travel, cuffs, draw):
         hip = self.position('Hips')
         self.advance(hip+travel,self.frame('Hips')@X)
-        self.now, self.drawing, self.shown, self.travel_now = frame, draw, set(), travel
+        self.now, self.drawing, self.shown, self.travel_now, self.swung = frame, draw, set(), travel, {}
         self.settle_fields(frame)
         self.wind = self.strength = self.fields['wind']
         self.flat_rig()
@@ -217,8 +225,8 @@ class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
         self.eye, self.eye_facing = V((-.02,-(self.T['skull'][0]+5.2)/1000,(self.T['skull'][1]+1.4)/1000)), (q@Y).x>-.3
         if not draw:
             return
-        for name,ob in self.painted_.items():
-            ob.hide_render = name not in self.shown
+        for own,ob in self.painted_.items():
+            ob.hide_render = own not in self.shown
         held = self.held[0]
         self.parts['Held weapon'].hide_render = True
         if self.sword:
@@ -230,8 +238,9 @@ class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
     def write_pose(self, path):
         """For corrupted_rem_view.py: what the rig says of this drawing."""
         plain = lambda v: [round(float(x),3) for x in v]
-        name = next(k for k,c in self.who['clips'].items() if c.get('source')==self.clip.get('source') and c.get('frames')==self.clip.get('frames') and c.get('point')==self.clip.get('point'))
-        data = dict(J={n:plain(p) for n,p in self.J.items()},A=self.A,fields=self.fields,wind=self.wind,now=self.now,sword=self.sword,exposure=self.exposure,
+        same = lambda c: sum(repr(self.clip.get(k))==repr(v) for k,v in c.items())/len(c)
+        name = max(self.who['clips'],key=lambda k: same(self.who['clips'][k]))
+        data = dict(J={n:plain(p) for n,p in self.J.items()},D={n:round(d,2) for n,d in self.D.items()},A=self.A,fields=self.fields,wind=self.wind,now=self.now,sword=self.sword,exposure=self.exposure,swung=self.swung,
                     clip={k:self.clip[k] for k in ('frames','loop','pendulum','period') if k in self.clip})
         with open(path,'a') as f:
             f.write(json.dumps([name,data])+'\n')

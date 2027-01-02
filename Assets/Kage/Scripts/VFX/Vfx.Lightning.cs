@@ -316,14 +316,14 @@ namespace Kage
                 Draw(rib, u, 0f, 1f, red);
                 if (hearted) Draw(rib, u, 0f, 0.62f, core);
             });
-            Dyn("EyeFlashGlow", AddHDR(1.5f), Order + 75, Life, true, (rib, u) =>
+            Dyn("EyeFlashGlow", AddHDR(Hollow && stops == Stops.Nothing ? 0.4f : 1.5f), Order + 75, Life, true, (rib, u) =>
             {
                 if (lost) return;
                 float close = 1f - Mathf.Clamp01((u - 0.3f) / 0.7f);
                 SoftBlob(rib, eye, size * 1.1f, size * 0.8f, red.WithA(0.45f * close), 0.05f, 20);
                 if (!hearted) Draw(rib, u, 0f, 0.8f, red);
             });
-            Dyn("EyeFlashCore", AddHDR(2.4f), Order + 76, Life * 0.6f, true, (rib, u) => { if (!lost) SoftBlob(rib, eye, (hearted ? 0.10f : 0.034f) * (1f - u), (hearted ? 0.085f : 0.028f) * (1f - u), core, 0.9f, 10); });
+            Dyn("EyeFlashCore", AddHDR(Hollow && stops == Stops.Nothing ? 0.2f : 2.4f), Order + 76, Life * 0.6f, true, (rib, u) => { if (!lost) SoftBlob(rib, eye, (hearted ? 0.10f : 0.034f) * (1f - u), (hearted ? 0.085f : 0.028f) * (1f - u), core, 0.9f, 10); });
         }
 
         /// <summary>

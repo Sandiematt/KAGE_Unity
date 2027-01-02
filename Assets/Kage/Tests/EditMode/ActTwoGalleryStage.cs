@@ -87,6 +87,8 @@ namespace Kage.Tests
         /// <param name="backdrop">"stage", or a plain "dark" or "bright" ground that shows the effects alone.</param>
         public ActTwoGalleryStage(string id, string backdrop = "stage")
         {
+            Random.InitState(5250);         // the fight throws its first dice as it is built, before anything is cleared: Raikon's storm came out another each time
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-still") >= 0) GameFeel.shakeScale = 0f;       // it shakes by the clock on the wall, and two runs could not be compared
             (_mode, _activeBefore, _vfxBefore, _trailClock) = (Physics2D.simulationMode, RenderTexture.active, Vfx.I, SampledTrail.TestClock);
             Id = id;
             _players = (Dictionary<string, CuePlayer>)typeof(EffectCues).GetField("Players", Any).GetValue(null);

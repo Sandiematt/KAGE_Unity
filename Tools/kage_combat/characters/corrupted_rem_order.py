@@ -2,9 +2,16 @@
 import numpy as np
 from characters.corrupted_rem_sword import shaped
 
+class Order(list):
+    def index(self, name):
+        """The place of a part. One of several drawings of it, 'leg near side|7', stands where the part does."""
+        return super().index(name.split('|')[0])
+
+
 # From the furthest to the nearest. A new part gets its place here.
-ORDER = ['coat far', 'collar far', 'coat rear', 'shin far side', 'foot far side', 'leg far side', 'mouth far', 'forearm far', 'sleeve far', 'shin near side', 'foot near side', 'coat back', 'leg near side',
-         'robe side', 'belt end', 'coat side', 'ribbon b', 'ribbon a', 'ponytail', 'head', 'trunk side', 'mouth side', 'ribbon of zankyo', 'zankyo', 'hand far side', 'hand near side', 'forearm side', 'sleeve side', 'plate side']
+ORDER = Order(['inner', 'shin far side', 'foot far side', 'coat far', 'collar far', 'leg far side', 'flap', 'coat behind', 'coat rear', 'plate far', 'hand back', 'mouth far', 'forearm far', 'sleeve far', 'shin near side', 'foot near side', 'coat back',
+               'leg near side', 'robe side', 'coat side', 'long end', 'short end', 'ribbon b', 'ribbon a', 'ponytail', 'head', 'trunk side', 'belt', 'knot', 'mouth far front', 'forearm far front', 'sleeve far front', 'mouth side',
+               'ribbon of zankyo', 'zankyo', 'hand far side', 'hand near side', 'forearm side', 'sleeve side', 'plate side'])
 
 
 def placed(d, gx, gy):

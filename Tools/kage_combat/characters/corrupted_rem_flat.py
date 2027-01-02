@@ -22,10 +22,14 @@ SIDES = ('Right','Left')
 PLACE = dict(side=(214,943,9.355), wide=(1165,948,10.94), back=(667,941,9.355), front=(512,1500,16.23))
 # The joints in the pictures, px. belt is the middle of his belt, neck the root of his neck, skull where neck and head meet.
 SEEN = dict(
-    side=dict(belt=(238,440),neck=(246,238),skull=(250,213),Rightshoulder=(222,275),Rightelbow=(258,387),Rightwrist=(293,498),Righthand=(293,528),Leftshoulder=(300,285),Leftelbow=(312,402),
+    side=dict(belt=(238,440),neck=(246,238),skull=(246,208),Rightshoulder=(222,275),Rightelbow=(258,387),Rightwrist=(293,498),Righthand=(293,528),Leftshoulder=(300,285),Leftelbow=(312,402),
               Leftwrist=(327,502),Lefthand=(321,552),Righthip=(215,537),Rightknee=(181,735),Rightankle=(150,890),Lefthip=(256,532),Leftknee=(272,730),Leftankle=(277,886)),
     wide=dict(belt=(1186,536),neck=(1192,346),skull=(1198.75,320),Rightshoulder=(1140,385),Rightelbow=(1022,478),Rightwrist=(1112,497),Righthand=(1142,497),Leftshoulder=(1268,392),Leftelbow=(1385,410),
-              Leftwrist=(1462,388),Lefthand=(1480,372),Righthip=(1140,628),Rightknee=(1010,765),Rightankle=(893,892),Lefthip=(1215,628),Leftknee=(1400,700),Leftankle=(1405,884)))
+              Leftwrist=(1462,388),Lefthand=(1480,372),Righthip=(1140,628),Rightknee=(1010,765),Rightankle=(893,892),Lefthip=(1215,628),Leftknee=(1400,700),Leftankle=(1405,884)),
+    back=dict(belt=(675,425),neck=(680,243),skull=(681,222),Rightshoulder=(745,278),Rightelbow=(764,398),Rightwrist=(774,508),Righthand=(773,532),Leftshoulder=(604,280),Leftelbow=(588,398),
+              Leftwrist=(567,508),Lefthand=(568,532),Righthip=(712,540),Rightknee=(716,735),Rightankle=(716,886),Lefthip=(640,540),Leftknee=(634,735),Leftankle=(634,886)),
+    front=dict(belt=(520,582),neck=(512,288),skull=(512,252),Rightshoulder=(396,345),Rightelbow=(318,530),Rightwrist=(226,690),Righthand=(206,730),Leftshoulder=(638,350),Leftelbow=(706,530),
+               Leftwrist=(800,690),Lefthand=(820,730),Righthip=(440,760),Rightknee=(430,1120),Rightankle=(430,1410),Lefthip=(580,760),Leftknee=(600,1120),Leftankle=(600,1410)))
 
 
 def place(picture, x, y):
@@ -61,7 +65,7 @@ def lerp(a, b, t):
 
 
 def dense(points, n=160):
-    """A smooth line through points, n of it at even steps."""
+    """A smooth line through points, n of it at even steps. n 0: as it comes, twelve steps from each point to the next."""
     p = np.array(points,float)
     if len(p)>2:
         q = [p[:1]]
@@ -70,6 +74,8 @@ def dense(points, n=160):
             a, b, c, d = p[max(0,i-1)], p[i], p[i+1], p[min(len(p)-1,i+2)]
             q.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
         p = np.concatenate(q)
+    if not n:
+        return p
     s = np.concatenate([[0],np.cumsum(np.hypot(*np.diff(p,axis=0).T))])
     return np.stack([np.interp(np.linspace(0,s[-1],n),s,p[:,k]) for k in (0,1)],1)
 
@@ -95,11 +101,45 @@ def limb(a, b, c):
     return [a+(a-b)*.45,a,lerp(a,b,.45),lerp(a,b,.78),(lerp(a,b,.9)+lerp(b,c,.1)+b)/3,lerp(b,c,.22),lerp(b,c,.6),c,c+(c-b)*.35]
 
 
+def round_joint(a, b, c):
+    """The line down an arm as 160 places: shoulder, elbow and wrist are always the same ones, however long its halves are drawn."""
+    line = dense(limb(a,b,c),0)
+    knots = [0,12,48,84,96]            # dense() takes twelve steps from one point of limb() to the next
+    out = []
+    for i,j,n in zip(knots,knots[1:],(20,60,60,20)):
+        part = line[i:j+1]
+        s = np.concatenate([[0],np.cumsum(np.hypot(*np.diff(part,axis=0).T))])
+        out.append(np.stack([np.interp(np.linspace(0,s[-1],n,endpoint=j==96),s,part[:,k]) for k in (0,1)],1))
+    return np.concatenate(out)
+
+
+def bend_of(line):
+    """How sharply a line turns at each of its places, radians a mm, to the left of it."""
+    step = np.diff(line,axis=0)
+    way = np.unwrap(np.arctan2(step[:,1],step[:,0]))
+    long = np.hypot(*step.T)+1e-6
+    k = np.concatenate([[0],np.diff(way)/((long[1:]+long[:-1])/2),[0]])
+    w = np.exp(-.5*(np.arange(-9,10)/4.)**2)
+    return np.convolve(np.pad(k,9,'edge'),w/w.sum(),'valid')
+
+
 class Along:
-    """Carries places from one line to another: as far along it and as far beside it."""
-    def __init__(self, before, after, n=160):
-        self.a, self.b = dense(before,n), dense(after,n)
+    """Carries places from one line to another: as far along it and as far beside it. flip: what was on one side of it comes on the other.
+
+    A line is a list of points, or 100 places and more that are taken as they are. Inside a sharp bend there is no room for the whole breadth: it is pressed together there and never folds over."""
+    def __init__(self, before, after, n=160, flip=1):
+        self.a, self.b = (np.asarray(l,float) if len(l)>=100 else dense(l,n) for l in (before,after))
         self.fa, self.fb = frames(self.a), frames(self.b)
+        self.flip, self.more = flip, bend_of(self.b)-flip*bend_of(self.a)
+
+    def room(self, k, across):
+        """across, turned over if it is to be, and pressed together where the line bends to its side."""
+        across = across*self.flip
+        more = self.more[k]
+        room = .9/np.maximum(1e-6,np.abs(more))
+        x = np.abs(across)/room
+        tight = (across*more>0)&(x>.5)
+        return np.where(tight,np.sign(across)*room*(.5+.5*(1-np.exp(-(x-.5)/.5))),across)
 
     def spot(self, p):
         """Where places lie on the painted line: which step of it, how far beside, and how far before or beyond."""
@@ -111,7 +151,39 @@ class Along:
 
     def __call__(self, p, spot=None):
         k, across, over = spot or self.spot(p)
-        return self.b[k]+self.fb[1][k]*across[:,None]+self.fb[0][k]*over[:,None]
+        return self.b[k]+self.fb[1][k]*self.room(k,across)[:,None]+self.fb[0][k]*over[:,None]
+
+
+class Bent(Along):
+    """Along a line that was itself painted with a sharp bend. In the crook a place lies as near to the one half as to the other: it goes with both, so the cloth there never tears. What is further
+    down the line lies over what is before it."""
+    SOFT = 1.7          # mm
+
+    def __call__(self, p, spot=None):
+        d = p[:,None]-self.a[None]
+        far = (d**2).sum(-1)
+        w = np.exp(-(far-far.min(1)[:,None])/self.SOFT**2)
+        w /= w.sum(1)[:,None]
+        along, across = (d*self.fa[0][None]).sum(-1), (d*self.fa[1][None]).sum(-1)*self.flip
+        to = self.b[None]+self.fb[0][None]*along[...,None]+self.fb[1][None]*across[...,None]
+        return np.concatenate([(to*w[...,None]).sum(1),(w*np.linspace(0,.6,len(self.a))).sum(1)[:,None]],1)
+
+
+class Turned(Along):
+    """Along a line, for a part that turns with the chest. own: how far beside its line its edges and the line between them are painted, at each place of it. now: where they are to be. What lies
+    between two of them is spread between the two. Written from behind him to ahead of him, in the drawing as it was painted."""
+    def __init__(self, before, after, own, now, flip=1):
+        Along.__init__(self,before,after,flip=flip)
+        self.own, self.now = own, now
+
+    def room(self, k, across):
+        own, now = self.own[:,k], self.now[:,k]
+        out = np.where(across>own[0],now[0]+(across-own[0])*self.flip,now[-1]+(across-own[-1])*self.flip)
+        for i in range(len(own)-1):
+            wide = own[i]-own[i+1]
+            here = (across<=own[i])&(across>=own[i+1])
+            out = np.where(here,now[i]+(now[i+1]-now[i])*(own[i]-across)/np.maximum(1e-3,wide),out)
+        return out
 
 
 class Fixed:
@@ -124,6 +196,18 @@ class Fixed:
 
     def __call__(self, p, spot=None):
         return rot((p-self.p0)*self.grow,self.turned)*np.array((self.flip,1))+self.p1
+
+
+class Held:
+    """Carries a hand: p0 to p1, and the way it was painted along (a0, degrees) to the way it is now (a1). flip -1: the other side of it to us."""
+    def __init__(self, p0, p1, a0, a1, flip=1):
+        self.p0, self.p1, self.a0, self.a1, self.flip = np.asarray(p0,float), np.asarray(p1,float), a0, a1, flip
+
+    def spot(self, p):
+        return None
+
+    def __call__(self, p, spot=None):
+        return rot(rot(p-self.p0,-self.a0)*np.array((1,self.flip)),self.a1)+self.p1
 
 
 # ---- the figure ----------------------------------------------------------------------------------------------------
@@ -145,23 +229,28 @@ class Figure:
         return np.array(self.parts_of[part]['line'])+self.parts_of[part]['at']
 
     def skeleton(self, picture):
-        """The joints of a picture (P), and where this pose has them (T). <bone>_turn: how far each has turned since the picture."""
+        """The joints of a picture (P), and where this pose has them (T). <bone>_turn: how far each has turned since the picture. Above the belt T is the same whatever the picture."""
         J, A, P = self.J, self.A, JOINTS[picture]
         rj, ra = REST[picture]['J'], REST[picture]['A']
         hips, chest, head = (turn(ra[k],A[k]) for k in ('hips','chest','head'))
         T = dict(hips=J['Hips'],hips_turn=hips,chest_turn=chest,head_turn=head)
-        T['belt'] = J['Hips']+rot(P['belt']-rj['Hips'],hips)
-        T['neck'] = J['Neck']+rot(P['neck']-rj['Neck'],chest)
-        T['skull'] = J['Head']+rot(P['skull']-rj['Head'],head)
+        low = np.clip((46.4-J['Hips'][1])/15.9,0,1)*np.clip((75-abs(A['chest']))/30,0,1)
+        for joint in ('belt','neck','skull'):
+            T[joint] = self.drawn_at(joint,low)
         for s in SIDES:
-            T[s+'shoulder'] = J[s+'Arm']+rot(P[s+'shoulder']-rj[s+'Arm'],chest)
+            T[s+'shoulder'] = self.drawn_at(s+'shoulder',low)
+            own, old = JOINTS['side'], REST['side']['J']
             for a,b,c,d in (('shoulder','elbow','Arm','ForeArm'),('elbow','wrist','ForeArm','Hand')):
-                before, after = rj[s+d]-rj[s+c], J[s+d]-J[s+c]
+                T[s+c+'_turn'] = turn(ang(rj[s+d]-rj[s+c]),ang(J[s+d]-J[s+c]))
+                # In his stance an arm lies as it is painted, a few degrees off the rig's. The further it is from there, the more it is the rig's.
+                before, after, painted = old[s+d]-old[s+c], J[s+d]-J[s+c], own[s+b]-own[s+a]
+                moved = turn(ang(before),ang(after))
+                near = max(0,1-abs(moved)/45)
+                way = ang(after)+turn(ang(before),ang(painted))*near
                 # What points at us is drawn shorter, but never as a stump.
-                short = min(1.12,max(.42,np.hypot(*after)/np.hypot(*before)))
-                T[s+c+'_turn'] = turn(ang(before),ang(after))
-                T[s+b] = T[s+a]+rot(P[s+b]-P[s+a],T[s+c+'_turn'])*short
-            T[s+'hand'] = T[s+'wrist']+rot(P[s+'hand']-P[s+'wrist'],T[s+'ForeArm_turn'])
+                long = lerp(np.hypot(*after),np.hypot(*painted)*np.hypot(*after)/np.hypot(*before),near)
+                T[s+b] = T[s+a]+rot((max(5.2,long),0),way)
+            T[s+'hand'] = T[s+'wrist']+rot(own[s+'hand']-own[s+'wrist'],turn(ang(own[s+'wrist']-own[s+'elbow']),ang(T[s+'wrist']-T[s+'elbow'])))
             T[s+'hand_turn'] = T[s+'ForeArm_turn']
             foot = T[s+'foot_turn'] = turn(ra[s+'Foot'],A[s+'Foot'])
             T[s+'hip'] = J[s+'UpLeg']+rot(P[s+'hip']-rj[s+'UpLeg'],hips)
@@ -173,6 +262,20 @@ class Figure:
             T[s+'knee'] = two(T[s+'hip'],T[s+'ankle'],upper*grow,lower*grow,J[s+'Leg']+(J[s+'Leg']-lerp(J[s+'UpLeg'],J[s+'Foot'],.5))*2)
         return P, T
 
+    def drawn_at(self, joint, low):
+        """Where a joint of his trunk is drawn: a little off the rig's, as the pictures have it at that turn of his. low: 1 in a stance as low as the wide one. He draws his head and shoulders in
+        there, and they are so much lower over his belt than upright."""
+        bone, part = dict(belt=('Hips','hips'),neck=('Neck','chest'),skull=('Head','head')).get(joint) or (joint.replace('shoulder','Arm'),'chest')
+        def off(picture, flip=1):
+            j, b = (joint,bone) if flip>0 else tuple(n.replace('Left','?').replace('Right','Left').replace('?','Right') for n in (joint,bone))
+            return rot(JOINTS[picture][j]-REST[picture]['J'][b],-REST[picture]['A'][part])*np.array((flip,1))
+        side, wide = off('side'), off('wide')
+        down = (wide-side)[1] if part!='hips' else 0.
+        keys = [(-180,off('side',-1)),(-90,off('back')),(0,side),(34,side),(52,wide-np.array((0,down))),(90,off('front')),(128,off('wide',-1)-np.array((0,down))),(146,off('side',-1)),(180,off('side',-1))]
+        yaw = (self.A['hips_yaw' if part=='hips' else 'chest_yaw']+180)%360-180
+        here = np.array([np.interp(yaw,[k[0] for k in keys],[k[1][i] for k in keys]) for i in (0,1)])
+        return self.J[bone]+rot(here+np.array((0,down*low)),self.A[part])
+
     def trunk_lines(self, P, T):
         """The line of his trunk from the belt to the neck, painted and now: it leaves the belt as his hips lean and comes to the neck as his chest does."""
         b0, n0, b1, n1 = P['belt'], P['neck'], T['belt'], T['neck']
@@ -182,11 +285,12 @@ class Figure:
         steps = (0,.25,.5,.75,1)
         return [b0-v*.25]+[lerp(b0,n0,s) for s in steps]+[n0+v*.3], [b1-t0*.25]+[at(s) for s in steps]+[n1+t1*.3]
 
-    def blown(self, painted, w, calm, hang, stream):
-        """The angles a loose thing goes along at wind w, from those it was painted with at the wind calm. 180 is straight back, 270 straight down."""
+    def blown(self, painted, w, calm, hang, stream, lull=None):
+        """The angles a loose thing goes along at wind w, from those it was painted with at the wind calm. 180 is straight back, 270 straight down.
+        lull: (wind, angles) of a second picture, where there was less of it."""
         a, s = painted, np.linspace(0,1,len(painted))
         own = a-a.mean()
-        keys = [(-1.2,np.full_like(a,350.)),(-.35,300+20*s),(0.,hang+.35*own),(calm,a),(calm+.32,lerp(a,stream+.55*own,.62)),(1.3,stream+.3*own)]
+        keys = [(-1.2,np.full_like(a,350.)),(-.35,300+20*s),(0.,hang+.35*own),*([lull] if lull else []),(calm,a),(calm+.32,lerp(a,stream+.55*own,.62)),(1.3,stream+.3*own)]
         for (w0,a0),(w1,a1) in zip(keys,keys[1:]):
             if w<=w1:
                 break
@@ -200,20 +304,25 @@ class Figure:
             rate = max(1,round(rate*whole/tau))*tau/whole
         return rate*(self.now-min(frames_))
 
-    def loose(self, part, root, turned, k, hang=265., stream=185., calm=.3, wave=(3.,9.), stiff=.34, drag=.70, links=8, line=None):
+    def loose(self, part, root, turned, k, hang=265., stream=185., calm=.3, wave=(3.,9.), stiff=.34, drag=.70, links=8, line=None, flip=1, sway=1., lull=None):
         """Hang a part on a chain from root. turned: how far what it hangs on has turned, which its root follows and its end does not. k: a number of its own, so that no two swing as one.
-        line: a line of its own to hang it along at calm, in place of the painted one."""
+        line: a line of its own to hang it along at calm, in place of the painted one. flip -1: turned over, for a man who looks the other way.
+        sway: how much of its swing is shown, for a thing that is stiff near its root. lull: (wind, line) as a second picture has it, in less wind."""
         before = self.line_of(part)
         rest = dense(before if line is None else line,links+1)
         step = np.diff(rest,axis=0)
+        along = lambda d: np.degrees(np.unwrap(np.arctan2(d[:,1],d[:,0])))%360
+        less = (lull[0],along(np.diff(dense(lull[1],links+1),axis=0))) if lull else None
         painted, long, s = np.degrees(np.arctan2(step[:,1],step[:,0]))%360, np.hypot(*step.T), np.linspace(0,1,links)
-        way = self.blown(painted,self.wind,calm,hang,stream)+turned*(1-s)*.8
+        way = self.blown(painted,self.wind,calm,hang,stream,less)+turned*(1-s)*.8
         way = way+(wave[0]+wave[1]*max(0,abs(self.wind)-.3))*s*np.sin(self.beat(.21)+1.9*k-3.6*s)
+        if flip<0:
+            way = 180-way
         path = [np.asarray(root,float)]
         for a,l in zip(way,long):
             path.append(path[-1]+l*np.array((cos(radians(a)),sin(radians(a)))))
-        path = self.hang(part,path,stiff,drag)
-        self.lay(part,part,Along(before,path))
+        path = [p+(np.asarray(q)-p)*sway*min(1,2*i/links)**(0 if sway==1 else 1) for i,(p,q) in enumerate(zip(path,self.hang(part,path,stiff,drag)))]
+        self.lay(part,part,Along(before,path,flip=flip))
 
     def hold(self):
         """The sword in his right hand, and his left one on its grip where the clip has it there. Both arms are bent to where the hands are."""
