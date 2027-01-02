@@ -134,6 +134,8 @@ namespace Kage
     internal sealed class AkariStage : MonoBehaviour
     {
         const float Leaves = 8f / 60f;
+        /// <summary>Her echo has a stage of its own, in violet.</summary>
+        Vfx.Voices _voice;
 
         internal AkariLayer deck, behind, about, front;
         /// <summary>The dark that lies over the court when hers is the only light: over the street, under every mark on the deck.</summary>
@@ -149,7 +151,9 @@ namespace Kage
         internal static AkariStage Of(Vfx v)
         {
             if (v == null) return null;
-            if (v.akariStage != null) return v.akariStage;
+            if ((Vfx.Hollow ? v.akariEchoStage : v.akariStage) is { } there && there != null) return there;
+            var voice = Vfx.Hollow ? Vfx.Voices.HollowIvory : Vfx.Voices.Plain;
+            using var _ = Vfx.As(voice);
             var go = new GameObject("AkariStage");
             go.transform.SetParent(v.transform, false);
             var s = go.AddComponent<AkariStage>();
@@ -158,7 +162,8 @@ namespace Kage
             s.behind = new AkariLayer("Behind", go.transform, v, FightBuilder.FoeSortOrder - 34);
             s.about = new AkariLayer("About", go.transform, v, FightBuilder.FoeSortOrder + 6);
             s.front = new AkariLayer("Front", go.transform, v, Vfx.Order + 50);
-            return v.akariStage = s;
+            s._voice = voice;
+            return Vfx.Hollow ? v.akariEchoStage = s : v.akariStage = s;
         }
 
         internal int Count => _live.Count;
@@ -236,6 +241,7 @@ namespace Kage
         public void Step(float dt)
         {
             float real = Time.captureDeltaTime > 0f ? Time.captureDeltaTime : Time.unscaledDeltaTime;
+            using var voice = Vfx.As(_voice);
             time += dt;
             realTime += real;
             foreach (var h in _hands) h.Step(dt);
@@ -288,6 +294,6 @@ namespace Kage
 
     public partial class Vfx
     {
-        internal AkariStage akariStage;
+        internal AkariStage akariStage, akariEchoStage;
     }
 }

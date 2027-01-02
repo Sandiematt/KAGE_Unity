@@ -68,7 +68,9 @@ namespace Kage
 
     public partial class Vfx
     {
-        internal static readonly Color TkVoid = KMath.Hex("#050408"), TkSun = KMath.Hex("#FFB82E"), TkHot = KMath.Hex("#FFF6CC"), TkFire = KMath.Hex("#FF6E1A"), TkCrimson = KMath.Hex("#D0253A");
+        internal static readonly Color TkVoid = KMath.Hex("#050408"), TkSun = KMath.Hex("#FFB82E"), TkHot = KMath.Hex("#FFF6CC"), TkFire = KMath.Hex("#FF6E1A"), TkNoGuard = KMath.Hex("#D0253A");
+        /// <summary>Where no guard helps.</summary>
+        internal static Color TkCrimson => Danger(TkNoGuard);
 
         // =====================================================================================  the shapes
         static float TkDie(int n) => Brush.Dice(n);

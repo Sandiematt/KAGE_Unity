@@ -53,7 +53,7 @@ MOVES = dict(
         'rem.p2.memoryShards': M("Akari's Scar: Memory Shards",76,beats={10:'three shards round him, his left hand before him',26:'the first leaves his hand',38:'the second',48:'the third'},
                                  takes=[SPELL+'1H Magic Attack 02',SPELL+'1H Magic Attack 03',SPELL+'2H Magic Attack 01']),
         'rem.p2.sakuraGlitch': M("Akari's Scar: Hollow Reversal",50,beats={4:'two rings turn before him: a counter stance until 20'},takes=[SPELL+'2H Magic Attack 03']),
-        'rem.p2.reversalHeel': M('Hollow Reversal, the heel',48,[(14,18,'High',12,'Foot',1.20,1.40)],beats={1:'the rings have the blow, he goes over Kage backwards',9:'down behind him'},takes=['Akari/Backflip','Akari/Hurricane Kick']),
+        'rem.p2.reversalHeel': M('Hollow Reversal, the heel',48,[(14,18,'High',12,'Foot',1.20,1.40)],beats={0:'the magenta ring, before the fight stands still for the catch: no guard and no parry stops the heel',1:'the rings have the blow, he goes over Kage backwards',7:'Kage is free again',9:'down behind him',14:'the heel: rolled through or left'},takes=['Akari/Backflip','Akari/Hurricane Kick']),
         'rem.p2.hollowEchoCut': M("Takashi's Scar: Hollow Echo Cut",80,[(16,20,'High',9,'Blade',1.90,1.50),(46,50,'Low',8,'Foot',1.05,.20)],[(8,16,.45),(38,46,.30)],
                                   beats={4:'the blade runs out of his left fist: he has no scabbard',20:'the cut hangs in the air',36:'the back of the blade home in his left fist: the click',46:'the hanging cut tears open'},
                                   takes=[T+'Withdrawing Sword',T+'Stable Sword Inward Slash',T+'Sheathing Sword',T+'Leg Sweep']),

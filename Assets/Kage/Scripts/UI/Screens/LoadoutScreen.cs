@@ -69,11 +69,11 @@ namespace Kage
             var foe = JsTables.Enemy(stage.Enemy);
             bool stretch = stage.Kind == "stretch";
 
-            bool day = stage.Location == Location.Fortress;
+            bool day = stage.Location is Location.Fortress or Location.HollowPoint;
             Color ink = day ? ActLook.SkyInk : Ui.Bone;
             Color detail = day ? ActLook.SkyInkSoft : Ui.PaleGold;
             // Keep a quiet field for both names, even as a fighter moves under one.
-            Color wash = day ? ActLook.Fortress.SkyMid : Ui.Sky3;
+            Color wash = day ? ActLook.For(stage.Chapter).SkyMid : Ui.Sky3;
             Ui.Grad(Root, 0, 0, 1600, 448, Ui.A(wash, day ? .7f : .98f), Ui.A(wash, 0f), false, Ui.A(wash, day ? .6f : .97f));
             // the dividing line stops at the versus mark
             Ui.Grad(Root, 799, 120, 1.5f, 290, Color.clear, Ui.A(Ui.Bone, 0.30f));

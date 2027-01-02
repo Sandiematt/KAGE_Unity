@@ -32,6 +32,7 @@ namespace Kage
             new StringTable { id = "nagi", chance = new[] { 0.52f, 0.90f }, beat = new[] { 12, 5 } },
             new StringTable { id = "soma", chance = new[] { 0.50f, 0.92f }, beat = new[] { 10, 4 } },
             new StringTable { id = "takashi", chance = new[] { 0.78f, 0.90f, 0.84f, 0.96f }, beat = new[] { 6, 3, 6, 2 } },
+            new StringTable { id = "corrupted_rem", chance = new[] { 0.62f, 0.74f, 0.86f }, beat = new[] { 10, 8, 5 } },
             new StringTable { id = "akari", chance = new[] { 0.72f, 0.88f, 0.96f }, beat = new[] { 8, 5, 2 } },
             new StringTable { id = "raikon", chance = new[] { 0.65f, 0.82f, 0.93f, 0.97f }, beat = new[] { 10, 6, 3, 2 } },
         };
@@ -64,6 +65,8 @@ namespace Kage
             // by phase: the War Hero with his bare hands, the Master's Flow with the sword, the Susanoo, the Domain. In the first two he is a wall for whoever mashes: two in three are turned aside, soon again
             // and up to three in a row, and it takes a change of timing, a throw or a late blow to get through
             new Deflect { id = "takashi", parry = 0.62f, dodge = 0.04f, parries = new[] { 0.62f, 0.66f, 0.34f, 0.46f }, rest = new[] { 26, 22, 70, 48 }, run = new[] { 3, 3, 2, 2 }, heavy = 0.8f, cap = 0.84f },
+            // by phase: the brother with the family's guard, the one who has three others in him, and the Hollow. Somewhat less than his father in each of the first two
+            new Deflect { id = "corrupted_rem", parry = 0.50f, dodge = 0.06f, parries = new[] { 0.50f, 0.54f, 0.40f }, rest = new[] { 34, 30, 48 }, run = new[] { 2, 3, 2 }, heavy = 0.7f, cap = 0.76f },
         };
         /// <summary>Frames after a blow he has met in which he is ready for none, and how many he may meet in a row before he has struck himself or been hit.</summary>
         public int deflectRest = 75, deflectRun = 2;

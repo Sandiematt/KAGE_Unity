@@ -19,7 +19,7 @@ namespace Kage
         {
             if (characterId == null) return null;
             foreach (var st in GameRules.Stages)
-                if ((st.Kind == "subboss" || st.Kind == "boss") && st.Enemy == characterId) return st.Id;
+                if (!st.ComingSoon && (st.Kind == "subboss" || st.Kind == "boss") && st.Enemy == characterId) return st.Id;
             return null;
         }
 
@@ -36,7 +36,7 @@ namespace Kage
         public static bool TryBuildForStage(Transform root, CameraRig cam, string stageId)
         {
             var st = GameRules.Stage(stageId);
-            if (st == null || st.Kind == "stretch" || !Screenplay.TryLocationOf(stageId, out var location)) return false;
+            if (st == null || st.ComingSoon || st.Kind == "stretch" || !Screenplay.TryLocationOf(stageId, out var location)) return false;
             ArenaBuilder.BuildPhysics(root);
             StageBackdrop.Build(root, cam, stageId, location, -ArenaHalf, ArenaHalf);
             return true;

@@ -95,7 +95,7 @@ namespace Kage
             {
                 Detail(v);
                 Actions(v, Root, 1020, 752, 540);
-                Ui.Label(Root, v.Phase == WeaponPhase.First ? "First Phase weapons are for the acts before Act III." : "Second Phase weapons are for Act III only.", UiFont.Body, 18,
+                Ui.Label(Root, v.Phase == WeaponPhase.First ? "First Phase weapons are for the acts before Act III." : "Second Phase weapons are for Acts III and IV.", UiFont.Body, 18,
                     v.PhaseRestricted ? Ui.Gold : Ui.Bone, 1020, 824, 540, 36, TextAnchor.MiddleCenter);
                 Tiles(v);
             }

@@ -56,7 +56,7 @@ namespace Kage
         public float[] EncounterAt;
         public int EncountersCleared, EncounterCount;
         /// <summary>A gate is shut: the wave and the foes left read instead of the encounter count.</summary>
-        public bool InEncounter;
+        public bool InEncounter, WaitingForSheets;
         public int Wave, WaveCount, FoesLeft;
         /// <summary>What the gate that has just opened gives Kage back, in the hit points his bar shows, and the seconds since; 0 when there is nothing to say.</summary>
         public int GateHeal;

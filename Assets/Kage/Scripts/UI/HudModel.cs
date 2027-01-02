@@ -369,7 +369,8 @@ namespace Kage
             Road.Marks.Clear();
             if (r.EncounterAt != null)
                 for (int i = 0; i < r.EncounterAt.Length; i++) Road.Marks.Add(new HudRoadView.Mark { At = r.EncounterAt[i], Done = i < r.EncountersCleared });
-            if (r.InEncounter) Road.Label = "FOES " + r.FoesLeft + " · WAVE " + Mathf.Max(1, r.Wave) + "/" + Mathf.Max(1, r.WaveCount);
+            if (r.WaitingForSheets) Road.Label = "LOADING FOES";
+            else if (r.InEncounter) Road.Label = "FOES " + r.FoesLeft + " · WAVE " + Mathf.Max(1, r.Wave) + "/" + Mathf.Max(1, r.WaveCount);
             else if (r.EncounterCount > 0 && r.EncountersCleared >= r.EncounterCount) Road.Label = "THE ROAD IS OPEN";
             else Road.Label = "ENCOUNTERS " + r.EncountersCleared + "/" + r.EncounterCount;
         }

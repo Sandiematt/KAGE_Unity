@@ -87,12 +87,24 @@ namespace Kage
             shadowColor: Ui.A(ActLook.Fortress.Moon, .65f), shadowOffset: new Vector2(0f, -2f),
             strokeInk: ActLook.SkyInkSoft, strokeStreak: ActLook.Fortress.GroundLight, texturedPetals: false);
 
+        public static readonly Entry ActFour = new Entry(
+            ActUnlock.ActFour.Chapter, ActLook.HollowPoint,
+            wakeSound: "art_nichirin_zenith", spillSound: "ui_splash_reveal", landSound: "ui_map_chapter",
+            titleX: 660f, titleLand: new Vector2(446f, 204f),
+            edgeLight: ActLook.HollowPoint.Light, edgeTurn: ActLook.HollowPoint.Turn,
+            rayNear: ActLook.HollowPoint.PetalLight, rayFar: ActLook.HollowPoint.Ground,
+            bloom: ActLook.HollowPoint.Accent, core: ActLook.HollowPoint.Moon,
+            titleGlow: Ui.A(ActLook.HollowPoint.Moon, .85f), eyebrowColor: ActLook.HollowPoint.Ground, titleColor: ActLook.SkyInk,
+            shadowColor: Ui.A(ActLook.HollowPoint.Moon, .65f), shadowOffset: new Vector2(0f, -2f),
+            strokeInk: ActLook.HollowPoint.Ground, strokeStreak: ActLook.HollowPoint.GroundLight, texturedPetals: false);
+
         /// <summary>The ceremony record for <paramref name="act"/>, or null when it has none.</summary>
         public static Entry For(ActUnlock act)
         {
             if (act == null) return null;
             if (act.Chapter == ActTwo.Chapter) return ActTwo;
             if (act.Chapter == ActThree.Chapter) return ActThree;
+            if (act.Chapter == ActFour.Chapter) return ActFour;
             return null;
         }
 

@@ -241,11 +241,11 @@ namespace Kage
         {
             if (c == null) return CombatTier.Regular;
             if (c.IsPlayer) return CombatTier.Player;
-            if (c.id == Akari.Id) return CombatTier.Boss;
-            string type = Rules.JsTables.Enemy(c.id)?.Type;
+            if (c.Plays == Akari.Id) return CombatTier.Boss;
+            string type = Rules.JsTables.Enemy(c.Plays)?.Type;
             if (type == "boss") return CombatTier.Boss;
             if (type == "sub") return CombatTier.Sub;
-            if (c.id is OrderHalberdier.Id or OrderBreaker.Id or OrderMute.Id or OrderMirror.Id or OrderStalker.Id or OrderDancer.Id or OrderPowder.Id or OrderLamp.Id) return CombatTier.Elite;
+            if (c.Plays is OrderHalberdier.Id or OrderBreaker.Id or OrderMute.Id or OrderMirror.Id or OrderStalker.Id or OrderDancer.Id or OrderPowder.Id or OrderLamp.Id) return CombatTier.Elite;
             return (c.flags & (CharacterFlags.Armour | CharacterFlags.FrontalArmour)) != 0 ? CombatTier.Elite : CombatTier.Regular;
         }
 
@@ -298,7 +298,7 @@ namespace Kage
         /// </summary>
         bool CarriesOnThrough(in HitInfo info)
         {
-            if (CastingRequiem) return true;                    // nothing he turns aside ends that
+            if (CastingRequiem || RemAbilities.InChorus(this)) return true;      // nothing he turns aside ends that
             if (!ParryT.stringsGoOn || OldRules || isPlayer || info.w == null || state != FState.Attack || move == null || move.id != info.moveId) return false;
             if (input is not AIInputSource { IsProfiled: true, LegacyReplay: false }) return false;
             foreach (var w in move.hits) if (w.from > info.w.to) return true;
@@ -311,7 +311,7 @@ namespace Kage
             var t = ParryT;
             rig.Squash(0.04f);
             rig.Flash(Color.white, 0.35f, 12f);
-            if (CastingRequiem) return 0f;
+            if (CastingRequiem || RemAbilities.InChorus(this)) return 0f;
             float share = t.PostureShareFor(Tier) * t.stringPostureMul * ParryWeight(by, perfect);
             return AddPosture(PostureMax * share, true, new HitInfo { attacker = by, moveId = info.moveId, window = info.window, contact = by.LastParryContact });
         }
@@ -421,7 +421,7 @@ namespace Kage
                 if ((w.sword || nearBlade) && SpriteRoster.IsActTwos(CharacterId))
                 {
                     // they carry a long weapon far round before the blow, so the glint stays on it
-                    Vfx.I.Glint(this, 0.8f, nearBlade, dodge ? ParryT.foeParryTint : ParryT.tellTint);
+                    Vfx.I.Glint(this, 0.8f, nearBlade, dodge ? Vfx.Danger(ParryT.foeParryTint) : ParryT.tellTint);
                     continue;
                 }
                 Vector2 where = w.sword ? SeenWeapon(0.8f) : (Vector2)rig.World(w.points[0] switch
@@ -429,7 +429,7 @@ namespace Kage
                     HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN => B.FootN, HitPoint.FootF or HitPoint.ShinF => B.FootF,
                     HitPoint.FistF or HitPoint.Hilt => B.HandF, HitPoint.Head => B.Head, _ => B.HandN,
                 }, Vector2.zero);
-                Vfx.I.Glint(where, dodge ? ParryT.foeParryTint : ParryT.tellTint);
+                Vfx.I.Glint(where, dodge ? Vfx.Danger(ParryT.foeParryTint) : ParryT.tellTint);
             }
         }
 

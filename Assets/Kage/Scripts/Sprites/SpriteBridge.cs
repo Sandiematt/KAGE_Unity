@@ -87,6 +87,7 @@ namespace Kage
             };
             _repaints = f.CharacterId == Akari.Id && AkariPaint.Material != null;
             _view.body.sharedMaterial = _repaints ? AkariPaint.Material : Breathes && IdleBreath.Material != null ? IdleBreath.Material : MeshKit.Alpha;
+            _view.SetHollow(f.IsEcho);
             _fall = new SpriteFall(f);
             MakeDresser();
             _lastX = f.transform.position.x;
@@ -130,6 +131,7 @@ namespace Kage
                     if (_f.state != FState.Air && _f.state != FState.Dash) _highest = 0;
                 }
                 _clock += dt;
+                if (_view.IsHollow) Glitch(entered, dt);
                 _sinceParry = _f.ParriesMade > _parries ? 0f : _sinceParry + dt;
                 _parries = _f.ParriesMade;
                 _fall.Step(entered, dt);
@@ -168,8 +170,11 @@ namespace Kage
             bool upright = Body.transform.rotation == Quaternion.identity;
             _dresser?.Show(dressed, colour, flash, alpha, upright ? Breath : null);
             _block.SetVector(MeshKit.PropColor, new Vector4(1f, 1f, 1f, alpha));
+            // an echo is lit in violet too, and still flashes white
+            if (_view.IsHollow && Mathf.Min(colour.r, colour.g, colour.b) < .9f) colour = EchoPalette.Keep(colour);
             _block.SetColor(MeshKit.PropFlashColor, colour);
             _block.SetFloat(MeshKit.PropFlash, flash);
+            if (_view.IsHollow) SpriteFighterView.Tear(_block, _torn, _tornSeed);
             if (_repaints) _block.SetFloat(AkariPaint.LevelId, AkariPaint.Level(_f));
             if (Breathes)
             {
@@ -177,6 +182,19 @@ namespace Kage
                 Breath.GiveCell(_block, Body);
             }
             Body.SetPropertyBlock(_block);
+        }
+
+        float _torn, _tornSeed, _tornLeft, _tornNext = 2f;      // an echo's picture: pixels it is torn by now, in which bands, for how long yet, and seconds until it slips by itself
+        const float TornByHit = .17f, TornBySelf = .09f;
+
+        /// <summary>An echo doesn't hold together: a blow he takes tears his picture for a moment, and every few seconds it slips by itself.</summary>
+        void Glitch(bool entered, float dt)
+        {
+            if (entered && _f.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.KO) (_tornLeft, _torn) = (TornByHit, 3f);
+            else if ((_tornNext -= dt) <= 0f) (_tornNext, _tornLeft, _torn) = (2.4f + 2.6f * Vfx.Hash(_f.StateEntries, _clock), TornBySelf, 2f);
+            if ((_tornLeft -= dt) <= 0f) { _torn = 0f; return; }
+            _tornSeed = Mathf.Floor(_tornLeft * 20f) * 3.7f + _f.StateEntries;      // other bands every three frames
+            if (_tornLeft < TornBySelf * .5f) _torn = 1f;
         }
 
         /// <summary>What takes his breath away: anything but standing, walking and holding his guard.</summary>
@@ -565,6 +583,7 @@ namespace Kage
             if (clip == null && move == moves.roll && !Has("Roll", out clip)) return Steps(Set.Clips[SpriteClips.Run], moved);
             if (clip == null && move == moves.backflip) return Guard(_clock);       // straight back, as a dash back: his guard up, not a run in reverse
             if (clip == null && move == SparHands.Drop) Has(SpriteClips.DropWeapon, out clip);
+            if (clip == null && move.id == RemAbilities.MaskFalls) return Knelt(move);
             clip ??= Closest(move);
             if (clip == null || clip.id == SpriteClips.Block) return Guard(_clock);
             // moveFrame rounds a time a hair short of a frame up to it, and the hit windows go by moveFrame.
@@ -574,6 +593,13 @@ namespace Kage
             if (move.isThrow && clip.id != move.id && moves.throwGrab is MoveDef drawn && drawn != move && Set.ForMove(drawn.id) == clip)
                 return (clip, clip.Exposure(drawn, Retime(frame, move, drawn)));
             return (clip, clip.Exposure(move, frame));
+        }
+
+        /// <summary>Corrupted Rem with his mask broken (RemAbilities.Finale.cs): down on his knee at the pace of the clip, held there, and up again in the last frames of the move. Without that clip, as deep as a fall has him.</summary>
+        (SpriteClip, float) Knelt(MoveDef move)
+        {
+            float time = Mathf.Min(_f.MoveTime, (move.total - _f.MoveTime) * 2f) / 60f;
+            return Has(Kneel, out var knee) ? Once(knee, time) : Part(Death, KneelAt * Mathf.Clamp01(time / .22f));
         }
 
         /// <summary>The frame of <paramref name="to"/> at the same point of the grab, the carry or the recovery as <paramref name="frame"/> of <paramref name="from"/>.</summary>

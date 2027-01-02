@@ -21,6 +21,8 @@ namespace Kage
         public Vector2 size;
         /// <summary>The hit window a strike cue rides (Raikon's close-quarters set follows its blade or limb while the window runs).</summary>
         public HitWindow window;
+        /// <summary>It announces a blow that no guard stops. An echo's is magenta then (<see cref="Vfx.Warning"/>); nobody else's changes.</summary>
+        public bool noGuard;
     }
 
     public delegate void CuePlayer(Vector2 pos, in CueArgs args);
@@ -67,6 +69,7 @@ namespace Kage
         public static void Play(string cueId, Vector2 pos, in CueArgs args = default)
         {
             if (string.IsNullOrEmpty(cueId)) return;
+            using var voice = args.owner == null ? Vfx.Same() : args.noGuard && args.owner.IsEcho ? Vfx.As(Vfx.Voices.Warning) : Vfx.As(args.owner);       // one without an owner belongs to whoever is at it now
             Played?.Invoke(cueId, pos, args);
             if (Vfx.I == null || !Application.isPlaying || (args.owner != null && !args.owner.PresentsCombat)) return;
             if (Players.TryGetValue(cueId, out var player)) { player(pos, args); return; }

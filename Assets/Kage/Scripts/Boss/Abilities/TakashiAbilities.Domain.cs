@@ -592,6 +592,7 @@ namespace Kage
         public void LateTick()
         {
             if (_f == null || _f.ctx == null) return;
+            using var voice = Vfx.As(_f);
             if (_over)
             {
                 // both stand again: another round, whoever began it

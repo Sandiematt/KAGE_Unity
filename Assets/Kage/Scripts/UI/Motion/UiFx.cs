@@ -71,7 +71,7 @@ namespace Kage
             done = true;
             var cb = onDone;
             onDone = null;
-            if (!anim.Loop) Destroy(this);
+            if (!anim.Loop) MeshKit.DestroySafe(this);
             if (cb != null) cb();
         }
 
@@ -80,7 +80,7 @@ namespace Kage
             if (done) return;
             Apply(UiPose.Identity);
             done = true;
-            Destroy(this);
+            MeshKit.DestroySafe(this);
         }
 
         void Apply(UiPose p)

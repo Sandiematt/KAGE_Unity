@@ -1,3 +1,5 @@
+using static Kage.Rules.RoadLayout;
+
 namespace Kage.Rules
 {
     // The twelve climbing arenas of Act III's roads (SAN-356, ADR-0018), no two alike, in the order Kage comes to them. Every position here is counted from the arena's
@@ -84,25 +86,5 @@ namespace Kage.Rules
             new[] { Climb(330, "door"), Climb(475, "second", look: "studs") }, new[] { Spout(850, -1, every: 7) },
             Thing("crate|bomb", 1150, "first"), Thing("bomb", 620, "second"), Thing("flamer", 1200, "third", 15), Thing("bomb", 220, "door", 18));
 
-        // ---------------- one of each, counted from the arena's left end ----------------
-
-        static RoadLedge Ledge(string id, string look, double from, double to, double top) => new RoadLedge { Id = id, Look = look, From = from, To = to, Top = top };
-
-        static RoadClimb Climb(double x, string onto, double foot = 0, string look = "chain") => new RoadClimb { X = x, Onto = onto, Foot = foot, Look = look };
-
-        static RoadThing Thing(string kind, double x, string on = null, double again = 12) => new RoadThing { Kind = kind, X = x, On = on, Again = again };
-
-        /// <summary>A dragon's head on the floor, or on a ledge: its stream is 390 px long.</summary>
-        static RoadSpout Spout(double x, int way, string on = null, double every = 7, double first = 5) => new RoadSpout { X = x, Way = way, On = on, Every = every, First = first };
-        static readonly RoadSpout[] None = new RoadSpout[0];
-
-        static RoadArena Arena(double left, int most, RoadLedge[] ledges, RoadClimb[] climbs, RoadSpout[] spouts, params RoadThing[] things)
-        {
-            foreach (var l in ledges) (l.From, l.To) = (l.From + left, l.To + left);
-            foreach (var c in climbs) c.X += left;
-            foreach (var t in things) t.X += left;
-            foreach (var s in spouts) s.X += left;
-            return new RoadArena { Ledges = ledges, Climbs = climbs, Things = things, Spouts = spouts, MostThings = most };
-        }
     }
 }

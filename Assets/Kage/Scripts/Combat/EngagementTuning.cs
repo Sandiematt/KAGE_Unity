@@ -71,7 +71,7 @@ namespace Kage
         /// <summary>A "!" over a foe behind Kage as it starts an attack, so he knows to turn (Guard + Back) and parry it.</summary>
         public bool warnBackAttacks = true;
 
-        // ---- several foes at once on a road (SAN-358). Only a road named here has any of it: those of Act III
+        // ---- several foes at once on a road (SAN-358). Only a road named here has any of it: those of Acts III and IV
         /// <summary>
         /// The breath a road leaves Kage while two or more foes stand, and what their blows cost then. Act III's waves are mini-bosses who press on and close every hole: without a pause one blow led into
         /// the next foe's, and he reeled for a third of a wave. The further up the fortress, the shorter it is.
@@ -86,6 +86,14 @@ namespace Kage
             new() { id = "act3.stretch6", rest = 3, hitRest = 11, damage = 1.30f },
             new() { id = "act3.stretch7", rest = 6, hitRest = 21, damage = 1.12f },
             new() { id = "act3.stretch8", rest = 4, hitRest = 14, damage = 1.15f },
+            new() { id = "act4.stretch1", rest = 9, hitRest = 27, damage = 1.15f },
+            new() { id = "act4.stretch2", rest = 7, hitRest = 22, damage = 1.15f },
+            new() { id = "act4.stretch3", rest = 8, hitRest = 24, damage = 1.15f },
+            new() { id = "act4.stretch4", rest = 6, hitRest = 19, damage = 1.15f },
+            new() { id = "act4.stretch5", rest = 7, hitRest = 22, damage = 1.15f },
+            new() { id = "act4.stretch6", rest = 5, hitRest = 17, damage = 1.15f },
+            new() { id = "act4.stretch7", rest = 6, hitRest = 20, damage = 1.15f },
+            new() { id = "act4.stretch8", rest = 4, hitRest = 14, damage = 1.15f },
         };
 
         [System.Serializable]

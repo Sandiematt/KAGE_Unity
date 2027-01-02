@@ -56,6 +56,12 @@ namespace Kage
         public float AddPosture(float amount, Fighter by, string moveId = null) =>
             AddPosture(amount, true, new HitInfo { attacker = by, moveId = moveId, window = -1, contact = Pos + Vector2.up * 1.1f });
 
+        /// <summary>Takes posture off his own bar: one that empties itself (Corrupted Rem's Corruption Shell). Nothing while his guard is broken.</summary>
+        internal void EasePosture(float amount)
+        {
+            if (amount > 0f && !GuardBroken) Posture = Mathf.Max(0f, Posture - amount);
+        }
+
         /// <summary>Adds posture from <paramref name="source"/>; with <paramref name="canBreak"/> a full bar breaks the guard. Returns the posture added.</summary>
         float AddPosture(float amount, bool canBreak, in HitInfo source)
         {

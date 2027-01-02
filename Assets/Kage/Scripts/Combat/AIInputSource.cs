@@ -51,7 +51,7 @@ namespace Kage
         {
             if (def == null) return;
             _friendly = def.id == YoungRem.Id;
-            _characterId = def.id;
+            _characterId = def.Plays;
             profile = AiProfiles.Get(def.aiProfile);
             _role = Rules.JsTables.AiRole(Fighter.TierOf(def) switch
             {
@@ -69,7 +69,7 @@ namespace Kage
             ownThrow = def.ownThrow;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
-            UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
+            UseStyle(FoeStyles.For(def.Plays, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
         }
 
         /// <summary>

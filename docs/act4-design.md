@@ -7,6 +7,7 @@ The contract for Act IV's tickets: names, ids, files and order. What it is made 
 - **Rem looks exactly as in the owner's pictures**, and he fights as in the specification.
 - **No EditMode and no PlayMode tests**, and no simulated fights in their place. The specification's gates that name tests are replaced: the code compiles (`py Tools/kage_compile.py`), the roads pass (`py Tools/kage_roads.py`), his moves pass (`py Tools/kage_combat/characters/corrupted_rem_contract.py`), the sets and the content references are verified, and somebody looks at review pictures. No new test files.
 - **The Witness stays empty**: a name on the map with `ComingSoon = true`. No fight, no moves, no sprites, no effects, no scenes.
+- **One plain purple background for the whole act** (the owner, 2027-01-02: "a plain purple scene, that's enough"): a purple sky, at most a soft gradient, and the floor. No landmarks, no props, no tint per boss. Light enough that near-black Rem and the dark violet echoes stand out.
 - The performance rules of `AGENTS.md` hold for everything here.
 
 ## The map
@@ -41,6 +42,7 @@ On a road at most 4 foes are up and 2 attack (`EngagementManager`). A cleared ga
 
 - **How:** much of the code asks for a fighter by his id (`CharacterId == Raikon.Id`). A `CharacterDef` therefore says whom it repeats (`echoOf`), `Fighter.CharacterId` goes on answering with that one, and what is shown or counted (name, health, stage, portrait, map) uses the def's own id. So no line of the three fights changes.
 - **Repainting:** `SpriteHollow.shader` lays the sprite's brightness on the ramp of `EchoPalette` and leaves the ink lines and the white flash alone. `Vfx.HollowOverride.cs` does the same to the effects of a fighter who is an echo.
+- **For whoever makes an effect:** `using var voice = Vfx.As(fighter)` round the code that makes it, and everything it asks `MeshKit`, `AddHDR`, the particles or `GameFeel.Flash` for comes out violet for an echo and as written for anybody else. A mark of a blow that no guard stops asks `Vfx.Danger(colour)`, or `Vfx.Warning()` for the whole of it. A ghost of a sprite is drawn with `SpriteFighterView.HollowMaterial`.
 - **What must stay readable** in Akari's rings: gold that can be parried becomes pale lavender-white `#F1DEFF`, crimson that nothing stops becomes magenta `#FF4FD8`, the safe floor stays ivory `#FFF8F0`, a late beat is violet `#9A4DFF`.
 
 `EchoPalette` is this act's. `HollowPalette` is older, the clothes of Act II's Hollows, and stays as it is.
@@ -59,7 +61,7 @@ Kage's brother, or what the Core made of its memory of him. Three phases on one 
 | `zankyo.png` | The sword, Zankyō, close up |
 | `Tools/kage_combat/assets/corrupted_rem/Rem_rigged.fbx` | The owner's 3D model: 24,957 vertices, 1.80 m, Y up in the file, weighted to 25 Mixamo bones, its 4096 px paint inside. It is the same man as `hollow-rem-front.png`, without a sword |
 
-- **The sword is Zankyō**, as on the parts sheet: a long silver edge, a shorter black spine with a gold cap, an open slot between them, a crescent guard, a violet ribbon. `hollow-rem.png` is older and shows a plain katana. He has no scabbard.
+- **The sword is Zankyō** (confirmed by the owner, 2027-01-02), as on the parts sheet: a long silver edge, a shorter black spine with a gold cap, an open slot between them, a crescent guard, a violet ribbon. `hollow-rem.png` is older and shows a plain katana. He has no scabbard.
 - **His body is drawn the same in all three phases**, because the pictures show one body. The claw, the three wisps, the static and the mask of phase III are live effects on his left hand, round him and on his face, and in no drawing. So they can grow, glitch and break, and the pictures stay true.
 - **His face** is the black one of the pictures with two white eyes. The mask of phase III is a mask of violet light over it. When it breaks at the end, the face of the pictures is under it.
 - He is about Kage's height (body scale 1.00).
@@ -86,5 +88,6 @@ Everybody works in one checkout, on `main`. A file has one owner at a time. In a
 
 - No tests, by the owner's order (above).
 - `HollowPalette` in the specification is `EchoPalette` here. The name was taken.
-- The specification draws a claw and a mask on him, and its own placeholder says to follow the pictures. The pictures have neither, so both are live effects.
+- The specification draws a claw and a mask on him, and its own placeholder says to follow the pictures. The pictures have neither, so both are live effects (confirmed by the owner, 2027-01-02).
+- The specification tints each boss arena after its first home. The owner wants one plain purple scene instead.
 - `hollowSnare`, `sakuraGlitch` and `brothersCounter` are two clips each, before and after the catch. `memoryRewind` is the blow and `rewound` its second run. `siphonChain` has no clip: it is two others in a row.

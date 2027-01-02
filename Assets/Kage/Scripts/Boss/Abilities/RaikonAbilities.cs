@@ -514,6 +514,7 @@ namespace Kage
 
         void Init(Transform proj, float dir, float deck)
         {
+            _hollow = Vfx.Hollow;
             _proj = proj;
             _dir = dir;
             _spear = proj.position.y - deck > 0.7f;
@@ -527,9 +528,12 @@ namespace Kage
 
         void Update() => Draw(Time.deltaTime);
 
+        bool _hollow;           // an echo threw it
+
         void Draw(float dt)
         {
             if (_proj == null || Vfx.I == null) return;
+            using var voice = Vfx.As(_hollow);
             _t += dt;
             Shape();
             _spark += dt;

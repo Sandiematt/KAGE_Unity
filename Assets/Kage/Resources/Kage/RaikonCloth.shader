@@ -13,6 +13,11 @@ Shader "Kage/RaikonCloth"
         [HDR] _Color ("Tint", Color) = (1,1,1,1)
         [HDR] _FlashColor ("Flash Colour", Color) = (1,1,1,1)
         _Flash ("Flash Amount", Range(0,1)) = 0
+        _HollowAmount ("How much of an echo's violet (Hollow.hlsl)", Range(0,1)) = 0
+        _HollowDark ("Its ramp, sRGB", Vector) = (0.1059,0.0627,0.1804,1)
+        _HollowMid ("", Vector) = (0.4824,0.2745,0.8314,1)
+        _HollowLight ("", Vector) = (0.7804,0.6078,1,1)
+        _HollowRim ("", Vector) = (0.9451,0.8706,1,1)
         _Flow ("The way to the next drawing", 2D) = "gray" {}
         _Cloth ("Wind in the cloth", Float) = 0
         _Outline ("Shifted copies", Float) = 0
@@ -35,6 +40,7 @@ Shader "Kage/RaikonCloth"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Breath.hlsl"
+            #include "Hollow.hlsl"
 
             #define BONES 13
 
@@ -59,7 +65,7 @@ Shader "Kage/RaikonCloth"
             TEXTURE2D(_Flow);
             SAMPLER(sampler_Flow);
 
-            float4 _Color, _FlashColor, _MainTex_ST;
+            float4 _Color, _FlashColor, _MainTex_ST, _MainTex_TexelSize;
             float _Flash, _Cloth, _Outline;
             float4 _Cell;           // the drawing's cell in the world: the corner of its uv minimum, then of its maximum (x runs backwards when he faces left)
             float4 _CellUv;         // the same corners on the sheet
@@ -170,9 +176,12 @@ Shader "Kage/RaikonCloth"
             half4 frag (Varyings i) : SV_Target
             {
                 float4 c;
+                // the lines of his echo that are torn to the side: as many as on the sheet, whose cell stands from _Cell.y to _Cell.w
+                float torn = _Outline < .5 ? HollowTear(i.uv.y * _MainTex_TexelSize.w) * _MainTex_TexelSize.x : 0;
                 if (_Outline < .5 && _Cloth > 0)
                 {
                     float2 from = Still(i.at.xy);
+                    from.x += torn * (_Cell.z - _Cell.x) / (_CellUv.z - _CellUv.x);
                     if (any(_Next))
                     {
                         float2 way = Way(from);
@@ -181,7 +190,8 @@ Shader "Kage/RaikonCloth"
                     else c = Drawn(from, _Cell, _CellUv);
                     c.rgb /= max(c.a, 1e-4);
                 }
-                else c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, i.uv, 0);
+                else c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, i.uv + float2(torn, 0), 0);
+                if (_HollowAmount > 0 && _Outline < .5) c.rgb = HollowInk(c.rgb);
                 c *= i.color;
                 if (_Outline > .5) c.a *= all(i.at.xy == saturate(i.at.xy)) * (i.at.z >= _Deck);         // the neighbour on the sheet is not his
                 c.rgb = lerp(c.rgb, _FlashColor.rgb, _Flash);

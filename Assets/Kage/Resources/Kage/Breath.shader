@@ -9,6 +9,11 @@ Shader "Kage/Breath"
         [HDR] _Color ("Tint", Color) = (1,1,1,1)
         [HDR] _FlashColor ("Flash Colour", Color) = (1,1,1,1)
         _Flash ("Flash Amount", Range(0,1)) = 0
+        _HollowAmount ("How much of an echo's violet (Hollow.hlsl)", Range(0,1)) = 0
+        _HollowDark ("Its ramp, sRGB", Vector) = (0.1059,0.0627,0.1804,1)
+        _HollowMid ("", Vector) = (0.4824,0.2745,0.8314,1)
+        _HollowLight ("", Vector) = (0.7804,0.6078,1,1)
+        _HollowRim ("", Vector) = (0.9451,0.8706,1,1)
     }
     SubShader
     {
@@ -25,6 +30,7 @@ Shader "Kage/Breath"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Breath.hlsl"
+            #include "Hollow.hlsl"
 
             struct Attributes
             {
@@ -44,7 +50,7 @@ Shader "Kage/Breath"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
-            float4 _Color, _FlashColor;
+            float4 _MainTex_TexelSize, _Color, _FlashColor;
             float _Flash;
             float4 _Cell;           // the drawing's cell in the world: the corner of its uv minimum, then of its maximum (x runs backwards when he faces left)
             float4 _CellUv;         // the same corners on the sheet
@@ -76,8 +82,11 @@ Shader "Kage/Breath"
                     uv = lerp(_CellUv.xy, _CellUv.zw, cell);
                     seen = all(cell == saturate(cell));         // the neighbour on the sheet is not his
                 }
+                uv.x += HollowTear(uv.y * _MainTex_TexelSize.w) * _MainTex_TexelSize.x;
                 // no mipmaps on his sheets, so the level is plain
-                half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0) * i.color;
+                half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);
+                if (_HollowAmount > 0) c.rgb = HollowInk(c.rgb);
+                c *= i.color;
                 c.a *= seen;
                 c.rgb = lerp(c.rgb, _FlashColor.rgb, _Flash);
                 return c * _Color;

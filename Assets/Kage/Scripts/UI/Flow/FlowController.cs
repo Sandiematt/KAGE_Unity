@@ -348,9 +348,9 @@ namespace Kage
                 Save.storyFlags[flag] = true;
                 Persist();
             }
-            // On a replay, follow progress through Act III. In dev mode the frontier can still be in the Prologue.
+            // On a replay, follow progress through Acts III and IV. In dev mode the frontier can still be in the Prologue.
             string next = LastOutcome.Next;
-            ReturnToMap(GameRules.ChapterOf(next)?.Id == "act3" ? next : GameRules.Chapter("act3").Stages[0].Id);
+            ReturnToMap(next != null && GameRules.PhaseAt(next) == WeaponPhase.Second ? next : GameRules.Chapter("act3").Stages[0].Id);
             if (first) Toast("Merchant", "The catalogue stays open in the Armory.");
         }
 

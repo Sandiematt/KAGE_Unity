@@ -63,6 +63,7 @@ namespace Kage
         {
             var v = Vfx.I;
             if (v == null || _f == null) return;
+            using var voice = Vfx.As(_f);
             if (_air == null || _air.renderer == null)
             {
                 if (_air != null && _air.mesh != null) MeshKit.DestroySafe(_air.mesh);

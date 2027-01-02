@@ -21,8 +21,6 @@ namespace Kage.Rules
         /// <summary>The weapon id of empty hands. Nobody owns or equips it.</summary>
         public const string BareHands = "fists";
 
-        const string SecondPhaseOnly = "act3.";
-
         /// <summary>The weapons of the second phase, in the merchant's order.</summary>
         public static readonly string[] SecondPhaseWeapons =
         {
@@ -35,10 +33,11 @@ namespace Kage.Rules
             return Array.IndexOf(SecondPhaseWeapons, weaponId) >= 0 ? WeaponPhase.Second : WeaponPhase.First;
         }
 
-        /// <summary>The one phase whose weapons a stage takes: the second in Act III, the first everywhere before it.</summary>
+        /// <summary>The one phase whose weapons a stage takes: the second from Act III on, the first everywhere before it.</summary>
         public static WeaponPhase PhaseAt(string stageId)
         {
-            return stageId.StartsWith(SecondPhaseOnly, StringComparison.Ordinal) ? WeaponPhase.Second : WeaponPhase.First;
+            return stageId.StartsWith("act3.", StringComparison.Ordinal) || stageId.StartsWith("act4.", StringComparison.Ordinal)
+                || stageId.StartsWith("act5.", StringComparison.Ordinal) ? WeaponPhase.Second : WeaponPhase.First;
         }
 
         /// <summary>Whether weapons of a phase can be held in a stage. Only the menus (null) take both.</summary>
@@ -67,7 +66,7 @@ namespace Kage.Rules
 
         /// <summary>
         /// The weapon in Kage's hands in a stage, and the only answer to that question: the loadout, the fight, the sheets that are read for it and
-        /// every retry ask here. In Act III it is the second phase's, or <see cref="BareHands"/> while he owns none, and in the earlier acts the
+        /// every retry ask here. From Act III on it is the second phase's, or <see cref="BareHands"/> while he owns none, and in the earlier acts the
         /// first's. In the menus (null) it is the weapon of the phase he last chose from.
         /// </summary>
         public static string HeldWeapon(SaveData save, string stageId = null)

@@ -92,6 +92,69 @@ namespace Kage.CombatLab
                                feet.y + (uv[1] - clip.pivotNormalized[1]) * clip.cellHeight * unit);
         }
 
+        // ---- Hollow violet (Act IV)
+        internal static readonly int HollowAmountId = Shader.PropertyToID("_HollowAmount"), GlitchAmpId = Shader.PropertyToID("_GlitchAmp"), GlitchSeedId = Shader.PropertyToID("_GlitchSeed");
+        static readonly Dictionary<Material, Material> Echoes = new();
+        static Material _hollowMaterial;
+        static bool _hollowTried;
+        Material _plain;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetHollow()
+        {
+            Echoes.Clear();
+            (_hollowMaterial, _hollowTried) = (null, false);
+        }
+
+        /// <summary>Draws a sheet in the violet of <see cref="EchoPalette"/>, for a fighter without a shader of his own and for a ghost. Null without the shader.</summary>
+        public static Material HollowMaterial
+        {
+            get
+            {
+                if (_hollowMaterial != null || _hollowTried) return _hollowMaterial;
+                _hollowTried = true;
+                var shader = Resources.Load<Shader>("Kage/SpriteHollow");
+                if (shader != null && shader.isSupported) _hollowMaterial = Violet(new Material(shader) { name = "Hollow", hideFlags = HideFlags.HideAndDontSave, renderQueue = 3000 });
+                return _hollowMaterial;
+            }
+        }
+
+        /// <summary>Gives a material whose shader has the violet in it (Hollow.hlsl) the colours and all of it.</summary>
+        internal static Material Violet(Material m)
+        {
+            m.SetVector("_HollowDark", EchoPalette.Dark);
+            m.SetVector("_HollowMid", EchoPalette.Mid);
+            m.SetVector("_HollowLight", EchoPalette.Light);
+            m.SetVector("_HollowRim", EchoPalette.Rim);
+            m.SetFloat(HollowAmountId, 1f);
+            return m;
+        }
+
+        /// <summary>He is drawn in Hollow violet.</summary>
+        public bool IsHollow { get; private set; }
+
+        /// <summary>
+        /// Draws him in Hollow violet from now on, or as he was. What his own shader does to him stays: Akari's paints of her phase, a breath. Raikon's cloth makes its material itself
+        /// (<see cref="RaikonCloth"/>) and asks <see cref="IsHollow"/>.
+        /// </summary>
+        public void SetHollow(bool on)
+        {
+            if (on == IsHollow) return;
+            IsHollow = on;
+            if (!on) { if (_plain != null) body.sharedMaterial = _plain; _plain = null; return; }
+            _plain = body.sharedMaterial;
+            if (_plain == null || !_plain.HasProperty(HollowAmountId)) { if (HollowMaterial != null) body.sharedMaterial = HollowMaterial; return; }
+            if (!Echoes.TryGetValue(_plain, out var echo) || echo == null) Echoes[_plain] = echo = Violet(new Material(_plain) { name = _plain.name + " hollow", hideFlags = HideFlags.HideAndDontSave });
+            body.sharedMaterial = echo;
+        }
+
+        /// <summary>Tears his picture sideways by up to <paramref name="pixels"/> of his sheet, 1 to 3, in the bands that <paramref name="seed"/> picks. 0 puts it together again.</summary>
+        public static void Tear(MaterialPropertyBlock block, float pixels, float seed)
+        {
+            block.SetFloat(GlitchAmpId, pixels);
+            block.SetFloat(GlitchSeedId, seed);
+        }
+
         /// <summary>Pure white silhouette for two frames. Needs the Flash material on body.</summary>
         public void Flash()
         {

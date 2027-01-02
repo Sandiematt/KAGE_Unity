@@ -97,6 +97,7 @@ namespace Kage
         static readonly System.Collections.Generic.Dictionary<string, string> Glyph = new System.Collections.Generic.Dictionary<string, string>
         {
             { "Kuroe", "読" }, { "Garan", "嵐" }, { "Hisame", "水" }, { "Shiden", "盾" }, { "Raikon", "雷" }, { "Akari", "霧" },
+            { "Hollow Raikon", "雷" }, { "Hollow Akari", "霧" }, { "Hollow Takashi", "父" }, { "Corrupted Rem", "弟" },
             { "Gonryu", "門" }, { "Shizune", "師" }, { "Moro", "導" }, { "Nagi", "凪" }, { "Soma", "黙" }, { "Takashi", "父" },       // as on their ink banners (InkBanner)
         };
 
@@ -107,9 +108,9 @@ namespace Kage
             return foe != null && Glyph.TryGetValue(foe, out g) ? g : "影";
         }
 
-        // four across: with Act III's the foes fill four rows, which is what fits in the height of an overlay card (OverlayKit.Centered)
+        // Five rows of four, including the echoes and Rem. The Witness has no trophy.
         const int Columns = 4;
-        const float W = 1480f, Pad = 44f, TopY = 158f, TileH = 111f, Gap = 16f;
+        const float W = 1480f, Pad = 44f, TopY = 138f, TileH = 97f, Gap = 9f;
 
         public TrophiesOverlay(GameFlow flow, RectTransform stage) : base(flow, stage, "Trophies") { }
 
@@ -129,7 +130,7 @@ namespace Kage
             const float w = W;
             int lines = Mathf.Max(1, (rows.Count + Columns - 1) / Columns);
             float gridBottom = TopY + lines * TileH + (lines - 1) * Gap;
-            float btnY = gridBottom + 26f;
+            float btnY = gridBottom + 16f;
             float h = btnY + 52f + 32f;
             int fallen = 0;
             foreach (var st in rows) if (GameRules.DefeatedCount(s, st.Id) > 0) fallen++;
@@ -154,8 +155,8 @@ namespace Kage
                 // the foe's kanji in a home diamond: crimson with a gold edge once fallen, dark until then
                 Ui.Diamond(rt, 52, TileH / 2f, 56, got ? Ui.Acc : Ui.PanelA(0.9f), got ? Ui.Gold : Ui.GoldDim, 1.5f);
                 Ui.Label(rt, GlyphOf(foe), UiFont.Kanji, 30, got ? Ui.Bone : Ui.A(Ui.Muted, 0.75f), 12, 0, 80, TileH, TextAnchor.MiddleCenter);
-                float tx = 108f, tw = colW - tx - 14f;
-                var nm = Ui.Label(rt, foe, UiFont.Mincho, 26, got ? Ui.Bone : Ui.A(Ui.Bone, 0.62f), tx, 16, tw, 34, TextAnchor.MiddleLeft);
+                float tx = 95f, tw = colW - tx - 10f;
+                var nm = Ui.Label(rt, foe, UiFont.Mincho, 23, got ? Ui.Bone : Ui.A(Ui.Bone, 0.62f), tx, 3, tw, 32, TextAnchor.MiddleLeft);
                 if (got)
                 {
                     var sh = nm.gameObject.AddComponent<UnityEngine.UI.Shadow>();
@@ -163,9 +164,9 @@ namespace Kage
                     sh.effectDistance = new Vector2(0f, -1.5f);
                 }
                 string place = GameRules.ChapterOf(st.Id).Name + " · " + (st.FoeTitle ?? "");
-                Ui.Label(rt, place, UiFont.Body, 16, got ? Ui.Bone : Ui.Muted, tx, 50, tw, 24, TextAnchor.MiddleLeft);
-                if (got) Ui.Diamond(rt, tx + 5, 92, 7, Ui.Gold, Ui.Gold, 0);
-                Ui.Label(rt, got ? "DEFEATED" : "NOT YET DEFEATED", UiFont.Title, 14, got ? Ui.Gold : Ui.Muted, got ? tx + 16 : tx, 82, tw, 20, TextAnchor.MiddleLeft, 2.2f);
+                Ui.Label(rt, place, UiFont.Body, 15, got ? Ui.Bone : Ui.Muted, tx, 33, tw, 36, TextAnchor.MiddleLeft, 0, true);
+                if (got) Ui.Diamond(rt, tx + 5, 81, 7, Ui.Gold, Ui.Gold, 0);
+                Ui.Label(rt, got ? "DEFEATED" : "NOT YET DEFEATED", UiFont.Title, 14, got ? Ui.Gold : Ui.Muted, got ? tx + 16 : tx, 71, tw, 20, TextAnchor.MiddleLeft, 2.2f);
             }
             OverlayKit.CloseRow(card, Nav, Pad - 6, btnY, "Close", () => flow.CloseInfo());
         }

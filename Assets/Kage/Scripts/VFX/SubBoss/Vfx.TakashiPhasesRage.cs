@@ -76,6 +76,7 @@ namespace Kage
                 back = Made("Ink", Order + 34);
                 front = Made("Gold", Order + 35);
             }
+            back.sharedMaterial = front.sharedMaterial = MeshKit.Alpha;         // the last one may have been his echo's, or this one is
             float size = f.Sprites.Scale;
             go.transform.position = feet;
             go.transform.localScale = new Vector3(size * (facing < 0f ? -1f : 1f), size, 1f);

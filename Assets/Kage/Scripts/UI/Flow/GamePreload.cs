@@ -123,7 +123,7 @@ namespace Kage
             foreach (string id in CharacterCatalog.Ids)
             {
                 var def = CharacterCatalog.Get(id);
-                if ((def.flags & CharacterFlags.NonFighter) == 0) steps.Add(new Step(id, 60f, () => Stand(parent, new List<CharacterDef> { def })));
+                if ((def.flags & CharacterFlags.NonFighter) == 0 && def.echoOf == null) steps.Add(new Step(id, 60f, () => Stand(parent, new List<CharacterDef> { def })));
             }
             foreach (var st in GameRules.Stages)
             {

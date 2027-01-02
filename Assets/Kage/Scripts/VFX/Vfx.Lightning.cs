@@ -293,6 +293,7 @@ namespace Kage
         public void EyeFlash(Vector2 eye, float size = 0.34f, Rider on = null)
         {
             const float Life = 0.24f;
+            using var voice = Warning();
             bool lost = false;
             void Draw(Ribbon rib, float u, float edge, float share)
             {
@@ -329,6 +330,7 @@ namespace Kage
         /// </summary>
         public void AuraPulse(Vector2 c, float rx = 0.55f, float ry = 1.0f)
         {
+            using var voice = Warning();
             Crackle(c, rx, ry, 2);          // crimson with a white core. An arc white all through was a grey wire on a bright stage
             for (int i = 0; i < 3; i++)
             {

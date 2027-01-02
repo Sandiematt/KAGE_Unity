@@ -175,6 +175,19 @@
             ]
         },
         {
+            "id": "corrupted_rem",
+            "chance": [
+                0.62,
+                0.74,
+                0.86
+            ],
+            "beat": [
+                10,
+                8,
+                5
+            ]
+        },
+        {
             "id": "akari",
             "chance": [
                 0.72,
@@ -227,6 +240,10 @@
         {
             "id": "takashi", "parry": 0.62, "dodge": 0.04,
             "parries": [0.62, 0.66, 0.34, 0.46], "rest": [26, 22, 70, 48], "run": [3, 3, 2, 2], "heavy": 0.8, "cap": 0.84
+        },
+        {
+            "id": "corrupted_rem", "parry": 0.50, "dodge": 0.06,
+            "parries": [0.50, 0.54, 0.40], "rest": [34, 30, 48], "run": [2, 3, 2], "heavy": 0.7, "cap": 0.76
         }
     ],
     "deflectRest": 75,

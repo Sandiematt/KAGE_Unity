@@ -323,6 +323,7 @@ namespace Kage
         internal void Tick(float dt)
         {
             if (_f == null || _f.rig == null) { MeshKit.DestroySafe(gameObject); return; }
+            using var voice = Vfx.As(_f);
             if (_drawn == null && (_retry -= Mathf.Max(dt, .001f)) <= 0f) { _retry = .5f; Fetch(); }
 
             _clock += dt;
@@ -365,7 +366,7 @@ namespace Kage
             Gather();
             _paint.SetVector(DeckId, new Vector4(_f.Floor - .02f, .38f));
             _paint.SetFloat(MeshKit.PropFlash, Mathf.Clamp01(_flash) * .92f);
-            _paint.SetColor(MeshKit.PropFlashColor, FlashGold);
+            _paint.SetColor(MeshKit.PropFlashColor, Vfx.Violet(FlashGold));
         }
 
         static readonly Color FlashGold = new(1f, .93f, .68f, 1f);

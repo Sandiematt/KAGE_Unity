@@ -104,6 +104,7 @@ namespace Kage
         {
             var v = Vfx.I;
             if (_f == null || _f.rig == null || v == null) { Hide(); if (_flames != null) _flames.Burn(dt, 0f); return; }
+            using var voice = Vfx.As(_f);
             bool down = _f.state == FState.KO || _f.health <= 0f, gone = _f.Vanished || !_f.rig.gameObject.activeInHierarchy || _f.rig.VisibleAlpha <= 0f;
             // It is a fighter's: off her feet and on the deck she has none, and it is lit again round her when she stands (the owner, 2026-12-30)
             bool fallen = _f.state is FState.Launched or FState.Down or FState.Thrown or FState.KO;

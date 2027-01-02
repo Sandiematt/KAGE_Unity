@@ -57,7 +57,7 @@ namespace Kage
             _ => ("#4a0d0c", "#e0401a", "#ff9a2a", "#ffe9a8", 1.35f),
         };
 
-        static readonly Dictionary<(FlamePaint, bool), Material> Paints = new();
+        static readonly Dictionary<(FlamePaint, bool, bool), Material> Paints = new();
         static Texture3D _loop, _burst;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -70,18 +70,19 @@ namespace Kage
         /// <summary>The material of a fire. <paramref name="burst"/>: for <see cref="Explode"/>, which has a texture of its own.</summary>
         public static Material Paint(FlamePaint paint, bool burst = false)
         {
-            if (Paints.TryGetValue((paint, burst), out var m) && m != null) return m;
+            bool hollow = Vfx.Hollow;       // an echo burns violet, in the same four tones
+            if (Paints.TryGetValue((paint, burst, hollow), out var m) && m != null) return m;
             ref var heat = ref burst ? ref _burst : ref _loop;
             if (heat == null) heat = CoreContent.Load<Texture3D>(Folder + (burst ? "flame_burst" : "flames"));
             m = new Material(Resources.Load<Shader>("Kage/KageFlame")) { name = $"Kage Fire {paint}{(burst ? " burst" : "")}", renderQueue = 3000 };
             m.SetTexture("_Heat", heat);
             var t = Tones(paint);
-            void Tone(string name, string hex, float light) => m.SetColor(name, MeshKit.L(KMath.Hex(hex)) * light);
+            void Tone(string name, string hex, float light) => m.SetColor(name, MeshKit.L(Vfx.Violet(KMath.Hex(hex))) * light);
             Tone("_Rim", t.rim, 1f);
             Tone("_Body", t.body, 1f);
             Tone("_Bright", t.bright, 1f + (t.light - 1f) * .4f);
             Tone("_Core", t.core, t.light);
-            return Paints[(paint, burst)] = m;
+            return Paints[(paint, burst, hollow)] = m;
         }
 
         /// <summary>What a corner says to the shader: the hour of the loop, how much of it is eaten away (0 to 1), how much hotter it is, and how solid.</summary>

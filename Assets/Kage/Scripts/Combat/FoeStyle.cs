@@ -247,6 +247,7 @@ namespace Kage
             [Nagi.Id] = () => new NagiStyle(),
             [Soma.Id] = () => new SomaStyle(),
             [Takashi.Id] = () => new TakashiStyle(),
+            [CorruptedRem.Id] = () => new CorruptedRemStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;
@@ -258,12 +259,12 @@ namespace Kage
             characterId != null && Makers.TryGetValue(characterId, out var make) ? make() : null;
 
         /// <summary>
-        /// The character's style in campaign chapter <paramref name="chapterId"/>: on an Act II road a road foe fights in its Act II style
+        /// The character's style in campaign chapter <paramref name="chapterId"/>: on an Act II or IV road a returning foe fights in its Act II style
         /// (<see cref="ActTwoRoadStyles"/>); anywhere else, or for a character with no chapter style, its own (<see cref="For(string)"/>).
         /// </summary>
         public static FoeStyle For(string characterId, string chapterId)
         {
-            if (characterId != null && chapterId == ActTwoRoadStyles.Chapter && ActTwoRoadStyles.Makers.TryGetValue(characterId, out var make))
+            if (characterId != null && (chapterId is ActTwoRoadStyles.Chapter or "act4") && ActTwoRoadStyles.Makers.TryGetValue(characterId, out var make))
                 return make();
             return For(characterId);
         }

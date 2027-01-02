@@ -101,7 +101,7 @@ namespace Kage.Tests
         {
             var s = GameRules.DefaultSave(true);
             foreach (var st in GameRules.Stages) Assert.AreEqual(!st.ComingSoon, GameRules.IsStageUnlocked(s, st.Id), st.Id);
-            foreach (var ch in GameRules.Chapters) Assert.IsTrue(GameRules.IsChapterUnlocked(s, ch.Id), ch.Id);
+            foreach (var ch in GameRules.Chapters) Assert.AreEqual(!ch.Stages[0].ComingSoon, GameRules.IsChapterUnlocked(s, ch.Id), ch.Id);
             Assert.IsNotNull(GameRules.MarkStageCleared(s, "act1.boss"), "Raikon can be cleared straight away");
             Assert.IsTrue(s.cleared["act1.boss"]);
         }

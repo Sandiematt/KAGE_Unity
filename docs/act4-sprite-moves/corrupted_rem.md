@@ -15,7 +15,8 @@ The contract between his fight, his drawings and his effects. Who he is and how 
 ## Rules every move keeps
 
 - Frames are fight frames. All phases play at speed 1.
-- **Lavender-white steel** (`#F1DEFF`) can be guarded and parried. **The magenta claw** (`#FF4FD8`) can be neither: it is jumped, rolled through or left.
+- **Lavender-white** (`#F1DEFF`) can be stopped: guarded and parried, whatever strikes. **Magenta** (`#FF4FD8`) can't, by a guard or by a parry: it is jumped, rolled through or left. The colour belongs to the blow and not to what it is made with. Every blow of the claw is magenta, and so are the edge of Memory Rewind's overhead, the bolt of Violet Skyfall and the heel of Hollow Reversal. All his other steel and his other kicks are lavender-white.
+- **Hollow Reversal:** nothing stops the heel. The magenta is there on the frame the rings shut, 22 frames before the heel: 8 in which the fight stands still, and 14. Kage reels for 5 and is free from frame 7. A roll or a back step begun by frame 12 goes through it, and so does a dash away from him by frame 13. The heel goes at his head: a jump on the spot does not clear it.
 - After the last blow of a string he is open for as long as the table's clip goes on.
 - **Blink Cancel:** 6 frames stuck fast with a chime, then behind Kage. A parry turns him by itself, and costs Rem much guard.
 - **Memory Rewind:** only when Kage got out of the overhead. At most once in 14 s, in phase III 12 s.
@@ -28,6 +29,29 @@ The contract between his fight, his drawings and his effects. Who he is and how 
 ## The moves
 
 `Blade` is Zankyō's long point, `Claw` his left hand with the live claw on it. *GS* is Great Sword Pack/great sword, *SS* Pro Sword and Shield Pack/sword and shield, *Axe* Pro Melee Axe Pack/standing, *Magic* Pro Magic Pack/Standing.
+
+## How he chooses
+
+`CorruptedRemStyle`, in the order it is asked. Every blow of his is an ability; the shared AI keeps his guard and his parry. The numbers are for phases I, II and III.
+
+| What Kage does | How sure he is | What he has for it, the likeliest first |
+| --- | --- | --- |
+| Jumps | 56, 64, 74 % | I: Family Wheel, Swallow Rush. II: Hollow Echo Cut, Memory Shards, Violet Thunder Step. III: Rift Rend, Phantom Predation |
+| Misses a blow | 58, 68, 78 % | I: Swallow Rush, Hollow Snare, Hilt Check, Crescent Vault. II: Violet Thunder Step, Violet Skyfall, Hollow Echo Cut, Hilt Check. III: Zero-Point Flurry, Rift Rend, Phantom Predation |
+| One button, three times or more | 36, 42, 46 %, rolled for each press | I: Brother's Counter, Hilt Check, Crescent Vault. II: Hollow Reversal, Blink Cancel, Hilt Check. III: Phantom Predation, Corruption Crush, Hilt Check |
+| Holds his guard for 26 frames | these 3.5 times as likely, all others half | I: Split Discipline, Hollow Snare, Family Wheel. II: Memory Rewind, Violet Skyfall, Hollow Echo Cut, Blink Cancel. III: Corruption Crush, Zero-Point Flurry |
+| Holds it low | the same | I: Crescent Vault, Split Discipline, Hollow Snare. II: Memory Rewind, Violet Skyfall. III: Phantom Predation, Corruption Crush |
+| Crowds him | the shove every boss has | I: Claw Riposte. II: Static Burst. III: Void Implosion. Beside it Hilt Check, in all three |
+| Lies on the deck | – | nothing but Memory Shards and Corrupted Frames, which he sees coming while he gets up |
+| Strikes | parries 50, 54, 38 %, and 10 more for each time the same blow came, to 76, 78, 66 at the most | Blows too quick to be seen: 50, 54, 40 % (`boss.json`, `deflects`). In the first two phases Takashi has .62 and .66 |
+| None of it | – | anything of the phase that is ready and in reach and that Kage would not cut into, by weight |
+
+- What has not been seen in this phase is four times as likely. What he has just done is a third as likely, and nothing comes three times running.
+- After a blow that no string follows he rests 20, 17 and 13 frames. That is Kage's turn, on top of the end of the clip.
+- Strings (`boss.json`, `strings`): 62, 74 and 86 % to go on, after 10, 8 and 5 frames. Met nobody, a quarter of that.
+- A parry of his is answered after 13 frames, so that the answer can be guarded.
+- **Brother's Counter** and **Hollow Reversal** have only what comes at them from the front with a blade or a limb. Neither goes into a string.
+- **Siphon Chain** comes at most once in 9 s. Within 2.3 m it is Hollow Echo Cut and Blink Cancel, further off Memory Shards and Violet Skyfall.
 
 <!-- tables: written by corrupted_rem_contract.py -->
 
@@ -55,7 +79,7 @@ The contract between his fight, his drawings and his effects. Who he is and how 
 | `rem.p2.thunderStep`<br>**Raikon's Scar: Violet Thunder Step** | 66 | Foot 16–19 Mid 7<br>Blade 34–39 Mid 11 | 1.20, 1.10<br>1.95, 1.15 | +1.60, +0.60 | – | Unarmed/Punch To Elbow Combo, GS kick (2), Axe melee attack horizontal |
 | `rem.p2.memoryShards`<br>**Akari's Scar: Memory Shards** | 76 | none of his own | – | 0 | **10** three shards round him, his left hand before him; **26** the first leaves his hand; **38** the second; **48** the third | Akari Magic 1H Magic Attack 02, Akari Magic 1H Magic Attack 03, Akari Magic 2H Magic Attack 01 |
 | `rem.p2.sakuraGlitch`<br>**Akari's Scar: Hollow Reversal** | 50 | none of his own | – | 0 | **4** two rings turn before him: a counter stance until 20 | Akari Magic 2H Magic Attack 03 |
-| `rem.p2.reversalHeel`<br>**Hollow Reversal, the heel** | 48 | Foot 14–18 High 12 | 1.20, 1.40 | 0 | **1** the rings have the blow, he goes over Kage backwards; **9** down behind him | Akari/Backflip, Akari/Hurricane Kick |
+| `rem.p2.reversalHeel`<br>**Hollow Reversal, the heel** | 48 | Foot 14–18 High 12 | 1.20, 1.40 | 0 | **0** the magenta ring, before the fight stands still for the catch: no guard and no parry stops the heel; **1** the rings have the blow, he goes over Kage backwards; **7** Kage is free again; **9** down behind him; **14** the heel: rolled through or left | Akari/Backflip, Akari/Hurricane Kick |
 | `rem.p2.hollowEchoCut`<br>**Takashi's Scar: Hollow Echo Cut** | 80 | Blade 16–20 High 9<br>Foot 46–50 Low 8 | 1.90, 1.50<br>1.05, 0.20 | +0.45, +0.30 | **4** the blade runs out of his left fist: he has no scabbard; **20** the cut hangs in the air; **36** the back of the blade home in his left fist: the click; **46** the hanging cut tears open | Takashi/Withdrawing Sword, Takashi/Stable Sword Inward Slash, Takashi/Sheathing Sword, Takashi/Leg Sweep |
 | `rem.p2.blinkCancel`<br>**Blink Cancel** | 68 | Blade 14–17 Mid 8<br>Blade 37–41 Mid 10 | 1.85, 1.20<br>1.85, 1.25 | +0.35 | **18** stuck fast in static until 24: the chime; **24** gone until 27, then behind Kage | Takashi/Stable Sword Outward Slash, SS slash (3) |
 | `rem.p2.memoryRewind`<br>**Memory Rewind** | 66 | Blade 26–31 Overhead 14 | 1.80, 0.70 | +0.50 | **10** the sword over his head, magenta along its edge: no guard stops this one | GS casting |

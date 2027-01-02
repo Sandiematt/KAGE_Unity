@@ -17,7 +17,7 @@ namespace Kage.Tests
         public void The_map_covers_the_prologue_act_one_the_interlude_and_act_two_in_story_order()
         {
             var v = View(GameRules.DefaultSave(false));
-            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude", "act2" }, v.Chapters.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude", "act2", "interlude2", "act3", "act4", "witness" }, v.Chapters.Select(c => c.Id).ToArray());
             Assert.AreEqual("The Man With No Past", v.Chapters[0].Title, "the screenplay's title (SAN-134)");
             Assert.AreEqual("The Missing Brother", v.Chapters[1].Title);
             Assert.AreEqual("Brothers", v.Chapters[2].Title, "SAN-158");
@@ -131,7 +131,7 @@ namespace Kage.Tests
                 var v = View(save, chId);
                 foreach (var st in v.Stages) Assert.AreEqual(StageState.Open, st.State, st.Id);
             }
-            Assert.IsTrue(View(save).Chapters.All(c => c.State != ChapterState.Locked));
+            Assert.IsTrue(View(save).Chapters.All(c => c.Preview == (c.State == ChapterState.Locked)));
         }
 
         [Test]

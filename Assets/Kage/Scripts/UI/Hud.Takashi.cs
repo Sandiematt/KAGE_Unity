@@ -6,14 +6,16 @@ namespace Kage
     public partial class Hud
     {
         enum Verse { Invocation, Warning, Eclipse, Negative, Erased, Break }
-        readonly Scroll[] _verses = new Scroll[6];
+        readonly Scroll[] _verses = new Scroll[12];         // the second six for his echo
 
         Scroll Pane(Verse verse)
         {
-            int i = (int)verse;
+            bool echo = Vfx.Hollow;
+            int i = (int)verse + (echo ? 6 : 0);
             if (_verses[i] == null)
             {
-                var page = ScreenPane("Takashi " + verse).gameObject.AddComponent<Scroll>();
+                var page = ScreenPane("Takashi " + verse + (echo ? " hollow" : "")).gameObject.AddComponent<Scroll>();
+                page.Echo = echo;
                 page.Build(verse);
                 _verses[i] = page;
             }
@@ -53,7 +55,9 @@ namespace Kage
         [AddComponentMenu("")]
         sealed class Scroll : MonoBehaviour
         {
-            internal bool Pending;
+            internal bool Pending, Echo;
+            Color Gold => Echo ? EchoPalette.Of(Brushwork.Gold) : Brushwork.Gold;
+            Color Pale => Echo ? EchoPalette.Of(Brushwork.Pale) : Brushwork.Pale;
             Verse _kind;
             RectTransform _root, _type;
             CanvasGroup _paper, _ink;
@@ -86,6 +90,7 @@ namespace Kage
                     _brush.rectTransform.pivot = Vector2.one * .5f;
                     _brush.raycastTarget = false;
                     _brush.kind = kind;
+                    _brush.echo = Echo;
                 }
                 if (kind is not (Verse.Negative or Verse.Break))
                 {
@@ -94,8 +99,8 @@ namespace Kage
                     _ink = _type.gameObject.AddComponent<CanvasGroup>();
                     Text Letter(UiFont font, int size, float y, Color color) =>
                         ArtText("Impression", _type, font, size, TextAnchor.MiddleCenter, Vector2.up * y, new Vector2(1700, 420), Vector2.one * .5f, color);
-                    _title = Letter(english ? UiFont.Marker : UiFont.Kanji, erased ? 258 : english ? 182 : 192, erased ? 42 : kind == Verse.Invocation ? 34 : 0, Brushwork.Pale);
-                    _caption = Letter(UiFont.TitleHeavy, erased ? 55 : 34, erased ? -130 : -105, Brushwork.Gold);
+                    _title = Letter(english ? UiFont.Marker : UiFont.Kanji, erased ? 258 : english ? 182 : 192, erased ? 42 : kind == Verse.Invocation ? 34 : 0, Pale);
+                    _caption = Letter(UiFont.TitleHeavy, erased ? 55 : 34, erased ? -130 : -105, Gold);
                     _bleed = _title.gameObject.AddComponent<Shadow>();
                 }
                 gameObject.SetActive(false);
@@ -138,7 +143,7 @@ namespace Kage
                 frame.Release();
                 MeshKit.DestroySafe(frame);
                 var pixels = _print.GetRawTextureData<Color32>();
-                Color32 black = Color.black, white = Color.white, gold = Brushwork.Gold;
+                Color32 black = Color.black, white = Color.white, gold = Gold;
                 for (int i = 0; i < pixels.Length; i++)
                 {
                     var p = pixels[i];
@@ -213,12 +218,12 @@ namespace Kage
                 if (_type != null)
                 {
                     _title.text = first ? "領域展開" : _word;
-                    _title.color = first || _kind == Verse.Erased ? Brushwork.Gold : Brushwork.Pale;
+                    _title.color = first || _kind == Verse.Erased ? Gold : Pale;
                     _caption.enabled = !first;
                     _type.anchoredPosition = Vector2.up * (_y + (first ? -16 : 0));
                     float wet = Mathf.Clamp01(beat * 3.5f);
                     _bleed.effectDistance = new Vector2(-2 - wet * 2, -3 - wet * 5);
-                    _bleed.effectColor = new Color(.66f, .24f, .025f, .88f - .33f * wet);
+                    _bleed.effectColor = (Echo ? EchoPalette.Of(new Color(.66f, .24f, .025f)) : new Color(.66f, .24f, .025f)).WithA(.88f - .33f * wet);
                     _type.localScale = Vector3.one * (scale * (1 + .58f * Mathf.Pow(Mathf.Clamp01(1 - beat * 9), 3) + .035f * beat));
                     _ink.alpha = Mathf.Clamp01(beat * 38);
                 }

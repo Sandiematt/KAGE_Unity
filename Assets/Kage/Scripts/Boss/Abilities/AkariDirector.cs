@@ -69,6 +69,7 @@ namespace Kage
         {
             var f = Akari;
             if (f == null) return;
+            using var voice = Vfx.As(f);
             if (f.Grounded && !AkariFight.InRequiem(f)) GroundY = f.Pos.y;
             OnHerKnee &= f.GuardBroken;
             bool fell = f.state == FState.KO || f.health <= 0f;

@@ -155,8 +155,8 @@ namespace Kage
         public static float FoeLevel(StageWorldKind kind, string chapterId = null) => kind switch
         {
             StageWorldKind.Boss => 0.85f,
-            StageWorldKind.SubBoss => chapterId == "act3" ? 0.9f : chapterId == "act2" ? 0.8f : 0.7f,
-            StageWorldKind.Road => chapterId == "act3" ? 0.64f : chapterId == "act2" ? 0.57f : 0.5f,
+            StageWorldKind.SubBoss => chapterId is "act3" or "act4" ? 0.9f : chapterId == "act2" ? 0.8f : 0.7f,
+            StageWorldKind.Road => chapterId is "act3" or "act4" ? 0.64f : chapterId == "act2" ? 0.57f : 0.5f,
             _ => 0.5f,
         };
 
@@ -268,6 +268,13 @@ namespace Kage
                 _stats = new FightStatsRecorder(Fight.Events, Player, stretch: true);
                 Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: foeLevel);
                 Road.Bind(Stretch);
+                if (PlatformQuality.Constrained && GameRules.Stage(stageId)?.Road is { SwapAfterGate: > 0 } layout)
+                    Stretch.GateChanged += (i, closed) =>
+                    {
+                        if (closed || i + 1 != layout.SwapAfterGate) return;
+                        Stretch.LoadedEncounters = layout.SwapAfterGate + 1;
+                        _roadLoad = sprites.Prefetch(stageId, save, lastGroup: true);
+                    };
                 Stretch.GateChanged += (i, closed) => _bystanders.OnGate((float)Stretch.Data.Encounters[i].Gate, closed);
                 Cam.SetBounds(Stretch);
                 Cam.lookAhead = 2.0f;
@@ -364,7 +371,7 @@ namespace Kage
                 if (scene != null && scene.stage == StageId && Story.Plays(scene))
                     foreach (var step in scene.steps)
                         if (step != null && step.kind != StoryStepKind.Cue) Add(step.speaker);
-            if (Lines != null && Array.Exists(script.fightLines, l => l != null && l.speaker == Foe.CharacterId)) Add(Foe.CharacterId);
+            if (Lines != null && Array.Exists(script.fightLines, l => l != null && l.speaker == Foe.OwnId)) Add(Foe.OwnId);
             return found;
         }
 
@@ -561,8 +568,15 @@ namespace Kage
             }
         }
 
+        System.Collections.IEnumerator _roadLoad;
+
         void Update()
         {
+            if (_roadLoad != null && phase != Phase.Over && !_roadLoad.MoveNext())
+            {
+                _roadLoad = null;
+                Stretch.LoadedEncounters = int.MaxValue;
+            }
             GameFeel.Tick();
             float dt = Time.unscaledDeltaTime;
             if (!_paused) PhaseTime += dt;

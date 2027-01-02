@@ -25,5 +25,20 @@ namespace Kage
             Color to = v < .40f ? Color.Lerp(Dark, Mid, v / .40f) : v < .72f ? Color.Lerp(Mid, Light, (v - .40f) / .32f) : Color.Lerp(Light, Rim, (v - .72f) / .28f);
             return to.WithA(c.a);
         }
+
+        /// <summary>The same for a colour that may be the act's own already: violet and magenta stay as they are, as in HollowFx of Resources/Kage/Hollow.hlsl.</summary>
+        public static Color Keep(Color c)
+        {
+            float blue = c.b / Mathf.Max(c.r, 1e-4f), green = c.g / Mathf.Max(c.r, 1e-4f);
+            bool violet = blue >= 1f && c.r - c.g > .05f * c.b, magenta = c.r > .5f && blue >= .82f && blue < 1f && green < .56f;      // a dark one is some wine-red of the original's
+            return violet || magenta ? c : Of(c);
+        }
+
+        /// <summary>A colour of a warning that no guard stops the blow: black to dark violet, whatever was red to magenta, white stays.</summary>
+        public static Color Warns(Color c)
+        {
+            float v = Mathf.Clamp01(c.r * .299f + c.g * .587f + c.b * .114f);
+            return (v < .34f ? Color.Lerp(UnblockableDark, Unblockable, v / .34f) : Color.Lerp(Unblockable, Color.white, (v - .60f) / .40f)).WithA(c.a);
+        }
     }
 }

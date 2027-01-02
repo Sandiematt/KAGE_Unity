@@ -5,8 +5,8 @@ namespace Kage
 {
     /// <summary>
     /// When an act is unlocked before the player's eyes (<see cref="ActCeremony"/>), and the ceremony's times. Once per save: the first time he comes to that act's map with the act open.
-    /// A save in which he has fought there already — or one that already has a later act open from before — never gets an earlier act's ceremony, so a save with both acts open sees at most
-    /// Act III's, once, and never the two in a row. A dev save has everything open and sees each act's ceremony once on its first visit. With no Unity types, so the rule is tested on plain saves.
+    /// A save in which he has fought there already — or one that already has a later act open from before — never gets an earlier act's ceremony, so returning players
+    /// see only the latest ceremony. A dev save has everything open and sees each act's ceremony once on its first visit. With no Unity types, so the rule is tested on plain saves.
     /// </summary>
     public sealed class ActUnlock
     {
@@ -19,9 +19,10 @@ namespace Kage
         /// <summary>Act II keeps its original save flag (<c>act2_unlocked</c>) so nobody sees it again.</summary>
         public static readonly ActUnlock ActTwo = new ActUnlock("act2", "act2_unlocked");
         public static readonly ActUnlock ActThree = new ActUnlock("act3", "act3_unlocked");
+        public static readonly ActUnlock ActFour = new ActUnlock("act4", "act4_unlocked");
 
         /// <summary>Every act that has an unlock ceremony, in story order.</summary>
-        public static readonly ActUnlock[] All = { ActTwo, ActThree };
+        public static readonly ActUnlock[] All = { ActTwo, ActThree, ActFour };
 
         /// <summary>The unlock record for <paramref name="chapter"/>, or null when that chapter has no ceremony.</summary>
         public static ActUnlock For(string chapter)

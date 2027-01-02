@@ -34,6 +34,11 @@ namespace Kage
 
         public static readonly ActLook Fortress = FortressLook();
 
+        public static readonly ActLook HollowPoint = new ActLook(
+            Ui.Hex("#ac90db"), Ui.Hex("#d4bfed"), Ui.Hex("#eadcf9"), Ui.Hex("#fff9ff"), Ui.Hex("#372555"), Ui.Hex("#9e80c9"),
+            Ui.Hex("#faf2ff"), Ui.Hex("#9d73c7"), Ui.Hex("#d4adff"), Ui.Hex("#ead6ff"), Ui.Hex("#f3deff"),
+            Ui.Hex("#f1deff"), Ui.Hex("#9463cf"));
+
         static ActLook FortressLook()
         {
             Color mid = Ui.Hex("#ebd488"), sun = Ui.Hex("#fffbea"), light = Ui.Hex("#fff1c2"), deep = Ui.Hex("#e8c766");
@@ -46,6 +51,8 @@ namespace Kage
             switch (chapter)
             {
                 case "act2": return Sakura;
+                case "act4":
+                case "witness": return HollowPoint;
                 case "interlude2":
                 case "act3": return Fortress;
                 default: return Night;

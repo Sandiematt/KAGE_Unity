@@ -15,6 +15,7 @@ namespace Kage
         {
             if (boss == null || !boss.PresentsCombat || IsOpen(boss)) return;
             Close(boss, true);
+            using var voice = Vfx.As(boss);         // his echo's is a violet one, with a sun that is broken
             var runner = ArtScene.Prepare(TakashiDomainScene.Id, boss.opponent != null ? boss.opponent : boss, boss);
             if (runner == null) return;
             Scenes[boss].Start(runner, atOnce);

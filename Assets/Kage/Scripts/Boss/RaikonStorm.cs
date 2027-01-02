@@ -112,6 +112,7 @@ namespace Kage
         {
             var v = Vfx.I;
             if (_f == null || v == null || _f.rig == null) return;
+            using var voice = Vfx.As(_f);
             Subscribe();
             var s = _f.Sprites;
             bool between = s != null && Between(_f);

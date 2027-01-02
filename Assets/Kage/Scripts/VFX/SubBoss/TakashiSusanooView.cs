@@ -111,7 +111,7 @@ namespace Kage
                 _sprites.Add(sprite);
             }
 
-            _paint = new Material(Resources.Load<Shader>("Kage/KageTitan")) { name = "Kage Susanoo", mainTexture = atlas, renderQueue = 3000 };
+            _paint = Vfx.Own(new Material(Resources.Load<Shader>("Kage/KageTitan")) { name = "Kage Susanoo", mainTexture = atlas, renderQueue = 3000 });
             _drawn = new Drawn[_file.parts.Length];
             for (int i = 0; i < _drawn.Length; i++)
             {

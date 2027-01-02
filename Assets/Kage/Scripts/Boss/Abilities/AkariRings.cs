@@ -77,8 +77,11 @@ namespace Kage
         // ---- colours: the body of a ring's light, and its brightest or, for Crimson, its darkest
         static readonly Color[] Bodies = { KMath.Hex("#F6C674"), KMath.Hex("#FF2438"), KMath.Hex("#FF85C0"), KMath.Hex("#FFF6E8"), KMath.Hex("#A855F7") };
         static readonly Color[] Edges = { KMath.Hex("#FFE8A3"), KMath.Hex("#8E1530"), KMath.Hex("#FFC2E0"), KMath.Hex("#FFFFFF"), KMath.Hex("#D8B4FE") };
-        public static Color Body(RingTone tone) => Bodies[(int)tone];
-        public static Color Edge(RingTone tone) => Edges[(int)tone];
+        // Her echo's (docs/act4-design.md, "What must stay readable"): what can be parried is lavender-white, what nothing stops magenta on dark violet, the safe floor stays ivory, a late beat is violet
+        static readonly Color[] EchoBodies = { EchoPalette.Rim, EchoPalette.Unblockable, EchoPalette.Light, EchoPalette.SafeFloor, EchoPalette.Delayed };
+        static readonly Color[] EchoEdges = { KMath.Hex("#FAF2FF"), EchoPalette.UnblockableDark, KMath.Hex("#E4CCFF"), EchoPalette.SafeFloor, KMath.Hex("#C9A0FF") };
+        public static Color Body(RingTone tone) => (Vfx.Hollow ? EchoBodies : Bodies)[(int)tone];
+        public static Color Edge(RingTone tone) => (Vfx.Hollow ? EchoEdges : Edges)[(int)tone];
 
         // ---- how many are where
         /// <summary>On both her forearms together, by phase, and in the air about her.</summary>

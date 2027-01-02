@@ -12,7 +12,7 @@ namespace Kage
         public string Id, Name, Title, Place;
         public ChapterState State;
         public int Done, Total;
-        public bool Selected;
+        public bool Selected, Preview;
     }
 
     public sealed class StageView
@@ -47,7 +47,7 @@ namespace Kage
     {
         public string StageId, Title, KindLine, Description, Action;
         public bool CanStart, Cleared, Locked, ComingSoon;
-        public int Coins, Gems;
+        public int Coins, Gems, RecommendedPower;
         /// <summary>1 to 3 lit threat pips, and the word beside them.</summary>
         public int Threat;
         public string ThreatLabel;
@@ -121,7 +121,7 @@ namespace Kage
                 {
                     Id = c.Id, Name = c.Name, Title = c.Title, Place = c.Place,
                     Done = p.Done, Total = p.Total,
-                    Selected = c.Id == open.Id,
+                    Selected = c.Id == open.Id, Preview = c.Stages[0].ComingSoon,
                     State = GameRules.IsChapterComplete(save, c.Id) ? ChapterState.Cleared
                         : GameRules.IsChapterUnlocked(save, c.Id) ? ChapterState.Open : ChapterState.Locked,
                 };
@@ -138,7 +138,7 @@ namespace Kage
             }
 
             v.Stages = new StageView[open.Stages.Length];
-            bool fortress = open.Id == "act3";
+            bool compact = open.Id is "act3" or "act4" or "witness";
             var counts = new System.Collections.Generic.Dictionary<string, int>();
             for (int i = 0; i < open.Stages.Length; i++)
             {
@@ -151,14 +151,14 @@ namespace Kage
                     : GameRules.IsStageUnlocked(save, st.Id) ? StageState.Open : StageState.Locked;
                 bool isNext = !st.ComingSoon && st.Id == next;
                 bool big = st.Kind == StageKind.Stretch || st.Kind == StageKind.Spar;
-                string typeLine = st.ComingSoon ? "Coming soon" : isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : big ? KindName(st.Kind) : "";
-                if (fortress && st.Kind == StageKind.SubBoss && !isNext) typeLine = KindName(st.Kind);
+                string typeLine = st.ComingSoon ? "" : isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : big ? KindName(st.Kind) : "";
+                if (compact && st.Kind == StageKind.SubBoss && !isNext) typeLine = KindName(st.Kind);
                 string cardArt = st.ComingSoon && st.Kind == StageKind.Boss ? PaintedCard(open) : null;
                 v.Stages[i] = new StageView
                 {
                     Id = st.Id, Name = st.Name, Kind = st.Kind, Number = n, State = state, IsNext = isNext,
                     Selected = st.Id == selected.Id,
-                    Label = fortress ? st.Foe ?? st.Name : st.Name,
+                    Label = compact ? st.Foe ?? st.Name : st.Name,
                     TypeLine = typeLine,
                     Big = big,
                     ComingSoon = st.ComingSoon,
@@ -166,8 +166,8 @@ namespace Kage
                     Kanji = st.Kanji ?? "",
                     FoeName = st.Foe ?? "",
                     FoeTitle = st.FoeTitle ?? "",
-                    Glyph = st.Kind == StageKind.Boss ? ((fortress || string.IsNullOrEmpty(open.BossArt)) && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
-                        : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
+                    Glyph = st.Kind == StageKind.Boss ? ((compact || string.IsNullOrEmpty(open.BossArt)) && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
+                        : st.Kind == StageKind.SubBoss ? st.Kanji ?? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
                 };
             }
 
@@ -200,6 +200,19 @@ namespace Kage
                 if (foe != null && !string.IsNullOrEmpty(foe.Taunt)) desc += " “" + foe.Taunt + "”";
             }
 
+            if (sel.Chapter == "act4" && sel.Road != null)
+            {
+                int waves = 0;
+                bool climbs = false;
+                foreach (var fight in sel.Road.Encounters)
+                {
+                    waves += fight.Waves.Length;
+                    climbs |= fight.Arena.Ledges.Length > 0;
+                }
+                desc = (climbs ? "Climbing road" : "Open road") + " · " + sel.Road.Encounters.Length + " encounters · " + waves + " waves";
+                if (foe != null) desc += "\n" + foe.Name + " — " + foe.Title;
+            }
+
             bool sub = sel.Kind == StageKind.SubBoss;
             bool boss = sel.Kind == StageKind.Boss;
             bool comingSoon = sel.ComingSoon;
@@ -220,6 +233,7 @@ namespace Kage
                 Locked = comingSoon || !unlocked,
                 Cleared = done,
                 ComingSoon = comingSoon,
+                RecommendedPower = sel.RecommendedPower,
                 Coins = reward.Coins,
                 Gems = reward.Gems,
                 Threat = Math.Min(3, Math.Max(1, dl)),

@@ -38,6 +38,8 @@ namespace Kage
             public GameObject go;
             /// <summary>The weapon of Kage's whose move made it (<see cref="Making"/>), or null.</summary>
             public object maker;
+            /// <summary>An echo made it, and what it makes on the way is violet too (Vfx.HollowOverride.cs).</summary>
+            public readonly Voices voice = _voice;
             public abstract void Tick(float u);
             public virtual void Kill() { if (go != null) MeshKit.DestroySafe(go); }
         }
@@ -72,12 +74,12 @@ namespace Kage
         public Material AddHDR(float k)
         {
             int key = Mathf.Max(0, Mathf.RoundToInt(k * 10f));
-            if (_hdrAdd.TryGetValue(key, out var m) && m != null) return m;
+            if (_hdrAdd.TryGetValue(key, out var m) && m != null) return Voiced(m);
             float q = key * 0.1f;
-            m = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage AddHDR " + q, null);
+            m = MeshKit.Base(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage AddHDR " + q, null);
             m.SetVector(MeshKit.PropColor, new Vector4(q, q, q, 1f));
             _hdrAdd[key] = m;
-            return m;
+            return Voiced(m);
         }
 
         void Awake()
@@ -91,7 +93,7 @@ namespace Kage
 
         Material AddHDRSoft(float k)
         {
-            var m = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage SoftHDR " + k, MeshKit.SoftDot);
+            var m = MeshKit.Base(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage SoftHDR " + k, MeshKit.SoftDot);
             m.SetVector(MeshKit.PropColor, new Vector4(k, k, k, 1f));
             return m;
         }
@@ -150,7 +152,7 @@ namespace Kage
                 velocity = new Vector3(v.x, v.y, 0f),
                 startSize = size,
                 startLifetime = life,
-                startColor = c,
+                startColor = Violet(c),         // everybody's particles share their systems
                 rotation = rot,
             };
             ps.Emit(ep, 1);
@@ -165,6 +167,7 @@ namespace Kage
             {
                 var f = _live[i];
                 f.t += f.unscaled ? ud : dt;
+                using var voice = As(f.voice);
                 // one that fails ends alone: left in, it would stop the clock of every effect after it on each frame, and they would stand on the screen for good
                 try
                 {
@@ -219,6 +222,7 @@ namespace Kage
                     var fx = items[i];
                     if (fx.t >= fx.life) continue;
                     batch.rib.Break();
+                    using var voice = As(fx.voice);
                     try { fx.build(batch.rib, fx.t / fx.life); }
                     catch (System.Exception e)
                     {
@@ -289,6 +293,7 @@ namespace Kage
                 {
                     mf.sharedMesh = mesh;
                     r.sortingOrder = order;
+                    r.sharedMaterial = MeshKit.Additive;        // the last one may have been an echo's, or this one is
                     r.enabled = true;
                 }
             }
@@ -336,6 +341,7 @@ namespace Kage
                     var it = batch.items[i];
                     if (it.t >= it.life) continue;
                     batch.rib.Break();
+                    using var voice = As(it.voice);
                     it.build(batch.rib, it.t / it.life);
                 }
                 batch.rib.End();
@@ -666,7 +672,7 @@ namespace Kage
                 var (go, _, _) = _starPool.Pop();
                 if (go != null) MeshKit.DestroySafe(go);
             }
-            foreach (var m in _hdrAdd.Values) if (m != null) MeshKit.DestroySafe(m);
+            foreach (var m in _hdrAdd.Values) { ForgetTwin(m); if (m != null) MeshKit.DestroySafe(m); }
             _hdrAdd.Clear();
             if (I == this) I = null;
         }

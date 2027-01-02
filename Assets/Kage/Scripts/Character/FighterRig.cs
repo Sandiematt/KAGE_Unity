@@ -1057,7 +1057,8 @@ namespace Kage
             var mesh = new Mesh { name = sprite.name, vertices = vertices, uv = sprite.uv, colors = colours, triangles = System.Array.ConvertAll(sprite.triangles, i => (int)i) };
             mesh.RecalculateBounds();
             root.AddComponent<MeshOwner>().meshes.Add(mesh);
-            var r = MeshKit.MakeRenderer(sprite.name, root.transform, mesh, MeshKit.Alpha, order);
+            // a copy of an echo in his own colours is as violet as he is; a flat one has the colour it is given
+            var r = MeshKit.MakeRenderer(sprite.name, root.transform, mesh, !silhouette && view != null && view.IsHollow && CombatLab.SpriteFighterView.HollowMaterial is { } hollow ? hollow : MeshKit.Alpha, order);
             var block = new MaterialPropertyBlock();
             block.SetTexture(MeshKit.PropMainTex, sprite.texture);
             if (silhouette)

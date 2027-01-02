@@ -12,7 +12,8 @@ namespace Kage
     public partial class Vfx
     {
         /// <summary>The red of a tell that cannot be guarded (the same red as Akari's unguardable tells; docs/raikon-ascendant-vfx.md, three-colour rule).</summary>
-        public static readonly Color UnguardableRed = KMath.Hex("#FF2D55");
+        public static Color UnguardableRed => Danger(NoGuardRed);
+        static readonly Color NoGuardRed = KMath.Hex("#FF2D55");
 
         /// <summary>
         /// A draw order <paramref name="under"/> steps behind both fighters, whichever is in front. A duel lifts whoever strikes to 1500 and puts the other at

@@ -123,20 +123,24 @@ namespace Kage
             }
         }
 
-        public static Material Alpha => _alpha != null ? _alpha : (_alpha = MakeMat(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Alpha", null));
-        public static Material Additive => _additive != null ? _additive : (_additive = MakeMat(BlendMode.SrcAlpha, BlendMode.One, "Kage Additive", null));
-        public static Material SoftAdditive => _softAdd != null ? _softAdd : (_softAdd = MakeMat(BlendMode.SrcAlpha, BlendMode.One, "Kage Soft Additive", SoftDot));
-        public static Material SoftAlpha => _softAlpha != null ? _softAlpha : (_softAlpha = MakeMat(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Soft Alpha", SoftDot));
+        public static Material Alpha => Vfx.Voiced(_alpha != null ? _alpha : (_alpha = Base(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Alpha", null)));
+        public static Material Additive => Vfx.Voiced(_additive != null ? _additive : (_additive = Base(BlendMode.SrcAlpha, BlendMode.One, "Kage Additive", null)));
+        public static Material SoftAdditive => Vfx.Voiced(_softAdd != null ? _softAdd : (_softAdd = Base(BlendMode.SrcAlpha, BlendMode.One, "Kage Soft Additive", SoftDot)));
+        public static Material SoftAlpha => Vfx.Voiced(_softAlpha != null ? _softAlpha : (_softAlpha = Base(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Soft Alpha", SoftDot)));
 
         static readonly Dictionary<Texture, Material> _textured = new();
         /// <summary>The alpha-blended material for parts painted on <paramref name="tex"/> (one per texture: Akari's PSB atlas).</summary>
         public static Material Textured(Texture tex)
         {
-            if (_textured.TryGetValue(tex, out var m) && m != null) return m;
-            return _textured[tex] = MakeMat(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Painted " + tex.name, tex);
+            if (_textured.TryGetValue(tex, out var m) && m != null) return Vfx.Voiced(m);
+            return Vfx.Voiced(_textured[tex] = Base(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Painted " + tex.name, tex));
         }
 
-        public static Material MakeMat(BlendMode src, BlendMode dst, string name, Texture tex)
+        /// <summary>A new material, violet when it is made for an echo (Vfx.HollowOverride.cs).</summary>
+        public static Material MakeMat(BlendMode src, BlendMode dst, string name, Texture tex) => Vfx.Own(Base(src, dst, name, tex));
+
+        /// <summary>One that several share, in its own colours whoever asks first.</summary>
+        internal static Material Base(BlendMode src, BlendMode dst, string name, Texture tex)
         {
             var m = new Material(Shader) { name = name, renderQueue = 3000 };
             if (m.HasProperty(PropSrcBlend))

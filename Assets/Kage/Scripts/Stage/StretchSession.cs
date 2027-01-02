@@ -146,6 +146,9 @@ namespace Kage
         public int TotalWaves => Data.TotalWaves;
         /// <summary>True from the gate closing until the next wave of the encounter arrives (the pause between waves).</summary>
         public bool WaitingForWave => _enc >= 0 && !_waveLive && State == StretchState.Encounter;
+        // The encounter shared by both sprite groups can run while the remaining sets arrive.
+        internal int LoadedEncounters = int.MaxValue;
+        internal bool WaitingForSheets => _enc >= LoadedEncounters;
         /// <summary>The foes on the road still standing.</summary>
         public int FoesLeft => LiveFoes();
         /// <summary>The foes on the road, standing or fallen, not yet removed.</summary>
@@ -177,6 +180,7 @@ namespace Kage
                     case StretchState.Cleared: return road + "  ·  STRETCH CLEARED";
                     case StretchState.Failed: return road + "  ·  DEFEATED";
                 }
+                if (WaitingForSheets) return road + "  ·  LOADING FOES";
                 if (_enc < 0) return road + (_cleared >= EncounterCount ? "  ·  REACH THE END" : "  ·  NEXT GATE " + (_cleared + 1) + "/" + EncounterCount);
                 return road + "  ·  GATE " + (_enc + 1) + "/" + EncounterCount + "  ·  WAVE " + Mathf.Max(1, _wave + 1) + "/" + WaveCount + "  ·  " + FoesLeft + " FOES";
             }
@@ -225,6 +229,7 @@ namespace Kage
                 return;
             }
             if (_next > 0) { _next--; return; }
+            if (WaitingForSheets) return;
             SpawnWave(_wave + 1);
         }
 
@@ -256,12 +261,12 @@ namespace Kage
         }
 
         /// <summary>
-        /// Act III's roads have 8 to 10 waves, so a gate that opens before the last gives Kage a share of his full health back. What his gear heals comes on top, and neither
+        /// The roads of Acts III and IV have 8 to 10 waves, so a gate that opens before the last gives Kage a share of his full health back. What his gear heals comes on top, and neither
         /// takes him over the full.
         /// </summary>
         void HealAtGate()
         {
-            float share = Data.Chapter == "act3" ? Tuning.Get<HealthTuning>().gateHealShare : 0f, lacks = _kage.maxHealth - _kage.health;
+            float share = Data.Chapter is "act3" or "act4" ? Tuning.Get<HealthTuning>().gateHealShare : 0f, lacks = _kage.maxHealth - _kage.health;
             if (share <= 0f || lacks <= 0f || _kage.health <= 0f || _cleared >= EncounterCount) return;
             _gateHeal = Mathf.Min(share * _kage.maxHealth, lacks);
             _healEach = share * _kage.maxHealth / GateHealFrames;

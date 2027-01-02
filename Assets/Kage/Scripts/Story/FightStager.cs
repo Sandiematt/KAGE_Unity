@@ -79,7 +79,7 @@ namespace Kage
             if (string.IsNullOrEmpty(speakerId)) return null;
             if (_cast.TryGetValue(speakerId, out var f) && f != null) return f;
             string character = _castCharacter.TryGetValue(speakerId, out var c) ? c : speakerId;
-            foreach (var g in _ctx.Fighters) if (g != null && g.CharacterId == character) return g;
+            foreach (var g in _ctx.Fighters) if (g != null && g.OwnId == character) return g;
             return null;
         }
 

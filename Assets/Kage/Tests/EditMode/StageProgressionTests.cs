@@ -21,10 +21,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Chapters_run_Prologue_then_Act_I_then_the_Interlude_then_Act_II()
+        public void Chapters_run_from_the_Prologue_to_the_Witness()
         {
-            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude", "act2" }, GameRules.Chapters.Select(c => c.Id).ToArray());
-            CollectionAssert.AreEqual(new[] { "Prologue", "Act I", "Interlude", "Act II" }, GameRules.Chapters.Select(c => c.Name).ToArray());
+            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude", "act2", "interlude2", "act3", "act4", "witness" }, GameRules.Chapters.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { "Prologue", "Act I", "Interlude", "Act II", "Interlude", "Act III", "Act IV", "Act V" }, GameRules.Chapters.Select(c => c.Name).ToArray());
         }
 
         [Test]
@@ -54,11 +54,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Stage_list_has_the_twenty_stages_in_play_order_with_unique_ids()
+        public void Stage_list_has_the_forty_eight_stages_in_play_order_with_unique_ids()
         {
             var ids = GameRules.Stages.Select(s => s.Id).ToArray();
-            Assert.AreEqual(20, ids.Length);
-            Assert.AreEqual(20, ids.Distinct().Count());
+            Assert.AreEqual(48, ids.Length);
+            Assert.AreEqual(48, ids.Distinct().Count());
             Assert.AreEqual("prologue.1", ids[0]);
             Assert.AreEqual("act1.stretch1", ids[1]);
             Assert.AreEqual("act1.boss", ids[9]);
@@ -195,8 +195,8 @@ namespace Kage.Tests
             Assert.AreEqual("act2.boss", GameRules.MarkStageCleared(s, "act2.sub4").Next, "Akari follows Kasane");
             Assert.AreEqual("act2.boss", GameRules.NextStage(s));
             Assert.IsFalse(GameRules.IsChapterComplete(s, "act2"), "Act II waits for Akari");
-            Assert.IsNull(GameRules.MarkStageCleared(s, "act2.boss").Next);
-            Assert.IsNull(GameRules.NextStage(s));
+            Assert.AreEqual(GameRules.PreludeStageId, GameRules.MarkStageCleared(s, "act2.boss").Next);
+            Assert.AreEqual(GameRules.PreludeStageId, GameRules.NextStage(s));
             Assert.IsTrue(GameRules.IsChapterComplete(s, "act2"));
         }
     }

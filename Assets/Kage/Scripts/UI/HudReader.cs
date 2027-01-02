@@ -59,6 +59,7 @@ namespace Kage
                 EncountersCleared = s.EncountersCleared,
                 EncounterCount = s.EncounterCount,
                 InEncounter = s.GateClosed,
+                WaitingForSheets = s.WaitingForSheets,
                 Wave = s.WaveNumber,
                 WaveCount = s.WaveCount,
                 FoesLeft = s.FoesLeft,

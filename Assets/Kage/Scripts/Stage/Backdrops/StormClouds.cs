@@ -96,6 +96,9 @@ namespace Kage
             (_art, _strips, _travel) = (art, strips, new float[strips.Length]);
             _mat = new Material(art.shader) { name = name, mainTexture = art.maps, renderQueue = 3000 };
             _mat.SetColor(ColorId, new Color(1f, 1f, 1f, 0f));
+            if (Vfx.Hollow)         // the storm that Raikon's echo calls
+                foreach (string tone in new[] { "_FarDark", "_FarMid", "_FarLight", "_NearDark", "_NearMid", "_NearLight", "_Ink", "_Rim", "_Flash", "_Hot" })
+                    _mat.SetColor(tone, Vfx.Violet(_mat.GetColor(tone)));
             _mesh = new Mesh { name = name };
             _mesh.MarkDynamic();
             var faces = new int[Most * Columns * 6];

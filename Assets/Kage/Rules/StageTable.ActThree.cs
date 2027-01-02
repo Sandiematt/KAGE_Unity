@@ -1,3 +1,5 @@
+using static Kage.Rules.RoadLayout;
+
 namespace Kage.Rules
 {
     // SAN-314. StageTable lists these two chapters immediately after Akari.
@@ -102,43 +104,6 @@ namespace Kage.Rules
             };
         }
 
-        static string[] W(params string[] foes) => foes;
-
-        // The eight roads (SAN-356, docs/act3-design.md). Each is about one mini-boss, who comes alone in its first wave. Of two roads before
-        // one sub-boss one is of numbers and ends on the open road, and one is of climbing and ends in its arena. Tools/kage_roads.py checks all of it.
-
-        /// <summary>One fight of a road: its waves, and what it is fought on.</summary>
-        sealed class Stand
-        {
-            public string[][] Waves;
-            public System.Func<double, RoadArena> Arena = _ => new RoadArena();
-            /// <summary>From the arena's left end to where the fight begins.</summary>
-            public double Enter;
-        }
-
-        static Stand Flat(params string[][] waves) => new Stand { Waves = waves, Enter = 700 };
-
-        /// <summary>In a climbing arena (StageTable.ActThree.Arenas.cs), made for its place on the road.</summary>
-        static Stand In(System.Func<double, RoadArena> arena, params string[][] waves) => In(arena, 320, waves);
-
-        static Stand In(System.Func<double, RoadArena> arena, double enter, params string[][] waves) => new Stand { Waves = waves, Arena = arena, Enter = enter };
-
-        /// <summary>
-        /// Lays the fights out along the road: each has the 1500 px that a gate shuts (<see cref="StretchData.ArenaWidth"/>), and <see cref="Breath"/> of empty road lies before it.
-        /// </summary>
-        static CampaignStage Road(string id, string name, params Stand[] fights)
-        {
-            var encounters = new RoadEncounter[fights.Length];
-            double left = Breath;
-            for (int i = 0; i < fights.Length; i++, left += Wide + Breath)
-                encounters[i] = new RoadEncounter { X = left + fights[i].Enter, Gate = left + Wide, Waves = fights[i].Waves, Arena = fights[i].Arena(left) };
-            return new CampaignStage
-            {
-                Id = id, Kind = StageKind.Stretch, Name = name, Location = Location.Fortress, Enemy = fights[0].Waves[0][0],
-                Road = new StageRoad { Length = left + 100, Start = 160, Encounters = encounters },
-            };
-        }
-
-        const double Wide = 1500, Breath = 500;
+        static CampaignStage Road(string id, string name, params Stand[] fights) => Layout(Location.Fortress, id, name, fights);
     }
 }

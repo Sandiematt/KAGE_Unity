@@ -46,7 +46,7 @@ FONT_SPECS = {
         "license_url": f"{GF_BASE}/yujiboku/OFL.txt",
         "chars": (
             " 刃刈剣千参圧壁壱山岩崩嵐巨幻弐引弾影心怒打払投撃敗斬時月極水決波灰炎烈盾砕破突終裂読貫賢返連道避鉄鎖闘隙雷震霧風龍"
-            + ACT3_COMMON
+            + ACT3_COMMON + "霧弟鏡"
         ),
     },
     "mincho_400.ttf": {
@@ -60,7 +60,7 @@ FONT_SPECS = {
             "\u014c\u014d\u016a\u016b"       # the long vowels of names: Ryūjin, Yūrei
             "\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2039\u203a\u25c6\u3001"
             "きぎてでのまよれ\u3099兄光兜刃器定対岩師度弟影後憶戦斬昇易最月武残流燕砕神終者蛟計記設鎌鎧閃闇難雷静音響鬼"
-            + ACT3_COMMON
+            + ACT3_COMMON + "霧弟鏡"
         ),
     },
     "mincho_700.ttf": {
@@ -74,7 +74,7 @@ FONT_SPECS = {
             "\u014c\u014d\u016a\u016b"       # the long vowels of names: Ryūjin, Yūrei
             "\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2039\u203a\u25c6\u3001"
             "きぎてでのまよれ\u3099兄光兜刃器定対岩師度弟影後憶戦斬昇易最月武残流燕砕神終者蛟計記設鎌鎧閃闇難雷静音響鬼"
-            + ACT3_COMMON
+            + ACT3_COMMON + "霧弟鏡"
         ),
     },
     "syuku_kanji.ttf": {
@@ -84,7 +84,7 @@ FONT_SPECS = {
         "license_url": f"{GF_BASE}/yujisyuku/OFL.txt",
         "chars": (
             " 、きぎてでのまよれ兄光兜刃器定対岩師度弟影後憶戦斬昇易最月武残流燕砕神終者蛟計記設鎌鎧閃闇難雷静音響鬼"
-            + ACT3_COMMON
+            + ACT3_COMMON + "霧弟鏡"
         ),
     },
 }

@@ -105,6 +105,7 @@ namespace Kage
             EffectCues.Play(def.telegraphCue, ground, new CueArgs
             {
                 owner = owner, scale = 1f, follow = transform, size = def.size, seconds = telegraph / 60f, window = def.hit,
+                noGuard = def.hit != null && (def.hit.unguardable || def.hit.level == HitLevel.Unblockable),
             });
         }
 

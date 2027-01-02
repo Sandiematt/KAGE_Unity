@@ -311,7 +311,10 @@ namespace Kage
             FlowScreen target = Controller.Screen;
             string stage = Controller.StageId;
             bool stageScreen = stage != null && target is (FlowScreen.Loadout or FlowScreen.Stage or FlowScreen.Results);
-            bool reads = stageScreen && sprites.NeedsPrefetch(stage, Controller.Save);
+            // The finished road stays behind Results. Refill its opening roster only on retry.
+            bool keepRoad = target == FlowScreen.Results && World?.Stretch != null && World.StageId == stage
+                && GameRules.Stage(stage)?.Road is { SwapAfterGate: > 0 };
+            bool reads = stageScreen && !keepRoad && sprites.NeedsPrefetch(stage, Controller.Save);
             bool world = reads || FlowLoads.NeedsWorldWork(target, Worlds());
             bool bar = world && (stageScreen || target == FlowScreen.Armory);
             bool gaveUp = false;
@@ -763,7 +766,9 @@ namespace Kage
             var queue = new List<string>();
             // Map cards, profiles and weapon galleries own small Addressable previews: no combat set for them.
             bool inPlay = c.Screen is FlowScreen.Loadout or FlowScreen.Stage or FlowScreen.Results;
-            var pinned = inPlay ? sprites.Needed(c.StageId, c.Save) : new HashSet<string>();
+            bool lastGroup = c.Screen is (FlowScreen.Stage or FlowScreen.Results) && World != null && World.StageId == c.StageId
+                && GameRules.Stage(c.StageId)?.Road is { SwapAfterGate: > 0 } road && World.Stretch?.EncountersCleared >= road.SwapAfterGate;
+            var pinned = inPlay ? sprites.Needed(c.StageId, c.Save, lastGroup) : new HashSet<string>();
             if (AddressableSprites.SheetsComeAlong && c.Screen is FlowScreen.Loadout or FlowScreen.Results)
             {
                 queue.AddRange(pinned);
@@ -796,6 +801,11 @@ namespace Kage
         /// </summary>
         void WatchWeaponDownload()
         {
+            if (World?.Stretch?.WaitingForSheets == true)
+            {
+                downloadLine.Show(sprites.Download, waiting: sprites.PinnedDownloadFailed);
+                return;
+            }
             string late = World != null ? World.PendingWeaponSetId : null;
             bool failed = sprites.Failed(late);
             downloadLine.Show(late != null ? sprites.Download : (0, 0), waiting: failed);

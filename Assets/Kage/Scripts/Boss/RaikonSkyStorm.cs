@@ -88,6 +88,7 @@ namespace Kage
         {
             var v = Vfx.I;
             if (_f == null || v == null) return;
+            using var voice = Vfx.As(_f);
             if (_root == null) Build(v);
             _t += dt;
             if (_cam == null || !_cam.isActiveAndEnabled) _cam = Vfx.ViewCam(_f);

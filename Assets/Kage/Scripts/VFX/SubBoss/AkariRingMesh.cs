@@ -68,6 +68,8 @@ namespace Kage
         static readonly Vector2[][] Rounds = new Vector2[Most + 1][];
         static readonly Vector4[] Lacquer = new Vector4[5];
         static readonly Color[] Metal = new Color[5];
+        static readonly Vector4[] EchoLacquer = new Vector4[5];
+        static readonly Color[] EchoMetal = new Color[5];
         static Vector4 _ink;
         static bool _ready;
 
@@ -77,7 +79,7 @@ namespace Kage
         readonly List<Color> _c = new(1024);
         readonly List<Vector4> _uv = new(1024), _l = new(1024);
         readonly List<int> _t = new(4096);
-        static Material _material;
+        static Material _material, _echoMaterial;
 
         internal AkariRingMesh(string name, Transform parent, int order)
         {
@@ -89,17 +91,18 @@ namespace Kage
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() => (_material, _ready) = (null, false);
+        static void Reset() => (_material, _echoMaterial, _ready) = (null, null, false);
 
         static Material Material
         {
             get
             {
-                if (_material != null) return _material;
+                ref var there = ref Vfx.Hollow ? ref _echoMaterial : ref _material;
+                if (there != null) return there;
                 var shader = Resources.Load<Shader>("Kage/KageAkariRing");
                 var kit = AkariAttackEffects.Library;
                 if (shader == null || kit == null || kit.ringRelief == null) return MeshKit.Alpha;
-                return _material = new Material(shader) { name = "Akari's rings", mainTexture = kit.ringRelief, hideFlags = HideFlags.HideAndDontSave, renderQueue = 3000 };
+                return there = Vfx.Own(new Material(shader) { name = "Akari's rings", mainTexture = kit.ringRelief, hideFlags = HideFlags.HideAndDontSave, renderQueue = 3000 });
             }
         }
 
@@ -111,11 +114,13 @@ namespace Kage
                 Rounds[n] = new Vector2[n + 1];
                 for (int i = 0; i <= n; i++) Rounds[n][i] = new Vector2(Mathf.Cos(Mathf.PI * i / n), Mathf.Sin(Mathf.PI * i / n));
             }
-            string[] lacquer = { "#3A160C", "#16040A", "#3A0C26", "#5A4A40", "#1C0E30" };
+            string[] lacquer = { "#3A160C", "#16040A", "#3A0C26", "#5A4A40", "#1C0E30" }, echo = { "#2C1A4E", "#1C0530", "#2A1450", "#584C66", "#1C0E38" };
             for (int i = 0; i < 5; i++)
             {
                 Lacquer[i] = MeshKit.L(KMath.Hex(lacquer[i]));
-                Metal[i] = MeshKit.L(AkariRings.Body((RingTone)i));
+                EchoLacquer[i] = MeshKit.L(KMath.Hex(echo[i]));
+                using (Vfx.As(false)) Metal[i] = MeshKit.L(AkariRings.Body((RingTone)i));
+                using (Vfx.As(true)) EchoMetal[i] = MeshKit.L(AkariRings.Body((RingTone)i));
             }
             _ink = MeshKit.L(KMath.Hex("#0E0409"));
         }
@@ -148,9 +153,9 @@ namespace Kage
             var round = Rounds[segments];
             int tone = (int)p.tone;
             float side = h.n.z >= 0f ? 1f : -1f, high = p.r * (p.band > 0f ? p.band : Band) * 0.5f * side, inner = p.r * (1f - Wall), ink = Mathf.Min(p.tone == RingTone.Pink ? Ink * 1.5f : Ink, p.r * 0.13f);
-            Color metal = p.metal.a > 0f ? MeshKit.L(p.metal) : Metal[tone];
+            Color metal = p.metal.a > 0f ? MeshKit.L(p.metal) : (Vfx.Hollow ? EchoMetal : Metal)[tone];
             metal.a = Mathf.Clamp01(p.alpha);
-            Vector4 lacquer = p.metal.a > 0f ? Lacquer[1] : Lacquer[tone];
+            Vector4 lacquer = (Vfx.Hollow ? EchoLacquer : Lacquer)[p.metal.a > 0f ? 1 : tone];
             Vector3 up = h.n * high, more = h.n * (ink * side);
             // where the engraving begins, so that it stays on the metal while the ring turns over
             Vector3 mark = Mathf.Abs(h.n.x) < 0.9f ? Vector3.right : Vector3.up;

@@ -26,7 +26,7 @@ namespace Kage
 #else
             const float gain = .46f;
 #endif
-            _combatGain = id is Akari.Id or Takashi.Id ? gain : 1f;
+            _combatGain = HollowEchoes.Original(id) is Akari.Id or Takashi.Id ? gain : 1f;
         }
 
         void Awake()

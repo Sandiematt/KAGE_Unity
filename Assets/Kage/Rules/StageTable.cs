@@ -84,6 +84,8 @@ namespace Kage.Rules
     public sealed class StageRoad
     {
         public double Length, Start;
+        /// <summary>After this many gates, replace the first group of foes with the last. The next encounter belongs to both groups so loading can overlap play. Zero loads the road together.</summary>
+        public int SwapAfterGate;
         public RoadEncounter[] Encounters = new RoadEncounter[0];
         public RoadPrompt[] Prompts = new RoadPrompt[0];
         public RoadClue[] Clues = new RoadClue[0];
@@ -94,6 +96,8 @@ namespace Kage.Rules
     public sealed class CampaignStage
     {
         public string Id, Kind, Name;
+        /// <summary>Map recommendation, zero when there is none.</summary>
+        public int RecommendedPower;
         /// <summary>The id of the chapter it belongs to (filled from the table).</summary>
         public string Chapter;
         public Location Location;
@@ -112,7 +116,7 @@ namespace Kage.Rules
         public bool ComingSoon;
     }
 
-    /// <summary>A chapter of the campaign (Prologue, Act I, Interlude, Act II).</summary>
+    /// <summary>A chapter of the campaign, including interludes and previews.</summary>
     public sealed class CampaignChapter
     {
         public string Id, Name, Title, Place;
@@ -419,6 +423,7 @@ namespace Kage.Rules
                 },
             },
             ActThreeStages.Prelude, ActThreeStages.Fortress,
+            ActFourStages.HollowPoint, ActFourStages.Witness,
         };
 
         static StageTable()

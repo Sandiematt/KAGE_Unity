@@ -91,6 +91,7 @@ namespace Kage
             var rigDef = partSet.Build(def);
             if (def.hurt != null) { rigDef.hurt.Clear(); rigDef.hurt.AddRange(def.hurt); }
 
+            using var voice = Vfx.As(def.echoOf != null);       // an echo's trails, parts and first phase are made violet
             var go = new GameObject(def.displayName);
             go.transform.SetParent(_root, false);
             var f = go.AddComponent<Fighter>();
@@ -107,7 +108,7 @@ namespace Kage
             // counted per builder, not by who is still in the fight: a stretch removes fallen foes, and ids must not repeat (SAN-89)
             _spawned.TryGetValue(def.id, out int copies);
             _spawned[def.id] = copies + 1;
-            f.CharacterId = def.id;
+            f.CharacterId = def.Plays;
             f.FighterId = copies == 0 ? def.id : def.id + "#" + (copies + 1);
             f.EquipWeapon(def.weaponId, def.weaponLevel);
             Context.Fighters.Add(f);

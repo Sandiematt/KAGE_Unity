@@ -335,6 +335,7 @@ namespace Kage
             r._life = Mathf.Max(0.1f, seconds);
             go.transform.position = r.Target();
             ThunderCloud.Gather(go.transform.position.x, 2.2f, r._life * 0.9f, RaikonStorm.PowerOf(owner), go.transform, owner);
+            using var voice = Vfx.Warning();        // no guard stops what comes down on it
             Vfx.I.BoltMark(r.Where);
         }
 

@@ -26,6 +26,7 @@ namespace Kage.Rules
         TrainingYard,
         /// <summary>Act III, from the outer gate to Takashi.</summary>
         Fortress,
+        HollowPoint,
     }
 
     /// <summary>
@@ -46,6 +47,7 @@ namespace Kage.Rules
             Location.CityOfEchoes => "The City of Echoes",
             Location.TrainingYard => "The Training Yard",
             Location.Fortress => "The Fortress of Silence",
+            Location.HollowPoint => "Hollow Point",
             _ => l.ToString(),
         };
 

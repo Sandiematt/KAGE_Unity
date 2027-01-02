@@ -11,6 +11,7 @@ Shader "Kage/Unlit"
         _Flash ("Flash Amount", Range(0,1)) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 10
+        _Hollow ("In the violet of an echo (Vfx.HollowOverride.cs)", Float) = 0
     }
     SubShader
     {
@@ -26,6 +27,7 @@ Shader "Kage/Unlit"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Hollow.hlsl"
 
             struct Attributes
             {
@@ -52,6 +54,7 @@ Shader "Kage/Unlit"
                 float _Flash;
                 float _SrcBlend;
                 float _DstBlend;
+                float _Hollow;
                 float4 _FlowA;
                 float4 _FlowB;
                 float4 _FlowC;
@@ -93,6 +96,7 @@ Shader "Kage/Unlit"
                 half4 c = tex * i.color;
                 c.rgb = lerp(c.rgb, _FlashColor.rgb, _Flash);
                 c *= _Color;
+                if (_Hollow > 0.5) c.rgb = HollowFx(c.rgb, _Hollow, _DstBlend < 1.5);
                 return c;
             }
             ENDHLSL

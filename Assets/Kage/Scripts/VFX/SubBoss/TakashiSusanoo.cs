@@ -181,6 +181,7 @@ namespace Kage
         {
             var ctx = _f != null ? _f.ctx : null;
             if (ctx == null || !ctx.Clock.Advances(_f)) return;
+            using var voice = Vfx.As(_f);
             if (_view == null && _f.PresentsCombat) Join();
             Age++;
             int phase = TakashiAbilities.PhaseOf(_f);

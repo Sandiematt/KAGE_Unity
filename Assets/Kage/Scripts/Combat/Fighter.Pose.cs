@@ -28,6 +28,7 @@ namespace Kage
         void LateUpdate()
         {
             if (Headless) return;    // the fight loop poses headless fighters at each exact frame
+            using var voice = Vfx.As(this);
             // the parry's snap runs on real time, so it plays through the hit-stop (a capture at a fixed frame rate uses that step)
             float real = Time.captureDeltaTime > 0f ? Time.captureDeltaTime : Time.unscaledDeltaTime;
             rig?.RestorePainting();
@@ -307,7 +308,7 @@ namespace Kage
             }
         }
 
-        Pose _firstStance, _secondStance;
+        Pose _firstStance, _secondStance, _thirdStance;
 
         /// <summary>
         /// How Act II's four sub-bosses and Act III's stand between their moves, null for anybody else. Each keeps two stances with its moves: the second from the moment its phase has
@@ -327,6 +328,7 @@ namespace Kage
                 case Moro.Id: return second ? _secondStance ??= MoroMoves.Reared() : _firstStance ??= MoroMoves.Slack();
                 case Nagi.Id: return second ? _secondStance ??= NagiMoves.Hushed() : _firstStance ??= NagiMoves.Stilled();
                 case Soma.Id: return second ? _secondStance ??= SomaMoves.Open() : _firstStance ??= SomaMoves.Still();
+                case CorruptedRem.Id: return !second ? _firstStance ??= CorruptedRemMoves.Family() : Phases.Current.stance == RemAbilities.HollowStance ? _thirdStance ??= CorruptedRemMoves.Hovering() : _secondStance ??= CorruptedRemMoves.Scarred();
                 case Takashi.Id: return second && Phases.Current.stance != TakashiAbilities.SusanooStance ? _secondStance ??= TakashiMoves.Drawn() : _firstStance ??= TakashiMoves.Sheathed();
                 default: return null;
             }

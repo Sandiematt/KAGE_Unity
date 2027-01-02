@@ -195,6 +195,7 @@ namespace Kage
                 Line(r, Sun + d * .373f, Sun + d * .385f, .002f, hot, 10);
                 Line(r, Sun + d * .385f, Sun + d * .398f, .02f, hot, 0);
             }
+            if (Foe.IsEcho) split = Mathf.Max(split, .55f);         // his echo's sun has been broken all along (Act IV)
             if (split > 0) Fracture(r, split, gold, hot);
             r.End();
         }

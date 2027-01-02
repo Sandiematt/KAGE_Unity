@@ -12,6 +12,7 @@ namespace Kage.Rules
             new JsEnemy
             {
                 Id = "corrupted_rem", Name = "Corrupted Rem", Title = "Echo of a Brother", Type = "boss", Ai = "boss", Hp = 720, Def = 0.12, Dmg = 1.20, Speed = 1.18, Defeat = "finisher", Accent = "#C79BFF",
+                Tip = "Parry the pale flash of his sword. Dodge the magenta claw.",
                 Taunt = "First one down loses. You remember the rule, brother. I don't remember the rest.",
                 Phases = new[]
                 {
@@ -20,11 +21,38 @@ namespace Kage.Rules
                 },
             },
             new JsEnemy { Id = "witness", Name = "The Witness", Title = "Architect of Echoes", Type = "boss", Ai = "boss", Hp = 1, Accent = "#C79BFF" },
+            // Act III's mini-bosses as Hollows, with the numbers of the order_... fighters they repeat (HollowEchoes.cs).
+            HollowFoe("hollow_stalker", "Hollow Stalker", "Echo of the Eaves", "agile", 140, 0.02, 1.10, 1.18),
+            HollowFoe("hollow_dancer", "Hollow Dancer", "Echo of the Silent Step", "agile", 140, 0.02, 1.35, 1.18),
+            HollowFoe("hollow_halberdier", "Hollow Halberdier", "Echo of the Archive Pike", "defensive", 210, 0.08, 1.00),
+            HollowFoe("hollow_mute", "Hollow Mute", "Echo of the Vowed Pair", "regular", 160, 0.03, 1.00),
+            HollowFoe("hollow_breaker", "Hollow Breaker", "Echo of the Plank Splitter", "heavy", 280, 0.14, 1.25, 0.90),
         };
+
+        static JsEnemy HollowFoe(string id, string name, string title, string unit, int hp, double def, double dmg, double speed = 1)
+        {
+            var foe = OrderFoe(id, name, title, unit, hp, def, dmg, speed);
+            foe.Family = "hollow";
+            foe.Tip = id switch
+            {
+                "hollow_stalker" => "When the Stalker climbs, move out from under the ledge.",
+                "hollow_dancer" => "Watch the Dancer's feet. Guard the kick at the end of the sway.",
+                "hollow_halberdier" => "Close the gap. The hook reaches above the ledge.",
+                "hollow_mute" => "The pair strike in turns. Save your counter for the second blow.",
+                _ => "Step past the axe as it falls. A plank won't stop the Breaker.",
+            };
+            return foe;
+        }
 
         static JsEnemy Echo(string id, string name, string title, int hp, double def, double dmg, double speed, string taunt) =>
             new JsEnemy
             {
+                Tip = id switch
+                {
+                    "hollow_raikon" => "Move out of the lightning, then close in before he raises his blade.",
+                    "hollow_akari" => "Stand on ivory. Parry the pale rings and dodge the magenta ones.",
+                    _ => "Wait for the Master's last stroke before you answer.",
+                },
                 Id = id, Name = name, Title = title, Type = "sub", Ai = "boss", Hp = hp, Def = def, Dmg = dmg, Speed = speed, NoGrab = true, Taunt = taunt, Defeat = "finisher", Accent = "#9A6BFF",
             };
     }

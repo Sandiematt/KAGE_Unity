@@ -264,7 +264,15 @@ namespace Kage
         /// </summary>
         public int vanishFrom = -1, vanishTo = -1;
         public MoveDef Vanish(int from, int to) { vanishFrom = from; vanishTo = to; return this; }
-        public bool Vanished(int f) => vanishFrom >= 0 && f >= vanishFrom && f <= vanishTo;
+        public bool Vanished(int f) => vanishFrom >= 0 && f >= vanishFrom && f <= vanishTo || VanishedAgain(f);
+        /// <summary>More such frames, for a move in which he is gone more than once (Corrupted Rem's Phantom Predation). Nothing touches him in these.</summary>
+        internal List<(int from, int to)> vanishAgain;
+        internal MoveDef VanishAgain(int from, int to) { (vanishAgain ??= new()).Add((from, to)); return this; }
+        bool VanishedAgain(int f)
+        {
+            if (vanishAgain != null) foreach (var (from, to) in vanishAgain) if (f >= from && f <= to) return true;
+            return false;
+        }
 
         /// <summary>It is played at one frame a sixtieth of a second, however fast the fighter plays his other moves: a rhythm that has to be learned (Tenfold Judgment).</summary>
         public bool trueTime;
@@ -616,7 +624,7 @@ namespace Kage
             return (_strikeFeet & (1 << foot)) != 0;
         }
 
-        public bool Invulnerable(int f) => f >= invulnFrom && f <= invulnTo || invulnAgainFrom >= 0 && f >= invulnAgainFrom && f <= invulnAgainTo;
+        public bool Invulnerable(int f) => f >= invulnFrom && f <= invulnTo || invulnAgainFrom >= 0 && f >= invulnAgainFrom && f <= invulnAgainTo || VanishedAgain(f);
         public bool PassThrough(int f) => f >= noPushFrom && f <= noPushTo;
         public bool Armoured(int f) => f >= armorFrom && f <= armorTo;
     }

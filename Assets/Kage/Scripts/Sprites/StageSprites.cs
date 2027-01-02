@@ -182,7 +182,7 @@ namespace Kage
         /// Of Kage's sets only the one of the weapon he has equipped, and his bare one when this stage can leave him empty-handed: a foe that breaks
         /// weapons, a sub-boss his spear can be left in, or the soldier of the prelude. With no save he has his first katana.
         /// </summary>
-        internal HashSet<string> Needed(string stageId, SaveData save)
+        internal HashSet<string> Needed(string stageId, SaveData save, bool lastGroup = false)
         {
             var ids = new HashSet<string>();
             if (stageId == null) return ids;
@@ -198,6 +198,14 @@ namespace Kage
             {
                 foreach (var encounter in dev.Encounters)
                     foreach (var wave in encounter.Waves)
+                        foreach (string foe in wave) Add(foe);
+            }
+            else if (stage?.Road is { SwapAfterGate: > 0 } road && PlatformQuality.Constrained)
+            {
+                // The overlap is a whole encounter. No synchronous sheet reads when the next gate shuts.
+                int end = lastGroup ? road.Encounters.Length : road.SwapAfterGate + 1;
+                for (int i = lastGroup ? road.SwapAfterGate : 0; i < end; i++)
+                    foreach (var wave in road.Encounters[i].Waves)
                         foreach (string foe in wave) Add(foe);
             }
             else foreach (string foe in GameRules.StageFoeIds(stageId)) Add(foe);
@@ -230,7 +238,7 @@ namespace Kage
         {
             if (!Finishers.LeavesWeapon(weapon) || SpriteRoster.KageSet(weapon) == null) return false;
             foreach (string foe in GameRules.StageFoeIds(stageId))
-                if (Rules.JsTables.Enemy(foe)?.Type == "sub") return true;
+                if (Rules.JsTables.Enemy(HollowEchoes.Original(foe))?.Type == "sub") return true;      // an echo of a boss counts as one (Fighter.TierOf)
             return false;
         }
 
@@ -404,6 +412,15 @@ namespace Kage
         }
 
         /// <summary>A set was asked for and did not come, three times over. It is still being asked for, now and then.</summary>
+        internal bool PinnedDownloadFailed
+        {
+            get
+            {
+                foreach (string id in _pinned) if (Failed(id)) return true;
+                return false;
+            }
+        }
+
         public bool Failed(string setId) => setId != null && _inflight.TryGetValue(setId, out var load) && load.Failed;
 
         /// <summary>A set this stage can't do without failed to come (<see cref="Failed(string)"/>): time to ask the player.</summary>
@@ -451,13 +468,15 @@ namespace Kage
         /// <see cref="StageFailed"/> between the steps.
         /// </summary>
         /// <param name="save">Whose loadout Kage fights with: fists bring his empty-handed set.</param>
-        public IEnumerator Prefetch(string stageId, SaveData save = null)
+        public IEnumerator Prefetch(string stageId, SaveData save = null, bool lastGroup = false)
         {
-            var needed = Needed(stageId, save);
+            var needed = Needed(stageId, save, lastGroup);
             if (BudgetBytes > 0)
             {
                 _pinned.Clear();
                 _pinned.UnionWith(needed);
+                // A fallen foe can still be fading. Wait for its drawing to be released before asking for the last group.
+                while (lastGroup && !CouldFit(EstimateIncomingBytes(needed), needed)) yield return null;
                 EvictToFit(EstimateIncomingBytes(needed), needed);
             }
             var pending = new Dictionary<string, SpriteLoad>();
@@ -469,7 +488,8 @@ namespace Kage
             }
 
             int batch = 0;
-            double until = Time.realtimeSinceStartupAsDouble + ReadSeconds;
+            double allowance = lastGroup ? .002 : ReadSeconds;
+            double until = Time.realtimeSinceStartupAsDouble + allowance;
             foreach (string id in needed)
             {
                 if (pending.TryGetValue(id, out var request))
@@ -477,7 +497,7 @@ namespace Kage
                     {
                         yield return null;
                         batch = 0;
-                        until = Time.realtimeSinceStartupAsDouble + ReadSeconds;
+                        until = Time.realtimeSinceStartupAsDouble + allowance;
                     }
                 if (!_sets.TryGetValue(id, out var set))
                 {
@@ -487,7 +507,7 @@ namespace Kage
                     {
                         yield return null;
                         batch = 0;
-                        until = Time.realtimeSinceStartupAsDouble + ReadSeconds;
+                        until = Time.realtimeSinceStartupAsDouble + allowance;
                     }
                 }
                 while (set != null && set.ReadNextSheet())
@@ -495,7 +515,7 @@ namespace Kage
                     if (++batch < SheetsPerFrame && Time.realtimeSinceStartupAsDouble < until) continue;
                     yield return null;
                     batch = 0;
-                    until = Time.realtimeSinceStartupAsDouble + ReadSeconds;
+                    until = Time.realtimeSinceStartupAsDouble + allowance;
                 }
             }
         }

@@ -13,15 +13,24 @@ namespace Kage.Tests
     /// </summary>
     public class SagaCampaignRulesTests
     {
-        static readonly string[] PlayableOrder =
+        static readonly string[] JsOrder =
         {
             "prologue.1", "act1.stretch1", "act1.sub1", "act1.stretch2", "act1.sub2", "act1.stretch3", "act1.sub3", "act1.stretch4", "act1.sub4", "act1.boss",
             "interlude.spar",       // SAN-158
             "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4", "act2.sub4",       // SAN-161
-            "act2.boss",            // Akari, once Coming soon
+            "act2.boss",
         };
 
-        static readonly string[] Order = PlayableOrder;
+        static readonly string[] PlayableOrder = JsOrder.Concat(new[]
+        {
+            "interlude2.road",
+            "act3.stretch1", "act3.stretch2", "act3.sub1", "act3.stretch3", "act3.sub2", "act3.stretch4", "act3.stretch5", "act3.sub3",
+            "act3.stretch6", "act3.sub4", "act3.stretch7", "act3.stretch8", "act3.sub5", "act3.boss",
+            "act4.stretch1", "act4.stretch2", "act4.sub1", "act4.stretch3", "act4.stretch4", "act4.sub2",
+            "act4.stretch5", "act4.stretch6", "act4.sub3", "act4.stretch7", "act4.stretch8", "act4.boss",
+        }).ToArray();
+
+        static readonly string[] Order = PlayableOrder.Concat(new[] { "act5.witness" }).ToArray();
 
         string dir;
 
@@ -156,12 +165,12 @@ namespace Kage.Tests
         static FightResult Win() => new FightResult { win = true, hpLeft = 0.8, time = 40, maxCombo = 4 };
 
         [Test]
-        public void Clearing_the_whole_campaign_through_the_flow_grants_the_JS_rewards_and_saves_them()
+        public void Clearing_through_Akari_grants_the_JS_rewards_and_saves_them()
         {
             var store = new SaveStore(dir);
             var flow = new FlowController(GameRules.DefaultSave(false), s => store.Save(s));
             flow.OpenCampaign();
-            foreach (var id in PlayableOrder)
+            foreach (var id in JsOrder)
             {
                 Assert.AreEqual(id, flow.SelectedStage, "the map lands on the stage that just opened");
                 Assert.IsTrue(flow.BeginLoadout(), id + " opens its loadout");

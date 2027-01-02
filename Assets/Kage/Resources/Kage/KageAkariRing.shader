@@ -5,6 +5,7 @@ Shader "Kage/AkariRing"
     Properties
     {
         _MainTex ("Relief: red the gold, green its edges", 2D) = "black" {}
+        _Hollow ("In the violet of an echo", Float) = 0
     }
     SubShader
     {
@@ -18,10 +19,12 @@ Shader "Kage/AkariRing"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Hollow.hlsl"
 
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
+                float _Hollow;
             CBUFFER_END
 
             struct Attributes
@@ -59,6 +62,7 @@ Shader "Kage/AkariRing"
                 half3 c = lerp(lacquer, metal, relief.r);
                 c += i.metal.rgb * heat * (0.03 + 0.85 * relief.r) + heat * heat * 0.10 * relief.r;
                 c = lerp(c, i.lacquer.rgb, plain);
+                if (_Hollow > 0.5) c = HollowFx(c, _Hollow, 0);
                 return half4(c, i.metal.a);
             }
             ENDHLSL

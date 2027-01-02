@@ -117,6 +117,7 @@ namespace Kage
         {
             _x = _aim = x; _w = Mathf.Max(1f, width); _form = Mathf.Max(0.05f, form); _power = Mathf.Clamp(power, 0, 3);
             _follow = follow; _owner = owner; _linger = Mathf.Max(0.2f, linger);
+            using var voice = owner != null ? Vfx.As(owner) : Vfx.Same();
             _seed = Random.Range(0f, 100f);
             _mirror = Random.value < 0.5f ? -1f : 1f;
             _body = new Ribbon("CloudBody", transform, MeshKit.Alpha, OrderBody);
@@ -145,6 +146,7 @@ namespace Kage
         void LateUpdate()
         {
             float dt = Time.deltaTime;
+            using var voice = Vfx.As(_owner);
             _t += dt;
             if (!Struck && _t > _form + 0.6f) { _struckAt = _t; _melt = true; }      // never struck: it tears apart, with no flash
             if (Struck && _t - _struckAt >= _linger) { Destroy(gameObject); return; }

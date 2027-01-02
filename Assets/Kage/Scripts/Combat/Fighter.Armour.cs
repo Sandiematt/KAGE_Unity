@@ -25,7 +25,7 @@ namespace Kage
         {
             bool resists = false;
             ArmourCheck(info, ref resists);
-            if (resists && PresentsCombat) Look?.Armoured(this, info);
+            if (resists && PresentsCombat) { using var voice = Vfx.As(this); Look?.Armoured(this, info); }
             return resists;
         }
 

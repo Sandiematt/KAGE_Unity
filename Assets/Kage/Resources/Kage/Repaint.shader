@@ -8,6 +8,11 @@ Shader "Kage/Repaint"
         [HDR] _Color ("Tint", Color) = (1,1,1,1)
         [HDR] _FlashColor ("Flash Colour", Color) = (1,1,1,1)
         _Flash ("Flash Amount", Range(0,1)) = 0
+        _HollowAmount ("How much of an echo's violet (Hollow.hlsl)", Range(0,1)) = 0
+        _HollowDark ("Its ramp, sRGB", Vector) = (0.1059,0.0627,0.1804,1)
+        _HollowMid ("", Vector) = (0.4824,0.2745,0.8314,1)
+        _HollowLight ("", Vector) = (0.7804,0.6078,1,1)
+        _HollowRim ("", Vector) = (0.9451,0.8706,1,1)
         _Paint ("Phase", Range(0,2)) = 0
         [NoScaleOffset] _PaintTwo ("Phase II", 3D) = "" {}
         [NoScaleOffset] _PaintThree ("Phase III", 3D) = "" {}
@@ -26,6 +31,7 @@ Shader "Kage/Repaint"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Hollow.hlsl"
 
             struct Attributes
             {
@@ -47,7 +53,7 @@ Shader "Kage/Repaint"
             TEXTURE3D(_PaintThree);
             SAMPLER(sampler_PaintTwo);
 
-            float4 _Color, _FlashColor;
+            float4 _MainTex_TexelSize, _Color, _FlashColor;
             float _Flash, _Paint;
 
             Varyings vert (Attributes v)
@@ -64,13 +70,16 @@ Shader "Kage/Repaint"
 
             half4 frag (Varyings i) : SV_Target
             {
-                half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, i.uv, 0);
+                float2 uv = i.uv;
+                uv.x += HollowTear(uv.y * _MainTex_TexelSize.w) * _MainTex_TexelSize.x;
+                half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);
                 half3 at = sqrt(saturate(c.rgb));
                 float3 cell = at * ((Cells - 1) / Cells) + .5 / Cells;
                 half3 two = SAMPLE_TEXTURE3D_LOD(_PaintTwo, sampler_PaintTwo, cell, 0).rgb;
                 half3 three = SAMPLE_TEXTURE3D_LOD(_PaintThree, sampler_PaintTwo, cell, 0).rgb;
                 half3 shown = lerp(lerp(at, two, saturate(_Paint)), three, saturate(_Paint - 1));
                 c.rgb = shown * shown;
+                if (_HollowAmount > 0) c.rgb = HollowInk(c.rgb);        // her echo: each phase's paints by their brightness
                 c *= i.color;
                 c.rgb = lerp(c.rgb, _FlashColor.rgb, _Flash);
                 return c * _Color;

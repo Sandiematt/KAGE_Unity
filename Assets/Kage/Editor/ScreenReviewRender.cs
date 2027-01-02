@@ -113,7 +113,7 @@ namespace KageEditor
                         else throw new ArgumentException("no unlock act in " + shot);
                     }
                 }
-                string defaultCleared = targetAct == ActUnlock.ActThree ? GameRules.PreludeStageId : "interlude.spar";
+                string defaultCleared = targetAct == ActUnlock.ActFour ? "act3.boss" : targetAct == ActUnlock.ActThree ? GameRules.PreludeStageId : "interlude.spar";
                 if (shot.EndsWith("+cleared") && part[0] == "map" && part.Length == 3) cleared = part[2];
                 var save = Save(cleared ?? (unlock ? defaultCleared : null));
                 if (unlock) save.storyFlags.Clear();

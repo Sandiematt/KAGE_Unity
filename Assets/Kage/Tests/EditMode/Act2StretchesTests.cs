@@ -247,10 +247,10 @@ namespace Kage.Tests
 
                 var o = GameRules.CompleteStage(s, playable[i], Win());
                 Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, playable[i]);
-                string expectedNext = i + 1 < playable.Length ? playable[i + 1] : null;
+                string expectedNext = i + 1 < playable.Length ? playable[i + 1] : GameRules.PreludeStageId;
                 Assert.AreEqual(expectedNext, o.Next, "frontier after " + playable[i]);
             }
-            Assert.IsNull(GameRules.NextStage(s), "Akari is the last stage of Act II");
+            Assert.AreEqual(GameRules.PreludeStageId, GameRules.NextStage(s), "Akari is the last stage of Act II");
         }
 
         [Test]
@@ -277,7 +277,7 @@ namespace Kage.Tests
             Assert.IsTrue(won.Win && won.FirstClear && !won.Rejected);
             Assert.IsTrue(GameRules.IsStageComplete(s, "act2.boss"));
             Assert.IsTrue(GameRules.IsChapterComplete(s, "act2"), "Act II is complete once Akari falls");
-            Assert.IsNull(GameRules.NextStage(s));
+            Assert.AreEqual(GameRules.PreludeStageId, GameRules.NextStage(s));
 
             var dev = GameRules.SetDevMode(Fresh(), true);
             Assert.IsTrue(GameRules.IsStageUnlocked(dev, "act2.boss"), "dev mode opens her stage like any other");

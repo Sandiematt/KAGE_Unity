@@ -1,0 +1,297 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// The echoes of Act IV beside the fighters they repeat (Screenshots/review/act4-echoes): the upper row is the original, the lower one the echo, in front of the plain purple of Hollow Point. A move is
+    /// started and looked at; nobody plays, and nothing is asserted. What broke is in Logs/echo-review.txt.
+    /// <code>py Tools/kage_unity.py echoes -executeMethod Kage.Tests.EchoReview.Render -quit [-only raikon-phases,foes]</code>
+    /// </summary>
+    public static class EchoReview
+    {
+        const string Dir = "Screenshots/review/act4-echoes";
+        const int W = 560, H = 315;
+        /// <summary>Between the pale and the middle lavender that stands behind them.</summary>
+        static readonly Color Ground = KMath.Hex("#B29AD8"), Pale = KMath.Hex("#DCCBF2");
+
+        static ActTwoGalleryStage S;
+        static readonly StringBuilder Said = new();
+
+        static Fighter F => S.Foe;
+
+        public static void Render()
+        {
+            Directory.CreateDirectory(Dir);
+            var args = Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-only");
+            var only = at >= 0 && at + 1 < args.Length ? args[at + 1].Split(',') : new string[0];
+            void Heard(string text, string stack, LogType type)
+            {
+                if (type is LogType.Exception or LogType.Error) Said.AppendLine("FAULT " + text.Split('\n')[0] + " @ " + (stack ?? "").Split('\n').FirstOrDefault(l => l.Contains("Kage")));
+            }
+            Application.logMessageReceived += Heard;
+            foreach (var (name, take) in Sheets())
+            {
+                if (only.Length > 0 && !only.Contains(name)) continue;
+                try { take(name); }
+                catch (Exception e) { Said.AppendLine($"{name} BROKE {e}"); }
+            }
+            foreach (var note in ActTwoGalleryStage.Notes) Said.AppendLine("note: " + note);
+            Application.logMessageReceived -= Heard;
+            File.WriteAllText("Logs/echo-review.txt", Said.ToString());
+        }
+
+        static IEnumerable<(string, Action<string>)> Sheets()
+        {
+            yield return ("raikon-phases", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, () => Phases(4, 1.9f)));
+            yield return ("akari-phases", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Phases(3, 1.9f)));
+            yield return ("takashi-phases", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Phases(4, 2.3f)));
+            yield return ("raikon-close", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, () => Close(0, 2)));
+            yield return ("akari-close", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Close(0, 1, 2)));
+            yield return ("takashi-close", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Close(0, 1)));
+            yield return ("raikon-verdict", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, () => Move(2, 3.2f, RaikonAscendant.HeavensVerdict, .25f, .5f, .62f, .75f)));
+            yield return ("raikon-overload", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, () => Move(3, 2.6f, RaikonAscendant.FinalOverload, .2f, .42f, .6f, .8f)));
+            yield return ("raikon-zenith", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, () => Move(2, 3f, RaikonAscendant.ZenithGuillotine, .15f, .45f, .6f, .75f)));
+            yield return ("raikon-tells", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, () => Cues(1, RaikonAscendant.SteelCue, RaikonAscendant.EyeCue, RaikonAscendant.AuraCue)));
+            yield return ("akari-heart", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Move(2, 3f, AkariFight.HeartOfTenId, .2f, .4f, .55f, .68f)));
+            yield return ("akari-prison", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Move(2, 3f, AkariFight.HannyasPrisonId, .25f, .45f, .6f, .8f)));
+            yield return ("akari-signs", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, Signs));
+            yield return ("akari-shift", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Move(0, 2.6f, AkariFight.ShiftHannya, .3f, .6f, .75f, .92f)));
+            yield return ("takashi-titan", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(2, 3.2f, TakashiAbilities.HeavenSplitter, .2f, .42f, .55f, .7f)));
+            yield return ("takashi-grasp", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(2, 2.6f, TakashiAbilities.TitanGrasp, .15f, .3f, .45f, .65f)));
+            yield return ("takashi-cuts", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 3.4f, TakashiAbilities.InfiniteCuts, .3f, .5f, .65f, .8f)));
+            yield return ("takashi-rush", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 3.4f, TakashiAbilities.SwordRush, .25f, .45f, .6f, .8f)));
+            yield return ("takashi-fire", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 2.2f, TakashiAbilities.SolarCleave, .25f, .45f, .55f, .7f)));
+            yield return ("takashi-verdict", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 3f, TakashiAbilities.JudgmentsMove, .15f, .4f, .65f, .9f)));
+            yield return ("takashi-erasure", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(3, 3f, TakashiAbilities.ErasureMove, .2f, .4f, .55f, .7f)));
+            yield return ("akari-judgment", n => Both(n, "act2.boss", Akari.Id, HollowEchoes.AkariId, () => Move(2, 3f, AkariFight.TenfoldJudgment, .2f, .4f, .6f, .85f)));
+            yield return ("in-their-stages", InPlace);
+            yield return ("foes", Foes);
+            yield return ("tears", Tears);
+        }
+
+        // ---------------------------------------------------------------- the rows
+        static List<Texture2D> Phases(int count, float apart)
+        {
+            var tiles = new List<Texture2D>();
+            for (int phase = 0; phase < count; phase++)
+            {
+                Stand(phase, apart);
+                for (int i = 0; i < 70; i++) S.Step();
+                tiles.Add(Game());
+            }
+            return tiles;
+        }
+
+        static List<Texture2D> Close(params int[] phases)
+        {
+            var tiles = new List<Texture2D>();
+            foreach (int phase in phases)
+            {
+                Stand(phase, 2.6f);
+                for (int i = 0; i < 40; i++) S.Step();
+                S.Close();
+                tiles.Add(S.Shoot(W, H));
+                S.Game();
+            }
+            return tiles;
+        }
+
+        static List<Texture2D> Move(int phase, float apart, string id, params float[] shares) => Move(phase, apart, AbilityCatalog.Get(id)?.move, shares);
+
+        /// <summary>One move of his, at these shares of its length.</summary>
+        static List<Texture2D> Move(int phase, float apart, MoveDef m, params float[] shares)
+        {
+            var tiles = new List<Texture2D>();
+            Stand(phase, apart);
+            F.StartMove(m);
+            int step = 0;
+            foreach (float share in shares)
+            {
+                for (; step < 900 && F.IsAttacking && F.move == m && F.moveFrame < share * m.total; step++) S.Step();
+                tiles.Add(Game());
+                Said.AppendLine($"  {F.OwnId} {m.id} {F.move?.id}@{F.moveFrame} of {m.total}");
+            }
+            return tiles;
+        }
+
+        static List<Texture2D> Cues(int phase, params string[] cues)
+        {
+            var tiles = new List<Texture2D>();
+            foreach (string cue in cues)
+            {
+                Stand(phase, 3f);
+                EffectCues.Play(cue, F.Pos + Vector2.up * 1.4f, new CueArgs { owner = F, dir = new Vector2(F.facing, 0f), scale = 1f });
+                for (int i = 0; i < 5; i++) S.Step();
+                S.Close();
+                tiles.Add(S.Shoot(W, H));
+                S.Game();
+            }
+            return tiles;
+        }
+
+        /// <summary>The four signs of her rings: what can be parried, what nothing stops, where nothing strikes, and what comes late.</summary>
+        static List<Texture2D> Signs()
+        {
+            var tiles = new List<Texture2D>();
+            foreach (var tone in new[] { RingTone.Gold, RingTone.Crimson, RingTone.Ivory, RingTone.Purple })
+            {
+                Stand(1, 3.4f);
+                var ahead = new Vector2(F.Pos.x + F.facing * 1.7f, F.Pos.y);
+                void Play(RingCue cue, Vector2 p, Vector2 size) => EffectCues.Play(AkariRings.Cue(cue, tone), p, new CueArgs { owner = F, dir = new Vector2(F.facing, 0f), scale = 1f, seconds = .7f, size = size });
+                if (tone == RingTone.Ivory) Play(RingCue.Floor, ahead, new Vector2(2f, .2f));
+                else
+                {
+                    var ring = new GameObject("Ring");
+                    ring.transform.SetParent(F.transform.parent, false);
+                    ring.transform.position = ahead + Vector2.up * 1.2f;
+                    EffectCues.Play(AkariRings.Cue(RingCue.Flight, tone), ring.transform.position, new CueArgs { owner = F, dir = new Vector2(F.facing, 0f), scale = 1f, seconds = .9f, follow = ring.transform });
+                    Play(RingCue.Tell, F.Pos + Vector2.up * 1.3f, default);
+                }
+                for (int i = 0; i < 14; i++) S.Step();
+                S.Game();
+                S.Look(ahead + new Vector2(-F.facing * .7f, 1.2f), 1.5f);
+                tiles.Add(S.Shoot(W, H));
+                S.Game();
+            }
+            return tiles;
+        }
+
+        static void Foes(string name)
+        {
+            var upper = new List<Texture2D>();
+            var lower = new List<Texture2D>();
+            using (S = Open("act3.boss"))
+                foreach (string id in new[] { HollowEchoes.StalkerId, HollowEchoes.DancerId, HollowEchoes.HalberdierId, HollowEchoes.MuteId, HollowEchoes.BreakerId })
+                    foreach (string who in new[] { HollowEchoes.Original(id), id })
+                    {
+                        S.Empty();
+                        S.Enter(who);
+                        S.Place(1.5f);
+                        var m = F.moves.All.Where(x => x.hits.Count > 0 && !x.airborne).OrderByDescending(x => x.hits[0].dmg).First();
+                        F.StartMove(m);
+                        for (int i = 0; i < 200 && F.IsAttacking && F.moveFrame < m.hits[0].from + 2; i++) S.Step();
+                        S.Close();
+                        (who == id ? lower : upper).Add(S.Shoot(W, H));
+                        S.Game();
+                        Said.AppendLine($"  {F.OwnId}: {m.id}, health {F.maxHealth:0}, guard {F.PostureMax:0}, damage {F.DamageMul:0.00}, set {F.Sprites?.Set.Library.id}, tier {F.Tier}, plays {F.CharacterId}");
+                    }
+            Save(name, upper, lower);
+        }
+
+        /// <summary>The three in Hollow Point itself: the first phase above, the last below.</summary>
+        static void InPlace(string name)
+        {
+            var upper = new List<Texture2D>();
+            var lower = new List<Texture2D>();
+            foreach (var (stage, id) in new[] { ("act4.sub1", HollowEchoes.RaikonId), ("act4.sub2", HollowEchoes.AkariId), ("act4.sub3", HollowEchoes.TakashiId) })
+                using (S = new ActTwoGalleryStage(stage))
+                {
+                    S.Enter(id);
+                    S.Effects = true;
+                    Stand(0, 2f);
+                    for (int i = 0; i < 70; i++) S.Step();
+                    upper.Add(Game());
+                    Stand(2, 2f);
+                    for (int i = 0; i < 70; i++) S.Step();
+                    lower.Add(Game());
+                }
+            Save(name, upper, lower);
+        }
+
+        /// <summary>The same picture whole, torn, and flashing white.</summary>
+        static void Tears(string name)
+        {
+            var upper = new List<Texture2D>();
+            var lower = new List<Texture2D>();
+            foreach (var (stage, id, row) in new[] { ("act1.boss", HollowEchoes.RaikonId, upper), ("act2.boss", HollowEchoes.AkariId, lower) })
+                using (S = Open(stage))
+                {
+                    S.Enter(id);
+                    Stand(0, 2.6f);
+                    for (int i = 0; i < 20; i++) S.Step();
+                    S.Close();
+                    row.Add(S.Shoot(W, H));
+                    var block = new MaterialPropertyBlock();
+                    F.Sprites.Body.GetPropertyBlock(block);
+                    CombatLab.SpriteFighterView.Tear(block, 3f, 11f);
+                    F.Sprites.Body.SetPropertyBlock(block);
+                    row.Add(S.Shoot(W, H));
+                    CombatLab.SpriteFighterView.Tear(block, 0f, 0f);
+                    block.SetColor("_FlashColor", Color.white);
+                    block.SetFloat("_Flash", 1f);
+                    F.Sprites.Body.SetPropertyBlock(block);
+                    row.Add(S.Shoot(W, H));
+                }
+            Save(name, upper, lower);
+        }
+
+        // ---------------------------------------------------------------- what they have in common
+        static ActTwoGalleryStage Open(string stage)
+        {
+            var s = new ActTwoGalleryStage(stage, "bright");
+            s.Rig.cam.backgroundColor = Ground;
+            return s;
+        }
+
+        static void Both(string name, string stage, string original, string echo, Func<List<Texture2D>> row)
+        {
+            var rows = new List<Texture2D>[2];
+            for (int i = 0; i < 2; i++)
+                using (S = Open(stage))
+                {
+                    S.Enter(i == 0 ? original : echo);
+                    if (i == 1) Said.AppendLine($"  {F.OwnId}: {F.Character.displayName}, {F.Character.title}, health {F.maxHealth:0}, guard {F.PostureMax:0}, damage {F.DamageMul:0.00}, tier {F.Tier}, set {F.Sprites?.Set.Library.id}, boss {F.Phases?.Boss.name}");
+                    S.Effects = true;
+                    rows[i] = row();
+                }
+            Save(name, rows[0], rows[1]);
+        }
+
+        static void Stand(int phase, float apart)
+        {
+            TakashiDomain.Close(F, true);
+            S.Heal = true;
+            S.Place(apart);
+            for (int i = 0; i < 3; i++) S.Step();
+            if (phase > 0) F.Phases.JumpTo(phase);
+            for (int i = 0; i < 6; i++) S.Step();
+            if (F.CharacterId != Takashi.Id || phase != 3) return;
+            TakashiDomain.Close(F, true);
+            TakashiDomain.Open(F, true);
+            for (int i = 0; i < 30; i++) S.Step();
+        }
+
+        static Texture2D Game()
+        {
+            S.Game();
+            S.Rig.Snap();
+            return S.Shoot(W, H);
+        }
+
+        static void Save(string name, List<Texture2D> upper, List<Texture2D> lower)
+        {
+            int columns = Mathf.Max(upper.Count, lower.Count);
+            var sheet = new Texture2D(columns * W, 2 * H, TextureFormat.RGB24, false);
+            for (int row = 0; row < 2; row++)
+            {
+                var tiles = row == 0 ? upper : lower;
+                for (int i = 0; i < tiles.Count; i++)
+                {
+                    sheet.SetPixels32(i * W, (1 - row) * H, W, H, tiles[i].GetPixels32());
+                    Object.DestroyImmediate(tiles[i]);
+                }
+            }
+            sheet.Apply();
+            File.WriteAllBytes(Path.Combine(Dir, name + ".png"), sheet.EncodeToPNG());
+            Object.DestroyImmediate(sheet);
+            Said.AppendLine(name + ": done");
+        }
+    }
+}

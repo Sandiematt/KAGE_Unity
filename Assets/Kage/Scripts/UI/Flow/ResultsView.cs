@@ -64,7 +64,8 @@ namespace Kage
             if (stretch) v.Line = win ? "The road is walked." : "The road still bars the way. Rise again.";
             else if (win)
             {
-                string tail = foe != null && foe.Defeat == "escape" ? "escaped. The way opens."
+                string tail = o.Stage == "act4.boss" ? "has fallen. The Hollow is still."
+                    : foe != null && foe.Defeat == "escape" ? "escaped. The way opens."
                     : foe != null && foe.Defeat == "reabsorb" ? "is part of you again."
                     : foe != null && foe.Type == "boss" ? "has fallen. The way opens." : "has fallen.";
                 v.Line = foeName + " " + tail;

@@ -10,7 +10,7 @@ namespace Kage
         /// <summary>The engraving of the rings about her: they attack nobody, so they have none of the five colours.</summary>
         static readonly Color[] Metal = { KMath.Hex("#FFB0D4"), KMath.Hex("#FF8FAE"), KMath.Hex("#FF6C86") };
 
-        Color Of(Color[] of) => _level <= 1f ? Color.Lerp(of[0], of[1], _level) : Color.Lerp(of[1], of[2], _level - 1f);
+        Color Of(Color[] of) => Vfx.Violet(_level <= 1f ? Color.Lerp(of[0], of[1], _level) : Color.Lerp(of[1], of[2], _level - 1f));
 
         // ------------------------------------------------------------------------------------------------ what it is made of
 

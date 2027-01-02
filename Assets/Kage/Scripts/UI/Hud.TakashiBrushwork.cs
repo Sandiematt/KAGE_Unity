@@ -11,6 +11,8 @@ namespace Kage
             internal static readonly Color Gold = Hex("#ffbd45"), Pale = Hex("#fff4cf");
             static readonly Color Black = Hex("#050308");
             internal Verse kind;
+            /// <summary>For his echo, in violet.</summary>
+            internal bool echo;
             float _t, _y, _scale, _slide;
 
             internal void Show(float t, float y, float scale, float slide)
@@ -19,8 +21,9 @@ namespace Kage
                 SetVerticesDirty();
             }
 
-            static void Stroke(VertexHelper vh, Vector2 a, Vector2 b, float w, Color c, float tip = 0)
+            void Stroke(VertexHelper vh, Vector2 a, Vector2 b, float w, Color c, float tip = 0)
             {
+                if (echo) c = EchoPalette.Keep(c);
                 int n = vh.currentVertCount;
                 Vector2 d = b - a, v = new Vector2(-d.y, d.x).normalized * (w * .5f);
                 vh.AddVert(a - v, c, default);

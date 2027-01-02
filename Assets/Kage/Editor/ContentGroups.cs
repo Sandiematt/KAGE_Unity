@@ -114,7 +114,7 @@ namespace KageEditor
         {
             if (id == KageCharacter.Id || id == SpriteRoster.KageBare || id == SpriteLent.Asset) return KageCore;
             if (id == SpriteRoster.KageClimb)      // with the first road that has a ledge
-                return Stage + (GameRules.Stages.FirstOrDefault(s => StageSprites.HasLedges(s.Id)) ?? GameRules.Stages[^1]).Chapter;
+                return Stage + (GameRules.Stages.FirstOrDefault(s => StageSprites.HasLedges(s.Id)) ?? GameRules.Stages.Last(s => !s.ComingSoon)).Chapter;
             foreach (var pair in SpriteRoster.KageKatanas.Concat(SpriteRoster.KageWeapons))
                 if (pair.Value == id) return Weapon + pair.Key;
             foreach (var stage in GameRules.Stages)
@@ -123,7 +123,7 @@ namespace KageEditor
                 return stage.Kind is StageKind.SubBoss or StageKind.Boss ? Boss + id : Stage + stage.Chapter;
             }
             Debug.LogWarning($"No stage brings {id}: it goes in the last chapter's group.");
-            return Stage + GameRules.Stages[^1].Chapter;
+            return Stage + GameRules.Stages.Last(s => !s.ComingSoon).Chapter;
         }
 
         /// <summary>

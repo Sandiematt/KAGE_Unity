@@ -221,6 +221,9 @@ namespace Kage
             Register(Nagi.Boss());                 // Nagi: The Toll and The Hush (SAN-345)
             Register(Soma.Boss());                 // Soma: One Cut and Two Breaths (SAN-346)
             Register(Takashi.Boss());              // Takashi: bare hands, the sword, the Susanoo and the Domain
+            foreach (string id in new[] { HollowEchoes.RaikonId, HollowEchoes.AkariId, HollowEchoes.TakashiId })
+                Register(HollowEchoes.Boss(id, _defs[HollowEchoes.Original(id)]));     // their echoes in Act IV: the same phases
+            Register(CorruptedRem.Boss());         // Corrupted Rem: family steel and a claw, the borrowed scars, the Singularity
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

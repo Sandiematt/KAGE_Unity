@@ -87,7 +87,7 @@ namespace Kage
                 ctx.Engagement.Update(fs);
                 foreach (var f in fs) if (Live(f) && clock.Advances(f)) f.PollInput();
                 ctx.Sweeps.Clear();
-                foreach (var f in fs) if (Live(f) && clock.Advances(f)) f.Tick();
+                foreach (var f in fs) if (Live(f) && clock.Advances(f)) { using var voice = Vfx.As(f); f.Tick(); }
                 if (!ctx.LegacyHits && ctx.Sweeps.Count > 0)
                 {
                     ResolveClashes(ctx.Sweeps);
@@ -97,15 +97,15 @@ namespace Kage
                 {
                     _projectileTmp.Clear();
                     _projectileTmp.AddRange(ctx.Projectiles);
-                    foreach (var p in _projectileTmp) if (p != null) p.Tick();
+                    foreach (var p in _projectileTmp) if (p != null) { using var voice = Vfx.As(p.Owner); p.Tick(); }
                 }
                 if (ctx.Hazards.Count > 0)
                 {
                     _hazardTmp.Clear();
                     _hazardTmp.AddRange(ctx.Hazards);
-                    foreach (var h in _hazardTmp) if (h != null) h.Tick();
+                    foreach (var h in _hazardTmp) if (h != null) { using var voice = Vfx.As(h.Owner); h.Tick(); }
                 }
-                foreach (var f in fs) if (Live(f)) f.Phases?.Tick();      // boss phases, after this frame's hits and hazards (SAN-102, ADR-0008)
+                foreach (var f in fs) if (Live(f)) { using var voice = Vfx.As(f); f.Phases?.Tick(); }      // boss phases, after this frame's hits and hazards (SAN-102, ADR-0008)
                 for (int i = 0; i < ctx.LateTicks.Count; i++) ctx.LateTicks[i].LateTick();
                 foreach (var f in fs) if (Live(f)) f.SyncPush();
                 if (!ctx.LegacyHits)
@@ -162,7 +162,7 @@ namespace Kage
                 int j = i + 1;
                 while (j < sweeps.Count && sweeps[j].owner == owner) j++;
                 Hurtbox.SyncAll();      // again per owner: an earlier hit may have moved someone (Mirror Guard)
-                if (owner != null) owner.ResolveSweeps(sweeps, i, j);
+                if (owner != null) { using var voice = Vfx.As(owner); owner.ResolveSweeps(sweeps, i, j); }
                 i = j;
             }
         }

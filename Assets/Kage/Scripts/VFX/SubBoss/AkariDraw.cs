@@ -11,11 +11,12 @@ namespace Kage
         internal static readonly Color Ink = KMath.Hex("#14040C"), White = Color.white;
         /// <summary>The dark step of a tone: a third of it in ink.</summary>
         static readonly Color[] Deeps = { KMath.Hex("#8A5418"), KMath.Hex("#5C0A1E"), KMath.Hex("#A02C68"), KMath.Hex("#A8906C"), KMath.Hex("#4A1D86") };
-        internal static Color Deep(RingTone tone) => Deeps[(int)tone];
+        static readonly Color[] EchoDeeps = { KMath.Hex("#6B4C9E"), EchoPalette.UnblockableDark, KMath.Hex("#4E2A8C"), KMath.Hex("#8C7AA6"), KMath.Hex("#3A1280") };
+        internal static Color Deep(RingTone tone) => (Vfx.Hollow ? EchoDeeps : Deeps)[(int)tone];
         internal static Color Body(RingTone tone) => AkariRings.Body(tone);
         /// <summary>The brightest of a tone. Crimson's second colour is its dark one, so its light is mixed here.</summary>
-        internal static Color Lit(RingTone tone) => tone == RingTone.Crimson ? CrimsonLit : AkariRings.Edge(tone);
-        static readonly Color CrimsonLit = KMath.Hex("#FF8A92");
+        internal static Color Lit(RingTone tone) => tone == RingTone.Crimson ? Vfx.Hollow ? EchoCrimsonLit : CrimsonLit : AkariRings.Edge(tone);
+        static readonly Color CrimsonLit = KMath.Hex("#FF8A92"), EchoCrimsonLit = KMath.Hex("#FF86E4");
 
         /// <summary>What is left of a white flash with flashes reduced in the settings.</summary>
         internal static float Flash => GameFeel.reduceFlash ? 0.35f : 1f;

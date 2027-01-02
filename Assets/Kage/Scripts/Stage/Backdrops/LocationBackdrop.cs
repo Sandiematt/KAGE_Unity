@@ -181,7 +181,7 @@ namespace Kage
             int seed = 17;
             foreach (char ch in painter.Name) seed = (seed * 31 + ch) & 0x7fff;
             painter.Paint(new BackdropCanvas(top, cam, spanStart, spanEnd, seed));
-            if (location == Location.Fortress) top.gameObject.AddComponent<BrightSky>();
+            if (location is Location.Fortress or Location.HollowPoint) top.gameObject.AddComponent<BrightSky>();
             return top;
         }
     }
@@ -237,6 +237,7 @@ namespace Kage
             Location.CityOfEchoes => CityOfEchoesBackdrop.Instance,
             Location.TrainingYard => TrainingYardBackdrop.Instance,
             Location.Fortress => FortressBackdrop.Instance,
+            Location.HollowPoint => HollowPointBackdrop.Instance,
             _ => Fallback,
         };
 

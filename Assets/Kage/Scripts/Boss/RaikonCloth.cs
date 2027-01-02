@@ -107,6 +107,7 @@ namespace Kage
             {
                 _tried = true;
                 _mat = Make("Raikon in the wind", UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                if (_mat != null && _f.IsEcho) SpriteFighterView.Violet(_mat);
             }
             s.IdleAt = _idle ??= Idle;
             if (_mat == null) return;

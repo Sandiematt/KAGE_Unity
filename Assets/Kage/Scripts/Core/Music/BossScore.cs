@@ -113,7 +113,7 @@ namespace Kage
         {
             if (string.IsNullOrEmpty(bossId)) return null;
             _all ??= Build();
-            return _all.TryGetValue(bossId, out var s) ? s : null;
+            return _all.TryGetValue(HollowEchoes.Original(bossId), out var s) ? s : null;
         }
 
         public static IEnumerable<BossScore> Every

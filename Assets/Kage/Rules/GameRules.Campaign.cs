@@ -68,7 +68,7 @@ namespace Kage.Rules
 
         public static CampaignChapter[] Chapters => StageTable.Chapters;
 
-        /// <summary>Every stage of the Prologue and Act I in play order.</summary>
+        /// <summary>Every campaign stage in story order, including previews.</summary>
         public static CampaignStage[] Stages { get { EnsureCampaign(); return _stages; } }
 
         public static CampaignChapter Chapter(string id)
@@ -159,7 +159,7 @@ namespace Kage.Rules
             {
                 var chapters = Chapters;
                 int ci = Array.FindIndex(chapters, c => c.Id == st.Chapter);
-                if (ci >= 0 && ci + 1 < chapters.Length && IsChapterComplete(save, st.Chapter))
+                if (ci >= 0 && ci + 1 < chapters.Length && IsChapterComplete(save, st.Chapter) && IsChapterUnlocked(save, chapters[ci + 1].Id))
                     clear.Unlocks.Add(new StageUnlock { Kind = "chapter", Id = chapters[ci + 1].Id });
             }
             clear.Gear.AddRange(GrantStageReward(save, st));

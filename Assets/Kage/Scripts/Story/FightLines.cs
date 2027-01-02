@@ -38,7 +38,7 @@ namespace Kage
         {
             _ctx = ctx;
             _foe = foe;
-            _speaker = foe != null ? foe.CharacterId : null;
+            _speaker = foe != null ? foe.OwnId : null;
             if (script != null && _speaker != null)
                 for (int i = 0; i < script.fightLines.Length; i++)
                 {

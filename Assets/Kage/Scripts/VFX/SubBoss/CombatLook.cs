@@ -96,6 +96,7 @@ namespace Kage
                 [Nagi.Id] = new NagiLook(),             // sub-boss IV: rings of bronze, and the hush
                 [Soma.Id] = new SomaLook(),             // sub-boss V: one hair of light, after the edge has passed
                 [Takashi.Id] = new TakashiLook(),       // the Act III boss: dry ink and air, then gold-edged ink, then the giant's amber, then the sun (Vfx.Takashi.cs)
+                [CorruptedRem.Id] = new RemLook(),      // the Act IV boss: lavender-white ink, the magenta claw, and what hangs on him (VFX/Boss)
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }

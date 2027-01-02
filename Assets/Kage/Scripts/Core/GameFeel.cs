@@ -102,6 +102,7 @@ namespace Kage
         }
         public static void Flash(Color c, float duration)
         {
+            c = Vfx.Violet(c);
             // a bright flash becomes a dim no stronger than it; a dark one (a screen dim) is soft already
             if (reduceFlash && c.maxColorComponent > 0.2f)
             {

@@ -101,6 +101,10 @@ namespace Kage
         public int team;
         /// <summary>Character id, plus "#n" for the n-th copy ("kage", "ronin", "order_footman#2").</summary>
         [System.NonSerialized] public string FighterId, CharacterId;
+        /// <summary>The id of his own character. It is another than <see cref="CharacterId"/> only for an echo, who fights as the one he repeats (<see cref="HollowEchoes"/>).</summary>
+        public string OwnId => Character?.id ?? CharacterId;
+        /// <summary>He is an echo of Act IV: his drawing and his effects are violet.</summary>
+        public bool IsEcho => Character?.echoOf != null;
         /// <summary>Health the last ReceiveHit removed (after crit and guard), for the event stream. Setting it clears the last hit's posture and crit (Fighter.Posture.cs).</summary>
         public float LastDamageTaken
         {
@@ -236,7 +240,7 @@ namespace Kage
             rig.Build(d, sortBase, deferParts);
             BuildHurtboxes();
 
-            Look = CombatLook.For(Character?.id);
+            Look = CombatLook.For(Character?.Plays);
             if (Application.isPlaying && !Headless) BuildTrails(sortBase, main, core);
 
             _display.CopyFrom(_ref);
@@ -247,6 +251,7 @@ namespace Kage
         void BuildTrails(int sortBase, Color main, Color core)
         {
             int trailOrder = sortBase + 900;
+            using var voice = Vfx.As(this);
             _trailBlade = Look?.Trail(this, TrailSlot.Blade, transform.parent, trailOrder) ?? new MotionTrail("TrailBlade", transform.parent, 0.12f, main, core, trailOrder, true);
             _trailBladeN = Look?.Trail(this, TrailSlot.BladeN, transform.parent, trailOrder) ?? new MotionTrail("TrailBladeN", transform.parent, 0.12f, main, core, trailOrder, true);
             _trailFist = Look?.Trail(this, TrailSlot.Fist, transform.parent, trailOrder) ?? new MotionTrail("TrailFist", transform.parent, 0.09f, Color.Lerp(main, Color.white, 0.6f), core, trailOrder, false);

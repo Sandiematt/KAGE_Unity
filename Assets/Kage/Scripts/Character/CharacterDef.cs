@@ -34,6 +34,10 @@ namespace Kage
     public sealed class CharacterDef
     {
         public string id;                 // "kage", "ronin", or the JS ENEMIES id: "order_footman", "kuroe", "raikon", ...
+        /// <summary>The fighter he repeats in every move, for an echo of Act IV (<see cref="HollowEchoes"/>); null for everybody else.</summary>
+        public string echoOf;
+        /// <summary>Whose fight this is: his own id, or that of the one he repeats. What a fighter does goes by it, and what is shown or counted by <see cref="id"/>.</summary>
+        public string Plays => echoOf ?? id;
         public string displayName;        // HUD name ("Order Footman")
         public string title;              // HUD title ("Order of Silence", "the Lightning Ascendant")
 

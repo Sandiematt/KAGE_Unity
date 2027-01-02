@@ -12,6 +12,10 @@ namespace Kage
     {
         public static string Key(string id, string stance = null) => (id, stance) switch
         {
+            ("hollow_akari", "demon") => "Portraits/hollow_akari_demon",
+            ("hollow_takashi", "domain") => "Portraits/hollow_takashi_domain",
+            ("corrupted_rem", _) => "Portraits/corrupted_rem",
+            _ when HollowEchoes.Is(id) => "Portraits/" + id,
             (Akari.Id, "demon") => "Portraits/akari_demon",
             (Gonryu.Id, "broken") => "Portraits/gonryu_broken",
             (Takashi.Id, "domain") => "Portraits/takashi_domain",
@@ -156,6 +160,7 @@ namespace Kage
             _idle.transform.localScale = new Vector3(face * scale, scale, 1f);
             _idle.transform.localPosition = new Vector3(-eyes.x, -eyes.y + .02f, 10f);
             _cam.orthographicSize = HalfHeight * Mathf.Max(.8f, f.Character?.bodyScale ?? 1f);
+            _idle.sharedMaterial = f.IsEcho && SpriteFighterView.HollowMaterial is { } hollow ? hollow : MeshKit.Alpha;
             _idle.sprite = sprite;
             try { _cam.Render(); }
             finally { _idle.sprite = null; }

@@ -159,7 +159,7 @@ namespace Kage
             var h = a.follow != null ? a.follow.GetComponent<Hazard>() : null;
             if (h == null) return;
             float half = a.size.x * .5f, tall = a.size.y, way = a.owner != null ? a.owner.facing : 1f;
-            Color main = red ? TitanLace : TitanFire, lit = red ? KMath.Hex("#FF5A4A") : TitanGold;
+            Color main = red ? Danger(TitanLace) : TitanFire, lit = red ? Danger(KMath.Hex("#FF5A4A")) : TitanGold;
             Track("TitanFloor", MeshKit.Alpha, Order + 32, float.PositiveInfinity, (r, _) =>
             {
                 if (h == null || !h.Alive || h.Struck) return false;
@@ -283,8 +283,8 @@ namespace Kage
         void TitanWarns(Fighter f)
         {
             if (TitanOf(f) is not { } t) return;
-            MotifGlint(t.EyesAt, 1.5f, TitanLace, TitanGold, .42f, 1.7f, 8f);
-            MotifGlint(f.move?.id == TitanGrasp ? t.FarHand : t.AlongBlade(.9f), 2.1f, TitanLace, TitanGold, .5f, 1.9f, 20f);
+            MotifGlint(t.EyesAt, 1.5f, Danger(TitanLace), TitanGold, .42f, 1.7f, 8f);
+            MotifGlint(f.move?.id == TitanGrasp ? t.FarHand : t.AlongBlade(.9f), 2.1f, Danger(TitanLace), TitanGold, .5f, 1.9f, 20f);
             GameFeel.Shake(.10f);
         }
 
