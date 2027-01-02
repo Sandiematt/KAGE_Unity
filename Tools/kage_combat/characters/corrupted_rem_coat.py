@@ -7,7 +7,7 @@ without any it hangs. Its breadth goes over from one to the other without a step
 from math import cos, radians, sin
 import numpy as np
 from characters.corrupted_rem_flat import JOINTS, Fixed, dense, frames, lerp, place, rot
-from characters.corrupted_rem_legs import mirrored
+from characters.corrupted_rem_legs import OnDeck, mirrored
 from characters.corrupted_rem_net import Net, ribs
 
 BACK = dict(picture='side', tones=('ink', 'coat', 'violet'), torn=True,
@@ -184,7 +184,7 @@ class Coat:
             away = [*(AHEAD if back else BEHIND),*(('coat side','coat back') if square else SQUARE)]
             shown = shown and part not in away
             if part=='robe side':
-                turned = max(0,raised-8)*.92
+                turned = 26*np.tanh(max(0,raised-8)/40)          # it hangs down over the thigh, and is no flag beyond it
             elif 'end' in part:
                 mix, paint = front, ends
             self.panel(part,mix,turned,facing,shown,paint)
@@ -201,7 +201,10 @@ class Coat:
         """The way a panel is led at the wind of now, link by link."""
         s, w = np.linspace(0,1,LINKS), self.wind
         a = lerp(calm,blown,mix)
-        keys = [(-1.2,np.full(LINKS,350.)),(-.35,300+20*s),(0.,calm if still else hang+.35*(calm-calm.mean())),(STREAMS[0],a),(STREAMS[1],a),(1.3,stream+.4*(blown-blown.mean()))]
+        # Blown from behind it is a sail: it falls from the belt, fills, and its end hangs again.
+        keys = [(-1.2,np.interp(s,(0,.35,.7,1),(284,322,347,334))+.25*(hang-266)),(-.35,np.interp(s,(0,.5,1),(280,300,304))),(0.,calm if still else hang+.35*(calm-calm.mean())),(STREAMS[0],a),(STREAMS[1],a),(1.3,stream+.4*(blown-blown.mean()))]
+        if w<0:
+            w *= min(1,(270-stream)/80)          # what hardly streams behind him is hardly blown ahead of him
         for (w0,a0),(w1,a1) in zip(keys,keys[1:]):
             if w<=w1:
                 break
@@ -216,7 +219,10 @@ class Coat:
         root = self.T['belt']+rot(lerp(a['root'],b['root'],mix)*(facing,1),self.T['hips_turn'])
         if turned:
             way = np.minimum(way,352)          # over a thigh, but not up into the air
-        path = self.hang(part,self.walked(root,way,a['long'],facing),.34,.70)
+        told = self.walked(root,way,a['long'],facing)
+        path = self.hang(part,told,.34,.70)
+        if self.clip.get('loop') and 'period' in self.clip:          # step after step his hips go up and down under it, and it would beat with them
+            path = [p+(np.asarray(q)-p)*.4 for p,q in zip(told,path)]
         if not shown:
             return
         # The chain keeps its length; the cloth is as long as it is painted at this wind.
@@ -226,7 +232,7 @@ class Coat:
         print_ = f"{part}|{'blown' if over else 'calm'}"
         wide = lerp(*(np.array(self.parts_of[f'{part}|{w}']['reach']) for w in (('calm','blown') if blown is not calm else ('calm','calm'))),mix)
         line = np.array(path)
-        self.lay((OVER.get(part,part) if over else {**BEHIND,**SQUARE}.get(part,part))+'|'+print_,print_,Net(STEPS,*ribs(line,frames(line)[0],wide,facing)))
+        self.lay((OVER.get(part,part) if over else {**BEHIND,**SQUARE}.get(part,part))+'|'+print_,print_,OnDeck(Net(STEPS,*ribs(line,frames(line)[0],wide,facing))))
 
     def walked(self, root, way, long, facing):
         """The places of a chain that goes these ways from its root. What would go into the deck lies on it."""

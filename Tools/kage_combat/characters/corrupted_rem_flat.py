@@ -396,7 +396,8 @@ class Figure:
         hands = [('Right',T['Righthand'])]
         if f['hands']=='both':
             there = T['Righthand']+on*f['hold']
-            if np.hypot(*(there-T['Leftshoulder']))<1.25*(np.hypot(*(P['Leftelbow']-P['Leftshoulder']))+np.hypot(*(P['Leftwrist']-P['Leftelbow']))):
+            reach = np.hypot(*(there-T['Leftshoulder']))/(np.hypot(*(P['Leftelbow']-P['Leftshoulder']))+np.hypot(*(P['Leftwrist']-P['Leftelbow'])))
+            if not self.more('too far',float(reach),1.34,.03):
                 hands.append(('Left',there))
         self.gripping, self.grips = {s for s,_ in hands}, {}
         for s,there in hands:

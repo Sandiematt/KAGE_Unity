@@ -60,8 +60,8 @@ PATTERNS = [
                ([(288.3,444),(262,440),(220,404),(256,424),(286,420)],'ink'),
                ([(190,441),(198,424),(224,418),(210,430),(209,442)],'ink'),
                ([(183,330),(198,372),(204,410),(190,372)],'ink'),
-               # the belt is over it in the picture. Bowed deep, this is the round of his back
-               ([(184.2,440),(188,424),(290,424),(287,450),(185,450)],'ink'),([(193,421),(286,421),(284,441),(191,441)],'coat')],
+               # the belt is a part of its own (corrupted_rem_coat.py)
+               ([(184.2,440),(188,424),(290,424),(287,450),(185,450)],'ink')],
          line=[(236.7,440),(243.3,383.3),(246.7,316.7),(236.7,250),(230,220)], middle=[(283,440),(283,400),(277,370),(268,340),(260,310),(252,280),(247,255),(253,222)]),
     dict(name='mouth far', picture='side', tones=('ink',),
          outline=[(288.3,426.7),(293.3,415),(320,415),(333.3,435),(324.2,450),(288.3,446.7)],
@@ -75,7 +75,8 @@ PATTERNS = [
          # In the picture the chest covers it from here up to the shoulder. It comes out from there as soon as the arm swings ahead.
          under=[([(288,300),(291,330),(286,372),(281,330)],'ink'),([(276,316),(281,352),(282,388),(277,362)],'ink'),
                 ([(282,280),(290,295),(292.5,314),(296.5,331),(296,352),(292,384),(283,389),(278,366),(274.5,338),(273,310),(275,288)],'slate'),
-                ([(282,274),(293,291),(295.5,313),(299.7,333.3),(296.7,383.3),(290,402.5),(293.3,405),(283.3,406.7),(275,370),(271.5,340),(270,309),(272,284)],'ink')]),
+                ([(283,281),(270,267),(256,260.5),(249,266),(250.5,285),(262,306),(276,322)],'slate'),
+                ([(282,274),(293,291),(295.5,313),(299.7,333.3),(296.7,383.3),(290,402.5),(293.3,405),(283.3,406.7),(275,370),(271.5,340),(270,309),(272,284)],'ink'),([(284,276),(271,262.5),(256,256),(245,263),(247,287),(259,309),(273,325)],'ink')]),
     dict(name='hand far side', picture='side', tones=('ink', 'wrap', 'linen', 'linendeep'),
          outline=[(311,500),(328,498),(338,508),(339,520),(346,537),(338,546),(337,556),(331,561),(330,567),(321,570),(316,563),(306,556),(305,545),(313,539),(311,520)]),
     dict(name='mouth side', picture='side', tones=('ink',),
@@ -97,10 +98,14 @@ PATTERNS = [
     # ---- the wide stance: the chest open to us, the near arm bent back with the fist at the belt, the far one held out with an open hand
     dict(name='trunk wide', picture='wide', tones=('ink', 'coat', 'coatlit', 'slate', 'linen', 'linendeep'), speck=16.,
          outline=[(1150,316),(1165,315),(1186,319.5),(1203,329),(1200,342),(1223,342),(1251,356),(1249,365.5),(1262,368.5),(1270,369.5),(1288,367),(1286.5,374),(1280,395),(1274,418),(1264,441),(1262,467),(1252,474.5),
-                  (1246.5,490),(1252,511),(1238,522),(1238,530),(1115,530),(1112,521),(1118,490),(1102,452),(1118,445),(1131,431),(1137.5,405),(1128,388),(1116,372),(1108,352),(1116,339),(1126,341),(1140,341.5),(1147,338),(1153,338)],
+                  (1246.5,490),(1252,511),(1238,522),(1238,530),(1115,530),(1112,521),(1118,490),(1102,452),(1099,425),(1101,390),(1104,366),(1108,352),(1116,339),(1126,341),(1140,341.5),(1147,338),(1153,338)],
          paint=[([(1094,347),(1122,347),(1141,357),(1151,373),(1151,381),(1146,388),(1138,404),(1137.5,412),(1110,412),(1094,390)],'ink'),
                 ([(1113,484),(1131,472),(1161,472),(1170,483),(1171,508),(1160,524),(1113,524)],'ink'),
                 ([(1152,466),(1186,466),(1184,506),(1168,500),(1150,486),(1146,474)],'coat'),
+                # behind plate and sleeve, and behind his fist: the cloth of his back
+                ([(1094,350),(1126,350),(1126,446),(1094,446)],'ink'),
+                ([(1111,356),(1120,350),(1139,359),(1147,375),(1143,388),(1134,402),(1134,412),(1130,430),(1120,441),(1107,449),(1104,425),(1106,390),(1109,370)],'coat'),([(1128,386),(1124,432),(1113,448),(1117,420)],'ink'),
+                ([(1124,490),(1133,480),(1156,478),(1163,486),(1164,500),(1159,506),(1118.5,506),(1121,492)],'coat'),
                 ([(1100,522),(1250,522),(1250,532),(1100,532)],'ink')],
          under=[([(1116,520),(1238,520),(1238,538),(1116,538)],'ink')],
          line=[(1186,536),(1188,473),(1190,409),(1192,346)], middle=[(1190,520),(1191,498),(1192,475),(1197,440),(1197,400),(1194,370),(1197,345),(1203,329)]),
@@ -119,14 +124,14 @@ PATTERNS = [
                   (1086,466.5),(1087.5,459.5),(1102,452.5),(1118,446),(1132,432),(1138,405),(1130,395),(1100,400),(1075,395)],
          over=[([(1038,407),(1046,400),(1066,385),(1098,361),(1124,351),(1143,364),(1149,390),(1139,407),(1132,416),(1100,427),(1092,419),(1078,408)],'ink'),
                ([(1046,404),(1068,389),(1098,366),(1122,356),(1138,367),(1143,388),(1134,404),(1118,410),(1104,404),(1090,402),(1076,404),(1060,405)],'slate'),
-               ([(1104,404),(1122,388),(1136,372),(1126,392),(1114,408)],'ink')]),
+               ([(1104,404),(1122,388),(1136,372),(1126,392),(1114,408)],'ink')],),
     dict(name='fist', picture='wide', tones=('ink', 'wrap', 'linen', 'linendeep'),
          outline=[(1121,483),(1130,480.5),(1132,476.5),(1140,473),(1156,474),(1161,480),(1168.5,486),(1169,498),(1167,506),(1163,513),(1157,519.5),(1140,522),(1121,521)]),
     # the same fist with a finger out of it, and the clawed hand: neither is in a picture
     dict(name='pointing', picture='wide', tones=('ink', 'wrap', 'linen', 'linendeep'),
          outline=[(1121,483),(1130,480.5),(1132,476.5),(1140,473),(1156,474),(1161,480),(1168.5,486),(1169,498),(1167,506),(1163,513),(1157,519.5),(1140,522),(1121,521)],
          under=[(shape,tone) for shape,tone in zip(finger([(1150,482),(1172,480),(1192,481),(1212,484)],5.6,3.6),('wrap','ink'))]),
-    dict(name='claw', picture='wide', tones=('ink', 'wrap'), outline=[(1452,387),(1458,387),(1458,395),(1452,395)], over=claw(1456,391,15.9,10.94)),
+    dict(name='claw', picture='wide', tones=('ink', 'wrap'), outline=[(1396,387),(1402,387),(1402,395),(1396,395)], over=claw(1400,391,15.9,10.94)),          # further in than the painted hand: its fingers would leave the picture
     dict(name='mouth far wide', picture='wide', tones=('ink',),
          outline=[(1384,380),(1375,385),(1367,397),(1364,411),(1366,426),(1371,435),(1382,428),(1387,405)],
          over=[([(1384,381),(1376,386),(1368,397),(1365,411),(1367,426),(1371,434),(1380,428),(1385,405)],'ink')]),
@@ -177,6 +182,11 @@ PATTERNS = [
          outline=[(335,338),(341,324),(352,319),(366,320),(400,305),(420,295),(432,297),(442,330),(421,352),(410,351),(404,376),(394,380),(390,406),(380,411),(374,431),(366,444),(350,442),(320,442),(307,450),(288,441),(287,434),(294,424),(301,400),(301,394),(310,385),(318,368),(319,360),(328,350)]),
 ]
 
+# Seen behind his chest, that sleeve has the round of the shoulder too: an arm that swings ahead comes out from under the chest with it.
+PATTERNS.append({**next(p for p in PATTERNS if p['name']=='sleeve left'),'name':'sleeve left whole',
+    'under':[([(593,287),(602,322),(613,338),(616,304),(609,281),(602,275)],'slate'),([(599,279),(608,266.5),(620,262),(625,268),(624,284),(618,304)],'slate'),
+             ([(590,285),(598,272),(607,262),(621,257),(629,266),(628,286),(620,306),(618,348),(604,330)],'ink')]})
+
 
 # ---- how he turns --------------------------------------------------------------------------------------------------
 # A turn of 0 is profile, 90 facing us, -90 his back to us. The side view was painted at 34, the wide stance at 52. Between two drawings of his trunk its edges lie between theirs.
@@ -187,8 +197,9 @@ ARMS = dict(
     left=('back','Left','mouth left','forearm left','sleeve left'))
 # His shoulder plate in each picture, px: the middle of its upper and of its lower edge, and its breadth
 PLATES = dict(side=((207,254),(188,337),58),wide=((1123,360),(1071,408),64),back=((745,256),(770,335),34),front=((388,318),(327,441),86))
-# An empty hand: picture, whose it is there, its part, and where its wrist begins, px. It sits on the end of the forearm that is drawn: ENDS
-HANDS = dict(fist=('wide','Right','fist',(1124,501.5)), open=('wide','Left','palm',(1456,391)), claw=('wide','Left','claw',(1456,391)), loose=('back','Right','loose',(773.5,518)), point=('wide','Right','pointing',(1124,501.5)))
+# An empty hand: picture, whose it is there, its part, where its wrist begins, px, and how far on from there its middle is, mm. It sits on the end of the forearm that is drawn: ENDS
+HANDS = dict(fist=('wide','Right','fist',(1124,501.5),2.1), open=('wide','Left','palm',(1456,391),3.6), claw=('wide','Left','claw',(1400,391),4.6), loose=('back','Right','loose',(773.5,518),2.8),
+             point=('wide','Right','pointing',(1124,501.5),2.1))
 ENDS = dict(side=(294,498),far=(316,498),bent=(1122,501.5),level=(1455,391),back=(773.5,516),left=(569,515))
 
 
@@ -282,12 +293,13 @@ class Trunk:
 
     def trunk_parts(self):
         T, D = self.T, self.D
-        seen = lambda d: '{1}|{2}'.format(*view_of(self.A['chest_yaw']+d))
+        # Bowed deep he shows his back to the sky. As thick as in the picture, where his arm hides it, it would be a hump, and the back of the wide stance is all shade: there it is the side view's.
+        bow = min(1,max(0,(abs(turn(self.A['hips'],self.A['chest']))-30)/50))
+        turned = self.A['chest_yaw']-(18*bow if 37<self.A['chest_yaw']<=70 else 0)
+        seen = lambda d: '{1}|{2}'.format(*view_of(turned+d))
         name, flip = self.keep('trunk',seen(0),{seen(d) for d in (-5,0,5)}).split('|')
         yaw, flip = view_of(self.A['chest_yaw'])[0], int(flip)
         behind, spine, lapel, ahead = self.edges(yaw)
-        # Bowed deep he shows his back to the sky: as thick as in the picture, where his arm hides it, it would be a hump.
-        bow = min(1,max(0,(abs(turn(self.A['hips'],self.A['chest']))-30)/50))
         behind = np.where(behind>0,behind*(1-.3*bow),behind) if name!='back' else behind
         now = np.stack([behind,np.minimum(spine if name=='back' else lapel,behind-.2),ahead])
         chest = self.chest = Turned(self.chest_line(name),self.chest_now(yaw),self.curves(name),now if flip>0 else now[::-1],flip)
@@ -324,7 +336,8 @@ class Trunk:
         how = upper if flip>0 else 180-upper
         idle = JOINTS['side']
         still = side=='Left' and abs(turn(ang(idle['Leftelbow']-idle['Leftshoulder']),upper))<16 and abs(bend-turn(ang(idle['Leftelbow']-idle['Leftshoulder']),ang(idle['Leftwrist']-idle['Leftelbow'])))<20 and -10<yaw<48
-        kind = 'far' if still else 'bent' if abs(bend)>62 else 'level' if cos(radians(how))>.6 else 'left' if side=='Left' or abs(bend)>24 else 'back' if name=='back' else 'side'
+        flat = .6 if name!='front' else .5 if side=='Right' else .72          # square to us, each arm as it hangs in that picture
+        kind = 'far' if still else 'bent' if abs(bend)>62 else 'level' if cos(radians(how))>flat else 'left' if side=='Left' or abs(bend)>24 or name=='front' else 'back' if name=='back' else 'side'
         return f'{kind}|{flip}'
 
     def arm(self, side, yaw, name, chest):
@@ -346,7 +359,7 @@ class Trunk:
         slot = lambda part, front: part+' far|'+side if not front else part+(' up far' if far else ' up') if up else part+(' far front' if far else ' side')
         self.lay(slot('mouth',arm_over and sleeve_over),mouth,arm)
         self.lay(slot('forearm',arm_over),forearm,arm)
-        self.lay(slot('sleeve',sleeve_over),sleeve,arm)
+        self.lay(slot('sleeve',sleeve_over),'sleeve left whole' if sleeve=='sleeve left' and not sleeve_over and name!='front' else sleeve,arm)
         if side=='Right':
             plate = name if name in ('side','wide','front','back') else 'side'
             front = self.keep('plate over',bool(sleeve_over or 0<yaw<110),{bool(sleeve_over or d<yaw<110-d) for d in (-5,5)})
@@ -367,6 +380,7 @@ class Trunk:
                 return
             self.lay(slot,part,Held(JOINTS['side'][side+'hand'],T[side+'hand'],ang(JOINTS['side'][side+'wrist']-JOINTS['side'][side+'elbow']),ang(fore),flip))
             return
-        picture, whose, part, wrist = HANDS[f['right' if side=='Right' else 'left']]
+        picture, whose, part, wrist, middle = HANDS[f['right' if side=='Right' else 'left']]
         p = JOINTS[picture]
         self.lay(slot,part,Held(place(picture,*wrist),end,ang(p[whose+'wrist']-p[whose+'elbow']),ang(fore),flip))
+        T[side+'hand'] = end+fore/np.hypot(*fore)*middle          # the game hangs the claw of light on it (RemCostume.anchors): it is always the middle of the hand that is drawn

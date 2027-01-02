@@ -151,9 +151,9 @@ FALLS = down(ONE[0])
 # His heels come over him and shoot out, he lands in a squat, and stands up out of it.
 RISES = dict(source=[(0,BACKWARD,92),(3,KIP,12),(5,KIP,18),(7,KIP,23),(8.5,KIP,26),(10,KIP,29),(12,KIP,33),(14,KIP,37),(16,KIP,42),(19,CROUCH,3),(22,CROUCH,9),(26,IDLE,1)],
              frames=[0,3,5,7,8.5,10,12,14,16,19,22,26], nod=[-84,-84,-82,-74,-66,-60,-46,-14,12,16,12,6], ground=['body']*7+['foot']*5, settle=True, blend=[0], wind=[0,0,.1,.1,.1,0,0,.1,.5,.6,.4,.3],
-             hands=['right']*9+['both']*3, left=['open']*8+['loose']+['fist']*3, right='fist', hold=AHEAD, slide=[0]*9+[2.5,4.6,4.6], blade=[LIES,2,10,18,28,34,20,-10,-34,-44,-48,-47],
+             hands=['right']*9+['both']*3, left=['open']*5+['fist']*2+['open']+['loose']+['fist']*3, right='fist', hold=AHEAD, slide=[0]*9+[2.5,4.6,4.6], blade=[LIES,2,10,18,28,34,20,-10,-34,-44,-48,-47],
              stance_yaw=[20]*7+[24,30,36,41,43], chest_yaw=[20]*7+[24,30,36,41,42],
-             # as Death has left him, and out of it
+             # as Death has left him, and out of it; he pushes himself off the deck with his left fist
              bend={bone:[keys[0],keys[0]*.5]+[0]*10 for bone,keys in FALLS['GetUp']['bend'].items()},
              point={**{bone:([keys[0]]*12,[1,.6,.25]+[0]*9) for bone,(keys,_) in FALLS['GetUp']['point'].items()},
                     **{bone:([a]*3+[b]*6+[c,d,e],w) for bone,a,b,c,d,e,w in (('RightArm',-7,-96,-84,-76,-71,[1,.6,.25,0,0,0,0,0,.5,.8,.9,.96]),('RightForeArm',-6,-60,-62,-64,-66,[1,.6,.25,0,0,0,0,0,.5,.8,.9,.96]),
@@ -192,10 +192,10 @@ OTHERS = {
     'BackStep@siphon': ends(RETREAT,TWO,{0:-16,1:-10,2:-4,3:0,4:2,5:0,6:-6,7:-12,8:-16,9:-17,10:-16},stance='siphon',**ONE_HAND(11,'claw')),
     'BackStep@hollow': aloft({**ends(RETREAT,THREE,{0:-60,1:-52,2:-42,3:-36,4:-36,5:-40,6:-48,7:-56,8:-60,9:-61,10:-60},**ONE_HAND(11,'open')),'source':IDLE},
                              swung(0,12,26,34,36,32,20,6,-4,-3,0),swung(0,16,34,44,46,40,26,8,-6,-4,0),[5,5.4,6,6.4,6.4,6,5.2,4.4,4.2,4.6,5]),
-    'GetUp@siphon': ends(RISES,TWO,{9:-26,10:-22,11:-16},stance='siphon',hands='right',left=['open']*8+['loose']+['claw']*3,slide=0),
+    'GetUp@siphon': ends(RISES,TWO,{9:-26,10:-22,11:-16},stance='siphon',hands='right',left=['open']*5+['fist']*2+['open']+['loose']+['claw']*3,slide=0),
 }
 # He lands in no squat: what pulled him up by the breast goes on pulling until his feet hang again.
-LIFTED = ends(RISES,THREE,{9:-46,10:-54,11:-60},stance='hollow',hands='right',left=['open']*12,slide=0,ground=['body']*7+['foot','foot',2,4.4,5])
+LIFTED = ends(RISES,THREE,{9:-46,10:-54,11:-60},stance='hollow',hands='right',left=['open']*5+['fist']*2+['open']*5,slide=0,ground=['body']*7+['foot','foot',2,4.4,5])
 LIFTED['point'] = {**LIFTED['point'],**{bone:(LIFTED['point'][bone][0][:3]+[angle]*9,LIFTED['point'][bone][1][:9]+[.55,.9,.95]) for bone,angle in HANGS.items()}}
 OTHERS['GetUp@hollow'] = LIFTED
 

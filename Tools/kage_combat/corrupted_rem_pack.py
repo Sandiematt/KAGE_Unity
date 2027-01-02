@@ -16,6 +16,7 @@ No sheet has a side over 4096.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -36,6 +37,13 @@ from characters import corrupted_rem
 ROSTER = here.parents[1]/'Assets/Kage/Art/Sprites/Roster/CorruptedRem'
 NAME = 'corrupted_rem_anims.json'
 SIDE = 384                      # a cell of the finished sheets, px
+CLAW = .95                      # metres: the claw of light is the game's and in no drawing. His hand points the way, and the live claw covers up to this much from it to the hit point
+
+
+def claws(line):
+    """A warning that the hand ends short of a blow of the claw, by no more than the claw is long."""
+    found = re.match(r'CHECK .*, Claw: the hit point lies ([\d.]+) m beyond the drawing',line)
+    return found and float(found[1])<=CLAW
 
 
 def one(job):
@@ -90,7 +98,7 @@ def main():
                 print('In the set and in no table, kept as they are:',*strange)
             for key,report,result in done:
                 # pack.py looks for the white of an eye. Rem has two slits and no white round them, so that check says nothing about him.
-                lines = [l for l in report.splitlines() if l.startswith(('CHECK','reach ')) and 'eye is covered' not in l or not result]
+                lines = [l for l in report.splitlines() if l.startswith(('CHECK','reach ')) and 'eye is covered' not in l and not claws(l) or not result]
                 if lines:
                     print('\n'.join(lines))
                 bad += not result

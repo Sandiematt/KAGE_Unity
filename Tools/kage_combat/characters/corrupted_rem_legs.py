@@ -7,7 +7,7 @@ leg itself: how far its thigh is from upright and how far its knee is bent, with
 from math import atan2, cos, degrees, radians
 import numpy as np
 from characters.corrupted_rem_flat import JOINTS, REST, Along, Fixed, lerp, place, rot
-from characters.corrupted_rem_net import Net, ribs, unit
+from characters.corrupted_rem_net import Net, across, ribs, unit
 
 # A key of a leg: leg is the one it was painted on. taut: between these mm of its net nothing of it goes beyond the edge behind the thigh, where a loose corner would stand off it in another pose.
 STRAIGHT_NEAR = dict(picture='side', tones=('ink', 'cloth'), leg='Right',
@@ -125,6 +125,31 @@ def slope(x, a, b):
     return t*t*(3-2*t)
 
 
+class OnDeck:
+    """A net of cloth that does not go into the deck: what would be lower lies on it."""
+    LEAST, SOFT = .5, 3.4          # mm over the deck: where it lies, and from where on it is gathered up
+
+    def __init__(self, net):
+        self.net = net
+
+    def __call__(self, p, spot=None):
+        q = self.net(p)
+        low = q[:,1]<self.SOFT
+        q[low,1] = self.LEAST+(self.SOFT-self.LEAST)*np.exp((q[low,1]-self.SOFT)/(self.SOFT-self.LEAST))
+        return q
+
+
+def straight_down(edge, other, most, least):
+    """From his belt to the middle of the thigh the front of his trousers is nearly one line: no hip stands out ahead of the belly, and no waist is like a stalk. most: mm each of the two ribs between may
+    stand out of it. least: mm they may lie behind it."""
+    way = unit(edge[3]-edge[0])
+    out = across(way)
+    out = out if (edge[3]-other[3])@out>0 else -out
+    for rib,far in zip((1,2),most):
+        off = (edge[rib]-edge[0])@out
+        edge[rib] += out*(min(far,max(-least,off))-off)
+
+
 def hip_offsets():
     """How far each hip is drawn from the rig's, mm ahead and up, at the turns of his hips that the pictures show. Turned over, his left is where his right was."""
     own = {n:{s:JOINTS[n][s+'hip']-REST[n]['J'][s+'UpLeg'] for s in ('Right','Left')} for n in ('side','wide','front','back')}
@@ -220,6 +245,10 @@ class Legs:
             self.fields['worn'] = dict(self.wearing)          # for the quick view
         self.lay('seat','seat',Net((0.,10.),[belt-ahead*5.6+down*.6,behind[0]],[belt+ahead*3.8+down*.6,before[-1]]))
 
+    def walks(self):
+        """A loop of his in which his legs pass each other, and slowly."""
+        return bool(self.clip.get('loop')) and 'period' in self.clip and self.paint_wind()<1
+
     def trousers(self, name, line, swing, bent, bend, thigh, facing, side):
         """The ribs go over from one painted leg to another with the pose. The print is that of the nearest one: whole shapes, never a mixture."""
         straight, stretched, bow = (np.array(self.parts_of[part]['reach']) for part in (name+'|straight','leg|stretched','leg|bent'))
@@ -243,7 +272,8 @@ class Legs:
             wide[1,c] = lerp(wide[1,c],min(wide[1,c],5.5),tight)
             wide[1,1-c] = min(wide[1,1-c],max(4.,7./max(.3,np.sin(radians(min(170,max(0,far)))/2))))
         weights = {'straight':(1-abs(swing))*(1-bent),'behind':max(0,-swing)*(1-bent),'ahead':max(0,swing)*(1-bent),'bent':bent}
-        worn = self.wear(name,weights)
+        # He walks all the time, and there a change of print is a flash: one print for the whole of a step.
+        worn = self.wear(name,{'straight':1.} if self.walks() else weights)
         view = self.view() if worn=='straight' else None
         if view:
             wide, facing = np.array(self.parts_of[f'leg|{view} {side}']['reach']), 1
@@ -253,6 +283,10 @@ class Legs:
         for edge in (back,front):
             out = (edge[0]-self.T['belt'])@ahead
             edge[0] += ahead*(min(3.8,max(-6.2,out))-out)
+        # A leg that is swung out makes his outline there: it comes from the end of the belt on that side, and not from the middle.
+        edge, end = (front,3.6) if swing>0 else (back,-5.8)
+        edge[0] += ahead*(end-(edge[0]-self.T['belt'])@ahead)*min(1,abs(swing)*2)
+        straight_down(front,back,(2.2,lerp(1.6,5.2,max(0,-swing))),1.2)
         self.hips_of.append((back[2],front[2]) if self.facing()==facing else (front[2],back[2]))
         part = f'leg|{view} {side}' if view else {'bent':'leg|bent','straight':name+'|straight'}.get(worn,'leg|stretched')
         if worn=='ahead':
@@ -264,5 +298,4 @@ class Legs:
         elif name=='leg far side' and not view and worn!='ahead':
             # A strong wind blows it flat against the leg.
             out = np.array(OUT)*(1-.8*slope(self.wind,.6,1.3))*(1-.8*max(0,swing))*(1+.18*np.sin(self.beat(.21)-np.arange(len(STEPS))*.7))
-            wide = np.stack([wide[:,0],wide[:,1]+out],1)
-            self.lay('coat far','flap|straight',Net(STEPS,*ribs(*line,wide,facing)))
+            self.lay('coat far','flap|straight',OnDeck(Net(STEPS,back,front+np.stack([unit(f-b) for b,f in zip(back,front)])*out[:,None])))
