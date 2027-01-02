@@ -108,9 +108,9 @@ TURNS = dict(source=IDLE, frames=[14,16,18,20,23,26], cancel=3, blade=[72,82,30,
              bend=dict(Spine=[6,-4,10,14,9,6]), nod=[12,6,12,14,12,12], wind=[.25,-.3,-.7,-.4,.1,.25], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6,
              point=arms([(-62,26),(-60,38),(-36,8),(-30,-8),(-48,8),(-62,24)],[(-84,28),(-82,38),(-44,2),(-34,-12),(-60,6),(-84,26)]))
 # His breast is thrown back, his head after it, his left hand torn off the grip, and he hangs forward over his own feet before he has himself again.
-REELS = dict(source=IDLE, frames=[1,3,6,10,15,21,28,35], cancel=4, settle=True, blade=[-47,-20,-6,-24,-52,-62,-54,-47], stance_yaw=[43,38,36,38,40,42,43,43], chest_yaw=[42,24,14,18,26,34,40,42], toes=(30,6),
+REELS = dict(source=IDLE, frames=[1,3,6,10,15,21,28,35], cancel=4, settle=True, blade=[-47,-20,-6,-24,-52,-62,-54,-47], stance_yaw=[43,38,36,38,40,42,43,43], chest_yaw=[42,24,14,18,34,40,41,42], toes=(30,6),
              stand=STAND([7.5,8,9,10,11,10,8.5,7.5],[6.5,13,17,17,16,13,9,6.5],[.992,.985,.965,.94,.935,.955,.98,.992],sway=[0,-6,-8,-4,2,2,1,0]),
-             bend=dict(Spine=[-6,-38,-36,-8,22,20,3,-6],Neck=[0,-10,-8,2,6,4,1,0]), nod=[6,-46,-40,-4,30,28,14,6], wind=[.3,-1.1,-1.,-.4,.3,.5,.4,.3], hands=['both','right','right','right','right','right','both','both'],
+             bend=dict(Spine=[-6,-38,-36,-8,14,7,2,-6],Neck=[0,-10,-8,2,6,4,1,0]), nod=[6,-46,-40,-4,30,28,14,6], wind=[.3,-1.1,-1.,-.4,.3,.5,.4,.3], hands=['both','right','right','right','right','right','both','both'],
              left=['fist','open','open','open','loose','loose','fist','fist'], right='fist', hold=AHEAD, slide=[4.6,3,1,0,1,3,4.6,4.6],
              point=arms([ONE[1],(-60,-20),(-48,0),(-62,-26),(-92,-62),(-90,-70),(-76,-66),ONE[1]],[ONE[2],(-20,20),(10,44),(-14,18),(-64,-38),(-82,-62),(-72,-64),ONE[2]]))
 
@@ -125,8 +125,8 @@ LOW = [-12,-8,-6,-5,LIES,LIES,LIES]
 limp = lambda keys: {bone:([k[i] for k in keys],.92) for i,bone in enumerate(('RightArm','RightForeArm'))}
 SWORD_ARM = dict(
     Death=limp([ONE[1],(-100,-80),(-106,-92),(-102,-90),(-98,-87),(-95,-85),(-93,-83),(-91,-81),(-88,-76),(-84,-70),(-76,-60),(-62,-46),(-42,-30),*LAID]),
-    Launched=limp([ONE[1],(-96,-70),(-84,-56),(-72,-46),(-60,-38),(-50,-32),(-42,-27),(-34,-23),(-28,-20),LAID[0]]),
-    KnockOutLoser=limp([ONE[1],(-96,-76),(-98,-84),(-96,-86),(-94,-86),(-93,-86),(-92,-85),(-90,-82),(-86,-76),(-76,-64),(-58,-46),(-38,-28),*LAID]))
+    Launched=limp([ONE[1],(-96,-70),(-84,-56),(-72,-46),(-58,-40),(-34,-30),(-6,-22),(-8,-18),(-14,-16),LAID[0]]),
+    KnockOutLoser=limp([ONE[1],(-96,-76),(-98,-84),(-96,-86),(-94,-86),(-93,-86),(-92,-85),(-90,-82),(-86,-76),(-76,-64),(-54,-46),(0,-18),*LAID]))
 SINKS = dict(Death=[ONE[0],-52,-56,-54,-52,-50,-48,-46,-44,-42,-36,-28,-20,*LOW], Launched=[ONE[0],-50,-46,-42,-36,-30,-25,-20,-16,LOW[0]],
              KnockOutLoser=[ONE[0],-52,-56,-55,-54,-53,-51,-48,-42,-34,-25,-18,*LOW])
 
@@ -143,6 +143,8 @@ def down(stands, **more):
             point[bone] = [angle]+angles[1:], [.96,max(.45,weights[1])]+weights[2:]
         clips[key]['point'] = {**point,**SWORD_ARM[key]}
         clips[key]['blade'] = SINKS[key]
+        if key=='Death':                    # the slack of his trousers under the seat lies on the deck and not in it
+            clips[key]['ground'] = [{10:1.5,11:4,17:1.5,18:1}.get(i,g) for i,g in enumerate(clips[key]['ground'])]
         clips[key].update(hands=['both']+['right']*(len(look[key])-1), hold=AHEAD, slide=[4.6,2]+[0]*(len(look[key])-2))
     return {key:{**clip,'head':'level','nod':look[key]} for key,clip in clips.items()}
 

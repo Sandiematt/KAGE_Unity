@@ -186,6 +186,10 @@ PATTERNS = [
 PATTERNS.append({**next(p for p in PATTERNS if p['name']=='sleeve left'),'name':'sleeve left whole',
     'under':[([(593,287),(602,322),(613,338),(616,304),(609,281),(602,275)],'slate'),([(599,279),(608,266.5),(620,262),(625,268),(624,284),(618,304)],'slate'),
              ([(590,285),(598,272),(607,262),(621,257),(629,266),(628,286),(620,306),(618,348),(604,330)],'ink')]})
+# And when he has turned round, his left arm is the near one and its sleeve lies over his back: there is no plate on that shoulder, and no chest before it. It is round and of cloth.
+PATTERNS.append({**next(p for p in PATTERNS if p['name']=='sleeve far wide'),'name':'sleeve far wide whole',
+    'under':[([(1260,396),(1270,416),(1268,452),(1261,426)],'ink'),([(1288,371.5),(1265,377.5),(1248.5,394),(1244.5,420),(1250,449),(1264,464),(1276,463),(1280,420),(1292,376)],'slate'),
+             ([(1288,368),(1262,374),(1244,392),(1240,420),(1246,452),(1262,468),(1275,466),(1275,420),(1292,372)],'ink')]})
 
 
 # ---- how he turns --------------------------------------------------------------------------------------------------
@@ -244,11 +248,50 @@ class Strapped:
         return rot(rot(p-self.p0,-self.a0)*self.grow,self.a1)+self.p1
 
 
+class Tucked:
+    """Carries the sleeve of an arm that is behind his trunk. What of it goes on past the shoulder is there to close the gap under the chest, and never comes out beyond the outline of the trunk. And it
+    comes out on that side only where its elbow is: thrown back behind him, nothing of it hangs out ahead of his chest."""
+    def __init__(self, arm, elbow, chest, rows):
+        self.arm, self.chest, self.rows = arm, chest, rows
+        _, _, x, _, low, high = self.seen(elbow[None],chest,rows)
+        soft = lambda v: (lambda t: float(t*t*(3-2*t)))(min(1,max(0,(v[0]-2.5)/3)))          # mm the elbow is inside that edge
+        self.shut = soft(x-low), soft(high-x)
+
+    @staticmethod
+    def seen(p, chest, rows):
+        """Places by the line of the trunk: the place of it that is nearest, its two directions there, how far across it they are, how far along, and where the two edges of the trunk are there."""
+        line, along, across = (v[rows[0]:rows[1]+1] for v in (chest.b,*chest.fb))
+        k = ((p[:,None]-line[None])**2).sum(-1).argmin(1)
+        off, sides = p-line[k], chest.now[[0,-1]][:,rows[0]:rows[1]+1][:,k]
+        return line[k], (along[k],across[k]), (off*across[k]).sum(1), (off*along[k]).sum(1), sides.min(0), sides.max(0)
+
+    @classmethod
+    def within(cls, p, chest, rows, inset):
+        """Places, moved into the outline of the trunk by the shortest way across it. chest: how the trunk is carried (Turned); rows: between which places of its line there is anything of it."""
+        at, (along, across), x, over, low, high = cls.seen(p,chest,rows)
+        low, high = low+inset, high-inset
+        return at+across*np.where(low<high,np.clip(x,low,high),(low+high)/2)[:,None]+along*np.clip(over,-.2,.2)[:,None]
+
+    def spot(self, p):
+        return None
+
+    def __call__(self, p, spot=None):
+        q, k = self.arm(p).copy(), Along.spot(self.arm,p)[0]
+        if max(self.shut)>0:
+            _, (_, across), x, _, low, high = self.seen(q[:,:2],self.chest,self.rows)
+            q[:,:2] += across*(np.maximum(0,low+.5-x)*self.shut[0]-np.maximum(0,x-high+.5)*self.shut[1])[:,None]
+        root = np.clip((25-k)/5.,0,1)          # the shoulder is the 20th place of an arm's line
+        on = root>0
+        if on.any():
+            q[on,:2] += (self.within(q[on,:2],self.chest,self.rows,.5)-q[on,:2])*root[on][:,None]
+        return q
+
+
 class Trunk:
     def curves(self, name):
         """At the 160 places of the line of a drawing of the trunk: how far beside it are its edge behind him, the line down its middle, and its edge ahead of him, mm."""
         if not hasattr(self,'curves_'):
-            self.curves_ = {}
+            self.curves_, self.rows_ = {}, {}
         if name not in self.curves_:
             d = self.parts_of['trunk '+name]
             line = Along(*[self.chest_line(name)]*2)
@@ -259,6 +302,8 @@ class Trunk:
                 return np.interp(steps,k[order],across[order])
             behind, ahead, middle = beside([(r[1],r[0]) for r in d['rows']]), beside([(r[2],r[0]) for r in d['rows']]), beside(d['middle'])
             self.curves_[name] = np.stack([behind,np.clip(middle,ahead+.3,behind-.3),ahead])
+            k = line.spot(np.array([(r[i],r[0]) for r in d['rows'] for i in (1,2)],float)+d['at'])[0]
+            self.rows_[name] = int(k.min()), int(k.max())
         return self.curves_[name]
 
     def chest_line(self, name):
@@ -352,18 +397,24 @@ class Trunk:
         flip = int(flip)
         picture, whose, mouth, forearm, sleeve = ARMS[kind]
         p = JOINTS[picture]
-        arm = (Bent if kind=='bent' else Along)(round_joint(*(p[whose+j] for j in ('shoulder','elbow','wrist'))),round_joint(a,b,c),flip=flip)
         sleeve_over = self.more('sleeve over '+side,-(.35*(D[side+'Arm']-mid)+.65*(D[side+'ForeArm']-mid)),1.5,1.2)
+        behind = not sleeve_over
+        if behind:
+            # Its shoulder is under the chest, however the rig's stands off from him.
+            a = Tucked.within(a[None],chest,self.rows_[name],.3)[0]
+        arm = (Bent if kind=='bent' else Along)(round_joint(*(p[whose+j] for j in ('shoulder','elbow','wrist'))),round_joint(a,b,c),flip=flip)
         arm_over = self.more('forearm over '+side,-(.4*(D[side+'ForeArm']-mid)+.6*(D[side+'Hand']-mid)),1.5,1.2)
         up, far = self.raised[side], side=='Left'
         slot = lambda part, front: part+' far|'+side if not front else part+(' up far' if far else ' up') if up else part+(' far front' if far else ' side')
-        self.lay(slot('mouth',arm_over and sleeve_over),mouth,arm)
+        cloth = Tucked(arm,b,chest,self.rows_[name]) if behind else arm
+        self.lay(slot('mouth',arm_over and sleeve_over),mouth,cloth)
         self.lay(slot('forearm',arm_over),forearm,arm)
-        self.lay(slot('sleeve',sleeve_over),'sleeve left whole' if sleeve=='sleeve left' and not sleeve_over and name!='front' else sleeve,arm)
+        whole = {('sleeve left',True):'sleeve left whole',('sleeve far wide',False):'sleeve far wide whole' if side=='Left' else sleeve}
+        self.lay(slot('sleeve',sleeve_over),whole.get((sleeve,behind),sleeve),cloth)
         if side=='Right':
             plate = name if name in ('side','wide','front','back') else 'side'
             front = self.keep('plate over',bool(sleeve_over or 0<yaw<110),{bool(sleeve_over or d<yaw<110-d) for d in (-5,5)})
-            self.lay(('plate up' if up else 'plate side') if front else 'plate far','plate '+plate,Strapped(plate,a,upper,yaw,ang(T['neck']-T['belt'])))
+            self.lay(('plate up' if up else 'plate side') if front else 'plate far','plate '+plate,Strapped(plate,T[side+'shoulder'],upper,yaw,ang(T['neck']-T['belt'])))
         self.hand(side,flip,c-b,arm_over,arm(place(picture,*ENDS[kind])[None])[0][:2])
 
     def hand(self, side, flip, fore, over, end):

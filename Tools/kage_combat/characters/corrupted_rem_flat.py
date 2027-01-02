@@ -372,12 +372,15 @@ class Figure:
             for d,l in zip(links_,long):
                 way += max(-48.,min(48.,turn(way,ang(d))))
                 swung.append(swung[-1]+l*np.array((cos(radians(way)),sin(radians(way)))))
-        # What would go into the deck lies on it.
+        # What would go into the deck lies on it, all of it one way: as its end would have gone, or it folds over itself.
+        lying = None
         for i in range(1,len(swung)):
             d = np.asarray(swung[i])-swung[i-1]
             if swung[i-1][1]+d[1]<2.:
                 down = max(-long[i-1],min(0,2.-swung[i-1][1]))
-                lies = np.array(((1 if d[0]>.3*long[i-1] else -1)*(long[i-1]**2-down*down)**.5,down))
+                if lying is None:
+                    lying = 1 if self.more('lies '+part,float(swung[-1][0]-swung[i-1][0]),0.,1.5) else -1
+                lies = np.array((lying*(long[i-1]**2-down*down)**.5,down))
                 for j in range(i,len(swung)):
                     swung[j] = swung[j]+lies-d
         path = swung
