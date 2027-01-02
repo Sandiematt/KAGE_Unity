@@ -33,6 +33,7 @@ namespace Kage
         public override bool Hit(Fighter f, Vector2 p, Vector2 dir, HitWindow w, bool crit)
         {
             Vfx.I?.RemHit(Lands(f, w, p), dir, crit || w?.heavy == true, Dooms(w), Claws(f?.move, w));
+            if (w is { heavy: true }) Vfx.I?.RemShock(f, .8f);
             return true;
         }
         public override bool Block(Fighter f, Vector2 p, Vector2 dir, HitWindow w)
@@ -125,7 +126,7 @@ namespace Kage
         {
             TkGash(r, a, b, half + .020f * Mathf.Clamp01(half * 30f), bow, seed, .30f, RmInk);
             TkGash(r, a, b, half, bow, seed, .30f, body);
-            TkGash(r, Vector2.Lerp(a, b, .08f), Vector2.Lerp(a, b, .92f), half * core, bow * .84f, seed + 31, .2f, RmPale);
+            if (core > 0f) TkGash(r, Vector2.Lerp(a, b, .08f), Vector2.Lerp(a, b, .92f), half * core, bow * .84f, seed + 31, .2f, RmPale);
         }
 
         /// <summary>A ring in two flat colours with ink round it, standing in the air or lying on the deck.</summary>
@@ -150,7 +151,7 @@ namespace Kage
                     float grow = (.010f + size * .12f) * left;
                     Vector2 w = e.normalized * grow, v = q.normalized * grow;
                     r.AddTriangle(p + e + w, p + q + v - e * .2f, p - q - v - e * .7f - w, RmInk, RmInk, RmInk);
-                    Color c = i % 3 == 0 ? RmPale : lit;
+                    Color c = i % 3 != 0 ? lit : lit == RmDoom ? RmDoomInk : RmPale;
                     r.AddTriangle(p + e, p + q - e * .2f, p - q - e * .7f, c, c, c);
                 }
             });
@@ -166,7 +167,7 @@ namespace Kage
         {
             if (s < .02f) return;
             Brush.Spark(r, at, turn, s, RmInk, light);
-            if (light != RmPale) Brush.Spark(r, at, turn, s * .55f, light, RmPale);
+            if (light != RmPale && light != RmDoom) Brush.Spark(r, at, turn, s * .55f, light, RmPale);
         }
 
         internal void RemRound(Vector2 at, float from, float to, float half, float seconds, Color c, float flat = 1f)
@@ -182,7 +183,7 @@ namespace Kage
             Dyn("RemDeckRing", MeshKit.Alpha, UnderThem(f, 8), seconds, false, (r, u) =>
             {
                 float go = TkQuick(u * 1.15f), w = .034f * (1f - u);
-                RmHoop(r, c, radius * go, w, u < .35f ? RmPale : body, .15f);
+                RmHoop(r, c, radius * go, w, u < .35f && body != RmDoom ? RmPale : body, .15f);
                 TkHoop(r, c, radius * .58f * go, w * .55f, body, .15f);
             });
         }
@@ -203,7 +204,7 @@ namespace Kage
                     float w = (.042f + .030f * k) * left, bow = .10f * s * h;
                     RmTalon(r, foot, top + Vector2.up * .05f, w + .016f, bow, seed + i, .20f, RmInk);
                     RmTalon(r, foot, top, w, bow, seed + i, .20f, body);
-                    RmTalon(r, foot, Vector2.Lerp(foot, top, .9f), w * .40f, bow * .9f, seed + i, .12f, RmPale);
+                    RmTalon(r, foot, Vector2.Lerp(foot, top, .9f), w * .40f, bow * .9f, seed + i, .12f, body == RmDoom ? RmDoomInk : RmSoft);
                 }
             });
         }
@@ -224,7 +225,7 @@ namespace Kage
                     for (int i = -1; i <= 1; i++)
                     {
                         Vector2 at = p + n * (i * .15f * size / .5f), slant = (dir + n * .30f).normalized;
-                        RmRent(r, at - slant * (size * .85f * t), at + slant * (size * (1f - .12f * Mathf.Abs(i)) * t), .052f * left * (i == 0 ? 1.2f : 1f), .03f * i, seed + i * 17, RmDoom);
+                        RmRent(r, at - slant * (size * .85f * t), at + slant * (size * (1f - .12f * Mathf.Abs(i)) * t), .052f * left * (i == 0 ? 1.2f : 1f), .03f * i, seed + i * 17, body, hard ? 0f : .34f);
                     }
                 for (int pass = 0; pass < 3; pass++)
                     for (int i = 0; i < (heavy ? 13 : 9); i++)
@@ -232,9 +233,9 @@ namespace Kage
                         float k = TkDie(seed + i), a = i * 360f / (heavy ? 13f : 9f) + 22f * k;
                         Vector2 d = (KMath.Dir(a) + dir * .55f).normalized;
                         float far = size * (.55f + .75f * k) * t, near = far * (.20f + .75f * u), w = (.030f + .022f * k) * left * (heavy ? 1.25f : 1f);
-                        Brush.Splinter(r, p + d * near, p + d * far, 0f, pass == 0 ? w + .014f * left : pass == 1 ? w : w * .42f, .35f, pass == 0 ? RmInk : pass == 1 ? body : RmPale);
+                        Brush.Splinter(r, p + d * near, p + d * far, 0f, pass == 0 ? w + .014f * left : pass == 1 ? w : w * .42f, .35f, pass == 0 ? RmInk : pass == 1 ? body : hard ? RmDoomInk : RmPale);
                     }
-                RmSpark(r, p, size * .8f * Mathf.Clamp01(1f - 2.6f * u), RmPale, 20f);
+                RmSpark(r, p, size * .8f * Mathf.Clamp01(1f - 2.6f * u), hard ? RmDoom : RmPale, 20f);
             });
             RemFlecks(p, n, heavy ? 10 : 5, .12f, seed, heavy ? .085f : .06f, heavy ? 1.5f : 1f, body);
         }
@@ -315,8 +316,41 @@ namespace Kage
         {
             RmOn(C.PaleTell, "glint", (v, f, _, _) => v.RemPaleTell(f));
             RmOn(C.DoomTell, "claw_warn", (v, f, _, _) => v.RemDoomTell(f));
+            RmOn(C.BodyBlow, null, (v, f, _, _) => v.RemSwings(f));
             RmOn(C.ClawTear, "claw", (v, f, _, _) => v.RemTears(f));
-            RmOn(C.DoomTear, "claw", (v, f, _, _) => v.RemTears(f));
+            RmOn(C.DoomTear, "claw", (v, f, _, _) => { if (RemLook.Claws(f.move, Window(f, 2f))) v.RemTears(f); else v.RemSwings(f); });
+
+            RmOn(C.ChokeTakes, "snare_hold", (v, f, _, _) => { if (f.opponent != null) v.RemGrips(f, f.opponent, 66); });
+            RmOn(C.ChokeFissures, "scar_opens", (v, f, _, _) => { if (f.opponent != null) v.RemFissures(f.opponent); });
+            RmOn(C.ChokeDeck, "snare_slam", (v, f, _, _) => v.RemSlams(f, .90f, 1.15f));
+            RmOn(C.TakedownTakes, "snare_hold", null);
+            RmOn(C.TakedownDeck, "snare_slam", (v, f, _, _) => v.RemSlams(f, 1.00f, 1f));
+            RmOn(C.PhantomBehind, "blink_in", (v, f, _, _) => v.RemEyesOpen(f));
+            RmOn(C.FlipsAway, "vault", (v, f, _, _) => v.RemFlecks(Chest(f), Vector2.up, 9, .4f, f.moveFrame * 7 + 3, .07f, .9f, RmMid));
+            RmOn(C.CrushDeck, "crush_lands", (v, f, _, _) => v.RemSlams(f, .95f, .9f));
+            RmOn(C.Stalks, null, (v, f, _, a) =>
+            {
+                f.CombatAudio?.PlayAt(f.Pos, "boss_soma_breath_01", pitch: .72f);
+                v.RemDread(f, a.seconds);
+            });
+            RmOn(C.Ambush, "ghost_snap", (v, f, _, _) => v.RemEyesOpen(f));
+        }
+
+        // =====================================================================================  the shock
+        static float _remShock = -9f;
+        /// <summary>
+        /// The picture turned round for two frames: the sky goes black and the two of them white. Not more than once in two thirds of a second, and never for the player who has asked for less flashing
+        /// (<see cref="GameFeel.ImpactFrame"/> is a soft dim then).
+        /// </summary>
+        internal void RemShock(Fighter f, float strength = 1f)
+        {
+            if (f == null || Time.unscaledTime - _remShock < .66f) return;
+            _remShock = Time.unscaledTime;
+            GameFeel.ImpactFrame(RmInk, 2f / 60f);
+            GameFeel.Punch(.10f * strength);
+            if (GameFeel.reduceFlash) return;
+            f.rig?.Flash(RmPale, .95f, 26f);
+            f.opponent?.rig?.Flash(RmPale, .95f, 26f);
         }
 
         /// <summary>A star with four points on what the blow comes with: it can be guarded and parried.</summary>
@@ -329,6 +363,197 @@ namespace Kage
                 if (f == null || f.rig == null || f.Vanished || Reels(f)) return;
                 Vector2 p = RemLook.Claws(f.move, w) ? RmPalm(f, out _) : Contact(f, w);
                 RmSpark(r, p, .46f * (u < .25f ? TkQuick(u * 4f) : 1f - Brush.Smooth(.25f, 1f, u)), RmPale, 0f);
+            });
+        }
+
+        /// <summary>
+        /// A crescent of ink with a broken outer edge, from <paramref name="from"/> to <paramref name="to"/> degrees round <paramref name="c"/>: thin where it began, widest two thirds of the way. Black, a dark body, a lit
+        /// rim, and a pale hair along the edge of what can be parried. <paramref name="left"/>: 1 as it is struck, 0 as it is gone; it comes apart from its tail.
+        /// </summary>
+        static void RmCrescent(Ribbon r, Vector2 c, float radius, float wide, float from, float to, int seed, Color body, Color rim, float left, bool hard, float flat = 1f)
+        {
+            if (left <= .02f) return;
+            const int k = 22;
+            float tail = 1f - Mathf.Min(1f, left * 1.5f);
+            for (int pass = 0; pass < 4; pass++)
+            {
+                if (pass == 3 && hard) break;
+                r.Break();
+                for (int i = 0; i <= k; i++)
+                {
+                    float u = Mathf.Lerp(tail, 1f, i / (float)k), a = Mathf.Lerp(from, to, u) * Mathf.Deg2Rad, body0 = Mathf.Pow(u, .8f) * Mathf.Pow(Mathf.Clamp01((1f - u) * 5f), .5f) * wide * (.35f + .65f * left);
+                    float torn = (TkDie(seed + i * 7) - .35f) * body0 * .55f, jag = i % 3 == 0 ? body0 * .30f : 0f;
+                    Vector2 d = new(Mathf.Cos(a), Mathf.Sin(a) * flat);
+                    float outer = radius + (pass == 0 ? body0 * .5f + torn + jag + .020f : pass == 1 ? body0 * .5f + torn + jag : pass == 2 ? body0 * .5f + torn : body0 * .34f), inner = radius - (pass == 0 ? body0 * .5f + .018f : pass == 1 ? body0 * .5f : pass == 2 ? -body0 * .12f : -body0 * .20f);
+                    Color col = pass == 0 ? RmInk : pass == 1 ? body : pass == 2 ? rim : RmPale;
+                    r.Add(c + d * outer, c + d * inner, col, col);
+                }
+                r.Break();
+            }
+        }
+
+        /// <summary>What a blow of his body leaves in the air: a crescent for what goes round, a cone for what goes in, a hook for what comes up or down. And needles that go on where it stopped.</summary>
+        internal void RemSwings(Fighter f)
+        {
+            var w = Window(f, 2f);
+            if (w?.line == null) return;
+            Now(f);
+            bool hard = RemLook.Dooms(w);
+            float face = f.facing;
+            var (root, end) = w.line(w.to);
+            Vector2 at = f.Pos + new Vector2(end.x * face, end.y), from = f.Pos + new Vector2(root.x * face, root.y), way = (at - from).normalized, n = new(-way.y, way.x);
+            int seed = Mathf.RoundToInt(at.x * 41f) + w.from * 13;
+            Color body = hard ? RmDoomInk : w.heavy ? RmDark : RmMid, rim = hard ? RmDoom : RmLight;
+            float size = w.heavy ? 1f : .68f, life = w.heavy ? .26f : .17f, reach = Mathf.Max(.45f, (at - from).magnitude);
+            var vector = w.strikeVector;
+            Dyn("RemSwings", MeshKit.Alpha, Order + 41, life, false, (r, u) =>
+            {
+                float left = 1f - Brush.Smooth(.12f, 1f, u);
+                switch (vector)
+                {
+                    case StrikeVector.Thrust:
+                        // the air is cut open before the fist and shuts behind it
+                        float go = TkQuick(u * 3f);
+                        for (int i = -1; i <= 1; i++)
+                        {
+                            Vector2 tip = at + way * (.20f + .14f * go) + n * (i * .05f), tail = at - way * (reach * (.9f - .16f * Mathf.Abs(i))) + n * (i * (.17f + .10f * u) * size);
+                            float half = (.055f - .016f * Mathf.Abs(i)) * size * left;
+                            Brush.Splinter(r, tail, tip, .03f * i, half + .015f * left, .7f, RmInk);
+                            Brush.Splinter(r, tail, tip, .03f * i, half, .7f, i == 0 ? rim : body);
+                            if (i == 0 && !hard) Brush.Splinter(r, Vector2.Lerp(tail, tip, .35f), tip, 0f, half * .38f, .7f, RmPale);
+                        }
+                        break;
+                    case StrikeVector.Upward:
+                        RmCrescent(r, new Vector2(f.Pos.x + face * (end.x - .62f), at.y - .42f), .72f, .30f * size, face > 0f ? -62f : 242f, face > 0f ? 74f : 106f, seed, body, rim, left, hard);
+                        break;
+                    case StrikeVector.HighOverhead:
+                        RmCrescent(r, new Vector2(f.Pos.x + face * (end.x - .55f), at.y + .22f), .78f, .32f * size, face > 0f ? 112f : 68f, face > 0f ? -38f : 218f, seed, body, rim, left, hard);
+                        break;
+                    case StrikeVector.Low:
+                        RmCrescent(r, new Vector2(f.Pos.x + face * .15f, at.y + .03f), reach, .22f * size, face > 0f ? -150f : -30f, face > 0f ? 12f : 168f, seed, body, rim, left, hard, .22f);
+                        break;
+                    default:
+                        RmCrescent(r, new Vector2(f.Pos.x + face * .05f, at.y), reach * .96f, .26f * size, face > 0f ? -128f : 308f, face > 0f ? 22f : 158f, seed, body, rim, left, hard, .34f);
+                        break;
+                }
+            });
+            if (w.heavy) RemFlecks(at, n, 8, .18f, seed, .065f, 1.2f, hard ? RmDoom : RmLight, .36f);
+            if (w.level == HitLevel.Low || vector == StrikeVector.HighOverhead || w.knockdown) RemDeckRing(f, at.x, .85f, .28f, hard ? RmDoom : RmMid);
+        }
+
+        // =====================================================================================  the moments of phase I
+        /// <summary>His hand on Kage's throat, for as long as he holds him there: thorns of ink round the neck, and veins that go down from it.</summary>
+        internal void RemGrips(Fighter f, Fighter him, int frames)
+        {
+            var m = f.move;
+            Track("RemGrips", MeshKit.Alpha, Order + 45, 2f, (r, _) =>
+            {
+                if (!Playing(f, m) || f.MoveTime > frames || him == null || him.rig == null || him.state != FState.Thrown) return false;
+                Now(f);
+                float t = f.MoveTime, tight = TkQuick(t / 8f);
+                int beat = (int)(t / 4f);
+                Vector2 neck = Vector2.Lerp(RmPalm(f, out bool _), Chest(him) + Vector2.up * .18f, .55f);
+                for (int i = 0; i < 5; i++)
+                {
+                    float a = 200f + i * 35f + 6f * TkDie(beat * 3 + i);
+                    Vector2 d = new(Mathf.Cos(a * Mathf.Deg2Rad), Mathf.Sin(a * Mathf.Deg2Rad) * .5f), from = neck + d * .24f, to = neck + d * Mathf.Lerp(.34f, .04f, tight) + Vector2.up * .05f;
+                    RmTalon(r, from, to, .034f, .05f * (i - 2), beat + i * 9, .3f, RmInk);
+                    RmTalon(r, from, to, .018f, .05f * (i - 2), beat + i * 9, .3f, RmLight);
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    Vector2 down = neck + new Vector2((i - 1) * .11f, -(.24f + .20f * TkDie(beat + i * 5)) * tight);
+                    RmVein(r, neck, down, beat * 7 + i * 31, .05f, .020f, RmInk, 7, .3f);
+                    RmVein(r, neck, down, beat * 7 + i * 31, .05f, .010f, i == 1 ? RmSoft : RmLight, 7, .3f);
+                }
+                return true;
+            });
+        }
+
+        /// <summary>Something violet goes through him: for a moment he is only his outline, and cracks of light run from his breast to his hands and feet.</summary>
+        internal void RemFissures(Fighter him)
+        {
+            him.rig?.Flash(RmDark, 1f, 5f);
+            GameFeel.Shake(.16f);
+            GameFeel.Punch(.06f);
+            int seed = him.ctx != null ? him.ctx.Clock.Frame : 7;
+            Dyn("RemFissures", MeshKit.Alpha, Order + 50, .30f, false, (r, u) =>
+            {
+                if (him == null || him.rig == null) return;
+                Now(him);
+                float run = TkQuick(u * 2.6f), left = 1f - Brush.Smooth(.4f, 1f, u);
+                Vector2 c = Chest(him), h = Hips(him);
+                Vector2[] to = { HandL(him), HandR(him), Point(him, SpritePoint.FootL, h + new Vector2(-.12f, -.8f)), Point(him, SpritePoint.FootR, h + new Vector2(.12f, -.8f)), Eyes(him) };
+                for (int i = 0; i < to.Length; i++)
+                {
+                    Vector2 b = Vector2.Lerp(c, to[i], run);
+                    RmVein(r, c, b, seed + i * 17, .09f, .034f * left, RmInk, 8, .35f);
+                    RmVein(r, c, b, seed + i * 17, .09f, .021f * left, RmLight, 8, .35f);
+                    RmVein(r, c, b, seed + i * 17, .09f, .008f * left, RmPale, 8, .35f);
+                }
+                RmSpark(r, c, .34f * left, RmLight, 45f * u);
+            });
+        }
+
+        /// <summary>Somebody has gone into the deck: it breaks in rays that stay there and glow out for two seconds.</summary>
+        internal void RemSlams(Fighter f, float ahead, float size)
+        {
+            float x = f.Pos.x + f.facing * ahead, floor = Floor(f);
+            int seed = Mathf.RoundToInt(x * 67f);
+            RemDeckRing(f, x, 1.7f * size, .42f);
+            RemDeckBurst(f, x, .85f * size, .85f * size, RmLight);
+            RemFlecks(new Vector2(x, floor + .15f), Vector2.right, 14, .5f * size, seed, .085f, 1.5f, RmMid, .55f);
+            RemShock(f);
+            GameFeel.Shake(.32f * size);
+            GameFeel.Kick(Vector2.down, .13f);
+            Dyn("RemCrater", MeshKit.Alpha, UnderThem(f, 9), 2.2f, false, (r, u) =>
+            {
+                float go = TkQuick(u * 14f), left = 1f - Brush.Smooth(.45f, 1f, u), glow = 1f - Brush.Smooth(.05f, .5f, u);
+                for (int i = 0; i < 9; i++)
+                {
+                    float side = i / 4f - 1f, k = TkDie(seed + i * 3);
+                    Vector2 a = new(x + side * .10f, floor + .012f), b = new(x + side * (.45f + .75f * k) * size * go + .05f * side, floor + .012f - .05f * (i % 3));
+                    RmVein(r, a, b, seed + i * 11, .035f, .034f * left * size, RmInk, 6, .2f);
+                    if (glow > 0f) RmVein(r, a, b, seed + i * 11, .035f, .015f * glow * size, i % 2 == 0 ? RmLight : RmMid, 6, .2f);
+                }
+            });
+        }
+
+        /// <summary>Two slits of light where his eyes are, and then he is there.</summary>
+        internal void RemEyesOpen(Fighter f)
+        {
+            Dyn("RemEyes", MeshKit.Alpha, Order + 60, .34f, false, (r, u) =>
+            {
+                if (f == null || f.rig == null || Reels(f)) return;
+                Now(f);
+                Vector2 e = Eyes(f);
+                float wide = .16f * TkQuick(u * 5f) * (1f - Brush.Smooth(.5f, 1f, u));
+                Vector2 d = new(f.facing, .10f);
+                Brush.Splinter(r, e - d * wide * 1.6f, e + d * wide, 0f, .030f * Mathf.Min(1f, wide * 9f), .5f, RmInk);
+                Brush.Splinter(r, e - d * wide * 1.5f, e + d * wide * .9f, 0f, .015f * Mathf.Min(1f, wide * 9f), .5f, RmSoft);
+            });
+        }
+
+        /// <summary>While he stalks: the edges of the picture close in and let go again, as a heart does, and black comes up off the deck where he has trodden.</summary>
+        internal void RemDread(Fighter f, float seconds)
+        {
+            if (seconds <= 0f) return;
+            int beats = 0;
+            float began = Time.time;
+            Track("RemDread", MeshKit.Alpha, UnderThem(f, 7), seconds + .5f, (r, _) =>
+            {
+                float t = Time.time - began;
+                if (f == null || f.rig == null || f.state == FState.KO) return false;
+                if (t < seconds && !f.IsAttacking && t > beats * .33f) { beats++; GameFeel.vignettePulse = Mathf.Max(GameFeel.vignettePulse, .11f); }
+                float left = (1f - Brush.Smooth(seconds, seconds + .5f, t)) * TkQuick(t * 4f), floor = Floor(f);
+                for (int i = 0; i < 7; i++)
+                {
+                    int seed = (int)(t * 9f) + i * 23;
+                    float x = f.Pos.x - f.facing * (.15f + .16f * i) + .05f * (TkDie(seed) - .5f), h = (.10f + .22f * TkDie(i * 13 + (int)(t * 5f))) * left;
+                    RmTalon(r, new Vector2(x, floor - .01f), new Vector2(x - f.facing * .06f, floor + h), .030f * left, .03f, seed, .4f, RmInk);
+                    if (i % 2 == 0) RmTalon(r, new Vector2(x, floor - .01f), new Vector2(x - f.facing * .06f, floor + h * .8f), .013f * left, .03f, seed, .4f, RmMid);
+                }
+                return t < seconds + .5f;
             });
         }
 
@@ -381,16 +606,24 @@ namespace Kage
             Vector2 d = low ? new Vector2(f.facing, 0f) : way.normalized, n = new(-d.y, d.x);
             int seed = Mathf.RoundToInt(end.x * 37f);
             float length = Mathf.Clamp(way.magnitude, .8f, 1.5f), floor = Floor(f);
-            Dyn("RemTears", MeshKit.Alpha, Order + 42, .34f, false, (r, u) =>
+            int phase = RemLook.Phase(f);
+            float grand = (w.heavy ? 1.12f : .92f) * (1f + .10f * phase), arc = (w.strikeVector == StrikeVector.Upward ? -1f : 1f) * f.facing;
+            Dyn("RemTears", MeshKit.Alpha, Order + 42, w.heavy ? .36f : .27f, false, (r, u) =>
             {
-                float go = TkQuick(u * 3.4f), left = 1f - Brush.Smooth(.28f, 1f, u);
-                for (int i = -1; i <= 1; i++)
+                float go = TkQuick(u * 3.6f), left = 1f - Brush.Smooth(.26f, 1f, u), gone = Brush.Smooth(.15f, 1f, u);
+                for (int i = 0; i < 4; i++)
                 {
-                    Vector2 off = n * (.17f * i), b = end + off + d * (.10f - .07f * Mathf.Abs(i)), a = b - d * (length * (.95f - .14f * Mathf.Abs(i)));
+                    float off = i - 1.5f, longer = 1f - .11f * Mathf.Abs(off);
+                    Vector2 b = end + n * (.155f * off * grand) + d * (.12f - .06f * Mathf.Abs(off)), a = b - d * (length * longer);
                     a.y = Mathf.Max(a.y, floor + .05f);
                     b.y = Mathf.Max(b.y, floor + .05f);
-                    float gone = Brush.Smooth(.15f, 1f, u);
-                    RmRent(r, Vector2.Lerp(a, b, .45f * gone), Vector2.Lerp(a, b, go), .046f * left * (1f - .55f * gone) * (i == 0 ? 1.15f : .85f), .07f * i * way.x / Mathf.Max(.1f, Mathf.Abs(way.x)), seed + i * 23, body, hard ? 0f : .34f);
+                    float half = .050f * grand * left * (1f - .5f * gone) * (i is 1 or 2 ? 1.15f : .85f), bow = low ? .03f * off : arc * .16f * length;
+                    Vector2 from = Vector2.Lerp(a, b, .5f * gone), to = Vector2.Lerp(a, b, go);
+                    // the dark comes a little wider on the side it was torn to, and the light is its edge
+                    TkGash(r, from, to, half + .020f * left, bow, seed + i * 23, .34f, RmInk);
+                    TkGash(r, from, to, half, bow, seed + i * 23, .34f, hard ? RmDoomInk : RmDark);
+                    TkGash(r, Vector2.Lerp(from, to, .05f), to, half * .62f, bow, seed + i * 23 + 5, .30f, body);
+                    if (!hard) TkGash(r, Vector2.Lerp(from, to, .25f), Vector2.Lerp(from, to, .94f), half * .24f, bow, seed + i * 23 + 9, .2f, RmPale);
                 }
             });
             RemFlecks(end, n, 8, .25f, seed, .07f, 1.1f, body);
@@ -461,8 +694,38 @@ namespace Kage
             /// <summary>The frame of the move he is in when it is this one; -1.</summary>
             float At(string id) => _f.IsAttacking && _f.move != null && _f.move.id == id ? _f.MoveTime : -1f;
 
-            /// <summary>Embers off the claw, more of them while he stalks.</summary>
-            partial void Embers(bool there);
+            /// <summary>Embers off the claw that fall and go out on the deck. A few always, many while he only walks: then one sees where he has been.</summary>
+            readonly Vector2[] _ember = new Vector2[18], _drift = new Vector2[18];
+            readonly float[] _lit = new float[18];
+            float _nextEmber;
+            int _emberAt;
+
+            void Embers(bool there)
+            {
+                bool walks = there && _f.state == FState.Walk, strikes = there && _f.IsAttacking;
+                if (there && (_nextEmber -= _dt) <= 0f)
+                {
+                    _nextEmber = walks ? .035f : strikes ? .09f : .20f;
+                    Vector2 palm = RmPalm(_f, out _);
+                    int seed = ++_emberAt * 37;
+                    int i = _emberAt % _ember.Length;
+                    (_ember[i], _drift[i], _lit[i]) = (palm + new Vector2(.14f * (TkDie(seed) - .5f), .14f * (TkDie(seed + 1) - .5f)), new Vector2(-_f.facing * .25f * TkDie(seed + 2), .25f * TkDie(seed + 3)), 1f);
+                }
+                float floor = Floor(_f) + .015f;
+                for (int i = 0; i < _ember.Length; i++)
+                {
+                    if (_lit[i] <= 0f) continue;
+                    _lit[i] -= _dt * 1.25f;
+                    _drift[i] += new Vector2(0f, -1.5f) * _dt;
+                    _ember[i] += _drift[i] * _dt;
+                    if (_ember[i].y < floor) (_ember[i].y, _drift[i]) = (floor, Vector2.zero);
+                    float s = .030f * Mathf.Clamp01(_lit[i] * 1.6f);
+                    if (s < .004f) continue;
+                    Vector2 p = _ember[i], up = new(0f, s * 1.5f), side = new(s * .7f, 0f);
+                    RmPlate(_front, RmInk, p + up * 1.5f, p + side * 1.6f, p - up * 1.5f, p - side * 1.6f);
+                    RmPlate(_front, _lit[i] > .6f ? RmSoft : _lit[i] > .3f ? RmLight : RmMid, p + up, p + side, p - up, p - side);
+                }
+            }
             /// <summary>The three that go round him in the second phase (Vfx.RemArise.cs).</summary>
             partial void Wisps(bool there);
             /// <summary>The black arch behind his head with its three eyes (Vfx.RemEclipse.cs).</summary>

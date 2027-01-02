@@ -130,9 +130,10 @@ def exposures(move):
     return at+[now+(total-now)*i/n for i in range(n)], strikes
 
 
-def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
+def drawn(name, keys, stance=None, start='', move=None, limbs=None, still=False, **more):
     """A clip from its lines. stance: None, 'arise' or 'eclipse', whose body and whose Idle it has. start: the stance he comes out of, where it is another one. limbs: {which blow: the limb it lands
-    with}: 'foot', 'knee', ('RightHand',.5), ('LeftHand',.5), ('RightForeArm',0) for an elbow, [('HeadTop_End',0),('Head',0)]. Every blow needs one; the claw's is ('LeftHand',.5)."""
+    with}: 'foot', 'knee', ('RightHand',.5), ('LeftHand',.5), ('RightForeArm',0) for an elbow, [('HeadTop_End',0),('Head',0)]. Every blow needs one; the claw's is ('LeftHand',.5). still: a held pose keeps
+    the frame of the take that its line names. Without it the take has run on a little by then, if the next line names the same one."""
     move = move or next(table[name] for table in MOVES.values() if name in table)
     at, strikes = exposures(move)
     stay = stance_of(stance)
@@ -192,10 +193,11 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
     source = {frames[nearest[named[0][0]]]:named[0][1]}
     for (i,(path,f)),(j,(to,g)) in zip(named,named[1:]):
         if path==to and abs(g-f)<=40 and not rows[j]['cut']:
-            whole = rows[j]['at']-rows[i]['at']
-            for e in range(nearest[i]+1,nearest[j]):
+            since = max([i]+[n for n in range(i+1,j) if rows[n]['hold']]) if still else i
+            whole = rows[j]['at']-rows[since]['at']
+            for e in range(nearest[since]+1,nearest[j]):
                 p, q, t = spots[e]
-                u = (rows[p]['at']+(rows[q]['at']-rows[p]['at'])*t-rows[i]['at'])/whole
+                u = (rows[p]['at']+(rows[q]['at']-rows[p]['at'])*t-rows[since]['at'])/whole
                 source[frames[e]] = path, round(f+(g-f)*min(1,max(0,u)),3)
         source[frames[nearest[j]]] = to, g
 

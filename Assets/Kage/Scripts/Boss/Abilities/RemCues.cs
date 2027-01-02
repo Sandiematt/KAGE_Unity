@@ -34,10 +34,10 @@ namespace Kage
             PaleTell, DoomTell, BodyBlow, ClawTear, DoomTear, ChokeTakes, ChokeFissures, ChokeDeck, TakedownTakes, TakedownDeck, PhantomQuiet, PhantomBehind, FlipsAway, CrushDeck, Stalks, Ambush, BlinkOut, BlinkIn,
         };
 
-        /// <summary>A blow or a tear that has a sound of its own on its first frame: the ordinary pass of a fist is not heard under it.</summary>
+        /// <summary>A tear of the claw has a sound of its own on its first frame: the ordinary pass of a fist is not heard under it.</summary>
         internal static bool OwnsSwing(MoveDef m, HitWindow w)
         {
-            if (m != null) foreach (var c in m.cues) if (c.frame == w.from && c.cue is BodyBlow or ClawTear or DoomTear) return true;
+            if (m != null) foreach (var c in m.cues) if (c.frame == w.from && c.cue is ClawTear or DoomTear) return true;
             return false;
         }
 

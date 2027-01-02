@@ -7,7 +7,7 @@
 Everything is traced from the owner's pictures (corrupted_rem_arms_traced.py) on one plane for each limb. That plane looks midway between the front view and the camera of the game, so that both see
 the drawn shape almost flat on: a = along the limb, p = outward, away from his body, n = toward whoever looks.
 
-HANDS. The clip fields left and right say what the fingers do: 'open', 'hook', 'fist', or ('open','hook',.4) for something between. Without the field a hanging arm has its hand open, and an arm
+HANDS. The clip fields left and right say what the fingers do: 'open', 'hook', 'fist', 'point', or ('open','hook',.4) for something between. Without the field a hanging arm has its hand open, and an arm
 that reaches out is hooked.
 """
 import numpy as np
@@ -37,6 +37,9 @@ def fist(one, two, three):
 
 
 FIST = {1:fist(62,84,50), 2:fist(54,74,34), 3:fist(50,68,28)}
+# One long finger out and the others rolled in: a hand that says where.
+for _phase,_wrist in ((1,(6,4,-10)),(2,(8,4,0)),(3,(6,4,0))):
+    POSES[_phase]['point'] = {**FIST[_phase], 'wrist':_wrist, 'index':((-2,2),(-2,2),(-6,2))}
 
 
 class Limb:

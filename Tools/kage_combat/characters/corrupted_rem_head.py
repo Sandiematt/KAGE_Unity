@@ -211,17 +211,20 @@ class Kit:
 
     # ---- eyes, and what has broken open ----
     def eyes(self):
-        self.round, self.slits, self.grin = [], [], None
+        self.round, self.slits, self.grin, self.shell = [], [], None, []
         if self.phase==3:
             self.hollow()
-            return
+        elif self.phase==2:
+            self.corrupted()
+        else:
+            self.narrow()
+
+    def narrow(self):
+        """The two white eyes of his own face."""
         top, low = smooth([(.78,77.14),(1.05,77.55),(1.55,77.87),(2.1,77.99),(2.75,78.1)],14), smooth([(2.75,78.1),(2.45,77.6),(1.95,77.27),(1.4,77.16),(.78,77.14)],14)
         almond = np.concatenate([top,low[1:-1]])
-        if self.phase==1:
-            self.slit('eye r',almond*[-1,1])
-            self.slit('eye l',almond)
-        else:
-            self.corrupted()
+        self.slit('eye r',almond*[-1,1])
+        self.slit('eye l',almond)
 
     def corrupted(self):
         """Phase 2: the right eye a slit, the left one wide and round, a crack from the headband through it to the neck, and the thin grin."""
@@ -298,6 +301,11 @@ class Kit:
     def lay_eyes(self):
         """From the side the face is narrow and the game small, so there his eyes open: the slits longer and higher, the round one nearer to his nose, the grin thicker. From ahead all is as drawn."""
         rem = self.rem
+        bare = not self.shell or bool(rem.read('maskless',False))
+        for piece in self.shell:
+            piece.show(not bare)
+        for piece,_ in self.slits:
+            piece.show(bare)
         toward = -(rem.turned('Head').T@np.array([1.,0,0]))
         yaw = np.degrees(np.arctan2(abs(toward[0]),-toward[1]))
         k = np.clip((yaw-12)/32,0,1)
@@ -312,15 +320,16 @@ class Kit:
             piece.lay(rem.put('Head',np.c_[p[:,0],face(p[:,0],p[:,1])-lift,p[:,1]]))
         for piece,flat,places,out,least,grow in self.round:
             mid, slope = (a+(b-a)*k for a,b in zip(*places))
-            piece.show(toward@slope>least)
+            piece.show(toward@slope>least and not (self.shell and bare))
             look = unit(slope+.9*toward*[1,1,0])
             across = unit(np.cross([0,0,1.],look))
             piece.lay(rem.put('Head',mid+look*out+(flat[:,:1]*across+flat[:,1:]*np.array([0,0,1.]))*(1+grow*k)))
 
     def hollow(self):
-        """Phase 3: the mask, the dark behind it, its flanges, its shards and two points of light."""
+        """Phase 3: the mask, the dark behind it, its flanges, its shards and two points of light. Under it his own face with its two eyes, for a clip with maskless=True (or one for each exposure)."""
         from characters import corrupted_rem_head_mask as mask
         rem = self.rem
+        before = len(rem.pieces)
         points, faces = mask.lining()
         rem.part('mask lining',points,faces,'hole','Head',line=0,outer=0)
         points, faces, paints = mask.shell()
@@ -331,6 +340,8 @@ class Kit:
                 rem.part(f'mask {name} {side}',points,faces,paints,'Head',thick=.3,line=.22,outer=0)
                 self.behind(f'mask {name} ink {side}',*ink)
             self.wide_eye((2.08*side,75.45),[(.56,'socket',1.),(.44,'iris',1.),(.27,'white',1.)],mask.depth,.12,.3)
+        self.shell = rem.pieces[before:]
+        self.narrow()
 
     # ---- streamers ----
     def streamers(self):
@@ -375,7 +386,7 @@ class Kit:
         more = (yaw(rem.turns[rem.index['Spine2']])-yaw(rem.turns[at])+np.pi)%(2*np.pi)-np.pi
         about = lambda axis, a: np.array(Quaternion(axis,a).to_matrix())
         lean = about((0,1,0),-LEAN*.9) if self.phase==2 else np.eye(3)
-        rem.turns[at] = about((0,0,1),-np.clip(more,-1.2,1.2)*share)@rem.turns[at]@lean
+        rem.turns[at] = about((0,0,1),-np.clip(more,0,1.2)*share)@rem.turns[at]@lean       # never away from us: with his back half turned he still looks at Kage
         top = rem.index['HeadTop_End']
         rem.at[top] = rem.at[at]+rem.turns[at]@(rem.head_at[top]-rem.head_at[at])
 

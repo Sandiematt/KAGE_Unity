@@ -192,6 +192,13 @@ namespace Kage
             return m;
         }
 
+        /// <summary>Dead silence from one frame of the move to another: nothing of the fight sounds (KageAudio.Vacuum, which lets go by itself after a moment).</summary>
+        static MoveDef Silence(this MoveDef m, int from, int to)
+        {
+            for (int k = from; k <= to - 4; k += 6) m.Step(k, f => { if (f.PresentsCombat) f.CombatAudio?.Vacuum(); });
+            return m;
+        }
+
         /// <summary>A cue of his at a place, for what no move plays by itself.</summary>
         internal static void Shows(Fighter f, string cue, Vector2 at, float seconds = 0f, Vector2 size = default, Transform follow = null)
         {

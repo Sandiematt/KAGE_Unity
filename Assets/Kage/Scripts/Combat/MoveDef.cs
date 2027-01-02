@@ -142,6 +142,11 @@ namespace Kage
         /// </summary>
         public float grabRange = 0.95f, carryFrom = 0.62f, carryTo = -0.78f, carryHeight = 1.3f;
         public Vector2 throwKb = new Vector2(-2.4f, -3f);
+        /// <summary>
+        /// Another way for the one who is carried than the arc above, asked by the time of the move: metres ahead of the thrower and over his floor, and how far he is tipped onto his back, 0 to 90 degrees (held up
+        /// by the throat he hangs upright: Corrupted Rem's grabs). Null: the arc.
+        /// </summary>
+        public System.Func<float, (Vector2 at, float tip)> carryPath;
         public int meterCost;
         // Some JS tells already include the role multiplier in their authored frame numbers.
         internal bool roleWindupBaked;

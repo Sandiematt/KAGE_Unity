@@ -64,6 +64,11 @@ namespace Kage
                 float u = (f - caught) / (float)(m.releaseFrame - caught);
                 float e = KMath.Apply(Ease.InOutQuad, u);
                 Vector2 p = Pos + new Vector2(facing * Mathf.Lerp(m.carryFrom, m.carryTo, e), Mathf.Sin(e * Mathf.PI) * m.carryHeight + 0.02f);
+                if (m.carryPath != null)
+                {
+                    var (at, tip) = m.carryPath(f);
+                    (p, e) = (Pos + new Vector2(facing * at.x, at.y + 0.02f), tip / 90f);
+                }
                 p.x = Mathf.Clamp(p.x, StageMin, StageMax);       // at the wall the carry stops there: past it he was pulled back every other frame, and shook
                 _victim.rb.MovePosition(p);
                 _victim._thrownSpin = e * 90f;         // tipped onto its back over the carry, never turned upside down (no flip)

@@ -46,6 +46,13 @@ namespace Kage
         public const string TenfoldRises = "rem.tenfold.rises", TenfoldShuts = "rem.tenfold.shuts", TenfoldComes = "rem.tenfold.comes", TenfoldStrikes = "rem.tenfold.strikes", TenfoldTurned = "rem.tenfold.turned",
             TenfoldGround = "rem.tenfold.ground", TenfoldLands = "rem.tenfold.lands", MaskBreaks = "rem.mask.breaks", TenfoldEnds = "rem.tenfold.ends";
 
+        /// <summary>The inward pulse arrives at the prison's centre. Size is the prison's width and height in metres.</summary>
+        public const string PulseHits = "rem.prison.hit";
+        /// <summary>The whole mirror warns, except for SafeGround. Ground centre, width and height in metres, seconds until the burst.</summary>
+        public const string CollapseMark = "rem.collapse.mark";
+        /// <summary>A spear locks over its mark. Ground point, direction down from the sky, size in metres (width, height), seconds until contact.</summary>
+        public const string SpearFalls = "rem.rain.falls";
+
         static readonly string[] OfTheEclipse =
         {
             EclipsePrays, EclipseSilence, EclipseOpens, EclipseRoars, EclipseHangs, CageFalls, CageStands, CageGone, GuillotineRises, GuillotineLands, AbyssWave, AbyssWaveMeets, AbyssWaveSpent, MirageSplits, MirageBreaks,
@@ -56,8 +63,15 @@ namespace Kage
         static partial void RegisterEclipse()
         {
             foreach (var cue in OfTheEclipse) Silent(cue);
-            foreach (var cue in new[] { RiftLine, SkyRift, GuillotineEye, NodePlanted, ThreadHangs, SpireMark, TitanMark }) Marked(cue, CorruptedRemPartSet.Doom);
-            foreach (var cue in new[] { RiftLineBreaks, SkyBolt, NodeSnaps, CollapseBursts, ThreadOpens, SpireStands, TitanSlams, TitanSweeps }) Struck(cue);
+            foreach (var cue in new[] { RiftLine, SkyRift, GuillotineEye, ThreadHangs, SpireMark, CollapseMark }) Marked(cue, CorruptedRemPartSet.Doom);
+            foreach (var cue in new[] { NodePlanted, SpearFalls }) Marked(cue, CorruptedRemPartSet.Pale);
+            if (!EffectCues.IsRegistered(TitanMark)) EffectCues.Register(TitanMark, (UnityEngine.Vector2 pos, in CueArgs args) =>
+            {
+                var strip = args;
+                strip.tint = args.noGuard ? CorruptedRemPartSet.Doom : CorruptedRemPartSet.Pale;
+                Hazard.PlayTelegraph(pos, strip);
+            });
+            foreach (var cue in new[] { RiftLineBreaks, SkyBolt, NodeSnaps, PulseHits, CollapseBursts, ThreadOpens, SpireStands, TitanSlams, TitanSweeps }) Struck(cue);
         }
     }
 }

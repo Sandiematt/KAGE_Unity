@@ -43,7 +43,7 @@ PREDATOR = dict(phase=1, stance_yaw=52, chest_yaw=wave(54,60), head_yaw=8, toes=
                 point=dict(RightArm=(wave(-128,-122),.96),RightForeArm=(wave(-96,-88),.96),LeftArm=(wave(-52,-44),.96),LeftForeArm=(wave(0,12),.96)), right='open', left='hook', palm=GLOVE, wind=wave(.32,.42))
 ARISE = dict(phase=2, stance_yaw=52, chest_yaw=wave(56,62,2), head_yaw=16, toes=(30,8), stand=dict(front=17,back=18,reach=wave(.945,.925),flat=True,splay=(14,46)), bend=dict(Spine=wave(9,15)), nod=wave(10,17),
              point=dict(RightArm=(wave(-142,-136),.96),RightForeArm=(wave(-104,-94),.96),LeftArm=(wave(-66,-58),.96),LeftForeArm=(wave(-44,-30,2),.96)), right='hook', left='open', palm=GLOVE, wind=wave(.42,.56,2), stance='arise')
-ECLIPSE = dict(phase=3, stance_yaw=52, chest_yaw=60, head_yaw=18, toes=(38,26), bend=dict(Hips=-4,Spine=wave(-10,-5)), nod=wave(13,8), ground=wave(5,7.2),
+ECLIPSE = dict(phase=3, stance_yaw=52, chest_yaw=60, head_yaw=18, toes=(38,26), bend=dict(Hips=-4,Spine=wave(-6,-1)), nod=wave(0,-5), ground=wave(5,7.2),
                point=dict(RightArm=(wave(-136,-129),.96),RightForeArm=(wave(-98,-88),.96),LeftArm=(wave(-36,-29),.96),LeftForeArm=(wave(-8,2),.96),
                           RightUpLeg=(wave(-98,-103),.95),RightLeg=(wave(-120,-126),.95),RightFoot=(wave(-76,-70),.9),LeftUpLeg=(wave(-68,-63),.95),LeftLeg=(wave(-102,-108),.95),LeftFoot=(wave(-66,-60),.9)),
                right='open', left='open', wind=wave(.52,.64), stance='eclipse')
@@ -66,6 +66,7 @@ CHARACTER = dict(
     game='corrupted_rem',
     sub_boss=True,
     played=TIMING,
+    switches=dict(maskless=(False,True)),       # the mask may come off within a clip: one value for each exposure
     out='corrupted-rem-render',
     dest='Roster/CorruptedRem',
     manifest='corrupted_rem_anims.json',

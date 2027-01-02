@@ -74,18 +74,6 @@ namespace Kage
                 return true;
             }
 
-            /// <summary>He as he will be on a frame of this move, somewhere else.</summary>
-            bool TakeAhead(float frame, float x, float face, out Shot shot)
-            {
-                if (!Take(out shot)) return false;
-                var (clip, _) = _f.Sprites.Shows(_f.move);
-                if (clip?.sprites is { Length: > 0 }) shot.sprite = clip.sprites[clip.At(clip.Exposure(_f.move, frame))];
-                Vector2 off = (Vector2)shot.at - _f.Sprites.Stands;
-                shot.at = new Vector3(x + off.x, _f.Pos.y + off.y, shot.at.z);
-                shot.scale.x = Mathf.Abs(shot.scale.x) * face;
-                return shot.sprite != null;
-            }
-
             /// <summary>How a picture is torn and what it looks like.</summary>
             struct Torn
             {
@@ -212,6 +200,7 @@ namespace Kage
                     Freeze(ref hides);
                     Gone(ref hides);
                     Twitches();
+                    Falses();
                 }
                 _behind.End(); _front.End();
                 for (int i = _used; i < Most; i++) _plates[i]?.Off();
@@ -233,7 +222,7 @@ namespace Kage
             void Forget()
             {
                 _of = null;
-                _stuck = _left = _came = _trails = Never;
+                _stuck = _left = _came = _trails = _split = Never;
                 _trailed = 0;
             }
 
