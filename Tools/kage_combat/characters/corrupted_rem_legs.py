@@ -6,7 +6,7 @@ leg itself: how far its thigh is from upright and how far its knee is bent, with
 """
 from math import atan2, cos, degrees, radians
 import numpy as np
-from characters.corrupted_rem_flat import JOINTS, REST, Along, Fixed, lerp, place, rot
+from characters.corrupted_rem_flat import JOINTS, REST, Along, Fixed, lerp, place, rot, two
 from characters.corrupted_rem_net import Net, across, ribs, unit
 
 # A key of a leg: leg is the one it was painted on. taut: between these mm of its net nothing of it goes beyond the edge behind the thigh, where a loose corner would stand off it in another pose.
@@ -119,6 +119,9 @@ def painted(key):
     return (*leg(waist_of(J['belt'],J[s+'hip'],down),J[s+'hip'],knee,J[s+'ankle'],down),STEPS,LONG)
 
 
+GIVES = 28.          # degrees the knee of a runner is bent at least, as he comes down on it
+
+
 def slope(x, a, b):
     """0 at a, 1 at b, smooth between."""
     t = min(1,max(0,(x-a)/(b-a)))
@@ -167,7 +170,14 @@ class Legs:
         yaws, off = OFFSETS[side]
         yaw = (self.A.get('hips_yaw',0)+180)%360-180
         moved = rot([np.interp(yaw,yaws,off[:,i]) for i in (0,1)],self.T['hips_turn'])
-        return self.T[side+'hip']+moved, self.T[side+'knee']+moved*.5, self.T[side+'ankle']
+        hip, knee, ankle = self.T[side+'hip']+moved, self.T[side+'knee']+moved*.5, self.T[side+'ankle']
+        if self.runs():          # a runner comes down on a knee that gives: it is never locked, and does not snap straight in one drawing
+            way = ankle-hip
+            gives = GIVES*slope(degrees(atan2(way[0]*self.facing(),-way[1])),-12,26)          # the one ahead of him: the one that pushes him off is stretched
+            long = [np.hypot(*(knee-hip)),np.hypot(*(ankle-knee))]
+            grow = max(1,np.hypot(*way)/cos(radians(gives)/2)/sum(long))
+            knee = two(hip,ankle,long[0]*grow,long[1]*grow,knee+rot((self.facing()*4,0),self.T['hips_turn']))
+        return hip, knee, ankle
 
     def bends(self, side):
         """How a leg is held: which way its front looks in the picture, how far its thigh is swung behind him (to -1) or ahead (to 1), how far its knee is bent (0 to 1), by how many degrees, and how far
@@ -245,9 +255,16 @@ class Legs:
             self.fields['worn'] = dict(self.wearing)          # for the quick view
         self.lay('seat','seat',Net((0.,10.),[belt-ahead*5.6+down*.6,behind[0]],[belt+ahead*3.8+down*.6,before[-1]]))
 
+    def steps(self):
+        """A loop of his in which his legs pass each other."""
+        return bool(self.clip.get('loop')) and 'period' in self.clip
+
     def walks(self):
-        """A loop of his in which his legs pass each other, and slowly."""
-        return bool(self.clip.get('loop')) and 'period' in self.clip and self.paint_wind()<1
+        """And slowly."""
+        return self.steps() and self.paint_wind()<1
+
+    def runs(self):
+        return self.steps() and not self.walks()
 
     def trousers(self, name, line, swing, bent, bend, thigh, facing, side):
         """The ribs go over from one painted leg to another with the pose. The print is that of the nearest one: whole shapes, never a mixture."""

@@ -180,7 +180,7 @@ class Coat:
         ends = self.wear('belt ends',{'blown':front,'calm':1-front})=='blown'
         for part in PANELS:
             turned, mix, paint = 0., blown, paint_
-            shown = part!='inner' or self.more('inner tail',abs(raised-other),30,9)          # the far tail shows only between his legs
+            shown = part!='inner' or self.runs() or self.more('inner tail',abs(raised-other),30,9)          # the far tail shows only between his legs
             away = [*(AHEAD if back else BEHIND),*(('coat side','coat back') if square else SQUARE)]
             shown = shown and part not in away
             if part=='robe side':
