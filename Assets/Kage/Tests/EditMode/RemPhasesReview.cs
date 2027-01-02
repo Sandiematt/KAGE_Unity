@@ -14,7 +14,7 @@ namespace Kage.Tests
     /// What broke on the way is in Logs/rem-phases.txt.
     /// <code>py Tools/kage_unity.py rem -executeMethod Kage.Tests.RemPhasesReview.Render -quit -only rem.clawRend,rem.voidRain:2:3.5:8:60 [-backdrop bright]</code>
     /// A take is id[:phase[:metres apart[:frames between two pictures[:frames after the move that are shown as well]]]]. The phase is the first that has the move unless it says so. With +parry after the id Kage's
-    /// guard goes up just before each blow, with +jump he jumps then, with +cut he strikes at any goblin that comes near. Without -only every move of his is taken, eight pictures each.
+    /// guard goes up just before each blow, with +jump he jumps then, with +cut he strikes at any goblin that comes near. Two ids with > between them: the second as soon as the first is over. Without -only every move of his is taken, eight pictures each.
     /// </summary>
     public static class RemPhasesReview
     {
@@ -75,7 +75,8 @@ namespace Kage.Tests
         static void Take(string take)
         {
             var words = take.Split(':');
-            string id = words[0].Split('+')[0], does = words[0].Contains('+') ? words[0].Split('+')[1] : "";
+            string id = words[0].Split('+')[0], does = words[0].Contains('+') ? words[0].Split('+')[1] : "", next = null;
+            if (id.Contains('>')) (id, next) = (id.Split('>')[0], id.Split('>')[1]);
             float Word(int i, float none) => i < words.Length && float.TryParse(words[i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float v) ? v : none;
             int phase = (int)Word(1, First(id)), every = (int)Word(3, 0), after = (int)Word(4, 0);
             float apart = Word(2, 1.7f);
@@ -104,11 +105,13 @@ namespace Kage.Tests
                 }
                 // what strikes by itself: a goblin in its leap, a wisp. With +cut he strikes at a goblin that has come near on the deck
                 bool comes = does == "parry" && (RemMind.Peek(R)?.Nears(true, .95f) == true || R.ctx.Projectiles.Any(p => p.Def.parryable && Mathf.Abs(p.Position.x - K.Pos.x) < .95f));
-                if ((comes || does == "cut" && RemMind.Peek(R)?.Nears(false, 1.3f) == true) && i > turned + 30)
+                if ((comes || does == "cut" && RemMind.Peek(R)?.Nears(false, 1.3f) == true && K.state is not (FState.Hitstun or FState.Attack)) && i > turned + (comes ? 30 : 12))
                 {
                     turned = i;
                     K.input = new ScriptedInput().Add(6, buttons: comes ? "G" : "P").Add(3000);
                 }
+                if (does == "jump" && i > turned + 40 && R.ctx.Projectiles.Any(p => p.Def.groundWave && Mathf.Abs(p.Position.x - K.Pos.x) < 1.5f)) { turned = i; K.input = new ScriptedInput().Add(8, dy: 1).Add(3000); }
+                if (!plays && next != null) { R.StartMove(M(next)); next = null; continue; }
                 if (!plays && over < 0) over = i;
                 if (over >= 0 && i - over > after) break;
                 if (i % every != 0) continue;
@@ -127,7 +130,7 @@ namespace Kage.Tests
                 Object.DestroyImmediate(tiles[i]);
             }
             sheet.Apply();
-            string name = words[0].Replace("rem.", "") + (phase == First(id) ? "" : "-" + phase);
+            string name = words[0].Replace("rem.", "").Replace('>', '-') + (phase == First(id) ? "" : "-" + phase);
             File.WriteAllBytes(Path.Combine(Dir, "fx-" + name + ".png"), sheet.EncodeToPNG());
             Object.DestroyImmediate(sheet);
             Say($"{name}: {string.Join(", ", said)}");

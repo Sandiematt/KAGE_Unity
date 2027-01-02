@@ -103,13 +103,15 @@ namespace Kage
         bool FreeOfMove(int at)
         {
             if (!_f.IsAttacking || _f.move == null) return true;
-            foreach (var w in _f.move.hits)
+            bool Clear(int first, int last)
             {
-                if (w.to < _f.MoveTime) continue;
-                int from = Now + Mathf.Max(0, _f.TicksUntil(w.from)), to = Now + Mathf.Max(0, _f.TicksUntil(w.to));
-                if (at > from - Apart && at < to + Apart) return false;
+                if (last < _f.MoveTime) return true;
+                int from = Now + Mathf.Max(0, _f.TicksUntil(first)), to = Now + Mathf.Max(0, _f.TicksUntil(last));
+                return at <= from - Apart || at >= to + Apart;
             }
-            return true;
+            foreach (var w in _f.move.hits) if (!Clear(w.from, w.to)) return false;
+            var (shuts, open) = Grab(_f.move);
+            return shuts < 0 || Clear(shuts, open);
         }
 
         /// <summary>The first frame from <paramref name="at"/> on that is free, at most <paramref name="within"/> later; -1 when there is none.</summary>
@@ -119,17 +121,26 @@ namespace Kage
             return -1;
         }
 
+        /// <summary>The frames a hand of his shuts on Kage: a grab has no window of its own to ask. What it holds then belongs to it until he lets go. (-1, -1) for any other move.</summary>
+        static (int from, int to) Grab(MoveDef m) => m.id switch
+        {
+            RemAbilities.ChokeSlam => (26, 31), RemAbilities.Takedown => (22, 30), RemAbilities.ChokeHold => (0, 66), RemAbilities.TakedownSlam => (0, 36), _ => (-1, -1),
+        };
+
         /// <summary>None of the blows of this move would come down together with what is booked already.</summary>
         internal bool Fair(MoveDef m)
         {
             if (m == null || _books.Count == 0) return true;
             float rate = Mathf.Max(.05f, _f.PlaybackRate);
-            foreach (var w in m.hits)
+            bool Clear(int first, int last)
             {
-                int from = Now + Mathf.CeilToInt(w.from / rate), to = Now + Mathf.CeilToInt(w.to / rate);
+                int from = Now + Mathf.CeilToInt(first / rate), to = Now + Mathf.CeilToInt(last / rate);
                 foreach (var (frame, _) in _books) if (frame > from - Apart && frame < to + Apart) return false;
+                return true;
             }
-            return true;
+            foreach (var w in m.hits) if (!Clear(w.from, w.to)) return false;
+            var (shuts, open) = Grab(m);
+            return shuts < 0 || Clear(shuts, open);
         }
     }
 }

@@ -17,6 +17,8 @@ namespace Kage
         {
             readonly Vector2[] _wispAt = new Vector2[3];
             readonly float[] _wispIs = new float[3];
+            /// <summary>Smaller while he strikes: it is his hands that must be seen then.</summary>
+            float _wispRoom = 1f;
 
             partial void Wisps(bool there)
             {
@@ -25,10 +27,11 @@ namespace Kage
                 bool his = there && RemLook.Phase(_f) == A.Arise && (entry < 0f || entry >= 114f);
                 float sends = At(A.WispVolley), maw = At(A.WispMaw);
                 float round = _time * 96f;
+                _wispRoom = Mathf.MoveTowards(_wispRoom, _f.IsAttacking && sends < 0f && maw < 0f ? .62f : 1f, _dt * 4f);
                 for (int i = 0; i < 3; i++)
                 {
                     float a = (round + i * 120f) * Mathf.Deg2Rad, deep = Mathf.Sin(a);
-                    Vector2 chest = _f.Pos + new Vector2(0f, 1.30f), to = chest + new Vector2(Mathf.Cos(a) * .66f, .16f * deep + .30f * Mathf.Sin(a * .5f + i));
+                    Vector2 chest = _f.Pos + new Vector2(0f, 1.30f), to = chest + new Vector2(Mathf.Cos(a) * .80f, .16f * deep + .30f * Mathf.Sin(a * .5f + i));
                     bool gone = false, still = false;
                     if (sends >= 0f)
                     {
@@ -50,7 +53,7 @@ namespace Kage
                     _wispIs[i] = !his || gone ? Mathf.Max(0f, _wispIs[i] - _dt * (gone ? 60f : 5f)) : Mathf.Min(1f, _wispIs[i] + _dt * 1.6f);
                     _wispAt[i] = (_wispAt[i] - to).sqrMagnitude > 9f || _wispIs[i] <= .02f ? to : KMath.Damp(_wispAt[i], to, still ? 26f : 15f, _dt);
                     if (_wispIs[i] <= .02f) continue;
-                    RmWisp(still || deep < .1f ? _front : _behind, _wispAt[i], _wispIs[i] * (still ? 1.15f : 1f - .12f * deep), Vector2.up, _time, i * 31);
+                    RmWisp(still || deep < .1f ? _front : _behind, _wispAt[i], _wispIs[i] * (still ? 1.15f : (1f - .12f * deep) * _wispRoom), Vector2.up, _time, i * 31);
                     if (sends < 0f) continue;
                     float tell = sends - (A.FirstWisp + i * A.WispBeat - 10);
                     if (tell >= 0f && !gone) RmSpark(_front, _wispAt[i], .44f * (tell < 3f ? TkQuick((tell + 1f) / 3f) : 1f - .25f * (tell - 3f) / 7f), RmPale);
@@ -145,38 +148,50 @@ namespace Kage
                     Brush.Splinter(r, from, to, .05f, .030f * grown + .012f, .6f, RmInk);
                     Brush.Splinter(r, from, to, .05f, .012f * grown + .006f, .6f, RmLight);
                 }
-                RmMawBall(r, c, size, t * 9f, beat, hard, f.facing);
+                RmMawBall(r, c, size, Mathf.Lerp(8f, 74f, hard) * (.75f + .25f * Mathf.Sin(t * .8f)), beat, hard, f.facing);
                 return true;
             });
         }
 
-        /// <summary>The ball itself: a torn rim, ink, and a mouth of teeth that goes round in it.</summary>
-        static void RmMawBall(Ribbon r, Vector2 c, float size, float turn, int seed, float hard, float face)
+        /// <summary>
+        /// The maw itself: a head without a body, nothing but jaws. Torn rim, ink, teeth along both of them, one slit for an eye, and it snaps as it goes. <paramref name="wide"/>: degrees it is open,
+        /// <paramref name="way"/>: where it looks, 1 or -1.
+        /// </summary>
+        static void RmMawBall(Ribbon r, Vector2 c, float size, float wide, int seed, float hard, float way)
         {
             Color rim = hard > .5f ? RmDoom : RmLight, second = hard > .5f ? RmDoomInk : RmDark;
-            for (int pass = 0; pass < 4; pass++)
+            Vector2 At(float a, float far) { Vector2 d = KMath.Dir(a); return c + new Vector2(d.x * way, d.y) * far; }
+            float half = wide * .5f;
+            // the throat, seen between the jaws
+            TkHoop(r, c, size * .36f, size * .36f, second, 1f);
+            for (int pass = 0; pass < 3; pass++)
             {
-                float more = pass == 0 ? .050f : pass == 1 ? .028f : pass == 2 ? .002f : -.030f;
-                Color col = pass == 0 ? RmInk : pass == 1 ? rim : pass == 2 ? second : RmInk;
-                const int k = 30;
+                float more = pass == 0 ? .046f : pass == 1 ? .024f : -.006f, gap = half - (pass == 0 ? 7f : pass == 1 ? 4f : 0f);
+                Color col = pass == 1 ? rim : RmInk;
+                Vector2 root = c - new Vector2(way * size * (.16f - more), 0f);
+                const int k = 26;
                 r.Break();
                 for (int i = 0; i <= k; i++)
                 {
-                    float torn = pass < 2 ? .16f * size * (TkDie(seed + i % k * 7) - .25f) : 0f;
-                    r.Add(c + KMath.Dir(i * 360f / k) * Mathf.Max(.01f, size + more + torn), c, col, col);
+                    float u = i / (float)k, a = Mathf.Lerp(gap, 360f - gap, u), back = Mathf.Sin(Mathf.PI * u);
+                    // smooth along the jaws, torn into hair behind
+                    float torn = back * size * (.55f * TkDie(seed + i * 7) * (i % 2) + .05f);
+                    r.Add(At(a, size + more + torn), root, col, col);
                 }
                 r.Break();
             }
-            for (int i = 0; i < 9; i++)
-            {
-                Vector2 d = KMath.Dir(turn + i * 40f), n = new(-d.y, d.x);
-                float h = size * (i % 2 == 0 ? .52f : .36f);
-                r.AddTriangle(c + d * size * .92f + n * size * .15f, c + d * (size * .92f - h) + n * size * .05f, c + d * size * .92f - n * size * .15f, rim, rim, rim);
-            }
-            TkHoop(r, c, size * .11f, size * .11f, rim, 1f);
+            for (int jaw = -1; jaw <= 1; jaw += 2)
+                for (int i = 0; i < 5; i++)
+                {
+                    float far = size * (.42f + .135f * i), h = size * (i % 2 == 0 ? .30f : .20f) * Mathf.Min(1f, half / 20f);
+                    Vector2 a = At(jaw * half, far - size * .075f), b = At(jaw * half, far + size * .075f), tip = At(jaw * half, far) + new Vector2(0f, -jaw * h);
+                    r.AddTriangle(a, tip, b, rim, rim, rim);
+                }
+            Vector2 eye = At(104f, size * .52f);
+            Brush.Splinter(r, eye - new Vector2(way * size * .24f, -size * .10f), eye + new Vector2(way * size * .20f, -size * .06f), 0f, size * .085f, .6f, rim);
         }
 
-        /// <summary>It runs: the ball rolls on the deck, black is thrown up behind it, and the deck stays broken where it has been.</summary>
+        /// <summary>It runs: it snaps along the deck, black is thrown up behind it, and the deck stays broken where it has been.</summary>
         internal void RemMawRuns(Fighter f, Transform follow, float way, float seconds)
         {
             float floor = Floor(f), start = follow.position.x;
@@ -196,7 +211,7 @@ namespace Kage
                     RmTalon(r, foot, top, .085f, -way * .07f, beat + i, .3f, RmDoom);
                     RmTalon(r, foot, top - Vector2.up * .02f, .066f, -way * .07f, beat + i, .3f, RmInk);
                 }
-                RmMawBall(r, new Vector2(p.x, floor + .38f), .35f, -way * t * 620f, beat, 1f, way);
+                RmMawBall(r, new Vector2(p.x, floor + .38f), .36f, 52f + 44f * Mathf.Sin(t * 26f), beat, 1f, way);
                 return true;
             });
             Track("RemMawScar", MeshKit.Alpha, UnderThem(f, 8), seconds + .9f, (r, u) =>
@@ -296,16 +311,18 @@ namespace Kage
                         r.Break();
                         for (int k = 0; k <= 36; k++)
                         {
-                            float w = ((pass == 0 ? .040f : .022f) * (1f - u) + .004f) * left, off = rad * (1f + .07f * (TkDie(seed + k % 36 * 5 + i * 31 + beat) - .5f));
+                            // never whole, or it would be a web: every ring is torn in other places
+                            if (TkDie(seed + i * 13 + (k + beat * 2) / 5 * 7) < .42f) { r.Break(); continue; }
+                            float w = ((pass == 0 ? .052f : .032f) * (1f - u) + .004f) * left, off = rad * (1f + .07f * (TkDie(seed + k % 36 * 5 + i * 31 + beat) - .5f));
                             Vector2 d = KMath.Dir(k * 10f);
                             r.Add(c + d * (off + w), c + d * (off - w), pass == 0 ? RmInk : body, pass == 0 ? RmInk : body);
                         }
                         r.Break();
                     }
                 }
-                for (int i = 0; i < 16; i++)
+                for (int i = 0; i < 9; i++)
                 {
-                    float k = TkDie(seed + beat * 3 + i * 5), a = i * 22.5f + 14f * k;
+                    float k = TkDie(seed + beat * 3 + i * 5), a = i * 40f + 34f * k;
                     Vector2 d = KMath.Dir(a);
                     float near = (.5f + .5f * k) * size, far = near + (.6f + 1.2f * k) * size;
                     Brush.Splinter(r, c + d * near, c + d * far, 0f, .034f * left, .4f, RmInk);
@@ -387,13 +404,12 @@ namespace Kage
             Track("RemLeaves", MeshKit.Alpha, UnderThem(f, 4), 1f, (r, _) =>
             {
                 if (!Playing(f, m) || f.MoveTime > 44f) return false;
-                float t = f.MoveTime - 14f, left = 1f - Brush.Smooth(14f, 28f, t);
+                float t = f.MoveTime - 14f, left = 1f - Brush.Smooth(7f, 18f, t);
                 Vector2 to = Hips(f);
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 3; i++)
                 {
-                    Vector2 a = new(x + (i - 2) * .14f, floor), b = Vector2.Lerp(a, to, .92f);
-                    RmBand(r, a, Vector2.Lerp(a, b, .5f) + new Vector2(-f.facing * .16f + .05f * (i - 2), .10f), b, .066f * left, .012f * left, RmInk);
-                    RmBand(r, a, Vector2.Lerp(a, b, .5f) + new Vector2(-f.facing * .16f + .05f * (i - 2), .10f), b, .022f * left, .004f * left, i % 2 == 0 ? RmMid : RmLight);
+                    Vector2 a = new(x + (i - 1) * .24f, floor), b = Vector2.Lerp(a, to, .94f - .22f * i * (1f - left)), mid = Vector2.Lerp(a, b, .5f) + new Vector2(-f.facing * .20f + .10f * (i - 1), -.10f);
+                    for (int pass = 0; pass < 2; pass++) RmBand(r, a, mid, b, (pass == 0 ? .150f : .122f) * left, (pass == 0 ? .050f : .030f) * left, pass == 0 ? RmMid : RmInk);
                 }
                 return true;
             });
@@ -452,7 +468,6 @@ namespace Kage
                 if (!Playing(f, m) || f.MoveTime >= 22f) return false;
                 float u = Mathf.Clamp01((f.MoveTime - 4f) / 18f);
                 Vector2 c = Chest(f);
-                for (int i = 0; i < 3; i++) RmHoop(r, c, Mathf.Lerp(1.55f, .35f, u * u), .016f + .020f * u, RmDoom, 1f, i * 120f + 80f * u, i * 120f + 80f * u + 88f);
                 for (int i = 0; i < 12; i++)
                 {
                     float k = TkDie(i * 7 + (int)(f.MoveTime / 2f)), at = Mathf.Lerp(1.9f, .45f, Mathf.Repeat(u * 1.6f + k, 1f));

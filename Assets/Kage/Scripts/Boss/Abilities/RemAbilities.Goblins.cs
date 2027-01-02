@@ -149,9 +149,9 @@ namespace Kage
             _go = new GameObject("RemGoblin" + index);
             _go.transform.SetParent(rem.transform.parent, false);
             Hurtbox.AddCarrier(_go);
-            // taller than it is drawn: a level cut of Kage's goes over what crawls, and he would swear that it had met it
+            // taller than it is drawn: Kage's jab is at 1.27 m and .7 m in front of him, over what crawls, and he would swear that it had met it
             _low = Hurtbox.Add(_go.transform, new Vector2(0f, .28f), .30f, HitZone.Body, 0, this).transform;
-            _high = Hurtbox.Add(_go.transform, new Vector2(.10f, .70f), .28f, HitZone.Body, 1, this).transform;
+            _high = Hurtbox.Add(_go.transform, new Vector2(.10f, 1f), .42f, HitZone.Body, 1, this).transform;
             _go.SetActive(false);
         }
 
@@ -195,8 +195,8 @@ namespace Kage
             if (_go == null) return;
             Vector2 p = InTheAir ? look.at - new Vector2(0f, .28f) : look.at;
             _go.transform.position = p;
-            // in the air the two of them lie on one another, and while it comes out of the deck they come up with it
-            float up = InTheAir ? .36f : look.state == GoblinState.Rises ? Mathf.Lerp(.30f, .70f, look.age / (float)Rise) : .70f;
+            // in the air the two of them lie on one another, and it can be met as soon as its head is out of the deck
+            float up = InTheAir ? .36f : look.state == GoblinState.Rises ? Mathf.Lerp(.30f, 1f, look.age / 6f) : 1f;
             _high.localPosition = new Vector3(.10f * look.face, up, 0f);
         }
 
@@ -345,8 +345,9 @@ namespace Kage
         // ---------------------------------------------------------------- thrown back
         void Turns()
         {
-            look.way = new Vector2(-look.face, .30f).normalized * BackSpeed;
-            look.face = -look.face;
+            // to where he is, and not to where it came from: one that leaps from behind Kage goes past him
+            look.face = Mathf.Abs(_rem.Pos.x - look.at.x) > .05f ? Mathf.Sign(_rem.Pos.x - look.at.x) : -look.face;
+            look.way = new Vector2(look.face, .30f).normalized * BackSpeed;
             To(GoblinState.Turned);
             GameFeel.Hitstop(ParryStop);
             RemAbilities.Shows(_rem, RemCues.GoblinTurned, look.at);
@@ -426,12 +427,14 @@ namespace Kage
             _go = new GameObject("RemSnare");
             _go.transform.SetParent(rem.transform.parent, false);
             Hurtbox.AddCarrier(_go);
-            Hurtbox.Add(_go.transform, new Vector2(-.30f, .34f), .28f, HitZone.Body, 0, this);
-            Hurtbox.Add(_go.transform, new Vector2(.30f, .34f), .28f, HitZone.Body, 1, this);
+            // as tall as his jab goes, like the goblins
+            Hurtbox.Add(_go.transform, new Vector2(-.34f, .86f), .52f, HitZone.Body, 0, this);
+            Hurtbox.Add(_go.transform, new Vector2(.34f, .86f), .52f, HitZone.Body, 1, this);
             _go.SetActive(false);
         }
 
         internal void Of(Hazard pool) => _pool = pool;
+        internal bool There => _go != null && _go.activeSelf;
         internal void Tick()
         {
             bool there = _pool != null && _pool.Alive && _pool.Age >= _pool.TelegraphFrames - Early;
@@ -483,12 +486,12 @@ namespace Kage
             }
         }
 
-        /// <summary>One of them is this near to Kage, in its leap or on the deck: for whoever shows the fight (RemPhasesReview).</summary>
+        /// <summary>One of them is this near to Kage, in its leap or on the deck, or the hands of the snare are there: for whoever shows the fight (RemPhasesReview).</summary>
         public bool Nears(bool leaps, float metres)
         {
             if (_goblins == null || Kage == null) return false;
             foreach (var g in _goblins) if ((leaps ? g.look.state == GoblinState.Leaps : g.Afoot) && Mathf.Abs(g.look.at.x - Kage.Pos.x) < metres) return true;
-            return false;
+            return !leaps && _snare.There;
         }
 
         /// <summary>A goblin may crouch: Kage can answer, and he neither holds him nor is still rising.</summary>
@@ -499,7 +502,7 @@ namespace Kage
         internal bool InItsWay(RemGoblin it, float x)
         {
             foreach (var g in _goblins)
-                if (g != it && g.Afoot && Mathf.Abs(g.look.at.x - x) < .42f && Mathf.Abs(g.look.at.x - Kage.Pos.x) < Mathf.Abs(it.look.at.x - Kage.Pos.x)) return true;
+                if (g != it && g.Afoot && Mathf.Abs(g.look.at.x - x) < .62f && Mathf.Abs(g.look.at.x - Kage.Pos.x) < Mathf.Abs(it.look.at.x - Kage.Pos.x)) return true;
             return false;
         }
 
