@@ -31,19 +31,21 @@ namespace Kage
             On(TakashiCues.StandsInIt, S + "stands", (v, f, _, _) => { v.TakashiDeckRing(f, f.Pos.x, 1.9f, .5f); v.TakashiSpark(Weapon(f, .8f), .8f, 20f, false); });
             On(TakashiCues.LinesHang, null, (v, f, _, _) => v.TakashiSpark(Hand(f), .42f, 24f, false));
             On(TakashiCues.HorizonLifts, null, (v, f, _, _) => v.TakashiGathers(f, new Vector2(f.Pos.x + f.facing * .35f, Floor(f) + .05f), 12f, .8f));
-            On(TakashiCues.HorizonFoot, S + "foot", (v, f, _, _) => { v.TakashiDeckRing(f, f.Pos.x + f.facing * .5f, 1.3f, .34f); v.TakashiFlames(f, f.Pos.x + f.facing * .5f, .7f, .45f, 7); });
+            On(TakashiCues.HorizonFoot, S + "foot", (v, f, _, _) => { v.TakashiDeckRing(f, f.Pos.x + f.facing * .5f, 1.3f, .34f); v.TakashiFlecks(new Vector2(f.Pos.x + f.facing * .5f, Floor(f) + .1f), Vector2.right, 8, .55f, 11, .07f, .9f); });
             On(TakashiCues.HorizonRuns, null, (v, f, at, a) => v.TakashiCracks(f, a.follow != null ? a.follow.GetComponent<Hazard>() : null));
             On(TakashiCues.HorizonBreaks, S + "deck", (v, f, at, a) => v.TakashiDeckBreaks(f, at, a.size.x));
             On(TakashiCues.StepLow, null, (v, f, _, _) => v.TakashiGathers(f, Hips(f), 8f, .9f));
             On(TakashiCues.StepGone, S + "gone", (v, f, _, _) => v.TakashiGone(f, f.MarkedBlinkX, TakashiAbilities.BackAt));
             On(TakashiCues.StepThere, S + "there", (v, f, _, _) => v.TakashiDeckRing(f, f.Pos.x, 1.2f, .3f));
             On(TakashiCues.SunLeaps, S + "leap", (v, f, _, _) => { v.TakashiDeckRing(f, f.Pos.x, 1.4f, .4f); v.TakashiFallMark(f, 48f); });
-            On(TakashiCues.SunLands, S + "sunfall", (v, f, _, _) => { float x = f.Pos.x + f.facing * 1.75f; v.TakashiDeckRing(f, x, 2.1f, .5f); v.TakashiFlames(f, x, 1.5f, 1.1f, 11); GameFeel.Shake(.3f); f.ArtHud?.NegativeFrames(2); });
+            On(TakashiCues.SunLands, S + "sunfall", (v, f, _, _) => { float x = f.Pos.x + f.facing * 1.75f; v.TakashiDeckRing(f, x, 2.1f, .5f); v.TakashiDeckStar(f, x, 1.5f, .8f); v.TakashiFlecks(new Vector2(x, Floor(f) + .2f), Vector2.right, 16, 1.1f, 23, .11f, 1.5f); GameFeel.Shake(.3f); f.ArtHud?.NegativeFrames(2); });
             On(TakashiCues.HeelTurns, S + "heel", (v, f, _, _) => v.TakashiCrescent(f, new Vector2(.35f, 1.35f), .95f, 200f, 358f, .22f, .22f));
             On(TakashiCues.PalmPushes, S + "palm", (v, f, _, _) => v.TakashiPush(f));
             On(TakashiCues.KneelLifts, S + "kneel", (v, f, _, _) => v.TakashiGathers(f, f.Pos + Vector2.up * 2.5f, 17f, 1.5f));
             On(TakashiCues.KneelWarns, null, (v, f, at, a) => v.TakashiRingWarns(f, a.follow != null ? a.follow.GetComponent<Hazard>() : null));
             On(TakashiCues.KneelBursts, S + "burst", (v, f, at, a) => { v.TakashiBurst(f, at, a.size.x * .5f); GameFeel.Shake(.4f); });
+            On(TakashiCues.RushCalls, S + "rally", (v, f, _, _) => { Vector2 at = Weapon(f, 1f); v.TakashiSpark(at, 1.1f, 26f, false); v.TakashiRound(at, .1f, 1.7f, .030f, .5f); v.TakashiDeckRing(f, f.Pos.x, 2.4f, .6f); });
+            On(TakashiCues.RushComes, S + "rush", (v, f, _, _) => { v.TakashiCrescent(f, new Vector2(.35f, 1.5f), 2.1f, 96f, 2f, .26f, .24f); v.TakashiSpark(Weapon(f, 1f), .8f, 18f, false); GameFeel.Shake(.16f); });
             On(TakashiCues.LastHome, S + "home", (v, f, _, _) => v.TakashiSpark(Hips(f) + new Vector2(f.facing * .15f, .05f), .30f, 12f, false));
             On(TakashiCues.LastClicks, S + "click", (v, f, _, _) => { v.TakashiRound(Hips(f) + new Vector2(f.facing * .15f, .05f), .08f, .62f, .028f, .22f); f.ArtHud?.NegativeFrames(2); });
             On(TakashiCues.VerdictFalls, S + "verdict", (v, f, _, _) => v.TakashiDeckRing(f, f.Pos.x, 3.2f, .9f));
@@ -56,7 +58,7 @@ namespace Kage
             On(TakashiCues.BrokenKneels, S + "kneels", (v, f, _, _) => { v.TakashiDeckRing(f, f.Pos.x + f.facing * .5f, 1.5f, .5f); v.TakashiDeckStar(f, f.Pos.x + f.facing * .55f, 1.3f, 1.5f); });
             On(TakashiCues.BrokenRises, null, (v, f, _, _) => v.TakashiDeckRing(f, f.Pos.x, 1.0f, .3f));
             On(TakashiCues.RageCoils, R + "coil", (v, f, _, _) => v.TakashiRageRing(f));
-            On(TakashiCues.RageRuns, R + "run", (v, f, _, _) => { v.TakashiRush(f); v.TakashiFlames(f, f.Pos.x, .8f, .6f, 7); });
+            On(TakashiCues.RageRuns, R + "run", (v, f, _, _) => v.TakashiRush(f));
             On(TakashiCues.RageSpent, null, (v, f, _, _) => v.TakashiDeckRing(f, f.Pos.x, .9f, .3f));
         }
 
@@ -172,7 +174,7 @@ namespace Kage
         }
 
         /// <summary>Flat shards, black with a lit edge, thrown off both sides of a line.</summary>
-        void TakashiFlecks(Vector2 at, Vector2 along, int count, float spread, int seed, float size = .075f, float force = 1f)
+        internal void TakashiFlecks(Vector2 at, Vector2 along, int count, float spread, int seed, float size = .075f, float force = 1f)
         {
             Vector2 n = new(-along.y, along.x);
             Dyn("TakashiFlecks", MeshKit.Alpha, Order + 52, .46f, false, (r, u) =>
@@ -205,26 +207,6 @@ namespace Kage
                 TkHoop(r, c, radius * go, w + .012f * (1f - u), TkVoid);
                 TkHoop(r, c, radius * go, w, u < .35f ? TkHot : TkSun);
                 TkHoop(r, c, radius * .58f * go, w * .55f, TkSun);
-            });
-        }
-
-        /// <summary>Flat tongues of fire that stand up off the deck and are gone: the tall ones in the middle.</summary>
-        internal void TakashiFlames(Fighter f, float x, float half, float height, int count)
-        {
-            float floor = Floor(f);
-            int seed = Mathf.RoundToInt(x * 37f) + count;
-            Dyn("TakashiFlames", MeshKit.Alpha, Order + 30, .42f, false, (r, u) =>
-            {
-                for (int pass = 0; pass < 3; pass++)
-                    for (int i = 0; i < count; i++)
-                    {
-                        float s = count > 1 ? i / (count - 1f) * 2f - 1f : 0f, k = TkDie(seed + i), late = Mathf.Clamp01((u - .12f * Mathf.Abs(s)) / (1f - .12f * Mathf.Abs(s)));
-                        float h = height * (1f - .55f * Mathf.Abs(s)) * (.6f + .6f * k) * TkQuick(late * 4f) * (1f - Brush.Smooth(.35f, 1f, late)), w = .085f * (.7f + .6f * k) * (1f - late);
-                        if (h < .03f) continue;
-                        float big = pass == 0 ? 1.18f : pass == 1 ? 1f : .55f;
-                        Vector2 foot = new(x + s * half * (1f + .18f * late), floor + .01f), top = foot + new Vector2(s * .35f * height + .1f * (k - .5f), h * big);
-                        Brush.Splinter(r, foot, top, .05f * (k - .5f), w * (pass == 0 ? 1.5f : pass == 1 ? 1f : .45f), .22f, pass == 0 ? TkVoid : pass == 1 ? TkFire : TkHot);
-                    }
             });
         }
 
@@ -333,7 +315,7 @@ namespace Kage
             });
         }
 
-        /// <summary>The kneeling sun goes off: a wheel of flat rays out of the blade, and fire along the whole ring.</summary>
+        /// <summary>The kneeling sun goes off: a wheel of flat rays out of the blade, and shards of the mirror along the whole ring.</summary>
         internal void TakashiBurst(Fighter f, Vector2 at, float radius)
         {
             float floor = Floor(f);
@@ -355,8 +337,7 @@ namespace Kage
                 TkHoop(r, new Vector2(at.x, floor + .02f), radius * go, .055f * left, TkVoid);
                 TkHoop(r, new Vector2(at.x, floor + .02f), radius * go, .034f * left, TkHot);
             });
-            TakashiFlames(f, at.x - radius * .8f, .35f, .8f, 4);
-            TakashiFlames(f, at.x + radius * .8f, .35f, .8f, 4);
+            TakashiFlecks(new Vector2(at.x, floor + .25f), Vector2.right, 20, radius * .85f, seed, .11f, 1.5f);
         }
 
         /// <summary>Cracks round a point of the deck that stay a while: where the sword stands in it.</summary>

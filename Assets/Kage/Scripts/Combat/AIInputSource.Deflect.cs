@@ -31,8 +31,16 @@ namespace Kage
         public int BlowsMet { get; private set; }
         public int BlowsRolled { get; private set; }
 
-        BossTuning.Deflect MeetingRow => Profiled && !_friendly && !LegacyReplay && _role.Id == "sub" && BossTuning.Current.deflect && (Style == null || DelayedReads)
+        /// <summary>
+        /// What he is ready with, or null for one who only reacts. Sub-bosses, and the one boss who has a row: Takashi. Until 2027-01-02 a boss's row was never looked at, so his 54 per cent stood in the table while
+        /// not one quick cut of Kage's could be turned aside: the jab lands 5 to 9 frames after it begins, and he reacts after 10.
+        /// </summary>
+        BossTuning.Deflect MeetingRow => Profiled && !_friendly && !LegacyReplay && _role.Id is "sub" or "boss" && BossTuning.Current.deflect && (Style == null || DelayedReads)
             ? BossTuning.Current.DeflectOf(_characterId) : null;
+
+        /// <summary>The frames he rests after a blow he has met, and how many he may meet in a row, in the phase he is in.</summary>
+        int MeetRest(Fighter self) => MeetingRow is { rest: { Length: > 0 } rest } ? rest[Mathf.Clamp(self.Phases?.Index ?? 0, 0, rest.Length - 1)] : BossTuning.Current.deflectRest;
+        int MeetRun(Fighter self) => MeetingRow is { run: { Length: > 0 } run } ? run[Mathf.Clamp(self.Phases?.Index ?? 0, 0, run.Length - 1)] : BossTuning.Current.deflectRun;
 
         /// <summary>Stands so that a guard or a step can come out of it now.</summary>
         static bool CanMeet(Fighter self) => self.Grounded && !self.GuardBroken &&
@@ -45,7 +53,7 @@ namespace Kage
             if (self.ParriesMade > _metParries)
             {
                 _metParries = self.ParriesMade;
-                Met();
+                Met(self);
             }
             if (!Strikes(self) && self.state is not (FState.Hitstun or FState.Launched or FState.Thrown or FState.Down)) return;
             _metRun = 0;
@@ -53,11 +61,11 @@ namespace Kage
             _slipped = false;
         }
 
-        void Met()
+        void Met(Fighter self)
         {
             BlowsMet++;
             _metRun++;
-            int rest = SpamStage >= 2 ? T.spamRest : BossTuning.Current.deflectRest;
+            int rest = SpamStage >= 2 ? Mathf.Min(T.spamRest, MeetRest(self)) : MeetRest(self);
             _nextReady = _polls + rest;
         }
 
@@ -70,11 +78,11 @@ namespace Kage
             var row = MeetingRow;
             if (row == null) return (0f, 0f);
             var t = BossTuning.Current;
-            float more = t.deflectRepeat * Mathf.Min(3, Repeats(m)) + t.deflectPressed * Mathf.Min(4, _beaten), all = row.parry + row.dodge;
+            float own = row.ParryIn(self), more = t.deflectRepeat * Mathf.Min(3, Repeats(m)) + t.deflectPressed * Mathf.Min(4, _beaten), all = own + row.dodge;
             float scale = 1f + more / Mathf.Max(.05f, all);         // what comes on top is shared out as he shares it himself
-            float parry = row.parry * scale * (heavy ? t.deflectHeavy : 1f), dodge = row.dodge * scale;
+            float parry = own * scale * (heavy ? Mathf.Max(t.deflectHeavy, row.heavy) : 1f), dodge = row.dodge * scale;
             if (SpamStage >= 2 && Style?.StepsAside != true) parry = Mathf.Max(parry, T.SpamParryFor(self.Tier) * oneButtonGuard * (heavy ? t.deflectHeavy : 1f));
-            float over = (parry + dodge) / Mathf.Max(.05f, t.deflectCap);
+            float over = (parry + dodge) / Mathf.Max(.05f, Mathf.Max(t.deflectCap, row.cap));
             return over > 1f ? (parry / over, dodge / over) : (parry, dodge);
         }
 
@@ -83,7 +91,7 @@ namespace Kage
         {
             var m = opp.move;
             if (level == HitLevel.Unblockable || ReadsThrow(m) || ReadsProjectile(m) || _window == null || ahead < 1) return BlowRead.Pass;
-            if (_polls < _nextReady || _metRun >= BossTuning.Current.deflectRun) return BlowRead.Pass;
+            if (_polls < _nextReady || _metRun >= MeetRun(self)) return BlowRead.Pass;
             var (parry, dodge) = MeetingChance(self, m, _window.heavy);
             // a guard he has just raised keeps the parry window shut for a while (ParryTuning.lockoutFrames): that press would only be a block
             int lead = ActTwoReader.LeadFrames(BlowRead.Parry), press = Mathf.Max(0, ahead - lead);
@@ -130,7 +138,7 @@ namespace Kage
                 DropGuard();
                 Evade(self, opp, style: Style != null);
                 _slipped = true;
-                Met();
+                Met(self);
             }
             else
             {

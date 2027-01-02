@@ -45,6 +45,7 @@ namespace Kage
                 .Travel(5, 33, -2.80f).Aloft((5, 0f), (19, 0.95f), (34, 0f))       // four tenths of a second in the air: a flip that can be seen
                 .Invuln(6, 34).NoPush(5, 34)
                 .Step(5, f => Piece(f, AkariRings.Leap, f.Pos, 0.3f)).Step(34, f => Piece(f, AkariRings.Land, f.Pos, 0.3f)).Step(35, FaceHim)
+                .Step(30, f => { if (f.PresentsCombat) f.CombatAudio?.PlayAt(f.Pos, "boss_akari_tell_gold", intensity: .82f); })
                 .Step(38, f => ThrowGold(f, VolleyMid, new Vector2(0.96f, 1.30f)))
                 .Step(44, f => ThrowGold(f, VolleyHigh, new Vector2(1.00f, 1.44f)))
                 .Step(50, f => ThrowPink(f, VolleyPink, new Vector2(0.98f, 1.24f))));

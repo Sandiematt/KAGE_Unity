@@ -369,17 +369,17 @@ A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shi
 | Clip | Name | Blows | Length |
 | --- | --- | --- | --- |
 | `FinisherBreakingWave` | Breaking Wave | jab, cross, low sweep, knee, roundhouse, heel out of the air | 2.9 s |
-| `FinisherRisingReed` | Rising Reed | low sweep, knee, jab, cross, jab, cross, uppercut | 3.3 s |
-| `FinisherIronGate` | Iron Gate | the grab, then jab, cross, jab, low sweep, knee, rear cross | 3.2 s |
-| `FinisherTurningSky` | Turning Sky | cross, jab, cross, double palm and pull, knee, roundhouse | 3.1 s |
+| `FinisherIronGate` | Iron Gate | the grab, then jab, cross, low sweep, knee, roundhouse | 2.7 s |
+| `FinisherTurningSky` | Turning Sky | low sweep, double palm and pull, knee, roundhouse | 2.3 s |
+
+**No finisher is a run of punches any more** (the owner, 2027-01-02: "remove the punch finisher"). Rising Reed and Hailfall are gone, and so are the two old ones with the fists, `FinisherPunchBarrage` and `FinisherKnockoutBlow`, as kills of their own. The sheets of those two stay: the others are cut from them.
 
 **The quick finishers** (the owner, 2026-12-29, after playing: "should be changed to fast paced, it is very slow, does not feel like a finisher") have taken the mixed ones' place on a sub-boss, when Kage's weapon has none of its own. `SpriteSplices.Finishers.cs` cuts them from the same clips, without the long windups and recoils, still at 45 drawings a second. He dashes in at 20 m/s, and with the hit-stops and the one breath of slow motion the knock-out comes 1.3 to 1.5 seconds after the press.
 
 | Clip | Name | Blows | Knock-out on frame |
 | --- | --- | --- | --- |
 | `FinisherThunderclap` | Thunderclap | jab, knee, roundhouse, heel out of the air | 64 |
-| `FinisherHailfall` | Hailfall | jab, cross, jab, cross, uppercut | 60 |
-| `FinisherBrokenGate` | Broken Gate | low sweep, knee, jab, rear cross | 56 |
+| `FinisherBrokenGate` | Broken Gate | low sweep, knee, jab, roundhouse | 52 |
 
 `contact` of the knee (`FinisherLegCombo`, exposure 10) and of the uppercut (`FinisherPunchBarrage`, 26 and 27) was set by hand in the manifests of KageCombat, KageKagetsu, KageShizuka and KageLent: the packer had it on the standing leg and on his chest. A new pack of these two clips needs it again.
 

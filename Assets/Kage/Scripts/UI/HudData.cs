@@ -98,6 +98,8 @@ namespace Kage
         public string Id, Name, Title;
         /// <summary>The art card's UI image id (<c>Content/CoreUI/UI/Img</c>), null = no card (the JS bosses without painted art have none).</summary>
         public string ArtId;
+        /// <summary>One card per combat phase, including phases sharing the same health bar.</summary>
+        public string[] PhaseArt;
         /// <summary>The boss's accent colour (JS <c>accent</c>): the card's aura and corner diamond.</summary>
         public Color Accent = new Color(0.784f, 0.137f, 0.184f);
         /// <summary>Where each later phase opens, as a health fraction (the dividers on the track).</summary>

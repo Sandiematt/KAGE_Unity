@@ -17,6 +17,8 @@ namespace Kage
         public const string SunLeaps = TakashiAbilities.Sunfall + ".leaps", SunLands = TakashiAbilities.Sunfall + ".lands", HeelTurns = TakashiAbilities.VoidHeel + ".turns", PalmPushes = TakashiAbilities.Palm + ".pushes";
         /// <summary>The sword over his head; the ring on the deck as far as it will reach; the burst.</summary>
         public const string KneelLifts = TakashiAbilities.KneelingSun + ".lifts", KneelWarns = TakashiAbilities.KneelingSun + ".warns", KneelBursts = TakashiAbilities.KneelingSun + ".bursts";
+        /// <summary>The burning sword is up and the sky answers; it points at Kage, and they come.</summary>
+        public const string RushCalls = TakashiAbilities.SwordRush + ".calls", RushComes = TakashiAbilities.SwordRush + ".comes";
         /// <summary>The blade goes home, and the click on which every line opens.</summary>
         public const string LastHome = TakashiAbilities.LastClick + ".home", LastClicks = TakashiAbilities.LastClick + ".click";
         // ---- the verdict
@@ -31,7 +33,7 @@ namespace Kage
         static readonly string[] PhaseThree =
         {
             GiantFalls, Seal, SkyBreaks, StandsInIt, LinesHang, HorizonLifts, HorizonFoot, HorizonRuns, HorizonBreaks, StepLow, StepGone, StepThere, SunLeaps, SunLands, HeelTurns, PalmPushes, KneelLifts,
-            KneelWarns, KneelBursts, LastHome, LastClicks, VerdictFalls, VerdictRises, VerdictPoints, ErasureLands, ErasureGlints, ErasureGone, ErasureDraws, BrokenKneels, BrokenRises, RageCoils, RageRuns,
+            KneelWarns, KneelBursts, RushCalls, RushComes, LastHome, LastClicks, VerdictFalls, VerdictRises, VerdictPoints, ErasureLands, ErasureGlints, ErasureGone, ErasureDraws, BrokenKneels, BrokenRises, RageCoils, RageRuns,
             RageSpent,
         };
 

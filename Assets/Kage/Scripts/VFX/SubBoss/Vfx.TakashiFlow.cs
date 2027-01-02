@@ -13,7 +13,7 @@ namespace Kage
         {
             readonly List<Vector2> _path = new(160);
             HitWindow _last;
-            public SunTrail(Fighter f, Transform parent) : base("Ring guard", parent, .24f, Vfx.Order + 46, f, MeshKit.Alpha) { }
+            public SunTrail(Fighter f, Transform parent) : base("Ring guard", parent, .24f, Vfx.Order + 46, f, MeshKit.Alpha, Flames.Paint(FlamePaint.Sun)) { }
             protected override bool Turns => true;
             protected override float Lead => 4;
             protected override Vector2 Hold(Fighter f) => HandR(f);
@@ -43,12 +43,29 @@ namespace Kage
                     tip.y = owner.Pos.y + _last.line(_last.to).Item2.y;
                     Brush.Straight(tip, tip - Vector2.right * (owner.facing * 3.4f), -.05f * owner.facing);
                     Draw(ribs[0], true, flame, phase, left, secs[^1].t);
+                    if (flame) Burn(ribs[1], left, secs[^1].t);
                     return;
                 }
                 if (!Brush.Way(_path, HandR(owner), blade ? 4.6f : 1.35f, Floor(owner))) return;
                 if (blade && (_last.strikeVector == StrikeVector.Thrust || Brush.Length < .45f))
                     Brush.Straight(secs[^1].b, secs[0].a, -.065f * owner.facing);
                 Draw(ribs[0], blade, flame, phase, left, secs[^1].t);
+                if (flame && blade) Burn(ribs[1], left, secs[^1].t);
+            }
+
+            /// <summary>The way his sword went burns on: a row of the game's fire along its outer edge, eaten up from the old end.</summary>
+            static void Burn(Ribbon r, float left, float clock)
+            {
+                if (left <= .05f || Brush.Length < .5f) return;
+                Flames.Start();
+                int last = Brush.Steps;
+                for (int i = 0; i <= last; i++)
+                {
+                    float t = i / (float)last, old = Mathf.Clamp01((t - left * 1.15f + .35f) / .35f);
+                    Vector2 back = (Brush.Line[Mathf.Min(last, i + 1)] - Brush.Line[Mathf.Max(0, i - 1)]).normalized;
+                    Flames.To(Brush.Line[i] - Brush.Side[i] * .05f, (Brush.Side[i] + back * .55f + Vector2.up * .25f).normalized, Mathf.Sin(Mathf.PI * Mathf.Clamp(t * .9f + .12f, 0f, 1f)) * .7f + .3f, Mathf.Max(old, i == 0 ? .6f : 0f));
+                }
+                Flames.Lay(r, .78f * (.55f + .45f * left), clock * .8f, from: clock * .37f);
             }
 
             static void Draw(Ribbon r, bool blade, bool flame, int phase, float left, float clock)
@@ -68,21 +85,6 @@ namespace Kage
                     return;
                 }
                 Brush.Stroke(r, width, left * .49f, end, seed, Fire, Steel, left);
-                for (int i = 1; i < Brush.Steps * end - 2; i += 2)
-                {
-                    float k = width * (.5f + Vfx.Hash(i, 4)) * left;
-                    var p = Brush.Line[i];
-                    var n = Brush.Side[i];
-                    var d = (Brush.Line[i + 1] - p).normalized;
-                    var q = p + (n + d) * (.68f * k);
-                    var tip = q + (d - n * .35f) * (.67f * k);
-                    var c = Sun.WithA(left);
-                    r.AddTriangle(p, p + d * k, q, Hot.WithA(left), Fire.WithA(left), c);
-                    r.AddTriangle(q, p + d * k, tip, c, Fire.WithA(left), Fire.WithA(0));
-                    Brush.Splinter(r, q, q + (n - d) * (.41f * k), 0, .009f, .42f, Hot.WithA(left));
-                    var ash = tip + Vector2.up * (.31f * (1 - left) + .13f * Vfx.Hash(i, 32));
-                    Brush.Drop(r, ash, -d, .017f * left, Sun);
-                }
                 Brush.Hair(r, 0, end, 0, width * .47f, Sun.WithA(left));
                 Brush.Hair(r, 0, end * .93f, width * .17f, width * .24f, Hot.WithA(left));
             }

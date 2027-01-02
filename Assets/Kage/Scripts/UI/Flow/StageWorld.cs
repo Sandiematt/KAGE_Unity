@@ -237,6 +237,7 @@ namespace Kage
             Player = fight.Spawn(Kind == StageWorldKind.Spar ? YoungKage.Def() : KageCharacter.Def(save, stageId), 0, new PlayerInputSource());
             if (!road)
             {
+                _audio.SetOpponent(foeDef.id);
                 Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel });
                 if (Kind == StageWorldKind.Spar)
                     Player.rig.wind = Foe.rig.wind = YoungPartSet.DojoDraft;
@@ -337,7 +338,7 @@ namespace Kage
 
         /// <summary>
         /// Makes what the fight would otherwise make in the middle of play, one piece a step, while the loading bar is up (<see cref="GameFlow"/>): the portraits of everybody who speaks in this
-        /// stage's scenes and fight lines. Each is a studio with a fighter of its own, built for one picture. Without this they are made as each one first speaks.
+        /// stage's scenes and fight lines. Only a custom loadout needs a studio snapshot.
         /// </summary>
         public System.Collections.IEnumerator WarmUp()
         {

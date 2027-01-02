@@ -44,6 +44,8 @@ MonoBehaviour:
   - Audio/SFX/UI/ui_toast_alert
   - Audio/SFX/UI/ui_toast_normal
   - Audio/the_battle_begins
+  - Fire/flame_burst
+  - Fire/flames
   - UI/Fonts/barlow_400
   - UI/Fonts/barlowc_600
   - UI/Fonts/cinzel_600
@@ -57,6 +59,54 @@ MonoBehaviour:
   - UI/Fonts/syuku_kanji
   - UI/Fonts/teko_600
   - UI/Fonts/yuji_kanji
+  - UI/Img/Portraits/akari_demon
+  - UI/Img/Portraits/garan
+  - UI/Img/Portraits/gonryu
+  - UI/Img/Portraits/gonryu_broken
+  - UI/Img/Portraits/hisame
+  - UI/Img/Portraits/hollow_flicker
+  - UI/Img/Portraits/hollow_husk
+  - UI/Img/Portraits/hollow_mimic
+  - UI/Img/Portraits/hollow_shade
+  - UI/Img/Portraits/hollow_ward
+  - UI/Img/Portraits/kage
+  - UI/Img/Portraits/kage_plain
+  - UI/Img/Portraits/kasane
+  - UI/Img/Portraits/kuroe
+  - UI/Img/Portraits/merchant
+  - UI/Img/Portraits/moro
+  - UI/Img/Portraits/nagi
+  - UI/Img/Portraits/npc_archivist
+  - UI/Img/Portraits/npc_clerk
+  - UI/Img/Portraits/npc_deserter
+  - UI/Img/Portraits/npc_peddler
+  - UI/Img/Portraits/npc_porter
+  - UI/Img/Portraits/npc_scavenger
+  - UI/Img/Portraits/npc_watcher
+  - UI/Img/Portraits/order_breaker
+  - UI/Img/Portraits/order_chainthrower
+  - UI/Img/Portraits/order_dancer
+  - UI/Img/Portraits/order_footman
+  - UI/Img/Portraits/order_guard
+  - UI/Img/Portraits/order_halberdier
+  - UI/Img/Portraits/order_ironclad
+  - UI/Img/Portraits/order_lamp
+  - UI/Img/Portraits/order_mirror
+  - UI/Img/Portraits/order_mute
+  - UI/Img/Portraits/order_powder
+  - UI/Img/Portraits/order_runner
+  - UI/Img/Portraits/order_shieldbearer
+  - UI/Img/Portraits/order_stalker
+  - UI/Img/Portraits/ronin
+  - UI/Img/Portraits/sayo
+  - UI/Img/Portraits/shiden
+  - UI/Img/Portraits/shizune
+  - UI/Img/Portraits/soma
+  - UI/Img/Portraits/survivor
+  - UI/Img/Portraits/takashi_domain
+  - UI/Img/Portraits/toll_soldier
+  - UI/Img/Portraits/tsugumi
+  - UI/Img/Portraits/utsushi
   - UI/Img/big_w_hibari
   - UI/Img/big_w_iwakudaki
   - UI/Img/big_w_kagehira_yurei
@@ -155,6 +205,7 @@ MonoBehaviour:
   - UI/Img/kage_wordmark
   - UI/Img/reveal_akari
   - UI/Img/reveal_raikon
+  - UI/Img/reveal_takashi
   - UI/Img/splash_a
   - UI/Img/splash_e
   - UI/Img/splash_g
@@ -216,6 +267,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7f99a8017e2ebcf4aa0dbdd83ba89767, type: 3}
   - {fileID: 8300000, guid: 22a751ab62963e54fa371c8aec65f659, type: 3}
   - {fileID: 8300000, guid: 9e03e35af97f4a5cb2887cc648521d7c, type: 3}
+  - {fileID: 11700000, guid: e45c94ad1dc8aa84fa745248454df2b3, type: 3}
+  - {fileID: 11700000, guid: 10a7fd8377c920746ac1244e697c1acf, type: 3}
   - {fileID: 12800000, guid: 32e3371ac34eb6448bc2d73b703500ff, type: 3}
   - {fileID: 12800000, guid: 2b1c13e46ba6bc94288a66ac70376c4b, type: 3}
   - {fileID: 12800000, guid: 5ed585944e1eb874b88e807fc2a61fa6, type: 3}
@@ -229,6 +282,54 @@ MonoBehaviour:
   - {fileID: 12800000, guid: 6178c5a2af53c83429b29820ee12ed96, type: 3}
   - {fileID: 12800000, guid: 652123989086c174b863fe4cf2a8bff2, type: 3}
   - {fileID: 12800000, guid: ab357f21a4619ab4da09bbab23b64b04, type: 3}
+  - {fileID: 2800000, guid: dfd3937a6a7549468f216bea11a97f03, type: 3}
+  - {fileID: 2800000, guid: 2b813aa4622f4b4892fc16f521f6cd00, type: 3}
+  - {fileID: 2800000, guid: a1348effc9f841b98f756215ff230639, type: 3}
+  - {fileID: 2800000, guid: 890be2701c034f4ebe8b5b3fcd5c6e2b, type: 3}
+  - {fileID: 2800000, guid: e57055414fe84f7792063d791ed433fc, type: 3}
+  - {fileID: 2800000, guid: af22d2ee0938462f97881a4f112737e8, type: 3}
+  - {fileID: 2800000, guid: cd8694303c1348448f750fa7ac88c5b3, type: 3}
+  - {fileID: 2800000, guid: 61eb698f68f342b19fe8bb302284cbda, type: 3}
+  - {fileID: 2800000, guid: beeda2c679654ede99fb9286d5b7df85, type: 3}
+  - {fileID: 2800000, guid: 12b3684331a94e2db1989c2fb4e90c2e, type: 3}
+  - {fileID: 2800000, guid: 80462d370712418986c19784708279d9, type: 3}
+  - {fileID: 2800000, guid: 031e76defed148c99e3dab25100902c3, type: 3}
+  - {fileID: 2800000, guid: 6f4ff5eb8de64b73b30f333f5f726ddd, type: 3}
+  - {fileID: 2800000, guid: 10d15651d46342c78d87d04e074e9d54, type: 3}
+  - {fileID: 2800000, guid: 6f51ec04a58647cfa10a91909820bd2f, type: 3}
+  - {fileID: 2800000, guid: 124f5f9e20774331b9194746d708619a, type: 3}
+  - {fileID: 2800000, guid: d93ae1aadd8c4581b9fdbfcdeaba4d62, type: 3}
+  - {fileID: 2800000, guid: e4cbd2f4b3044e4182171dae85c3bfe1, type: 3}
+  - {fileID: 2800000, guid: 4cbbcb47174b4e9f9c325809cb79e603, type: 3}
+  - {fileID: 2800000, guid: 34a710ba52384ff3a8775232ab3a4eef, type: 3}
+  - {fileID: 2800000, guid: f4e282b1d4c04d9e9071e0b761edf21d, type: 3}
+  - {fileID: 2800000, guid: 56b838596b1849fcb6439cac95554fa8, type: 3}
+  - {fileID: 2800000, guid: 6a943293f3404b10830420879b396db3, type: 3}
+  - {fileID: 2800000, guid: 456c10878b054cf48589b2946522a2cc, type: 3}
+  - {fileID: 2800000, guid: 4f559a0597654d61a345b7edf037c9d8, type: 3}
+  - {fileID: 2800000, guid: da1be211b2964b6abb210d008a4a2805, type: 3}
+  - {fileID: 2800000, guid: 83f02e77842a4cf99b38c23a418b138e, type: 3}
+  - {fileID: 2800000, guid: 2306337d8776443cb192933005405c72, type: 3}
+  - {fileID: 2800000, guid: f17edb9d62164f80adfbb0a6a97e03d6, type: 3}
+  - {fileID: 2800000, guid: cf3eb5e42019400c938b47f5bd72c351, type: 3}
+  - {fileID: 2800000, guid: b16ba850ff324daebceec3cd57e92cd1, type: 3}
+  - {fileID: 2800000, guid: 41738daaef39480194c696e81af67f42, type: 3}
+  - {fileID: 2800000, guid: f0fa2b9f00dd4c72a90f8134e0b58f2e, type: 3}
+  - {fileID: 2800000, guid: 5ad9946996324422b97688a908d59112, type: 3}
+  - {fileID: 2800000, guid: 8a8b6533f1f940eca9acb7a7a55f9287, type: 3}
+  - {fileID: 2800000, guid: 2d2cfffcc2c24b4caf0b2ae9c8c60624, type: 3}
+  - {fileID: 2800000, guid: f258ff77eeba4bf1b7e6594c0f649124, type: 3}
+  - {fileID: 2800000, guid: 9e8f04c7f95f4dd7a47d5567f6391e1c, type: 3}
+  - {fileID: 2800000, guid: 517073297a2240c3837af265dc33e4c8, type: 3}
+  - {fileID: 2800000, guid: 36f9720b84cb4ecb86c6d66165685bed, type: 3}
+  - {fileID: 2800000, guid: 36a3b005ad2b45e29b650223a8c83291, type: 3}
+  - {fileID: 2800000, guid: af472808cdd7439eb793b233360ae53e, type: 3}
+  - {fileID: 2800000, guid: 6914f1aafc8743f1abf3e17d19ee4e01, type: 3}
+  - {fileID: 2800000, guid: 6c3c6b3e3a8b4713b094416973011c0d, type: 3}
+  - {fileID: 2800000, guid: b1e2074274c74b6ea392f974c68a409c, type: 3}
+  - {fileID: 2800000, guid: e1c06fbedd08409282d457937bb47cdf, type: 3}
+  - {fileID: 2800000, guid: 2b2d0d6b12904218afb861c603cf1ebb, type: 3}
+  - {fileID: 2800000, guid: 5ebcaba201c047148248cab0052fd293, type: 3}
   - {fileID: 2800000, guid: 8812fc1466004ee68c42c66ef943f24f, type: 3}
   - {fileID: 2800000, guid: d43b8086e6b2a114e9c2ecce520ccc78, type: 3}
   - {fileID: 2800000, guid: f82ae0fcdba71114893bd4adab6891ac, type: 3}
@@ -327,6 +428,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: bdafde0563b6fef49b5fcd161707a8e8, type: 3}
   - {fileID: 2800000, guid: 14ca15bd3aae4a5bbb0236086b7d2044, type: 3}
   - {fileID: 2800000, guid: c33eceda6272f304584fc8a2bf720997, type: 3}
+  - {fileID: 2800000, guid: f0969970d54e8f24288daa6257cf688b, type: 3}
   - {fileID: 2800000, guid: 04909b45c36bd91499bbde806cdc54b0, type: 3}
   - {fileID: 2800000, guid: 82284f2857628074787cec681e0aacf0, type: 3}
   - {fileID: 2800000, guid: fc2373839c6e9d341bdc5be15c41f930, type: 3}

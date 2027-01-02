@@ -45,7 +45,9 @@ namespace Kage
             // ---- far: two low pale ridges, below the chest of whoever fights, so that he stands against the light sky: Kage and the foes of the roads are
             // black, and the sub-bosses' yellows are told from the ridges by their ink ----
             const BackdropLayer F = BackdropLayer.Far;
-            float from = c.From(F), to = c.To(F);
+            // Takashi's Susanoo takes the camera further back than any other fight, and past the ends of the stage
+            const float Wider = 9f;
+            float from = c.From(F) - Wider, to = c.To(F) + Wider;
             c.Poly(F, "FarRidge", Range(from, to, 0.80f, 0.24f, 0.9f, 19 + c.Seed % 17, -3f, 1.4f), FarRidge, 0);
             c.Poly(F, "NearRidge", Range(from, to, 0.46f, 0.18f, 1.3f, 43 + c.Seed % 17, -3f, 1.1f), NearRidge, 1);
 

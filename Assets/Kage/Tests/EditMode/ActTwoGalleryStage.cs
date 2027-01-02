@@ -640,6 +640,9 @@ namespace Kage.Tests
             Look(new Vector2(Rig.ClampX((left + right) / 2f, size * 16f / 9f), size * .64f), size);
         }
 
+        /// <summary>The camera is where its own follow has brought it (the caller calls <see cref="CameraRig.Follow"/> on every step), and not at once where it wants to be.</summary>
+        public bool CameraRolls;
+
         /// <summary>A picture of this moment. The caller destroys it.</summary>
         public Texture2D Shoot(int width, int height)
         {
@@ -647,7 +650,7 @@ namespace Kage.Tests
                 _targets[(width, height)] = target = new RenderTexture(width, height, 24) { antiAliasing = 4 };
             _cam.targetTexture = target;
             _cam.aspect = width / (float)height;
-            Rig.Snap();
+            if (!CameraRolls) Rig.Snap();
             Try("the impact frame", () => Call(_vfx, "TickSky"));
             Try("the post effects", () => Call(typeof(GameFeel), "ApplyPost", Read(_host, "_bloom"), Read(_host, "_vig"), Read(_host, "_ca"), Hero));
             _cam.Render();

@@ -31,6 +31,10 @@ namespace Kage
         public static void SilenceRing(Fighter boss, float fill) => Scene(boss)?.Ring(fill);
         public static void Crack(Fighter boss) => Scene(boss)?.Crack();
         public static void Ripple(Fighter boss, float x, float strength) => Scene(boss)?.Ripple(x, strength);
+        /// <summary>One of the swords that hang in the sky over <paramref name="x"/> lights up and is gone upward: it is one of those that come down (<see cref="TakashiAbilities.SwordRush"/>).</summary>
+        public static void Detach(Fighter boss, float x) => Scene(boss)?.Detach(x);
+        /// <summary>He has called them: every sword of the sky stands to, point down and bright, until he lets them go.</summary>
+        public static void Rally(Fighter boss, bool on) => Scene(boss)?.Rally(on);
     }
 
     /// <summary>One unit is half the height of the view. Only the mirror and the opening of the dome need the world underneath.</summary>
@@ -46,8 +50,8 @@ namespace Kage
         static readonly Vector2 Sun = new(0, High);
         static readonly Color Night = KMath.Hex("#05040a"), Gold = KMath.Hex("#ffb82e"), Flame = KMath.Hex("#ff6e1a"),
             Hot = KMath.Hex("#fff6cc"), Smoke = KMath.Hex("#24192a"), Dawn = KMath.Hex("#efc771");
-        readonly Ribbon[] _wheels = new Ribbon[4], _swords = new Ribbon[2];
-        Ribbon _sky, _wind, _sun, _sea, _glass, _mist, _break;
+        readonly Ribbon[] _wheels = new Ribbon[4], _far = new Ribbon[5];
+        Ribbon _near, _sky, _wind, _sun, _sea, _glass, _mist, _break;
         Transform _screen, _void;
         Runner _runner;
         MeshOwner _meshes;
@@ -124,8 +128,9 @@ namespace Kage
             _void.SetParent(_screen, false);
             _sky = Sheet("Obsidian", -986);
             _wind = Sheet("Time", -985);
-            _swords[0] = Sheet("Far swords", -984);
-            _swords[1] = Sheet("Near swords", -983);
+            for (int i = 0; i < _far.Length; i++) _far[i] = Sheet("Far swords", -984);
+            _near = Sheet("Near swords", -983);
+            HangSwords();
             _glass = Sheet("Memory", -982);
             _mist = Sheet("Last light", -981);
             for (int i = 0; i < 4; i++) _wheels[i] = Sheet("Astrolabe", -980 + i);
@@ -165,8 +170,11 @@ namespace Kage
             for (int i = 0; i < 4; i++)
                 _wheels[i].renderer.transform.localRotation = Quaternion.Euler(0, 0, Age * (i % 2 == 0 ? 1 : -1) * (2.4f + i * 1.1f));
             float slip = View.center.x / _scale;
-            for (int i = 0; i < 2; i++)
-                _swords[i].renderer.transform.localPosition = new Vector2(-slip * (.028f + .064f * i), _ground * (.06f + .12f * i));
+            // the far ones sink without an end: each sheet is drawn twice, one above the other, and goes back by one as it has sunk by one
+            for (int i = 0; i < _far.Length; i++)
+                _far[i].renderer.transform.localPosition = new Vector2(-slip * .028f + .022f * Mathf.Sin(Age * (.21f + .05f * i) + i * 2f), _ground * .06f - Mathf.Repeat(Age * (.016f + .007f * i) + .2f * i, 1f) * FarHigh);
+            _near.renderer.transform.localPosition = new Vector2(-slip * .092f, _ground * .18f);
+            Swords(dt);
             Memories(slip);
             Eclipse();
             Mirror();

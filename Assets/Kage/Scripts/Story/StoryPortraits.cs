@@ -8,14 +8,8 @@ using UnityEngine.Rendering.Universal;
 namespace Kage
 {
     /// <summary>
-    /// The speakers' portraits in the dialogue box (SAN-135, GLOSSARY: story scene). A <see cref="PortraitKind.Rig"/> portrait is a
-    /// head-and-shoulders render of the speaker's in-game character, built as the fights build it (<see cref="FightBuilder.Spawn"/>) in a studio
-    /// far off every stage, drawn once by a small camera into a transparent texture and put away. Kage and every sprite fighter (Act I and Act II
-    /// foes) are drawn from their current sprite sets (<see cref="Shoot"/>, which takes Kage's HUD medal too), with Kage wearing his equipped
-    /// armour and headwear. Non-fighting speakers (<see cref="StoryActor"/>) and part-set characters (Akari, young Kage, young Rem) stand as
-    /// their part sets in their reference pose. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's boss card);
-    /// a <see cref="PortraitKind.Machine"/> portrait has no picture yet, only its waveform colour.
-    /// Render on the main thread outside a camera's render (an Update), as <see cref="HudPortrait"/> does.
+    /// Shared CoreUI cards for dialogue and fight lines. Custom Kage equipment is captured once
+    /// per loadout. Recordings keep their waveform, and the stage owns only its camera snapshots.
     /// </summary>
     public sealed class StoryPortraits : IDisposable
     {
@@ -63,7 +57,7 @@ namespace Kage
                 {
                     case PortraitKind.Rig:
                         var def = own ?? DefOf(sp.portrait.character);
-                        if (def != null) t = Render(def, sp.Left ? 1f : -1f, _sprites);
+                        if (def != null) t = (Texture)PortraitCards.Find(def) ?? Render(def, sp.Left ? 1f : -1f, _sprites);
                         break;
                     case PortraitKind.Card:
                         t = Ui.Tex(sp.portrait.card);
@@ -95,7 +89,7 @@ namespace Kage
         /// </summary>
         public static RenderTexture Render(CharacterDef def, float face, StageSprites sprites = null)
         {
-            var rt = new RenderTexture(Width, Height, 16, RenderTextureFormat.ARGB32) { name = "StoryPortrait_" + def.id, antiAliasing = 4 };
+            var rt = new RenderTexture(Width, Height, 16, RenderTextureFormat.ARGB32) { name = "StoryPortrait_" + def.id, antiAliasing = 1 };
             rt.Create();
             Shoot(def, face, rt, KageBust, sprites: sprites);
             return rt;
@@ -219,7 +213,7 @@ namespace Kage
                         if (isKage)
                         {
                             dressed = f;
-                            if (kage.Sharp) f.Sprites.Density = 2;
+                            if (kage.Sharp) f.Sprites.Density = PlatformQuality.MostGearDensity;
                             f.Sprites.Draw(0f);
                             if (f.TryGetComponent<ArmorAura>(out var light)) light.Still(LightAt);
                             LegendaryHelmetFire.Still(f);
@@ -255,7 +249,7 @@ namespace Kage
 
                 camGo = new GameObject("StoryPortraitCamera") { hideFlags = HideFlags.HideAndDontSave };
                 var cam = camGo.AddComponent<Camera>();
-                cam.enabled = false;
+                cam.enabled = cam.allowMSAA = false;
                 cam.orthographic = true;
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
@@ -278,6 +272,9 @@ namespace Kage
                 Physics2D.simulationMode = physics;
             }
         }
+
+        internal static Vector2 FrameBust(Fighter fighter, float aspect, out float half) =>
+            Frame(fighter, 1f, KageBust, aspect, out half);
 
         /// <summary>
         /// Where the camera stands, and half the height it sees, for <paramref name="crop"/> of the dressed Kage: a tall helmet and a halo are held whole.

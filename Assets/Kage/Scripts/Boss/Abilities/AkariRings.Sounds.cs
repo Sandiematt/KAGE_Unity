@@ -87,6 +87,10 @@ namespace Kage
 
         }
 
+        internal static void LockPass(Fighter owner, Vector2 at, float speed) =>
+            owner.CombatAudio?.PlayAt(at, "boss_akari_ring_whip", intensity: .82f,
+                pitch: Mathf.Lerp(.93f, 1.16f, Mathf.InverseLerp(5f, 26f, speed)));
+
         /// <summary>World metres from Kage. Keep warnings intelligible even across the arena.</summary>
         public static float DistanceGain(float metres, bool warning) =>
             Mathf.Lerp(1f, warning ? .86f : .48f, Mathf.InverseLerp(1.5f, 9f, metres));
@@ -127,7 +131,16 @@ namespace Kage
                 gain *= judgment ? .42f : Mathf.Lerp(.72f, .94f, force);
                 pitch -= .07f * force;
             }
-            if (moment == RingCue.Strike) gain *= Mathf.Lerp(1f, .32f, phase * .5f);
+            if (moment is RingCue.Strike or RingCue.Snap or RingCue.Chain or RingCue.Flight)
+            {
+                float speed = owner != null ? owner.PlaybackRate : 1f;
+                pitch *= Mathf.Clamp(speed / 1.12f, .92f, 1.16f) * (heavy ? .92f : 1f);
+            }
+            if (moment == RingCue.Strike) gain *= Mathf.Lerp(1f, .52f, phase * .5f);
+            if (moment == RingCue.Parry) gain *= .52f; // glass rim above the player's steel
+            if (moment == RingCue.Guard) { gain *= .46f; pitch *= .72f; }
+            if (id == JudgmentRise) pitch = 1.65f; // the shorter lift before Judgment
+            if (id is MaskWave or JudgmentWave or OrbitWave) audio.EndVacuum();
             if (id == BeatMark) gain *= .68f;
             audio.PlayKeyIn(key, bus, gain, pitch, pan);
 

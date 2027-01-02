@@ -29,7 +29,7 @@ namespace Kage
         /// <summary>Phase III.</summary>
         public const string DomainExpansion = "takashi.domainExpansion", SolarCuts = "takashi.solarCuts", InfiniteCuts = "takashi.infiniteCuts", FracturedHorizon = "takashi.fracturedHorizon",
             FlashStep = "takashi.flashStep", SolarCleave = "takashi.solarCleave", Sunfall = "takashi.sunfall", VoidHeel = "takashi.voidHeel", KneelingSun = "takashi.kneelingSun", Palm = "takashi.palm",
-            RisingSun = "takashi.risingSun", LastClick = "takashi.lastClick";
+            RisingSun = "takashi.risingSun", LastClick = "takashi.lastClick", SwordRush = "takashi.swordRush";
         /// <summary>The verdict, and the rage art.</summary>
         public const string Verdict = "takashi.verdict", VerdictCuts = "takashi.verdictCuts", Erasure = "takashi.erasure", VerdictBroken = "takashi.verdictBroken", RageCatch = "takashi.rageCatch",
             RageLaunch = "takashi.rageLaunch";

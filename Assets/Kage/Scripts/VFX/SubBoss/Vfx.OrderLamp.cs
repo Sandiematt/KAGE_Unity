@@ -165,8 +165,7 @@ namespace Kage
         internal void LampFire(Hazard h, float left, float right, float floor)
         {
             float wide = right - left;
-            int count = Mathf.Max(3, Mathf.RoundToInt(wide / .17f));
-            float shut = -1f, from = h.Owner != null ? h.Owner.facing : 1f;
+            float shut = -1f, from = h.Owner != null ? h.Owner.facing : 1f, fire = 0f;
             const float Life = 9f;
             for (int row = 0; row < 2; row++)
             {
@@ -194,15 +193,21 @@ namespace Kage
                         r.Add(new Vector2(left, floor), new Vector2(left, floor + .035f), scorch, scorch);
                         r.Add(new Vector2(right, floor), new Vector2(right, floor + .035f), scorch, scorch);
                     }
-                    for (int band = 0; band < 3; band++)
-                        for (int i = front ? 1 : 0; i < count; i += 2)
-                        {
-                            float t = (i + .5f) / count, beat = .5f + .5f * Mathf.Sin(now * (11f + i % 3 * 2.3f) + i * 1.9f), edge = Mathf.Min(1f, 5f * Mathf.Min(t, 1f - t) + .45f);
-                            float tall = (front ? .3f : .46f) * (.62f + .38f * beat) * edge * high;
-                            LampTongue(r, new Vector2(left + wide * t, floor), .115f * (.8f + .2f * high), tall, -from * .05f + .05f * Mathf.Sin(now * 6f + i), band, 1f);
-                        }
+                    fire = high;
                     if (front && h != null && h.Alive && h.Struck && h.Age % 9 == 0)
                         Puff(new Vector2(left + wide * (.5f + .45f * Mathf.Sin(h.Age * 1.7f)), floor + .4f), new Vector2(.1f, .7f), new Color(.13f, .13f, .14f, .55f), .2f, .8f);
+                    return true;
+                });
+            }
+            // the fire itself is the game's (Flames.cs): one row behind whoever is in it, a lower one before him
+            for (int row = 0; row < 2; row++)
+            {
+                bool front = row == 1;
+                Track(front ? "Lamp flames" : "Lamp flames behind", Flames.Paint(FlamePaint.Ember), front ? Order + 39 : Order - 1, Life, (r, u) =>
+                {
+                    if (h == null || !h.Alive) { if (shut < 0f || u * Life - shut > .16f) return false; }
+                    else if (!h.Struck) return true;
+                    Flames.Ground(r, left - .05f, right + .05f, floor - .02f, (front ? .55f : .98f) * Mathf.Max(.15f, fire), u * Life, front ? .4f : .1f, .5f * (1f - fire), -from * .12f);
                     return true;
                 });
             }

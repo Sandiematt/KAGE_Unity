@@ -205,6 +205,25 @@ namespace Kage.Tests
             Assert.IsNull(View(save, "act1", "act1.sub1").Card.BossArt);
         }
 
+        [TestCase("act1", "raikon")]
+        [TestCase("act2", "akari")]
+        [TestCase("act3", "takashi")]
+        public void Boss_reveal_uses_the_campaign_art_in_CoreUI(string chapter, string boss)
+        {
+            var view = View(GameRules.DefaultSave(false), chapter, chapter + ".boss");
+            Assert.AreEqual(boss, view.Card.BossArt);
+            Assert.IsNull(view.Card.PortraitFoe);
+            if (chapter == "act3") Assert.AreEqual("父", view.Stages.Single(s => s.Selected).Glyph);
+
+            var key = "UI/Img/reveal_" + boss;
+            var art = CoreContent.Load<UnityEngine.Texture2D>(key);
+            Assert.IsNotNull(art);
+            var index = UnityEditor.AssetDatabase.LoadAssetAtPath<CoreIndex>("Assets/Kage/Content/CoreIndex.asset");
+            int slot = System.Array.IndexOf(index.paths, key);
+            Assert.GreaterOrEqual(slot, 0);
+            Assert.AreEqual(art, index.assets[slot]);
+        }
+
         [Test]
         public void Tsugumis_campaign_card_names_her_and_has_no_gear_spoils()
         {

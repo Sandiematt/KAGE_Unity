@@ -475,28 +475,10 @@ namespace Kage
             }
         }
 
-        RenderTexture merchantPortrait;
-
-        // One still per visit, shared by every selection. The story studio puts its camera away after the shot.
-        public Texture MerchantPortrait()
-        {
-            if (merchantPortrait == null)
-                merchantPortrait = new RenderTexture(160, 190, 16, RenderTextureFormat.ARGB32) { name = "MerchantPortrait", antiAliasing = 1 };
-            if (!merchantPortrait.IsCreated())
-            {
-                merchantPortrait.Create();
-                StoryPortraits.Shoot(Merchant.Def(), 1f, merchantPortrait, default);
-            }
-            return merchantPortrait;
-        }
+        public Texture MerchantPortrait() => Ui.Tex(PortraitCards.Key(Merchant.Id));
 
         void OnDestroy()
         {
-            if (merchantPortrait != null)
-            {
-                merchantPortrait.Release();
-                DestroyImmediate(merchantPortrait);
-            }
             DropWaiting();
             Clear();
             if (displayed != sheets) displayed?.Close();

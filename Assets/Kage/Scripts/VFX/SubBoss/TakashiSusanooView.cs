@@ -38,6 +38,7 @@ namespace Kage
             public int order;
             public string hand;
             public bool fill, held, front, under;
+            public Limb_ limb;
             public Quaternion turn;
         }
 
@@ -110,7 +111,7 @@ namespace Kage
                 _sprites.Add(sprite);
             }
 
-            _paint = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha, "Kage Susanoo", atlas);
+            _paint = new Material(Resources.Load<Shader>("Kage/KageTitan")) { name = "Kage Susanoo", mainTexture = atlas, renderQueue = 3000 };
             _drawn = new Drawn[_file.parts.Length];
             for (int i = 0; i < _drawn.Length; i++)
             {
@@ -121,7 +122,8 @@ namespace Kage
                 on.transform.localRotation = Clockwise(part.turn);
                 on.sprite = cut[part.sprite];
                 on.sharedMaterial = _paint;
-                _drawn[i] = new Drawn { on = on, order = Order(part.group), hand = part.hand, fill = part.sprite == FillName, held = part.bone == Weapon, front = part.group == "front" && (part.bone is "ChestCore" or "Skirt"), under = part.group == "back" && part.bone == "ChestCore", turn = on.transform.localRotation };
+                _drawn[i] = new Drawn { on = on, order = Order(part.group), hand = part.hand, fill = part.sprite == FillName, held = part.bone == Weapon, front = part.group == "front" && (part.bone is "ChestCore" or "Skirt"), under = part.group == "back" && part.bone == "ChestCore", turn = on.transform.localRotation,
+                    limb = part.bone == Weapon ? Limb_.Blade : part.bone is "ShoulderR" or "ElbowR" or "WristR" ? Limb_.Near : part.bone is "ShoulderL" or "ElbowL" or "WristL" ? Limb_.Far : Limb_.Trunk };
             }
 
             Measure();
@@ -163,7 +165,8 @@ namespace Kage
             foreach (var d in _drawn)
             {
                 d.on.enabled = (_out || _f is null) && (d.hand.Length == 0 || d.hand == near || d.hand == far && !(d.held && nearHolds));
-                d.on.color = new Color(1f, 1f, 1f, (d.fill ? frontFill : 1f) * (d.front ? _veil : 1f));
+                float dark = 1f - Lit(d.limb);         // what is in the shade keeps its warmth
+                d.on.color = new Color(1f - dark * .86f, 1f - dark, 1f - dark * 1.10f, (d.fill ? frontFill : 1f) * (d.front ? _veil : 1f));
             }
             if (nearHolds || farHand == Hand.Grip) Grip(nearHolds ? "WristR" : "WristL", nearHolds ? "near grip" : "far grip");
         }

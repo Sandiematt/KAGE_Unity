@@ -77,6 +77,19 @@ namespace Kage.Tests
         public void RenderMixed(string weapon, string foeId, bool sprites, int seed) =>
             Render(weapon, foeId, sprites, HitPoint.FootN, 10, 1.5f, seed: seed);
 
+        /// <summary>The same pictures without the test runner, of every mixed finisher that comes up against a mini-boss: py Tools/kage_unity.py finish -executeMethod Kage.Tests.FinisherReviewRender.Mixed -quit</summary>
+        public static void Mixed()
+        {
+            foreach (int seed in new[] { 1, 2, 3, 4, 5, 6 })
+            {
+                var r = new FinisherReviewRender();
+                r.SetUp();
+                try { r.Render("mumei", OrderIronclad.Id, true, HitPoint.FootN, 10, 1.5f, seed: seed); }
+                catch (System.Exception e) { Debug.LogError("Mixed finisher " + seed + ": " + e); }
+                finally { r.TearDown(); }
+            }
+        }
+
         /// <summary>The last blow of the finishers that leave the weapon in the foe, the blood, and Kage without it, every six frames (finisher-left-&lt;weapon&gt;-...png).</summary>
         [TestCase("mizuchi", global::Kage.Kuroe.Id, true)]
         [TestCase("vanguard_yari", global::Kage.Garan.Id, true)]

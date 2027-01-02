@@ -25,10 +25,11 @@ namespace Kage
         public override bool SharedPunish => false;
 
         // ---------------------------------------------------------------- by phase: how sure he is of what he sees, one roll for each thing Kage does
-        static readonly float[] JumpRoll = { .60f, .72f, .66f, .84f }, PunishRoll = { .62f, .74f, .64f, .86f }, MashRoll = { .40f, .44f, .40f, .48f }, ParryRoll = { .34f, .40f, .30f, .44f };
-        const float ParryPerRepeat = .12f, ParryCap = .72f;
+        static readonly float[] JumpRoll = { .60f, .72f, .66f, .84f }, PunishRoll = { .62f, .74f, .64f, .86f }, MashRoll = { .40f, .44f, .40f, .48f }, ParryRoll = { .62f, .68f, .32f, .46f };
+        const float ParryPerRepeat = .12f;
+        static readonly float[] ParryCap = { .86f, .88f, .72f, .74f };
         /// <summary>Frames after a blow of his before he wants the next one that no string brings. In the last phase the walk comes before it.</summary>
-        static readonly int[] Rests = { 9, 7, 16, 10 };
+        static readonly int[] Rests = { 13, 11, 16, 10 };
         /// <summary>Where he wants to stand, and from where he comes nearer.</summary>
         static readonly float[] Near = { 1.05f, 1.55f, 1.30f, 1.60f };
         /// <summary>The cold walk of the last phase: how often it comes after a blow, and how long it lasts at the most.</summary>
@@ -61,7 +62,7 @@ namespace Kage
             new[] { Crescent, Headbutt, Grip }, new[] { LeapExecution, EclipseCleave, IaiFlash }, new[] { HeavenSplitter, TitanGrasp }, new[] { Sunfall, SolarCleave, SolarCuts },
         };
         /// <summary>What may be begun over a Kage who lies there: it is not out before he is on his feet.</summary>
-        static readonly string[] WhileHeIsDown = { Tsunami, EclipseBeam, InfiniteCuts, LastClick, Zanshin };
+        static readonly string[] WhileHeIsDown = { Tsunami, EclipseBeam, InfiniteCuts, SwordRush, LastClick, Zanshin };
         static readonly string[][] AfterHis = { new[] { Collarbone, Clinch, Flurry }, new[] { ElbowTurn, MasterCut }, new[] { ColossalTrap, Flurry }, new[] { SolarCuts, VoidHeel } };
 
         static StyleResponse Play(string id) => StyleResponse.Ability(id);
@@ -225,11 +226,14 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- Kage's blows
-        /// <summary>A parry, more for each time Kage has just thrown the same one. What he lets pass is the shared profile's, which guards.</summary>
+        /// <summary>
+        /// A parry, more for each time Kage has just thrown the same one: this is for the blows that are slow enough to be seen. The quick ones he expects (<see cref="BossTuning.deflects"/>, AIInputSource.Deflect.cs).
+        /// What he lets pass is the shared profile's, which guards.
+        /// </summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
             if (blow.isThrow || blow.hits.Count == 0) return BlowRead.Pass;
-            return v.Chance(Mathf.Min(ParryCap, ParryRoll[Tier(v)] + ParryPerRepeat * v.Reader.Repeats(blow.id, 4))) ? BlowRead.Parry : BlowRead.Pass;
+            return v.Chance(Mathf.Min(ParryCap[Tier(v)], ParryRoll[Tier(v)] + ParryPerRepeat * v.Reader.Repeats(blow.id, 4))) ? BlowRead.Parry : BlowRead.Pass;
         }
 
         /// <summary>A blow he has turned aside is entered after a beat, so that the answer can be guarded.</summary>

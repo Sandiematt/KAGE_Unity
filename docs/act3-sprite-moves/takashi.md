@@ -103,6 +103,7 @@ Phase 1 is no phase of its own on the bar (`PhaseDef.sameBar`). He never goes ba
 | `takashi.palm`<br>**Stand Back** | 54 | Palm 17–21 Mid 4 | 0.88, 1.35 | 14 | +0.28 | – | Magic 1H Magic Attack 01 |
 | `takashi.risingSun`<br>**Sunrise** | 72 | Blade 19–25 Mid 10 | 1.55, 2.55 | 16 | +0.14 | – | GS slash (2) |
 | `takashi.lastClick`<br>**The Last Click** | 92 | none of his own | – | – | 0 | **20** the blade goes home; **42** the click: every hanging line tears open; **48** the counter stance until 74 | Takashi/Sheathing Sword |
+| `takashi.swordRush`<br>**Sword Rush** | 168 true | none of his own | – | – | 0 | **18** the burning sword is up: the swords of the sky gather over the two of them, one after the other until 40; **48** it comes down and points at Kage: they come; **78** the first strikes, and one more every 6 or 7 frames; **158** the great one, the last | GS casting, GS slash |
 | `takashi.verdict`<br>**Absolute Silence** | 112 true | none of his own | – | – | 0 | **24** he leaves the deck; **48** 2.2 m up, his cloak hanging as in water; **84** he points at Kage and holds it | Takashi/Domain Expansion Cast/Floating, Takashi/Domain Expansion Cast/Pointing |
 | `takashi.verdictCuts`<br>**Five Judgments** | 112 true | none of his own | – | – | 0 | **42** the first; **60** the second; **75** the third; **88** the fourth; **100** the fifth | Takashi/Domain Expansion Cast/Pointing |
 | `takashi.erasure`<br>**Memory Erasure** | 100 true | Blade 40–45 Mid | 2.50, 1.20 | 40 | +6.00 | **6** on the deck, low, the sword home; **20** the ring glints, crimson and gold; **30** he is gone until 38 | Takashi/Withdrawing Sword, Takashi/Stable Sword Outward Slash |
@@ -130,9 +131,28 @@ Phase 1 is no phase of its own on the bar (`PhaseDef.sameBar`). He never goes ba
 | guards low | Crescent Whip | The Last Form, Eclipse Cleave | Heaven-Splitting Drop | Sunfall, The Sun Turns |
 | lands three in a row | Over and Under, out of it backwards (I-A) | | | |
 
-After that he takes by weight what is ready and in reach. What has not been seen yet in the fight weighs four times as much, the last one again a third, and nothing comes three times running. A Kage who lies there is only met by what is not out before he stands. Between two blows he rests 9, 7, 16 and 10 frames. In phases II and III he walks and never runs. In III more than every second blow is followed by **the calm walk**: 42 to 64 frames in which nothing of his begins and he only comes nearer.
+After that he takes by weight what is ready and in reach. What has not been seen yet in the fight weighs four times as much, the last one again a third, and nothing comes three times running. A Kage who lies there is only met by what is not out before he stands. Between two blows he rests 13, 11, 16 and 10 frames (9 and 7 in phase I until 2027-01-02: it left no gap to answer in, for Kage or for his own guard). In phases II and III he walks and never runs. In III more than every second blow is followed by **the calm walk**: 42 to 64 frames in which nothing of his begins and he only comes nearer.
 
 What he goes straight into from what is in `TakashiAbilities.Flow.cs` (`RegisterStrings`), phase III's in `.Domain.cs`. Inside the Susanoo his bare hands lead into the giant's blows, the first one in the list that is ready.
+
+**He parries.** The owner, 2027-01-02: "parry much more often, armed and unarmed", so that nobody mashes through him. A blow of Kage's is met in one of two ways, and both grow with every blow that comes again:
+
+| | I-A | I-B | II | III | Where |
+| --- | --- | --- | --- | --- | --- |
+| He sees it coming and answers | 62 % | 68 % | 32 % | 46 % | `TakashiStyle.ParryRoll`, never above `ParryCap` |
+| It is too fast to be seen, and his hands meet it anyway | 62 % | 66 % | 34 % | 46 % | `boss.json`, `AIInputSource.Deflect.cs` |
+| Frames before he may meet another | 26 | 22 | 70 | 48 | `boss.json` |
+| Most in a row | 3 | 3 | 2 | 2 | `boss.json` |
+
+The second line is new for a boss: a jab takes 5 to 9 frames and he looks for 10 before he answers, so quick hands got past him every time. A heavy blow is met less, at .8 of it. Each one he meets costs Kage posture. Grabs, the charged blow and a parry of his own blows are still the ways through.
+
+**Sword Rush** (`takashi.swordRush`, `TakashiAbilities.SwordRush.cs`) is the rain of swords, and an ability like the others: nothing falls out of this sky by itself (the owner, 2027-01-02). He begins it from 2.4 to 7.5 m, also over a Kage who lies there, and it comes again after 7 seconds at the soonest.
+
+- **The sky answers** (18). The burning sword goes up, every sword in the sky turns its point down and brightens, and eleven join a row over the two of them, one every 2 frames, each a note higher. The camera opens for the row (`CameraRig.Contain`).
+- **They come** (48). He points. Five swords are meant for Kage, 13 frames apart from 78 on, which is enough for a fresh parry each. Between them five more fall 1.35 to 2.3 m beside him, into the ways out. The great one comes last (158).
+- **What is seen of each:** a ring on the mirror as wide as it strikes, for 34 frames (the great one 46), and a hair of light down to it. One meant for Kage goes where he walks. For the last 16 (20) it is fixed and white: a step or a dash is out of it.
+- **What it does:** Mid 5, and his feet stay on the ground; the great one Mid 11, and he goes down. All can be guarded. A parry breaks one and costs Takashi 5 % of his posture, the great one 14 %. Whoever has been struck is let go by the small ones for 26 frames; the great one always counts.
+- **The way through:** he has armour only until he has pointed. Struck out of it after that, every sword that is not fixed yet goes out in the air. It ends with the verdict, with a rage art, and when Kage is thrown.
 
 What the click of the scabbard opens are **echoes**: up to three of his last cuts within 200 frames, each where the blade went, 14 frames after the click and 6 apart, Mid 4.
 
@@ -141,9 +161,10 @@ What the click of the scabbard opens are **echoes**: up to three of his last cut
 | Part | Files |
 | --- | --- |
 | The whole, phase I's fight, how he chooses | `TakashiAbilities.cs`, `.Martial.cs`, `.Flow.cs`, `TakashiMoves.cs`, `TakashiStyle.cs`, `TakashiCues.cs`, `Roster/Takashi.cs`, `takashi_contract.py` |
-| The Susanoo | `TakashiAbilities.Susanoo.cs`, `TakashiCues.Susanoo.cs`, `VFX/SubBoss/TakashiSusanoo.cs`, `TakashiSusanooView*.cs`, `Vfx.TakashiSusanoo*.cs`, `CameraRig.HoldBack` |
-| Phase III, the verdict, the rage art | `TakashiAbilities.Domain.cs`, `.Verdict.cs`, `.RageArt.cs`, `TakashiCues.Domain.cs`, `RageArts/TakashiRageArt.cs`, `Vfx.TakashiPhases*.cs` |
+| The Susanoo | `TakashiAbilities.Susanoo.cs`, `TakashiCues.Susanoo.cs`, `VFX/SubBoss/TakashiSusanoo.cs`, `TakashiSusanooView*.cs`, `Vfx.TakashiSusanoo*.cs`, `Vfx.TitanFire.cs`, `Kage/KageTitan.shader`, `CameraRig.Contain` |
+| Phase III, Sword Rush, the verdict, the rage art | `TakashiAbilities.Domain.cs`, `.SwordRush.cs`, `Vfx.TakashiSwordRush.cs`, `.Verdict.cs`, `.RageArt.cs`, `TakashiCues.Domain.cs`, `RageArts/TakashiRageArt.cs`, `Vfx.TakashiPhases*.cs` |
 | The domain as a place, the screen, the look of his blows | `Stage/ArtScenes/TakashiDomain*.cs`, `UI/Hud.Takashi*.cs`, `Vfx.Takashi.cs`, `Vfx.TakashiFlow.cs` |
+| His fire, and the Susanoo's ([the game's fire](../flame-system.md)) | `VFX/Flames/Flames.cs`, `Vfx.TakashiFire.cs`, `Vfx.TitanFire.cs` |
 | Drawings | `characters/takashi*.py` and `takashi_pack.py`. Three clips are cut from others: `takashi.erasure`, `takashi.colossalTrap` and the grip that missed (`SpriteSplices.ActThree.cs`) |
 | Sounds | `Tools/sfx/foley/takashi_one.py`, `takashi_susanoo.py`, `takashi_domain.py` |
 | Pictures | `TakashiPhasesReview`, `TakashiSusanooReview` and `TakashiStageReview`, through `Tools/kage_unity.py`, into `Screenshots/review/act3-takashi` |
@@ -163,10 +184,14 @@ Hard-edged flat shapes, ink and gold. No bloom that muddies, no second camera, n
 | II | Molten armour, breaking tsunamis, the black eclipse: a sculpted wave of ivory and gold with a burgundy belly behind every swing of the wave blade, pillars of amber out of cracked deck, 5 to 7 frames of hit-stop even on a guard. A parry cracks its plates white-gold and shards fly | burnt amber `#6E2C0A`, molten gold `#FFD84A`, foam `#FFF7E4`, void `#08060A`, lacing `#C92434` |
 | III | Cosmic void, solar flames, negative cuts: ribbons of fire along the sword, hairlines of gold that hang 16 to 22 frames and then tear into black and gold gashes, 2 or 3 frames of the picture turned inside out on the heaviest blows, rings on the mirror underfoot | void `#050408`, sun `#FFB82E` to `#FFF6CC`, fire `#FF6E1A`, white, black |
 
+**His fire is live** since 2027-01-02. It was drawn into every sprite of phase III and into the Susanoo's atlas, one stiff shape that was carried about; now no drawing has a flame on it. **In phase III only his sword burns**, and the way it has just cut, in the game's own fire: nothing on his body, nothing under him, nothing on the swords of the sky (the owner, the same day). The black sun keeps the fire it always had, drawn by `TakashiDomainScene.Eclipse`. The Susanoo's stands behind its plates and behind both fighters.
+
+**The giant is read first.** While it stands the camera goes out until all of it is in the picture, beside Kage and him: over 1.15 seconds as it gathers, home again in 1.5 as it falls in. A blow that reaches further or raises the blade widens that for as long as it lasts, read half a second ahead (`TitanWatch.Reaches`), and with his back to the end of the stage the picture goes past it. In a blow everything but the limb that strikes is darker, and that limb burns from the first frame of the warning. The lacquer before him is drawn at .26.
+
 ## Size
 
-99 clips, **157.3 MiB in ASTC 6x6**, no sheet longer than 4024. A phone's budget is 256. His stage has no ledges and lets only the nine weapons of Act III in, so beside him Kage takes 82 at the most: Tenkai 51, his bare hands 13, and about 18 of what those borrow. The Susanoo's atlas takes 2.
+100 clips, **160.4 MiB in ASTC 6x6**, no sheet longer than 4088. A phone's budget is 256. His stage has no ledges and lets only the nine weapons of Act III in, so beside him Kage takes 82 at the most: Tenkai 51, his bare hands 13, and about 18 of what those borrow. The Susanoo's atlas takes 2.
 
 ## Not known yet
 
-Nobody has played him. His damage was set beside Soma's and Akari's against a machine's player who never parries on purpose. Open are whether the verdict is fair, how the sounds come across, and the frame rate of the domain on a phone.
+Nobody has played him. His damage was set beside Soma's and Akari's against a machine's player who never parries on purpose. Open are whether the verdict is fair, whether his parries and Sword Rush are as hard as they should be, how the sounds come across, and the frame rate of the domain on a phone.

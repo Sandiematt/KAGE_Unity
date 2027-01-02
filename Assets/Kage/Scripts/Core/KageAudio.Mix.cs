@@ -72,10 +72,18 @@ namespace Kage
             return _voices[(int)cat.id] = v;
         }
 
-        // Key the score from admitted impacts only. Muting SFX also removes their sidechain.
-        internal float RingDuck(double now) =>
-            SfxOn && SfxVolume > 0f && _voices[(int)SfxCategory.RingImpact] is { } impacts
-                ? MusicDirector.HitDuck((float)(now - impacts.last), .23f * SfxVolume) : 1f;
+        // One envelope shared by the score and wind. An immediate -4.73 dB
+        // contact, extended by hitstop up to 100 ms, then a 40 ms release.
+        float _holdUntil = -1f;
+        internal float ContactDuck
+        {
+            get
+            {
+                if (!SfxOn || SfxVolume <= 0f) return 1f;
+                float now = Time.unscaledTime;
+                return Mathf.SmoothStep(.58f, 1f, (now - _holdUntil) / .04f);
+            }
+        }
 
         /// <summary>How far the ducked categories are turned down right now (1 = not at all).</summary>
         public float DuckLevel => _duck;
@@ -85,6 +93,7 @@ namespace Kage
         {
             _duckFrom = _duck;
             _duckAt = Time.unscaledTime;
+            _holdUntil = _duckAt + .08f;
         }
 
         /// <summary>
@@ -118,6 +127,7 @@ namespace Kage
         {
             if (!SfxOn) return 0f;
             if (cat.id == SfxCategory.Splash) return SplashGain * SfxVolume;
+            if (cat.id == SfxCategory.Ambient) return SfxVolume * Mathf.Min(ContactDuck, HushOf(cat.id));
             return (cat.ducked ? Mathf.Min(_duck, _bed) : 1f) * SfxVolume * HushOf(cat.id);
         }
 
@@ -125,6 +135,7 @@ namespace Kage
         {
             // Hold the background down for exactly the simulation freeze. Contacts and
             // warnings ring through at normal speed, including overlapping hit-stops.
+            if (GameFeel.InHitstop && Time.unscaledTime - _duckAt < .1f) _holdUntil = _duckAt + .1f;
             _bed = GameFeel.InHitstop ? .32f : Mathf.MoveTowards(_bed, 1f, Time.unscaledDeltaTime * 6f);
             _duck = DuckCurve(Mix, _duckFrom, Time.unscaledTime - _duckAt);
             TickHush();

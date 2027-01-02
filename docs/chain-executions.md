@@ -27,7 +27,7 @@ Three or four for each weapon family, 40 to 48 frames, cut together from the wea
 | Chain sickle | Reeled Moon (hauled in by the weight), Hook and Harvest, Turning Sickle |
 | Cleaver and hammer | Sky and Earth, Halving Stroke, Oni Rising |
 | Heavy tachi | Moonfall, Thunder Needle, Thunder Pass (through it) |
-| Empty hands, a broken weapon | Broken Reed, Knee Gate, Heel Gate, Iron Cross |
+| Empty hands, a broken weapon | Knee Gate, Heel Gate, Turning Gate (Broken Reed and Iron Cross, which ended on the fists, are out since 2027-01-02) |
 
 The golden Yari and Iwakudaki have cuts of their own under the same names. A set that lacks a source leaves that kill out; with none left he uses his hands, and then the mixed finishers.
 

@@ -74,12 +74,7 @@ namespace Kage
             Ui.Shape(frame, 0, 0, FightLinePortraitW, FightLinePortraitH, outer, KMath.Hex("#2a1715"), Lacquer, Lacquer, false, "Lacquer");
             float b = 4f;
             Ui.Shape(frame, 0, 0, FightLinePortraitW, FightLinePortraitH, Ui.Chamfer(b, b, FightLinePortraitW - 2 * b, FightLinePortraitH - 2 * b, 4), Ui.Sky1, Ui.Sky3, Ui.Sky3, false, "Inside");
-            var clip = Ui.Node(frame, "Clip", b, b, FightLinePortraitW - 2 * b, FightLinePortraitH - 2 * b);
-            clip.gameObject.AddComponent<RectMask2D>();
-            var pic = Ui.Node(clip, "Picture", 0, 0, FightLinePortraitW - 2 * b, FightLinePortraitH - 2 * b);
-            _flPortrait = pic.gameObject.AddComponent<RawImage>();
-            _flPortrait.raycastTarget = false;
-            _flPortrait.color = Color.clear;
+            _flPortrait = PortraitCards.Inset(frame, b, FightLinePortraitW - 2 * b, FightLinePortraitH - 2 * b, 4f);
             Ui.Stroke(frame, 0, 0, FightLinePortraitW, FightLinePortraitH, outer, 1.5f, Ui.A(Ui.Gold, 0.85f), 0f, "GoldHairline");
             Ui.Stroke(frame, 0, 0, FightLinePortraitW, FightLinePortraitH, Ui.Chamfer(b, b, FightLinePortraitW - 2 * b, FightLinePortraitH - 2 * b, 4), 1.5f, LacquerRed, 0f, "RedRim");
 
@@ -137,20 +132,7 @@ namespace Kage
             _flHair.Set(Ui.Chamfer(0, 0, FlW, _flH, 3f), 0f, 1.2f);
 
             var tex = _flPortraits != null ? _flPortraits.Get(v.Speaker) : null;
-            _flPortrait.texture = tex;
-            _flPortrait.color = tex != null ? Color.white : Color.clear;
-            if (tex != null)
-            {
-                bool card = sp != null && sp.portrait != null && sp.portrait.kind == PortraitKind.Card;
-                if (card)
-                {
-                    // the painted card's head and shoulders: the middle 60 % of its width, from near its top, at the frame's aspect
-                    float uw = 0.6f, uh = uw * tex.width / Mathf.Max(1f, tex.height) * (FightLinePortraitH - 8f) / (FightLinePortraitW - 8f);
-                    uh = Mathf.Min(uh, 1f);
-                    _flPortrait.uvRect = new Rect(0.2f, Mathf.Max(0f, 0.97f - uh), uw, uh);
-                }
-                else _flPortrait.uvRect = new Rect(0f, 0f, 1f, 1f);
-            }
+            PortraitCards.Bind(_flPortrait, tex);
         }
     }
 }

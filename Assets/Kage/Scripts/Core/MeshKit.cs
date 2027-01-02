@@ -758,6 +758,22 @@ namespace Kage
             }
         }
 
+        /// <summary>A cross-section with its own place in the texture, for a shader that reads something else than a colour out of <paramref name="raw"/>: it goes through as it is (Flames.cs).</summary>
+        public void AddRaw(Vector3 left, Vector3 right, Vector2 uvLeft, Vector2 uvRight, Color raw)
+        {
+            int k = _v.Count;
+            _v.Add(left); _v.Add(right);
+            ExpandBounds(left.x, left.y);
+            ExpandBounds(right.x, right.y);
+            _c.Add(raw); _c.Add(raw);
+            if (_needUv) { _uv.Add(uvLeft); _uv.Add(uvRight); }
+            if (k - 2 >= _stripStart)
+            {
+                _t.Add(k - 2); _t.Add(k - 1); _t.Add(k);
+                _t.Add(k - 1); _t.Add(k + 1); _t.Add(k);
+            }
+        }
+
         /// <summary>Break the strip so the next Add starts a new, unconnected strip.</summary>
         public void Break() { _stripStart = _v.Count; }
 

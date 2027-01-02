@@ -24,7 +24,7 @@ namespace Kage.Rules
 
         public static readonly CampaignChapter Fortress = new CampaignChapter
         {
-            Id = "act3", Name = "Act III", Title = "The Fortress of Silence", Place = "The Order's stronghold", Diff = 3,
+            Id = "act3", Name = "Act III", Title = "The Fortress of Silence", Place = "The Order's stronghold", Diff = 3, BossArt = "takashi",
             Stages = new[]
             {
                 // Numbers. The Mirror Guard alone, then with one guard: somebody with bare hands can come through. After that he comes with more and more of them. The arena's

@@ -26,7 +26,7 @@ from characters.takashi_susanoo_parts import BONES, DECK, MM, PIECES
 ART = root/'Assets/Kage/Art/Sprites/Susanoo'
 SIZE, GAP = 2048, 4
 # How large each piece is drawn against the others. What is broad and soft, or lies behind Takashi or faint before him, needs less.
-SHARE = {'susanoo_torso_back':.62,'susanoo_torso_front_fill':.62,'susanoo_sword':.86,'susanoo_flame_skirt':.80}
+SHARE = {'susanoo_torso_back':.62,'susanoo_torso_front_fill':.62,'susanoo_sword':.86}
 SWORD = 2.45                        # the wave blade against the one of Takashi's size
 GRIPS = dict(near=-58.,far=-30.)      # how far a closed hand is turned in its wrist, with what it holds
 SWORD_AIM = -80.                    # the way the blade leaves the closed hand, degrees clockwise from straight ahead
@@ -39,7 +39,7 @@ PARTS = [
     ('susanoo_forearm_far','ElbowL','back',3,''), ('susanoo_sword','WeaponGrip','back',4,'far grip'), ('susanoo_hand_grip','WristL','back',5,'far grip'),
     ('susanoo_upper_arm_far','ShoulderL','back',6,''), ('susanoo_pauldron_far','PauldronL','back',7,''),
     ('susanoo_head','Neck','back',8,''), ('susanoo_hair','Hair','back',9,''),
-    ('susanoo_torso_front_fill','ChestCore','front',0,''), ('susanoo_torso_front_lines','ChestCore','front',1,''), ('susanoo_flame_skirt','Skirt','front',2,''),
+    ('susanoo_torso_front_fill','ChestCore','front',0,''), ('susanoo_torso_front_lines','ChestCore','front',1,''),
     ('susanoo_pauldron_near_under','PauldronR','front',3,''),
     ('susanoo_hand_fist','WristR','front',4,'near fist'), ('susanoo_hand_open','WristR','front',4,'near open'),
     ('susanoo_forearm','ElbowR','front',5,''),

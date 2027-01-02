@@ -322,25 +322,6 @@ namespace Kage
             var air = Air;
             switch (finisherId)
             {
-                case SpriteClips.FinisherPunchBarrage when !last:
-                {
-                    // a little larger each time, leaning up and down by turns
-                    float size = 0.85f + 0.08f * blow;
-                    var way = Way(blow % 2 == 0 ? 0.16f : -0.2f);
-                    V.FistsCone(limb, way, side, size, 3, 11f, air);
-                    Struck(at, way, 0.34f + 0.03f * blow, 0.62f + 0.05f * blow, 0, 4, air);
-                    return true;
-                }
-                case SpriteClips.FinisherPunchBarrage:
-                {
-                    var up = new Vector2(side * 0.22f, 1f).normalized;
-                    V.FistsGreatPlate(Kage, new Vector2(at.x, Floor + 0.6f), Vector2.up, 1.5f, air, 0.26f);
-                    V.FistsCone(at + Vector2.down * 0.35f, up, side, 1.55f, 3, 21f, air);
-                    Struck(at, up, 0.7f, 0.95f, 2, 6, air);
-                    V.FistsFloorDisc(Kage, under, 1.1f, 15f, air);
-                    V.FistsDust(Kage, under, 0f, 1.5f, 12, 26f, air);
-                    return true;
-                }
                 case SpriteClips.FinisherLegCombo when blow == 0:
                     V.FistsShin(limb, Way(0.05f), side, 0.95f, 1f, 13f, air);
                     V.FistsDust(Kage, new Vector2(limb.x, Floor), side, 0.8f, 6, 18f, air);

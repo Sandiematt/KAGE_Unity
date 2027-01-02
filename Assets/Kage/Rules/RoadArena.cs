@@ -14,6 +14,8 @@ namespace Kage.Rules
         public RoadThing[] Things = new RoadThing[0];
         /// <summary>No new thing comes while this many whole ones are in the arena.</summary>
         public int MostThings = 4;
+        /// <summary>The spouts that stand in it and breathe fire by turns.</summary>
+        public RoadSpout[] Spouts = new RoadSpout[0];
 
         /// <summary>Its floor is flat. There may be things on it all the same.</summary>
         public bool Empty => Ledges.Length == 0 && Climbs.Length == 0;
@@ -23,15 +25,31 @@ namespace Kage.Rules
     public sealed class RoadThing
     {
         public const string Crate = "crate", Lantern = "lantern", Jar = "jar", Keg = "keg";
+        /// <summary>The iron ball with a clock in it: taken up or struck it ticks, and bursts. The dragon's head: thrown, it breathes fire from where it lands.</summary>
+        public const string Bomb = "bomb", Flamer = "flamer";
+
+        public static bool Known(string kind) => kind is Crate or Lantern or Jar or Keg or Bomb or Flamer;
 
         /// <summary>Where it is (px along the road).</summary>
         public double X;
-        /// <summary>What lies there: crate, lantern, jar or keg, or several with a bar between them ("crate|jar"), and each time one of them is drawn.</summary>
+        /// <summary>What lies there: crate, lantern, jar, keg, bomb or flamer, or several with a bar between them ("crate|jar"), and each time one of them is drawn.</summary>
         public string Kind = Crate;
         /// <summary>The ledge it lies on (<see cref="RoadLedge.Id"/>); null for the road's floor.</summary>
         public string On;
         /// <summary>Seconds from the taking of one to the coming of the next.</summary>
         public double Again = 12;
+    }
+
+    /// <summary>A bronze dragon's head that stands in an arena and breathes a stream of fire along its floor: it sputters first, then it burns, then it is quiet. It spares nobody.</summary>
+    public sealed class RoadSpout
+    {
+        /// <summary>Where its mouth is (px along the road), and the way it breathes: 1 to the right, -1 to the left.</summary>
+        public double X;
+        public int Way = 1;
+        /// <summary>The ledge it stands on; null for the road's floor.</summary>
+        public string On;
+        /// <summary>Seconds from one breath to the next, and when the first one comes.</summary>
+        public double Every = 6, First = 4;
     }
 
     /// <summary>A level to stand on: a fighter jumps up through it, stands on it, walks off its edge and drops through it.</summary>
@@ -85,6 +103,14 @@ namespace Kage.Rules
         public int Again;
     }
 
+    /// <summary>A <see cref="RoadSpout"/> in metres and frames.</summary>
+    public sealed class StretchSpout
+    {
+        public double X;
+        public int Way, Every, First;
+        public StretchLedge On;
+    }
+
     /// <summary>A <see cref="RoadArena"/> in metres (<see cref="StretchEncounter.Arena"/>).</summary>
     public sealed class StretchArena
     {
@@ -94,6 +120,7 @@ namespace Kage.Rules
         public StretchLedge[] Ledges = new StretchLedge[0];
         public StretchClimb[] Climbs = new StretchClimb[0];
         public StretchThing[] Things = new StretchThing[0];
+        public StretchSpout[] Spouts = new StretchSpout[0];
         public int MostThings;
 
         public bool Empty => Ledges.Length == 0 && Climbs.Length == 0;
@@ -105,7 +132,7 @@ namespace Kage.Rules
         public static StretchArena From(RoadArena arena, string where)
         {
             var a = new StretchArena();
-            if (arena == null || (arena.Empty && arena.Things.Length == 0)) return a;
+            if (arena == null || (arena.Empty && arena.Things.Length == 0 && arena.Spouts.Length == 0)) return a;
             a.Ledges = new StretchLedge[arena.Ledges.Length];
             for (int i = 0; i < a.Ledges.Length; i++)
             {
@@ -131,11 +158,21 @@ namespace Kage.Rules
                 var t = arena.Things[i];
                 var kinds = (t.Kind ?? "").Split('|');
                 foreach (string kind in kinds)
-                    if (kind is not (RoadThing.Crate or RoadThing.Lantern or RoadThing.Jar or RoadThing.Keg)) throw new InvalidOperationException($"{where}: there is no thing '{kind}'");
+                    if (!RoadThing.Known(kind)) throw new InvalidOperationException($"{where}: there is no thing '{kind}'");
                 var on = t.On == null ? null : Array.Find(a.Ledges, l => l.Id == t.On);
                 double x = JsUnits.PxToMetres(t.X);
                 if (t.On != null && (on == null || x < on.From || x > on.To)) throw new InvalidOperationException($"{where}: the thing at {t.X} px does not lie on ledge '{t.On}'");
                 a.Things[i] = new StretchThing { X = x, Kinds = kinds, On = on, Again = Math.Max(1, (int)Math.Round(t.Again * 60.0)) };
+            }
+            a.Spouts = new StretchSpout[arena.Spouts.Length];
+            for (int i = 0; i < a.Spouts.Length; i++)
+            {
+                var s = arena.Spouts[i];
+                var on = s.On == null ? null : Array.Find(a.Ledges, l => l.Id == s.On);
+                double x = JsUnits.PxToMetres(s.X);
+                if (s.On != null && (on == null || x < on.From || x > on.To)) throw new InvalidOperationException($"{where}: the spout at {s.X} px does not stand on ledge '{s.On}'");
+                if (s.Way is not (1 or -1)) throw new InvalidOperationException($"{where}: the spout at {s.X} px breathes no way");
+                a.Spouts[i] = new StretchSpout { X = x, Way = s.Way, On = on, Every = Math.Max(150, (int)Math.Round(s.Every * 60.0)), First = Math.Max(1, (int)Math.Round(s.First * 60.0)) };
             }
             return a;
         }

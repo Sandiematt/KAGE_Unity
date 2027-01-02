@@ -17,7 +17,8 @@ namespace Kage
         public const string ReeledMoon = "TakedownReeledMoon", HookAndHarvest = "TakedownHookAndHarvest", TurningSickle = "TakedownTurningSickle";
         public const string SkyAndEarth = "TakedownSkyAndEarth", HalvingStroke = "TakedownHalvingStroke", OniRising = "TakedownOniRising";
         public const string Moonfall = "TakedownMoonfall", ThunderNeedle = "TakedownThunderNeedle", ThunderPass = "TakedownThunderPass";
-        public const string BrokenReed = "TakedownBrokenReed", KneeGate = "TakedownKneeGate", HeelGate = "TakedownHeelGate", IronCross = "TakedownIronCross";
+        /// <summary>The empty hands' kills are his legs': Broken Reed and Iron Cross, which were fists alone, went with the punch finishers (the owner, 2027-01-02).</summary>
+        public const string KneeGate = "TakedownKneeGate", HeelGate = "TakedownHeelGate", TurningGate = "TakedownTurningGate";
 
         static readonly Dictionary<string, string[]> Takedowns = new()
         {
@@ -27,7 +28,7 @@ namespace Kage
             [WeaponFamilies.Chain] = new[] { ReeledMoon, HookAndHarvest, TurningSickle },
             [WeaponFamilies.Cleaver] = new[] { SkyAndEarth, HalvingStroke, OniRising },
             [WeaponFamilies.Tachi] = new[] { Moonfall, ThunderNeedle, ThunderPass },
-            [WeaponFamilies.Fists] = new[] { BrokenReed, KneeGate, HeelGate, IronCross },
+            [WeaponFamilies.Fists] = new[] { KneeGate, HeelGate, TurningGate },
         };
 
         /// <summary>The executions of a weapon family, in the order they are drawn from; none for a family without.</summary>
@@ -164,14 +165,13 @@ namespace Kage
                 f => FinisherRigs.Kill(f, s => new[] { s.tachi.sweep }), Through((12, 1.5f), (16, 1.1f), (20, .5f), (26, -1.05f), (34, -1.45f)));
 
             // ---- empty hands: the fists, a broken weapon, one left in a foe ----
-            Specs[BrokenReed] = Kill(WeaponFamilies.Fists, "Broken Reed", 11, new Vector2(3.4f, 2.6f), .7f, new[] { new Cut(3, lifted, up, With.Fist), new Cut(6, reels, mid, With.Fist) },
-                f => FinisherRigs.Mixed(f, new[] { Technique.Uppercut, Technique.Cross }));
             Specs[KneeGate] = Kill(WeaponFamilies.Fists, "Knee Gate", 11, new Vector2(.8f, 3.6f), .6f, new[] { new Cut(3, reels, mid, With.Fist), new Cut(6, reels, up, With.Boot) },
                 f => FinisherRigs.Mixed(f, new[] { Technique.Jab, Technique.Knee }));
             Specs[HeelGate] = Kill(WeaponFamilies.Fists, "Heel Gate", 12, new Vector2(4.4f, 2.8f), .95f, new[] { new Cut(3, kneels, low, With.Boot), new Cut(7, reels, mid, With.Boot) },
                 f => FinisherRigs.Mixed(f, new[] { Technique.Sweep, Technique.Roundhouse }));
-            Specs[IronCross] = Kill(WeaponFamilies.Fists, "Iron Cross", 11, new Vector2(1f, .7f), .7f, new[] { new Cut(3, reels, mid, With.Fist), new Cut(5, reels, mid, With.Fist) },
-                f => FinisherRigs.Mixed(f, new[] { Technique.Jab, Technique.Cross }));
+            // The knee lifts it, and the roundhouse meets it as it comes down.
+            Specs[TurningGate] = Kill(WeaponFamilies.Fists, "Turning Gate", 12, new Vector2(4.6f, 2.6f), .6f, new[] { new Cut(3, lifted, up, With.Boot), new Cut(7, reels, mid, With.Boot) },
+                f => FinisherRigs.Mixed(f, new[] { Technique.Knee, Technique.Roundhouse }));
         }
 
         // ---------------------------------------------------------------- how fast, and from how far

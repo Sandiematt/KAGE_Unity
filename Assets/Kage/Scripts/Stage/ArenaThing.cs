@@ -6,7 +6,7 @@ namespace Kage
     /// <summary>One thing of an arena (SAN-339): where it is, who has it, and its picture. <see cref="ArenaThings"/> does everything with it.</summary>
     public sealed class ArenaThing
     {
-        /// <summary>crate, lantern, jar or keg.</summary>
+        /// <summary>crate, lantern, jar, keg, bomb or flamer.</summary>
         public readonly string Kind;
         /// <summary>The encounter whose arena it belongs to (its index).</summary>
         public readonly int Encounter;
@@ -18,25 +18,34 @@ namespace Kage
         public bool Lies => !Gone && Holder == null && Flight == null && still;
         /// <summary>It is broken or burst.</summary>
         public bool Gone { get; internal set; }
-        /// <summary>A keg's fuse burns.</summary>
+        /// <summary>A keg's fuse burns, or a bomb ticks.</summary>
         public bool Burns => fuse > 0;
+        /// <summary>It bursts when its time is up.</summary>
+        internal bool Explodes => Kind is RoadThing.Keg or RoadThing.Bomb;
+        /// <summary>The share of its time that is left, 1 to 0.</summary>
+        internal float Left => fuse > 0 ? Mathf.Clamp01(fuse / (float)Mathf.Max(1, whole)) : 0f;
 
         internal Projectile Flight;         // the shot it is while it flies
         internal Fighter thrower;           // who threw it last
-        internal int fuse = -1, left;       // frames to the burst; frames its pieces still lie
+        internal int fuse = -1, whole, left;       // frames to the burst, and how many they were; frames its pieces still lie
+        internal int bounced;               // times a bomb has come off a floor
+        internal float way = 1f;            // the way a dragon's head looks
+        internal ArenaStream stream;        // the fire it breathes
+        internal bool spent;                // thrown: it breathes as soon as it lies
+        internal int beat = -99;            // the frame of the fight of its last tick
         internal bool still, struck, rolls;          // rolls: it lies on its side (ArenaThings.Powder.cs)
         internal float fall, spin;
         internal ThingPicture picture;
 
         /// <summary>Its picture's height, metres.</summary>
-        internal float Height => Kind switch { RoadThing.Crate => .6f, RoadThing.Lantern => .66f, RoadThing.Jar => .59f, _ => rolls ? .54f : .74f };
+        internal float Height => Kind switch { RoadThing.Crate => .6f, RoadThing.Lantern => .66f, RoadThing.Jar => .59f, RoadThing.Bomb => .56f, RoadThing.Flamer => .52f, _ => rolls ? .54f : .74f };
         internal Vector2 Centre => Feet + Vector2.up * (Height / 2f);
         internal ThingTuning.Kind Numbers
         {
             get
             {
                 var t = Tuning.Get<ThingTuning>();
-                return Kind switch { RoadThing.Crate => t.crate, RoadThing.Lantern => t.lantern, RoadThing.Jar => t.jar, _ => t.keg };
+                return Kind switch { RoadThing.Crate => t.crate, RoadThing.Lantern => t.lantern, RoadThing.Jar => t.jar, RoadThing.Bomb => t.bomb, RoadThing.Flamer => t.flamer, _ => t.keg };
             }
         }
 
@@ -77,6 +86,7 @@ namespace Kage
         {
             var feet = _of.Feet;
             float turn = 0f;
+            if (_of.Kind == RoadThing.Flamer) transform.localScale = new Vector3(_of.Holder is { } has && has != null ? has.facing : _of.way, 1f, 1f);
             if (_of.Holder is { } by && by != null)
             {
                 if (by.Sprites == null || !by.Sprites.Carried(out feet, out turn))

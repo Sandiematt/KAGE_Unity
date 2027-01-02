@@ -129,7 +129,6 @@ namespace Kage
             Boss.Id = info.Id;
             Boss.Name = (info.Name ?? "").ToUpperInvariant();
             Boss.Title = info.Title ?? "";
-            Boss.ArtId = info.ArtId;
             Boss.Accent = info.Accent;
             Boss.Marks = info.Marks != null ? (float[])info.Marks.Clone() : new float[0];
             Boss.PhaseCount = info.PhaseCount;
@@ -248,6 +247,8 @@ namespace Kage
             int n = Mathf.Max(1, Boss.PhaseCount), phase = Mathf.Max(0, index);
             index = Mathf.Clamp(BarIndex(index), 0, n - 1);
             Boss.PhaseIndex = index;
+            // Several stances can share a bar. Pick the face by the actual phase.
+            Boss.ArtId = _boss?.PhaseArt != null && phase < _boss.PhaseArt.Length ? _boss.PhaseArt[phase] : _boss?.ArtId;
             Boss.PhaseLabel = "PHASE " + Roman(index + 1);
             Boss.PhaseName = _boss != null && _boss.PhaseNames != null && phase < _boss.PhaseNames.Length ? _boss.PhaseNames[phase].ToUpperInvariant() : "";
             var dots = new HudPhaseDot[n];

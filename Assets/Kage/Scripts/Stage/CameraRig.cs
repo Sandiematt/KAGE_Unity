@@ -78,25 +78,44 @@ namespace Kage
             if (!useOverride || overrideCenter != _takenCenter || overrideSize != _takenSize) return;
             (useOverride, overrideCenter, overrideSize) = (_wasUsed, _wasCenter, _wasSize);
         }
-        // ---- held further back: something in the fight is too big for the usual framing (Takashi's Susanoo) ----
-        object _backer;
-        float _backBy = 1f, _backUp;
+        // ---- held wide: something in the fight is too big for the usual framing (Takashi's Susanoo) ----
+        object _giant;
+        float _giantLeft, _giantRight, _giantTop, _wide;
+        /// <summary>Seconds it takes to go out to it, and to come home again.</summary>
+        const float GoesWide = 1.15f, ComesHome = 1.5f;
+        /// <summary>The share of the picture under the floor, and over what it has to show: the top of it belongs to the bars.</summary>
+        const float UnderFloor = .13f, OverGiant = .11f;
 
         /// <summary>
-        /// Every framing of the fight is seen from <paramref name="times"/> as far back until <see cref="LetGo"/>, the floor at its height in the picture, or
-        /// <paramref name="up"/> metres lower in it, which leaves that much more room over the fighters. Asked again with another number it goes there. An
-        /// override is shown as it is: a story scene or a rage art frames for itself. Eased by the follow like everything else. One holder at a time, the last who asked.
+        /// From now on every framing of the fight has all of this in it, beside the fighters: from <paramref name="left"/> to <paramref name="right"/> and up to <paramref name="top"/>, in the world. Ask again on every
+        /// frame with where it is now, until <see cref="LetGo"/>. It goes out and comes home in an even move of its own, over a second each way, however suddenly it is asked. An override is shown as it is: a story
+        /// scene or a rage art frames for itself. One holder at a time, the last who asked.
         /// </summary>
-        public void HoldBack(object by, float times, float up = 0f) => (_backer, _backBy, _backUp) = (by, Mathf.Max(1f, times), up);
+        public void Contain(object by, float left, float right, float top) => (_giant, _giantLeft, _giantRight, _giantTop) = (by, left, right, top);
 
-        /// <summary>Whoever held it back lets it come home. Somebody who no longer holds it changes nothing.</summary>
+        /// <summary>Whoever held it wide lets it come home. Somebody who no longer holds it changes nothing.</summary>
         public void LetGo(object by)
         {
-            if (ReferenceEquals(_backer, by)) (_backer, _backBy, _backUp) = (null, 1f, 0f);
+            if (ReferenceEquals(_giant, by)) _giant = null;
         }
 
-        /// <summary>How many times further back it is held now; 1 when nobody holds it.</summary>
-        public float HeldBack => _backBy;
+        /// <summary>How far it has gone out to what it was asked to hold: 0 the usual framing, 1 all of it is in the picture.</summary>
+        public float Wide => KMath.Smooth01(_wide);
+
+        void GoWide(float dt) => _wide = Mathf.MoveTowards(_wide, _giant != null ? 1f : 0f, dt / (_giant != null ? GoesWide : ComesHome));
+
+        void Hold(ref Vector2 center, ref float size)
+        {
+            if (_giant is Object held && held == null) _giant = null;      // its holder was destroyed
+            if (_wide <= 0f) return;
+            float aspect = Mathf.Max(.5f, cam.aspect), all = Mathf.Max(size, Mathf.Max((_giantTop - _low) / (2f * (1f - UnderFloor - OverGiant)), (_giantRight - _giantLeft) / (2f * aspect))), half = all * aspect;
+            // the two of them stay as near the middle as the giant lets them, and where it stands over the end of the stage the picture goes as far past it as it does
+            var ends = Limits;
+            ends = new Vector2(Mathf.Min(ends.x, _giantLeft), Mathf.Max(ends.y, _giantRight));
+            float x = _giantRight - _giantLeft >= 2f * half ? (_giantLeft + _giantRight) * .5f : Within(ends, Mathf.Clamp(center.x, _giantRight - half, _giantLeft + half), half), k = Wide;
+            center = Vector2.Lerp(center, new Vector2(x, _low + all * (1f - 2f * UnderFloor)), k);
+            size = Mathf.Lerp(size, all, k);
+        }
 
         Vector2 _pos = new(0f, 1.4f);
         Fighter _crossing;
@@ -142,6 +161,7 @@ namespace Kage
         public void Snap()
         {
             if (_focus != null) _look = _focus.facing * lookAhead;
+            _wide = _giant != null ? 1f : 0f;
             Compute(out var c, out var s);
             _pos = c; _size = s;
             Apply();
@@ -154,11 +174,7 @@ namespace Kage
             _arena = false;
             if (useOverride) { center = overrideCenter; size = overrideSize; return; }
             Framing(out center, out size);
-            if (_backer is Object held && held == null) LetGo(_backer);      // its holder was destroyed
-            if (_backBy <= 1f) return;
-            center.y = _low + (center.y - _low) * _backBy + _backUp;
-            size *= _backBy;
-            center.x = ClampX(center.x, size * cam.aspect);
+            Hold(ref center, ref size);
         }
 
         void Framing(out Vector2 center, out float size)
@@ -251,9 +267,10 @@ namespace Kage
         /// Keeps a view centred on <paramref name="cx"/>, <paramref name="half"/> wide each side, inside <see cref="Limits"/>; when the
         /// limits are narrower than the view it is centred on them.
         /// </summary>
-        public float ClampX(float cx, float half)
+        public float ClampX(float cx, float half) => Within(Limits, cx, half);
+
+        static float Within(Vector2 l, float cx, float half)
         {
-            var l = Limits;
             if (l.y - l.x <= 2f * half) return (l.x + l.y) * 0.5f;
             return Mathf.Clamp(cx, l.x + half, l.y - half);
         }
@@ -280,6 +297,7 @@ namespace Kage
         public void Follow(float dt)
         {
             if (_focus != null && lookAhead > 0f) _look = KMath.Damp(_look, _focus.facing * lookAhead, 1.6f, dt);
+            GoWide(dt);
             Compute(out var c, out var s);
             var actor = _attackFocus;
             _attackFocus = null;
@@ -292,8 +310,10 @@ namespace Kage
                 if (_attackWidth > 0f) c.x = ClampX(c.x, s * cam.aspect);
             }
             // Pull out during the gate's 21-frame warning. Its release uses the usual softer follow.
-            _pos = KMath.Damp(_pos, c, (_arena ? 14f : 6f) * _pace, dt);
-            _size = KMath.Damp(_size, s, (_arena ? 14f : 4f) * _pace, dt);
+            // It opens for a giant's raised blade as quickly as the blade goes up, and closes again at its usual pace.
+            bool opens = _giant != null && _wide >= 1f && s > _size;
+            _pos = KMath.Damp(_pos, c, (_arena ? 14f : opens ? 8f : 6f) * _pace, dt);
+            _size = KMath.Damp(_size, s, (_arena ? 14f : opens ? 8f : 4f) * _pace, dt);
             if (track && !actor.Vanished) KeepAttackInView(actor);
             Apply();
         }

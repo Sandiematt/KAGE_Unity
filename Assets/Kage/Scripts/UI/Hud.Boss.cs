@@ -53,7 +53,7 @@ namespace Kage
         Image _cardHit, _cardBack;
         ShapeGraphic _cardCorner;
         RectTransform _cardRoot, _barRoot;
-        string _bossShownKey;
+        string _bossShownKey, _shownArt;
         Vector2 _bossBasePos;
         Color _cardAccent;
 
@@ -110,7 +110,12 @@ namespace Kage
             cardClip.gameObject.AddComponent<RectMask2D>();
             _cardBack = Ui.Box(cardClip, 0, 0, CardW, CardH, Hex("#0a0710"), "Back");
             _cardAura = Ui.Glow(cardClip, CardW / 2f, CardH * 0.38f, CardW * 0.56f, A(Crimson, 0.34f), 1.6f);
-            _cardImage = Ui.Pic(cardClip, "boss_raikon", 0, 0, CardW, CardH);
+            _cardImage = Ui.Node(cardClip, "Face", 0, 0, CardW, CardH).gameObject.AddComponent<RawImage>();
+            _cardImage.raycastTarget = false;
+            // Let the breathing animation zoom around the face, keeping the crop centered.
+            var face = _cardImage.rectTransform;
+            face.anchorMin = face.anchorMax = face.pivot = new Vector2(.5f, .5f);
+            face.anchoredPosition = Vector2.zero;
             Ui.Grad(cardClip, 4, CardH - 40f, CardW - 8f, 36f, A(Hex("#050204"), 0f), A(Hex("#050204"), 0.85f), false);
             _cardHit = Ui.Box(cardClip, 0, 0, CardW, CardH, new Color(1, 1, 1, 0), "Hit");
             Ui.Frame(_cardRoot, 0, 0, CardW, CardH, 2f, Bone);
@@ -183,16 +188,17 @@ namespace Kage
             _bossName.text = (info.Name ?? "").ToUpperInvariant();
             _bossTitle.text = info.Title ?? "";
             _cardAccent = info.Accent;
-            var tex = !string.IsNullOrEmpty(info.ArtId) ? Ui.Tex(info.ArtId) : null;
-            _cardRoot.gameObject.SetActive(tex != null);
-            if (tex != null)
-            {
-                _cardImage.texture = tex;
-                _cardImage.color = Color.white;
-                Ui.CoverUv(_cardImage, CardW, CardH, 0.5f, 1f);
-                _cardBack.color = Color.Lerp(Hex("#120a12"), info.Accent, 0.34f) * 0.8f;
-                _cardCorner.SetColors(info.Accent, info.Accent, info.Accent);
-            }
+            _cardBack.color = Color.Lerp(Hex("#120a12"), info.Accent, 0.34f) * 0.8f;
+            _cardCorner.SetColors(info.Accent, info.Accent, info.Accent);
+            ShowBossCard(_model.Boss.ArtId);
+        }
+
+        void ShowBossCard(string key)
+        {
+            _shownArt = key;
+            var art = string.IsNullOrEmpty(key) ? null : Ui.Tex(key);
+            _cardRoot.gameObject.SetActive(art != null);
+            PortraitCards.Bind(_cardImage, art);
         }
 
         void ApplyBoss(HudBossView v, float dt)
@@ -200,6 +206,7 @@ namespace Kage
             bool on = v.Visible && _boss != null;
             if (_barRoot.gameObject.activeSelf != on) _barRoot.gameObject.SetActive(on);
             if (!on) return;
+            if (v.ArtId != _shownArt) ShowBossCard(v.ArtId);
             var off = HurtOffset(v.Hurt);
             _barRoot.anchoredPosition = _bossBasePos + new Vector2(off.x, -off.y);
 

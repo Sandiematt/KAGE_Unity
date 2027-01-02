@@ -14,6 +14,20 @@ namespace Kage
     public partial class KageAudio : MonoBehaviour
     {
         AudioSource _ambience;
+        float _combatGain = 1f;
+
+        // The layered boss cues can coincide with steel, a weapon accent and
+        // a break. Leave the score, ambience and menu sliders independent.
+        internal void SetOpponent(string id)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // Web Audio bypasses the listener filter. Reserve another 3 dB.
+            const float gain = .32f;
+#else
+            const float gain = .46f;
+#endif
+            _combatGain = id is Akari.Id or Takashi.Id ? gain : 1f;
+        }
 
         void Awake()
         {

@@ -61,7 +61,9 @@ namespace Kage
             new Deflect { id = "moro", parry = 0.40f, dodge = 0f },
             new Deflect { id = "nagi", parry = 0.42f, dodge = 0f },
             new Deflect { id = "soma", parry = 0.52f, dodge = 0f },
-            new Deflect { id = "takashi", parry = 0.54f, dodge = 0.06f },
+            // by phase: the War Hero with his bare hands, the Master's Flow with the sword, the Susanoo, the Domain. In the first two he is a wall for whoever mashes: two in three are turned aside, soon again
+            // and up to three in a row, and it takes a change of timing, a throw or a late blow to get through
+            new Deflect { id = "takashi", parry = 0.62f, dodge = 0.04f, parries = new[] { 0.62f, 0.66f, 0.34f, 0.46f }, rest = new[] { 26, 22, 70, 48 }, run = new[] { 3, 3, 2, 2 }, heavy = 0.8f, cap = 0.84f },
         };
         /// <summary>Frames after a blow he has met in which he is ready for none, and how many he may meet in a row before he has struck himself or been hit.</summary>
         public int deflectRest = 75, deflectRun = 2;
@@ -75,6 +77,13 @@ namespace Kage
         {
             public string id;
             public float parry, dodge;
+            /// <summary>For a boss whose phases differ: the share he parries, the frames he rests after one, and how many in a row, by phase. Without them it is <see cref="parry"/> and the numbers below for all.</summary>
+            public float[] parries;
+            public int[] rest, run;
+            /// <summary>His own, where they are above the shared ones: the share of a heavy blow's parry, and the most of all.</summary>
+            public float heavy, cap;
+
+            public float ParryIn(Fighter f) => parries is { Length: > 0 } ? parries[Mathf.Clamp(f?.Phases?.Index ?? 0, 0, parries.Length - 1)] : parry;
         }
 
         public Deflect DeflectOf(string id)

@@ -212,7 +212,7 @@ namespace Kage
             if (isPlayer)
             {
                 if (PresentsCombat) rig.Flash(new Color(1f, 0.9f, 0.65f), 0.3f);
-                EffectCues.Play(ParryCue, at, new CueArgs { owner = this, dir = dir, scale = LastParryPerfect ? 1.5f : 1f });
+                EffectCues.Play(ParryCue, at, new CueArgs { owner = this, dir = dir, window = info.w, scale = LastParryPerfect ? 1.5f : 1f });
                 return;
             }
             // a foe turned Kage's blow aside: its own look and sound, a call-out over Kage, and its answer will show a tell as it winds up
@@ -331,7 +331,7 @@ namespace Kage
             var tier = Tier;
             int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0) + (perfect ? t.perfectStaggerBonus : 0) + (by.Style?.parryStagger ?? 0);
             float share = t.PostureShareFor(tier) * ParryWeight(by, perfect);
-            if (isPlayer && by.Tier == CombatTier.Sub) share *= BossTuning.Current.deflectPosture;     // they turn far more of his blows aside than any other foe (AIInputSource.Deflect.cs)
+            if (isPlayer && (by.Tier == CombatTier.Sub || BossTuning.Current.DeflectOf(by.CharacterId) != null)) share *= BossTuning.Current.deflectPosture;     // they, and Takashi, turn far more of his blows aside than any other foe (AIInputSource.Deflect.cs)
             // Brush the point aside and stay in reach. A last-instant catch buys
             // a longer opening. Both use the solver's blade lock and recoil.
             bool wood = moves is BokkenMoves && by.moves is BokkenMoves && info.w?.sword == true;
@@ -496,7 +496,7 @@ namespace Kage
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));
             var audio = a.owner?.CombatAudio;
-            if (audio != null && !audio.PlayAt(pos, a.owner.ParryKey(perfect)))
+            if (audio != null && !a.owner.PlayDeflect(pos, perfect, a.window))
             {
                 audio.Play(SfxKind.Clang);
                 audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
@@ -547,7 +547,7 @@ namespace Kage
                 GameFeel.Punch(t.impactPunch);
             }
             GameFeel.Flash(t.foeParryFlashTint, t.flashSeconds);
-            a.owner?.CombatAudio?.PlayAt(pos, "def_parry_foe", SfxKind.FoeParry);
+            a.owner?.PlayFoeDeflect(pos);
         }
     }
 }

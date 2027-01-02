@@ -19,10 +19,11 @@ namespace Kage
             {
                 var g = _all[i];
                 if (!g.Lies || g.Burns || Mathf.Abs(g.Feet.x - x) > half + .1f || Mathf.Abs(g.Feet.y - floor) > .2f) continue;
-                if (g.Kind == RoadThing.Keg)
+                if (g.Explodes)
                 {
-                    if (_powder && Alight() >= MostAlight) continue;
+                    if (_powder && g.Kind == RoadThing.Keg && Alight() >= MostAlight) continue;
                     if (g.thrower == null) g.thrower = by;          // so that Kage's guard holds against the burst, as against any other
+                    Arm(g);
                     Light(g, InFire);
                 }
                 else if (g.Kind == RoadThing.Lantern)

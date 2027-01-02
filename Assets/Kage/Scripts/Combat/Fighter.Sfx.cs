@@ -13,6 +13,35 @@ namespace Kage
     {
         enum StrikeKind { Blade, Fist, Kick, Hilt }
 
+        double _lastDeflect = -1;
+        int _deflectStep;
+
+        // Local to this defender. The simulation never reads the audio clock.
+        bool PlayDeflect(Vector2 at, bool perfect, HitWindow window)
+        {
+            double now = AudioSettings.dspTime;
+            double gap = now - _lastDeflect;
+            _deflectStep = gap > 0 && gap <= .62 ? Mathf.Min(5, _deflectStep + 1) : 0;
+            _lastDeflect = now;
+            float pitch = Mathf.Pow(2f, .75f * _deflectStep / 12f);
+            string key = ParryKey(perfect);
+            if (!perfect && key == "def_parry_kage" && window?.heavy == true)
+                CombatAudio.PlayAt(at, "kind_perfectchime", intensity: .36f, pitch: .85f * pitch);
+            return CombatAudio.PlayAt(at, key, pitch: pitch);
+        }
+
+        void PlayFoeDeflect(Vector2 at)
+        {
+            var audio = CombatAudio;
+            if (audio == null) return;
+            if (TakashiAbilities.IsTakashi(this))
+            {
+                bool blade = TakashiAbilities.PhaseOf(this) is TakashiAbilities.MastersFlow or TakashiAbilities.InfiniteSilence;
+                if (audio.PlayAt(at, blade ? "boss_takashi_deflect_steel" : "boss_takashi_deflect_palm")) return;
+            }
+            audio.PlayAt(at, "def_parry_foe", SfxKind.FoeParry);
+        }
+
         void PlayFootstep(B foot)
         {
             bool run = state == FState.Run;
@@ -128,6 +157,7 @@ namespace Kage
         {
             var audio = CombatAudio;
             if (audio == null) return;
+            if (victim != null) victim._lastDeflect = -1;
             var w = info.w;
             var fallback = w.sword ? SfxKind.Slash : strong ? SfxKind.HitHeavy : SfxKind.Hit;
             string key;
@@ -153,7 +183,11 @@ namespace Kage
                 pitch = 1f + 0.12f * Mathf.Clamp01(Momentum / Style.tempoMax);         // the storm builds: each cut a little higher
             bool plated = victim != null && victim._absorbedHit;
             float lift = ComboLift(comboCount);
-            audio.PlayAt(info.contact, key, fallback, plated ? .38f : Mathf.Lerp(.88f, 1f, lift),
+            // His move already carries the dry steel or knuckle on its contact frame.
+            float hitGain = plated ? .38f : Mathf.Lerp(.88f, 1f, lift);
+            if (TakashiAbilities.IsTakashi(this) && TakashiAbilities.PhaseOf(this) <= TakashiAbilities.MastersFlow)
+                hitGain *= .74f;
+            audio.PlayAt(info.contact, key, fallback, hitGain,
                 pitch * (1f + .075f * lift));
             if (plated) audio.PlayAt(info.contact, "def_armour_hit");
             else if (counter) audio.PlayAt(info.contact, victim != null && victim.isPlayer ? "off_punished" : "off_counter_hit");
@@ -217,6 +251,7 @@ namespace Kage
         {
             var audio = CombatAudio;
             if (audio == null) return;
+            if (guard != null) guard._lastDeflect = -1;
             bool blunt = !info.w.sword || SoundWeapon == "iwakudaki";
             if (guard != null && guard.GuardBroken) return; // shatter replaces the bind
             string guardKey = info.w.sword || RareIron(info.w) ? RareGuardKey : null;

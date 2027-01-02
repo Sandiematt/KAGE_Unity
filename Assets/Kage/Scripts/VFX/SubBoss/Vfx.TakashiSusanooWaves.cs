@@ -39,8 +39,14 @@ namespace Kage
                         float y = .55f + .52f * i, out_ = (1.10f + .20f * i) * beat * KMath.Apply(Ease.OutQuad, k);
                         TitanStroke(r, p + new Vector2(s * out_ * .52f, y + .40f), p + new Vector2(s * out_ * .30f, y - .30f), p + new Vector2(s * out_ * 1.62f, y + .06f), -s * .17f * k, Lit(TitanAmber, .9f * k), Lit(TitanGold, k));
                     }
-                for (int i = 0; i < 9; i++) TitanTongue(r, p + new Vector2((i - 4) * .36f, 0f), (.35f + .9f * u) * (.6f + .4f * Mathf.Sin(t * .31f + i * 1.9f)), .36f, .08f * Mathf.Sin(t * .2f + i), .9f * Mathf.Clamp01(u * 2f));
                 return true;
+            });
+            // the fire it will stand in comes first: it creeps out from under him over the deck
+            TitanGroundFire("TitanGatherFire", Order + 21, () =>
+            {
+                if (f == null || w.Now != TitanWatch.State.Gathers) return null;
+                float u = Mathf.Clamp01(w.Age / (float)Mathf.Max(1, w.Frames)), half = .6f + 2.3f * u * u;
+                return (f.Pos.x - half, f.Pos.x + half, f.Floor, .5f + 1.1f * u, .5f * (1f - Mathf.Clamp01(u * 4f)));
             });
             TitanDark(f, w);
         }
@@ -64,7 +70,7 @@ namespace Kage
                 float hy = cam.orthographicSize * 1.08f, hx = hy * cam.aspect;
                 // the core that draws the light in takes the rest of it
                 float more = f.IsAttacking && f.move.id == EclipseBeam && f.MoveTime is > 30f and < 62f ? .22f * Mathf.Clamp01((f.MoveTime - 30f) / 24f) : 0f;
-                float edge = (.50f + more) * deep, none = .10f * deep + more * .8f;
+                float edge = (.34f + more) * deep, none = .05f * deep + more * .8f;
                 // one shade for each point, darker to the sides and upward. The camera goes on after this is laid, so it reaches well past the picture, as dark there as at its edge
                 Color At(int x, int y)
                 {
@@ -92,18 +98,13 @@ namespace Kage
         {
             if (f == null) return;
             TitanDark(f, w);
+            TitanBurns(f, w);
             int last = -1;
             Track("TitanAir", MeshKit.Alpha, BehindBoth(f, 12), float.PositiveInfinity, (r, _) =>
             {
                 if (f == null || w.Now != TitanWatch.State.Stands) return false;
                 if (f.ctx != null) w.AirAt = f.ctx.Clock.Frame;
-                float t = w.Age;
                 Vector2 p = new(f.Pos.x, f.Floor);
-                for (int i = 0; i < 8; i++)
-                {
-                    float beat = Mathf.Repeat(t / 46f + Hash(i, 8), 1f), x = (i - 3.5f) * .62f + .3f * (Hash(i + (int)(t / 46f + Hash(i, 8)), 5) - .5f);
-                    TitanTongue(r, p + new Vector2(x, 0f), (.55f + .7f * Hash(i, 4)) * Mathf.Sin(Mathf.PI * beat), .34f, .18f * Mathf.Sin(t * .05f + i), .85f);
-                }
                 if (w.Age / 7 != last)
                 {
                     last = w.Age / 7;
@@ -135,11 +136,12 @@ namespace Kage
                         r.AddTriangle(tip, q + n * w, q - n * w, k, k, k);
                     }
             });
-            TitanPillar(p, 9.5f, 4.6f, .62f, 0f, 77, behind + 1);
+            TitanPillar(p, 7.2f, 5.4f, .62f, 0f, 77, behind + 1);
+            FireBurst(p + Vector2.up * 2.4f, 4.2f, FlamePaint.Gold, .7f, behind + 2, p.y - .02f);
             TitanWave(p, 7f, .6f, TitanGold);
             TitanWave(p, 4.4f, .42f, TitanFoam);
             TitanBreaks(p, p.x - 4.2f, p.x + 4.2f, 1.1f, 1.5f);
-            for (int i = 0; i < 6; i++) TitanPillar(p + new Vector2((i < 3 ? -1f : 1f) * (1.5f + 1.1f * (i % 3)), 0f), 3.2f - .7f * (i % 3), .55f, .6f, .03f + .04f * (i % 3), i + 21);
+            for (int i = 0; i < 6; i++) TitanPillar(p + new Vector2((i < 3 ? -1f : 1f) * (1.5f + 1.1f * (i % 3)), 0f), 3.0f - .7f * (i % 3), 1.3f, .6f, .03f + .04f * (i % 3), i + 21);
             TitanShards(p + Vector2.up * .3f, Vector2.up, 26, 9f, .2f, 1.1f, false);
             TitanEmbers(p, 46, 3.6f, 5f);
             Dust(p + Vector2.right * 2f, 2.4f, 1.5f);
@@ -186,7 +188,7 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------- the sea behind the blade
-        /// <summary>The swell: for as long as it warns, water of light climbs the great blade from the guard to the point, and breaks into foam there.</summary>
+        /// <summary>The swell: for as long as it warns, light is drawn out of the air to the great blade, as far as the fire has climbed it (<see cref="TitanBurns"/>).</summary>
         void TitanSwells(Fighter f)
         {
             if (TitanOf(f) is not { } t || f.move == null) return;
@@ -196,20 +198,6 @@ namespace Kage
             {
                 if (f == null || t == null || !f.IsAttacking || f.move != m || f.MoveTime >= to) return false;
                 float time = f.MoveTime, u = Mathf.Clamp01((time - from) / (to - from)), up = KMath.Apply(Ease.OutQuad, u);
-                // the water on both sides of the blade, its crests wandering to the point
-                for (int layer = 0; layer < 4; layer++)
-                {
-                    float k = layer switch { 0 => 1.22f, 1 => 1f, 2 => .70f, _ => .34f };
-                    var c = layer switch { 0 => TitanWine, 1 => TitanFire, 2 => TitanGold, _ => TitanFoam };
-                    r.Break();
-                    for (int i = 0; i <= 26; i++)
-                    {
-                        float v = i / 26f, x = 5.25f * v * up + .55f, body = (.18f + .58f * u) * Mathf.Sin(Mathf.PI * Mathf.Pow(v, 1.5f) * .93f + .07f), crest = .5f + .5f * Mathf.Sin(v * 21f - time * .62f);
-                        float a = body * k * (.62f + .55f * crest * crest), b = body * k * (.40f + .30f * (1f - crest));
-                        r.Add(t.OnBlade(new Vector2(x, a)), t.OnBlade(new Vector2(x, -b)), c, layer == 1 ? TitanWine : c);
-                    }
-                    r.Break();
-                }
                 // and what it draws up out of the air to get there
                 Vector2 tip = t.AlongBlade(.25f + .75f * up);
                 for (int i = 0; i < 12; i++)
@@ -233,7 +221,8 @@ namespace Kage
             var m = f.move;
             string id = m.id;
             float over = -1f;
-            Track("TitanSea", MeshKit.Alpha, Order + 28, 3f, (r, u) =>
+            // behind them both, and no more than its outer edge: the arm, the blade and whoever it meets are read before it
+            Track("TitanSea", MeshKit.Alpha, BehindBoth(f, 2), 3f, (r, u) =>
             {
                 if (f == null || t == null) return false;
                 float clock = u * 3f, head = f.IsAttacking && f.move == m ? Mathf.Min(f.MoveTime, to) : to;
@@ -261,7 +250,7 @@ namespace Kage
                 float Tooth(float v, float n, float shift) { float x = Mathf.Repeat(v * n + shift, 1f); return x * x * x; }
                 for (int layer = 0; layer < 5; layer++)
                 {
-                    (float a, float b, float deep, float n) = layer switch { 0 => (.560f, 1.085f, .11f, 5f), 1 => (.585f, 1.06f, .11f, 5f), 2 => (.735f, 1.05f, .10f, 7f), 3 => (.835f, 1.05f, .075f, 9f), _ => (.930f, 1.07f, .065f, 11f) };
+                    (float a, float b, float deep, float n) = layer switch { 0 => (.770f, 1.085f, .09f, 5f), 1 => (.785f, 1.06f, .09f, 5f), 2 => (.850f, 1.05f, .07f, 7f), 3 => (.905f, 1.05f, .055f, 9f), _ => (.960f, 1.07f, .045f, 11f) };
                     var c = layer switch { 0 => TitanInk, 1 => TitanWine, 2 => TitanFire, 3 => TitanGold, _ => TitanFoam };
                     r.Break();
                     for (int i = 0; i <= cuts; i++)
@@ -272,9 +261,9 @@ namespace Kage
                     r.Break();
                 }
                 // the lines a brush would leave in it
-                for (int line = 0; line < 6; line++)
+                for (int line = 2; line < 6; line++)
                 {
-                    float out_ = line switch { 0 => .63f, 1 => .68f, 2 => .77f, 3 => .805f, 4 => .875f, _ => .965f }, from_ = .12f + .10f * Hash(line, 4), to_ = .80f + .19f * Hash(line, 7);
+                    float out_ = line switch { 2 => .80f, 3 => .835f, 4 => .890f, _ => .970f }, from_ = .12f + .10f * Hash(line, 4), to_ = .80f + .19f * Hash(line, 7);
                     var c = line < 2 ? TitanFire : line < 4 ? TitanWine : line == 4 ? TitanFire : TitanAmber;
                     r.Break();
                     for (int i = 0; i <= cuts; i++)
@@ -314,7 +303,7 @@ namespace Kage
             float way = f.facing, half = size.x * .5f;
             TitanWave(p + new Vector2(way * half * .6f, 0f), 3.2f, .45f, TitanFoam);
             TitanBreaks(p - new Vector2(way * half, 0f), p.x - half, p.x + half, .7f, .8f);
-            for (int i = 0; i < 3; i++) TitanPillar(p + new Vector2(way * (half * (.1f + .4f * i)), 0f), .9f + .35f * i, .34f, .4f, .05f + .05f * i, i + 31);
+            for (int i = 0; i < 2; i++) TitanPillar(p + new Vector2(way * (half * (.3f + .65f * i)), 0f), 1.1f + .5f * i, .9f, .4f, .05f + .05f * i, i + 31, BehindBoth(f, 1));
             TitanEmbers(p, 20, half, 3f);
             Dust(p + new Vector2(way * half, 0f), 2f, way);
             GameFeel.Shake(.5f);
@@ -367,14 +356,11 @@ namespace Kage
                     Vector2 foot = At(Mathf.Lerp(-.30f, .66f, v), h * (1.02f - .24f * v * v + .03f * Mathf.Sin(i * 2f)));
                     TitanStroke(r, foot, foot + new Vector2(way * (s * 1.05f + sway), -s * (.25f + .7f * v)), foot + new Vector2(way * s * .75f, s * .55f), -.10f * way, TitanWine, TitanFoam);
                 }
-                // the foot of it tears along the deck
-                for (int i = 0; i < 6; i++)
-                {
-                    float v = Mathf.Repeat(t * .09f + i / 6f, 1f);
-                    TitanTongue(r, At(.42f - 2.3f * v, 0f), .34f * (1f - v) * grow, .26f, -way * .22f, 1f - v);
-                }
                 return true;
             });
+            // the foot of it tears along the deck, and burns
+            TitanGroundFire("TitanCrestFire", Order + 26, () => on != null && p != null && p.Alive
+                ? (on.position.x - (way > 0f ? 2.1f : .5f), on.position.x + (way > 0f ? .5f : 2.1f), on.position.y, .75f, 0f) : null);
         }
 
         void TitanCrestBreaks(Vector2 p, float way)
@@ -402,7 +388,8 @@ namespace Kage
             float way = f.facing, half = size.x * .5f;
             if (TitanOf(f) is { } t && f.move != null) TitanSea(f, t, 51f, 60.5f, .42f, .55f);
             TitanBreaks(p, p.x - half, p.x + half, 1.3f, 1.55f);
-            for (int i = 0; i < 6; i++) TitanPillar(p + new Vector2(way * Mathf.Lerp(-half, half, (i + .5f) / 6f), 0f), 2.1f + 1.2f * Mathf.Sin(Mathf.PI * (i + .5f) / 6f), .46f, .55f, .02f + .022f * i, i + 41);
+            for (int i = 0; i < 4; i++) TitanPillar(p + new Vector2(way * Mathf.Lerp(-half, half, (i + .5f) / 4f), 0f), 1.9f + 1.1f * Mathf.Sin(Mathf.PI * (i + .5f) / 4f), 1.1f, .55f, .02f + .03f * i, i + 41, BehindBoth(f, 1));
+            FireBurst(p + Vector2.up * .4f, 2.1f, FlamePaint.Gold, .55f, BehindBoth(f, 1), p.y - .02f);
             Dyn("TitanCleft", MeshKit.Alpha, Order + 23, .5f, false, (r, u) =>
             {
                 float w = .30f * (1f - KMath.Apply(Ease.InQuad, u));
@@ -437,20 +424,19 @@ namespace Kage
                 var deck = new Vector2(0f, from.y);
                 TitanZigzag(r, deck, l, h, .085f * (1f - cool * .7f), .0f, TitanFire, 5);
                 TitanZigzag(r, deck, l, h, .040f * (1f - cool), .004f, TitanFoam, 5);
-                int n = Mathf.Min(14, Mathf.CeilToInt((h - l) / .36f));
-                for (int i = 0; i < n; i++)
-                {
-                    float back = i * .36f + .1f, x = last - way * back;
-                    if (x < l || x > h) continue;
-                    float k = (1f - back / 5.2f) * (1f - cool);
-                    TitanTongue(r, new Vector2(x, from.y), (.16f + .24f * k) * (.7f + .3f * Mathf.Sin(t * .22f + i * 2.1f)), .24f, -way * .16f, k);
-                }
                 if (runs)
                 {
-                    TitanTongue(r, new Vector2(last + way * .04f, from.y), .46f + .05f * Mathf.Sin(t * .5f), .42f, -way * .26f, 1f);
                     TitanStroke(r, new Vector2(last - way * .5f, from.y + .05f), new Vector2(last + way * .32f, from.y + .10f), new Vector2(last, from.y + .42f), -.12f * way, TitanWine, TitanFoam, from.y);
                 }
                 return true;
+            });
+            float cooled = 0f;
+            TitanGroundFire("TitanSeamFire", Order + 24, () =>
+            {
+                if (!(on != null && p != null && p.Alive)) cooled += 1f / 42f;
+                if (cooled >= 1f) return null;
+                float back = last - way * Mathf.Min(3.4f, Mathf.Abs(last - from.x));
+                return (Mathf.Min(back, last) - .1f, Mathf.Max(back, last) + .3f, from.y, .62f, cooled * .8f);
             });
         }
 

@@ -98,9 +98,13 @@ namespace Kage
                 .Key(132, One(Deep().Hip(0f, -.26f, -4f), .20f, .90f, -40f, .30f, .90f), Ease.InOutQuad).Key(StandsAt, One(Tall(), .30f, 1.16f, 24f, -.10f, .96f), Ease.OutExpo).Key(150, Drawn(), Ease.InOutQuad)
                 .Invuln(0, 150).NoPush(0, 150).Borne((SkyBreaks, 0f), (96, .60f), (116, .60f), (132, 0f))
                 .Step(0, f => { FacesHim(f); TakashiVoid.Of(f)?.Clear(); TakashiSusanoo.Implode(f, 35); })
-                .Step(SealAt, f => f.ArtHud?.DomainInvocation(1.5f))
+                .Step(SealAt - 7, f => { if (f.PresentsCombat) f.CombatAudio?.Vacuum(); })
+                .Step(SealAt, f => { f.CombatAudio?.EndVacuum(); f.ArtHud?.DomainInvocation(1.5f); })
+                .Step(SkyBreaks - 7, f => { if (f.PresentsCombat) f.CombatAudio?.Vacuum(); })
                 .Step(SkyBreaks, f =>
                 {
+                    f.CombatAudio?.EndVacuum();
+                    f.CombatAudio?.BreakHush();
                     TakashiDomain.Open(f);
                     f.ArtHud?.NegativeFrames(3);
                     GameFeel.Shake(.55f);
@@ -317,6 +321,7 @@ namespace Kage
             Art(k, SunTurns(), 19, 6.0, .8f, 4.4f, .70f).weight = 1.2f;
             Art(k, Steps(), 27, 4.6, .9f, 6.4f, .80f).weight = 1.4f;
             Art(k, Lines(), 47, 7.0, 1.1f, 7.5f, .75f, Settled).weight = 1.2f;
+            Art(k, Rushes(), RushComes, 17.0, 2.4f, 7.5f, .80f, (f, kage) => Settled(f, kage) || kage != null && kage.IsDown).weight = 1.7f;
             Art(k, Stomps(), 27, 7.5, 1.0f, 6.0f, .65f, Settled);
             Art(k, Falls(), 47, 7.0, 1.9f, 5.6f, .65f);
             Art(k, Heel(), 15, 4.6, 0f, 1.55f, .80f).weight = .5f;
@@ -539,6 +544,7 @@ namespace Kage
             foreach (var s in Seams) s.gone = true;
             Seams.Clear();
             _went.Clear();
+            RushStops();
             // one that is striking may be what has just felled him, in the middle of its own tick: it ends by itself, and has nobody left to strike
             bool won = _f.opponent != null && _f.opponent.state == FState.KO;
             foreach (var h in _ctx.Hazards.ToArray()) if (h != null && h.Owner == _f && !(won && h.Phase == HazardPhase.Strike)) h.Kill();
@@ -606,10 +612,19 @@ namespace Kage
                 if (runs && !art) TickSeams();
                 if (_over) return;
                 TickVerdict(runs, art);
+                TickRush(runs, art);
+            }
+            else if (Rush.Count > 0) RushStops();
+            if (Shown && TakashiAbilities.In(_f, TakashiAbilities.InfiniteSilence) && Mathf.Abs(_ctx.Clock.Frame - FireAt) > 20 && _f.Art == null)
+            {
+                FireAt = _ctx.Clock.Frame;
+                Vfx.I.TakashiFire(_f, this);
             }
             Frames();
         }
         bool _kagesArt;
+        /// <summary>The frame of the fight his fire was last seen to in (<see cref="Vfx.TakashiFire"/>): when that is some time ago, it is asked for again.</summary>
+        internal int FireAt = -99;
 
         // ================================================================ the camera and the quiet
         /// <summary>What the entry and the verdict show, and how quiet it is. Asked for anew on every frame, so whatever ends them gives it back.</summary>

@@ -35,8 +35,11 @@ namespace Kage
         const float ParryShare = .24f, CrestShare = .30f;
         /// <summary>Parried great blows after which it staggers for good measure, and the frames he stands open after that and after the crest.</summary>
         const int Enough = 3, StaggerFrames = 96, CrestFrames = 62;
-        /// <summary>How much further back the camera stands while it is there, and while they leap.</summary>
-        internal const float Back = 1.20f, LeapBack = 1.70f, Headroom = .34f, LeapDeck = -.95f;
+        /// <summary>
+        /// What the camera has to show of it, metres from the point of the deck under him: behind him, ahead of him with the fist of its far arm, and up to the point of the blade as it is held at rest. A blow that
+        /// reaches further, or raises the blade over its hat, widens this for as long as it lasts (<see cref="Reaches"/>).
+        /// </summary>
+        internal const float Behind = 4.1f, Ahead = 3.7f, Tall = 7.15f;
         const float Stride = 1.15f;
 
         static readonly ConditionalWeakTable<Fighter, TitanWatch> All = new();
@@ -218,10 +221,35 @@ namespace Kage
 
         void HoldCamera(FightContext ctx)
         {
-            if (Now != State.Stands || ctx.Camera == null) { LetCameraGo(); return; }
+            // it goes out while it gathers, so that the whole of it is in the picture as it bursts out, and comes home as it falls in
+            if (Now is not (State.Gathers or State.Stands) || ctx.Camera == null) { LetCameraGo(); return; }
             _held = ctx.Camera;
-            bool leaps = _f.IsAttacking && _f.move.id == TakashiAbilities.HeavenSplitter && _f.moveFrame is >= 14 and < 54;
-            _held.HoldBack(this, leaps ? LeapBack : Back, leaps ? LeapDeck : Headroom);      // the framing goes up with him: the deck with the marks stays in it
+            Reaches();
+            float x = _f.Pos.x, left = _f.facing >= 0f ? _behind : _ahead, right = _f.facing >= 0f ? _ahead : _behind, top = _f.Floor + _tall;
+            var kage = _f.opponent;
+            if (kage != null) (left, right) = (Mathf.Max(left, x - kage.Pos.x + 1.1f), Mathf.Max(right, kage.Pos.x - x + 1.1f));
+            _held.Contain(this, x - left, x + right, top);      // the deck with its marks stays where it is, whoever leaps
+        }
+
+        float _behind = Behind, _ahead = Ahead, _tall = Tall;
+
+        /// <summary>
+        /// The box of the camera follows what the giant does: it is out before a blow has gone as far as it goes, since the blow is read ahead, and comes back at a quarter of that speed, so that the picture breathes
+        /// with the great blows and doesn't pump.
+        /// </summary>
+        void Reaches()
+        {
+            float behind = Behind, ahead = Ahead, tall = Tall + .75f * Mathf.Max(0f, _f.Pos.y - _f.Floor);
+            if (_view != null)
+            {
+                _view.Reach(out float b, out float a, out float t);
+                // the point of a raised blade may come nearer to the upper edge than its hat at rest
+                (behind, ahead, tall) = (Mathf.Max(behind, b + .35f), Mathf.Max(ahead, a + .35f), Mathf.Max(tall, t * .92f));
+            }
+            static void Ease(ref float now, float to) => now = Mathf.Lerp(now, to, to > now ? .13f : .032f);
+            Ease(ref _behind, behind);
+            Ease(ref _ahead, ahead);
+            Ease(ref _tall, tall);
         }
 
         /// <summary>A light blow that his armour has taken rings off the ribs. Fighter.Armour asks his look; this is the giant's part of it.</summary>

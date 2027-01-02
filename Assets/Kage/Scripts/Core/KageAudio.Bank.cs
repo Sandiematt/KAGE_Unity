@@ -7,7 +7,7 @@ namespace Kage
     /// The sound-effect clips: every clip under Resources/Audio/SFX, and the menus' under Content/CoreUI/Audio/SFX, banked by key. The fight's (Defence, Unarmed, Weapons, RageArts, Locomotion,
     /// Boss, Core) are edited from plates by Tools/sfx/foley/bake.py. A clip named
     /// <c>key_01</c>, <c>key_02</c> ... is one variant of <c>key</c>; a clip named <c>key</c> is its only one. A key plays its variants as a
-    /// shuffle that never repeats the last one, with a little pitch and level jitter. A key with no clip plays its <see cref="SfxKind"/>
+    /// rotation from a random start, with a little pitch and level jitter. A key with no clip plays its <see cref="SfxKind"/>
     /// fallback's baked <c>kind_</c> clip.
     /// </summary>
     public partial class KageAudio
@@ -99,7 +99,9 @@ namespace Kage
             var cat = Mix.Get(id);
             var voices = _voices[(int)id] ?? BuildGroup(cat);
             double now = AudioSettings.dspTime;
-            if (_lastPlayed.TryGetValue(key, out double at) && now >= at && now - at < .03) return true;
+            // The sky calls a new sword every two frames, even on a 1024-sample DSP buffer.
+            double spacing = key == "boss_takashi_domain_gathers" ? .012 : .03;
+            if (_lastPlayed.TryGetValue(key, out double at) && now >= at && now - at < spacing) return true;
             if (cat.cooldown > 0f && now >= voices.last && now - voices.last < cat.cooldown) return true;
             _lastPlayed[key] = now;
             voices.last = now;
@@ -109,20 +111,20 @@ namespace Kage
             if (arr.Length > 1)
             {
                 if (_lastVariant.TryGetValue(key, out int last))
-                {
-                    // Rotate through every take in a flurry, starting at a random offset.
-                    if (key.StartsWith("boss_akari_", System.StringComparison.Ordinal)) i = (last + 1) % arr.Length;
-                    else if (i == last) i = (last + 1 + _variation.Next(arr.Length - 1)) % arr.Length;
-                }
+                    i = (last + 1) % arr.Length;
                 _lastVariant[key] = i;
             }
             // Art pitches follow the frame choreography. Jitter can reverse a rising cut
             // or move a real-time eclipse relative to its picture.
-            bool steady = Steady.Contains(key) || key.StartsWith("art_", System.StringComparison.Ordinal);
+            bool steady = key.StartsWith("def_parry_", System.StringComparison.Ordinal) || Steady.Contains(key) || key.StartsWith("art_", System.StringComparison.Ordinal);
             float level = steady ? 1f : 1f + cat.volumeJitter * (float)(2.0 * _variation.NextDouble() - 1.0);
+            if (id is not (SfxCategory.Ambient or SfxCategory.Ui or SfxCategory.Splash)
+                && (id != SfxCategory.Hud || key.StartsWith("boss_", System.StringComparison.Ordinal)))
+                level *= _combatGain;
             voices.Start(arr[i], pitch * (steady ? 1f : 1f + cat.pitchVariance * jitter), pan,
                 cat.level * Mix.TrimOf(key) * Mathf.Clamp01(intensity) * level, BusGain(cat));
-            if (cat.ducks) Duck();
+            if (cat.ducks || key is "boss_phase_shift" or "boss_takashi_susanoo_burst"
+                or "boss_takashi_domain_breaks" or "boss_takashi_domain_seal") Duck();
             return true;
         }
 

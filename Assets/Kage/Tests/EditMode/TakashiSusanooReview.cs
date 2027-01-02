@@ -56,8 +56,12 @@ namespace Kage.Tests
             s.Game();
             for (int i = 0; i < 24; i++) s.Step();
             // the camera eases to where it holds; a still of the stage has it there at once
+            s.Rig.cam.aspect = W / (float)H;
             s.Rig.Snap();
+            s.CameraRolls = true;
         }
+
+        static void Roll(ActTwoGalleryStage s) { s.Step(); s.Rig.Follow(1f / 60f); }
 
         static MoveDef Move(string id) => id == Awakening ? AwakeningMove : AbilityCatalog.Get(id).move;
 
@@ -72,7 +76,7 @@ namespace Kage.Tests
             foreach (int frame in frames)
             {
                 // past the end of the move (or out of it) the frames are counted on
-                while (spent < 400 && (f.IsAttacking && spent < 260 ? f.MoveTime < frame : spent < frame)) { s.Step(); spent++; }
+                while (spent < 400 && (f.IsAttacking && spent < 260 ? f.MoveTime < frame : spent < frame)) { Roll(s); spent++; }
                 tiles.Add(s.Shoot(W, H));
             }
             var (effects, particles) = s.Alive;
@@ -98,9 +102,29 @@ namespace Kage.Tests
             Try("trap", () => Shots(s, "susanoo-trap", ColossalTrap, .9f, new[] { 10, 18, 26, 36, 39, 44, 56, 90 }, _ => Guard(true)));
             Try("swipe", () => Shots(s, "susanoo-swipe", TitanSwipe, 2.6f, new[] { 12, 28, 32, 36, 50, 58, 62, 80 }));
             Try("pressure", () => Shots(s, "susanoo-pressure", SovereignPressure, 1.2f, new[] { 12, 24, 32, 35, 38, 44, 56, 80 }));
+            Try("corner", () => Corner(s));
             Try("parry", () => Parry(s));
             Try("falls", () => Falls(s));
             foreach (var note in ActTwoGalleryStage.Notes) Debug.LogWarning(note);
+        }
+
+        /// <summary>With his back to the end of the stage: the whole of the giant is still in the picture, and what is behind the end of the stage is painted.</summary>
+        static void Corner(ActTwoGalleryStage s)
+        {
+            Set(s, 2.6f);
+            var tiles = new List<Texture2D>();
+            foreach (float side in new[] { 1f, -1f })
+            {
+                s.Stand(s.Foe, 7.5f * side, -side, s.Still(s.Foe));
+                s.Stand(s.Hero, 5f * side, side, new ScriptedInput());
+                s.Foe.Phases?.JumpTo(EchoSusanoo); TakashiSusanoo.Raise(s.Foe, 0);
+                for (int i = 0; i < 90; i++) { Roll(s); }
+                tiles.Add(s.Shoot(W, H));
+                s.Foe.StartMove(Move(HeavenSplitter));
+                while (s.Foe.IsAttacking && s.Foe.MoveTime < 46f) { Roll(s); }
+                tiles.Add(s.Shoot(W, H));
+            }
+            Strip("susanoo-corner", tiles);
         }
 
         static void Parry(ActTwoGalleryStage s)
@@ -114,10 +138,10 @@ namespace Kage.Tests
             s.Foe.onHit += Seen;
             void Seen(Fighter by, Fighter to, HitInfo info, HitResult r) { if (info.moveId == TitanFist && r == HitResult.Parried) met = true; }
             f.StartMove(Move(TitanGauntlet));
-            for (int i = 0; i < 90 && !met; i++) { s.Step(); if (f.MoveTime >= 38f && tiles.Count == 0) tiles.Add(s.Shoot(W, H)); }
+            for (int i = 0; i < 90 && !met; i++) { Roll(s); if (f.MoveTime >= 38f && tiles.Count == 0) tiles.Add(s.Shoot(W, H)); }
             s.Foe.onHit -= Seen;
             Debug.Log($"Susanoo parry: met {met} at {f.MoveTime:0.0}, he is {f.state}, {TakashiSusanoo.Parried(f)} parried");
-            foreach (int wait in new[] { 1, 3, 5, 8, 10, 14, 22 }) { for (int i = 0; i < wait; i++) s.Step(); tiles.Add(s.Shoot(W, H)); }
+            foreach (int wait in new[] { 1, 3, 5, 8, 10, 14, 22 }) { for (int i = 0; i < wait; i++) Roll(s); tiles.Add(s.Shoot(W, H)); }
             Strip("susanoo-parry", tiles);
         }
 
@@ -126,7 +150,7 @@ namespace Kage.Tests
             Set(s, 2.6f);
             var tiles = new List<Texture2D> { s.Shoot(W, H) };
             TakashiSusanoo.Implode(s.Foe, 35);
-            foreach (int wait in new[] { 4, 6, 6, 6, 6, 5, 8 }) { for (int i = 0; i < wait; i++) s.Step(); tiles.Add(s.Shoot(W, H)); }
+            foreach (int wait in new[] { 4, 8, 10, 12, 14, 20, 40 }) { for (int i = 0; i < wait; i++) Roll(s); tiles.Add(s.Shoot(W, H)); }
             Strip("susanoo-falls", tiles);
         }
 

@@ -25,6 +25,16 @@ namespace Kage
         /// </summary>
         public const float HalfHeight = 1.45f, CentreY = 1.1f;
         public RenderTexture Texture { get; private set; }
+
+        /// <summary>Bind shared art before any studio, preview load or camera is created.</summary>
+        internal static bool ShowCard(UnityEngine.UI.RawImage image, CharacterDef character, ProfileKage studio, bool mirror = false)
+        {
+            var art = PortraitCards.Find(character);
+            if (art == null) return false;
+            if (studio != null) studio.Rest();
+            PortraitCards.Bind(image, art, mirror);
+            return true;
+        }
         public Fighter Fighter { get; private set; }
         public string Signature { get; private set; }
 
@@ -217,7 +227,8 @@ namespace Kage
             backdrop = new GameObject("ProfileBackdrop");
             backdrop.transform.SetParent(transform, false);
             backdrop.transform.position = new Vector3(studioX, 0f, 0f);
-            float hw = halfHeight * cam.aspect + 0.2f, y0 = centreY - halfHeight - 0.2f, y1 = centreY + halfHeight + 0.2f;
+            float hw = halfHeight * cam.aspect + 0.2f + Mathf.Abs(cam.transform.position.x - studioX);
+            float y0 = centreY - halfHeight - 0.2f, y1 = centreY + halfHeight + 0.2f;
             var sky = new[] { new Vector2(-hw, 0f), new Vector2(hw, 0f), new Vector2(hw, y1), new Vector2(-hw, y1) };
             MeshKit.MakeRenderer("Sky", backdrop.transform, MeshKit.PolyGradient(sky, Ui.Mix(Ui.Sun2, Ui.Sky3, 0.35f), Ui.Mix(Ui.Sun2, Ui.Sky3, 0.55f)), MeshKit.Alpha, -3000);
             var sun = MeshKit.MakeRenderer("Sun", backdrop.transform, MeshKit.Disc(Vector2.zero, 1.35f * halfHeight / HalfHeight, Ui.A(Ui.Acc, 0.62f), Ui.A(Ui.Acc, 0f), 48), MeshKit.Alpha, -2990);
@@ -286,9 +297,17 @@ namespace Kage
             dirty = true;
         }
 
-        /// <summary>Frames the fighter by its drawings: scarf, blade and all are in the picture whatever it carries. At least <paramref name="minHalf"/>.</summary>
+        /// <summary>Match the story bust for custom gear. Keep the full Idle framing for an unillustrated foe.</summary>
         void FrameHim(float minHalf = HalfHeight)
         {
+            if (Fighter != null && Fighter.CharacterId == KageCharacter.Id && Fighter.Sprites != null)
+            {
+                Fighter.Sprites.Draw(0f);
+                var at = StoryPortraits.FrameBust(Fighter, cam.aspect, out float bustHalf);
+                Frame(bustHalf, at.y);
+                cam.transform.position = new Vector3(at.x, at.y, -10f);
+                return;
+            }
             var (behind, ahead, up) = Reach();
             // his feet stand at the same share of the picture, however wide it is
             float half = Mathf.Max(minHalf, ((behind + ahead) * 0.5f + Room) / Mathf.Max(0.3f, cam.aspect), (up + Room) / (1f + CentreY / HalfHeight));
@@ -334,7 +353,7 @@ namespace Kage
             bool longBlade = def.family == WeaponFamilies.Cleaver || def.family == WeaponFamilies.Spear;
             // on his sprites his picture stands in the middle, from the scarf's tips to the end of the blade
             var (behind, ahead, _) = Reach();
-            float back = Fighter.Sprites != null ? (ahead - behind) * 0.5f : longBlade ? 0.3f : 0.12f;
+            float back = def.id == KageCharacter.Id ? 0f : Fighter.Sprites != null ? (ahead - behind) * 0.5f : longBlade ? 0.3f : 0.12f;
             Fighter.ResetForRound(studioX - face * back, face);
             Fighter.BeginFight();
             if (Fighter.rig != null)

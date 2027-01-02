@@ -4,7 +4,8 @@ namespace Kage
 {
     /// <summary>
     /// A fighter and the things of the arena (SAN-339, docs/things-to-throw.md). Beside one the Punch button picks it up instead of striking. With it in his hands he walks and jumps,
-    /// every attack button throws it (Up and Down with it aim), Guard puts it down, and he neither runs, dashes nor climbs. Whatever else happens to him makes him drop it
+    /// every attack button throws it where the stick points, Guard puts it down, and he neither dashes nor climbs. It is quick (the owner, 2027-01-02: "like Brawlhalla"): it is in his hands two frames after the
+    /// press, a throw that is pressed while he takes it goes off at once, and he runs with it. Whatever else happens to him makes him drop it
     /// (<see cref="MayHold"/>), which <see cref="ArenaThings"/> looks after on every frame.
     /// <para><b>The hard rule.</b> <see cref="ThingStep"/> is only called when the fight has things (<see cref="FightContext.Things"/>). Without them no press is looked at here.</para>
     /// </summary>
@@ -22,6 +23,7 @@ namespace Kage
         [System.NonSerialized] internal Vector2? throwAim;
 
         ArenaThing _reaching;
+        bool _throwsNext;           // he has asked for the throw while he was still taking it up
 
         bool ThingStance => state is FState.Idle or FState.Walk or FState.Run or FState.Crouch or FState.Skid || (state == FState.Land && stateFrame >= _landingLock);
 
@@ -51,6 +53,7 @@ namespace Kage
                     if (IsAttacking && Things.Is(move))
                     {
                         StepsToThing();
+                        if (isPlayer) _throwsNext |= inp.p || inp.k || inp.s;
                         inp.p = inp.k = inp.s = inp.x = false;      // or a press made on the way would strike with his hands full
                     }
                     else _reaching = null;      // he was struck out of it
@@ -58,39 +61,49 @@ namespace Kage
                 if (!inp.p || !(isPlayer || wantsThing) || ThingInReach is not { } thing) return;
                 inp.p = false;
                 _reaching = thing;
+                _throwsNext = false;
                 if (Mathf.Abs(thing.Feet.x - Pos.x) > .1f) SetFacing(thing.Feet.x - Pos.x);
                 _presses.Clear();
-                StartMove(Things.Moves.pickUp);
+                StartMove(Things.For(this).pickUp);
                 return;
             }
             // his hands are full
-            bool throws = inp.p || inp.k || inp.s;
-            inp.p = inp.k = inp.s = inp.x = inp.dash = inp.dashHeld = inp.tapLeft2 = inp.tapRight2 = false;
+            bool throws = inp.p || inp.k || inp.s || _throwsNext;
+            inp.p = inp.k = inp.s = inp.x = inp.dash = inp.tapLeft2 = inp.tapRight2 = false;
             inp.ability = 0;
-            _walkHeld = 0f;
-            if (state == FState.Attack) return;
+            if (!isPlayer) { inp.dashHeld = false; _walkHeld = 0f; }
+            // out of the taking straight into the throw
+            bool still = state == FState.Attack && isPlayer && Things.Picks(move);
+            if (state == FState.Attack && !(still && throws)) return;
+            _throwsNext = false;
             if (inp.guard) { ctx.Things.PutDown(this); return; }
             bool air = state == FState.Air;
-            if (!throws || (air ? _airAttackUsed : !Grounded || !ThingStance)) return;
+            if (!throws || (air ? _airAttackUsed : !Grounded || !ThingStance && !still)) return;
             if (!air)
             {
                 if (inp.dx != 0) SetFacing(inp.dx);
                 else FaceTargetForAttack();
             }
-            var m = Things.Moves;
+            // up and ahead at once: on a slant
+            if (isPlayer && inp.dy > 0 && inp.dx != 0) throwAim = new Vector2(.74f * facing, .80f) * (Thing.Numbers.speed * Tuning.Get<ThingTuning>().slantFaster);
+            else if (isPlayer) throwAim = null;
+            var m = Things.For(this);
             StartMove(inp.dy > 0 ? air ? m.airUp : m.up : inp.dy < 0 ? air ? m.airDown : m.down : air ? m.airAhead : m.ahead);
             if (air) _airAttackUsed = _fromJump = true;
         }
 
+        /// <summary>He stays this far from the end of a ledge as he steps to a thing, metres: a throw gives him a small push back.</summary>
+        const float OffTheEdge = .3f;
+
         /// <summary>Until his hands are on it he steps in or back to where the clip takes hold from, and never off his ledge for it.</summary>
         void StepsToThing()
         {
-            int left = Things.Moves.of.lifts - moveFrame;
+            int left = Things.For(this).lifts - moveFrame;
             if (left <= 0) return;
-            float to = Mathf.Clamp(_reaching.Feet.x - Things.TakenFrom * facing, StandMin, StandMax) - Pos.x;
+            float to = Mathf.Clamp(_reaching.Feet.x - Things.TakenFrom * facing, StandMin + OffTheEdge, StandMax - OffTheEdge) - Pos.x;
             // the pick-up has no travel of its own, so AttackUpdate takes 16 m/s2 off this again
             float speed = to / (left * Time.fixedDeltaTime);
-            rb.linearVelocity = new Vector2(Mathf.Clamp(speed + Mathf.Sign(speed) * Mathf.Min(16f * Time.fixedDeltaTime, Mathf.Abs(speed)), -6f, 6f), rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(Mathf.Clamp(speed + Mathf.Sign(speed) * Mathf.Min(16f * Time.fixedDeltaTime, Mathf.Abs(speed)), isPlayer ? -11f : -6f, isPlayer ? 11f : 6f), rb.linearVelocity.y);
         }
 
         /// <summary>The frame of the pick-up at which it leaves the floor: his, if it still lies there.</summary>

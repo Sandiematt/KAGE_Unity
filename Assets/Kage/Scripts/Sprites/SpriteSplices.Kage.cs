@@ -31,15 +31,13 @@ namespace Kage.CombatLab
             foreach (string set in new[] { "Kage", "KageKagetsu", "KageShizuka", "KageBare", "KageTsubame", "KageOnikiri",
                          "KageMizuchi", "KageNichirin", "KageYamigama", "KageIwakudaki", "KageTachi", "KageYari" }.Concat(SecondPhase))
             {
-                const string fists = SpriteClips.FinisherPunchBarrage, legs = SpriteClips.FinisherLegCombo, cross = SpriteClips.FinisherKnockoutBlow;
+                const string fists = SpriteClips.FinisherPunchBarrage, legs = SpriteClips.FinisherLegCombo;
                 t.For(set).Clip(Finishers.BreakingWave).Cut(fists, 0, 11).Cut(legs, 2, 32)
                     .Strikes(4, 9, 14, 20, 26, 35).As("unarmed");
-                t.Clip(Finishers.RisingReed).Cut(legs, 0, 12).Cut(fists, 0, 36)
-                    .Strikes(4, 10, 17, 22, 27, 32, 39).As("unarmed");
-                t.Clip(Finishers.IronGate).Cut("Grab", 0, 5).Cut(fists, 0, 16).Cut(legs, 2, 12).Cut(cross, 0, 13)
-                    .Strikes(10, 15, 20, 25, 31, 40).As("unarmed");
-                t.Clip(Finishers.TurningSky).Cut(cross, 0, 12).Cut(fists, 12, 21).Cut("Throw", 2, 9)
-                    .Cut(legs, 7, 19).Cut("Grab", 5, 7).Strikes(6, 15, 20, 23, 34, 40).As("unarmed");
+                t.Clip(Finishers.IronGate).Cut("Grab", 0, 5).Cut(fists, 0, 11).Cut(legs, 2, 24)
+                    .Strikes(10, 15, 20, 26, 32).As("unarmed");
+                t.Clip(Finishers.TurningSky).Cut(legs, 0, 6).Cut("Grab", 2, 5).Cut("Throw", 2, 9)
+                    .Cut(legs, 7, 19).Cut("Grab", 5, 7).Strikes(4, 11, 22, 28).As("unarmed");
             }
         }
     }

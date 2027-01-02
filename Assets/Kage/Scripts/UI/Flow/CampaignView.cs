@@ -57,7 +57,7 @@ namespace Kage
         public string BossCardArt;
         /// <summary>The boss's kanji for her/his record ("霧" for Akari), or empty.</summary>
         public string Kanji;
-        /// <summary>A sub-boss stage's foe (its character id, "kuroe"), drawn live in the card's portrait; null for other stages.</summary>
+        /// <summary>A sub-boss stage's foe (its character id, "kuroe"), shown in the card's portrait; null for other stages.</summary>
         public string PortraitFoe;
         /// <summary>The foe's name, title and taunt for the portrait's nameplate and the card's quote (empty when it has none).</summary>
         public string FoeName, FoeTitle, Taunt;
@@ -166,7 +166,7 @@ namespace Kage
                     Kanji = st.Kanji ?? "",
                     FoeName = st.Foe ?? "",
                     FoeTitle = st.FoeTitle ?? "",
-                    Glyph = st.Kind == StageKind.Boss ? (string.IsNullOrEmpty(open.BossArt) && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
+                    Glyph = st.Kind == StageKind.Boss ? ((fortress || string.IsNullOrEmpty(open.BossArt)) && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
                         : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
                 };
             }
@@ -207,7 +207,7 @@ namespace Kage
             int dl = (int)Math.Max(0, Math.Min(4, lit));
             var reward = GameRules.StageRewardPreview(save, sel.Id);
             string bossArt = boss && !string.IsNullOrEmpty(ch.BossArt) ? ch.BossArt : null;
-            bool stands = sub || boss && bossArt == null && !comingSoon;        // a boss without a painted title card stands on his card himself, as a sub-boss does (Takashi)
+            bool stands = sub || boss && bossArt == null && !comingSoon;        // bosses without reveal art use the sub-boss portrait
             return new StageCard
             {
                 StageId = sel.Id,

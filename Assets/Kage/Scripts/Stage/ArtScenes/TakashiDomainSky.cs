@@ -52,21 +52,15 @@ namespace Kage
                 Line(r, p, p + (d - Side(d)) * k * (i % 11 == 0 ? 6 : 1.4f), k, Paint(Hot).WithA(.15f + .7f * H(i, 31)), .3f);
             }
             r.End();
-            for (int layer = 0; layer < 2; layer++)
+            for (int sheet = 0; sheet < _far.Length; sheet++)
             {
-                r = _swords[layer];
+                r = _far[sheet];
                 r.Begin();
-                int count = layer == 0 ? 310 : 76;
-                for (int i = 0; i < count; i++)
+                for (int i = sheet; i < 250; i += _far.Length)
                 {
-                    float x = (H(i, 44 + layer) - .5f) * 5.5f;
-                    float y = H(i, 3 + layer) * 1.91f - .54f;
-                    var p = new Vector2(x, y);
-                    if ((p - Sun).sqrMagnitude < .34f) continue;
-                    float len = layer == 0 ? .055f + .12f * H(i) : .17f + .34f * H(i);
-                    float angle = .12f * x + 1.16f * (H(i, 8) - .5f);
+                    float x = (H(i, 44) - .5f) * 5.5f, y = H(i, 3) * FarHigh - .54f, len = .055f + .12f * H(i), angle = .12f * x + 1.16f * (H(i, 8) - .5f);
                     var d = new Vector2(Mathf.Sin(angle), -Mathf.Cos(angle)) * len;
-                    Blade(r, p, d, layer == 0 ? .12f + .17f * H(i) : .26f + .48f * H(i, 8));
+                    for (int copy = 0; copy < 2; copy++) Blade(r, new Vector2(x, y + copy * FarHigh), d, .12f + .17f * H(i));
                 }
                 r.End();
             }

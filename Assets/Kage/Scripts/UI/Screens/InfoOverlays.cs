@@ -172,7 +172,7 @@ namespace Kage
     }
 
     /// <summary>
-    /// The title's Profile diamond (JS openLoadout): Kage himself, live, in what he wears (<see cref="ProfileKage"/>), his weapon,
+    /// The title's Profile diamond (JS openLoadout): Kage in what he wears (<see cref="ProfileKage"/>), his weapon,
     /// hairstyle and armor beside him (each with its Armory tile art), his health and defence, his level and experience, and a way
     /// into the Armory.
     /// </summary>
@@ -184,7 +184,7 @@ namespace Kage
 
         ProfileKage kage;
 
-        /// <summary>The live Kage on show, for tests and screenshots.</summary>
+        /// <summary>The studio for custom equipment. Painted loadouts need no studio.</summary>
         public ProfileKage Kage { get { return kage; } }
 
         public override bool Handle(MenuCommand cmd)
@@ -243,17 +243,19 @@ namespace Kage
             return id != null && owned != null && owned.TryGetValue(id, out lv) && lv > 0 ? lv : 1;
         }
 
-        /// <summary>Kage, live, in front of the red sun: the glow is clipped to the frame so it never spills over the card.</summary>
+        /// <summary>Kage's card, with a dressed snapshot for custom gear.</summary>
         void Portrait(RectTransform card, SaveData s)
         {
             var port = Ui.Node(card, "Portrait", Pad, TopY, PortW, PortH);
             port.gameObject.AddComponent<RectMask2D>();
             Ui.Box(port, 0, 0, PortW, PortH, Ui.Sky3);
-            // the sun, the ground and Kage are one picture, drawn like the pre-fight screen's Kage (ProfileKage)
-            var k = ProfileKage.Ensure(ref kage, flow.transform, Root, s, PortW, PortH);
             var pic = Ui.Node(port, "Kage", 0, 0, PortW, PortH).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
-            ProfilePicture.Show(pic, k, PortW, PortH);
+            if (!ProfileKage.ShowCard(pic, KageCharacter.Def(s), kage))
+            {
+                var k = ProfileKage.Ensure(ref kage, flow.transform, Root, s, PortW, PortH);
+                ProfilePicture.Show(pic, k, PortW, PortH);
+            }
 
             Ui.Label(port, "影", UiFont.Kanji, 40, Ui.A(Ui.Bone, .86f), 14, 10, 60, 60, TextAnchor.UpperLeft);
             Ui.Box(card, Pad, TopY, PortW, 2, Ui.Gold);

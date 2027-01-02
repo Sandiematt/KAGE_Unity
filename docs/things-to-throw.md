@@ -6,15 +6,17 @@ SAN-339. What lies about in a climbing arena, for Kage and for foes who throw ([
 
 | | |
 | --- | --- |
-| Pick up | Punch beside one, on the ground. With a foe right before him (1.25 m) it stays a punch |
-| Throw | any of the three attack buttons. With Up held it goes up, with Down it goes down, and through the ledge he stands on |
+| Pick up | Punch beside one, on the ground, also out of a run. With a foe right before him (.8 m) it stays a punch |
+| Throw | any of the three attack buttons. With Up held it goes up, with Up and a side on a slant, with Down it goes down, and through the ledge he stands on |
 | Put down | Guard |
 
-With one in his hands he walks and jumps. He doesn't run, dash or climb. A blow makes him drop it, and so does everything else that is not standing, walking, jumping or throwing: a knock-out, a finisher, a rage art, a gate, the end of the road.
+**It is quick** (the owner, 2027-01-02: "like Brawlhalla"). A thing is in his hands 2 frames after the press. A throw leaves them 3 frames after its press, and one that is pressed while he still takes the thing up is kept and goes off at once: two presses, and it flies. A foe takes his time over both as before (`foePickUp`, `foeThrow`), so that he can be seen doing it.
+
+With one in his hands he walks, runs and jumps. He doesn't dash or climb. A blow makes him drop it, and so does everything else that is not standing, walking, jumping or throwing: a knock-out, a finisher, a rage art, a gate, the end of the road.
 
 `Fighter.ThingInReach` is what Punch would pick up now, or null. The prompt reads that. `Fighter.Thing` is what he has in his hands.
 
-## The four
+## The first four
 
 | | Crate | Lantern | Jar | Keg |
 | --- | --- | --- | --- | --- |
@@ -30,6 +32,28 @@ With one in his hands he walks and jumps. He doesn't run, dash or climb. A blow 
 - Damage counts by speed: from 0.7 of it for a slow one to 1.25 for a fast one. The posture is for a common bar of 60 at full speed.
 - The keg's fuse burns from the throw, 1.8 s. The burst reaches 1.7 m and spares nobody: Kage, the thrower and his own side. It lights other kegs and breaks the other things.
 - Kage's blade sends back a thing in flight, and strikes away a keg that lies there burning. A foe sends one back by a parry alone. `ArenaThings.SendBack` is there for the Mirror Guard.
+
+## Bombs and flamethrowers
+
+The gadgets of the checkpoints' arenas since 2027-01-02, `ArenaThings.Gadgets.cs`. All twelve arenas of Act III have one or both.
+
+| | Bomb | Flamethrower |
+| --- | --- | --- |
+| What it is | An iron ball with a clock in it | A dragon's head of bronze |
+| How it starts | It ticks from the moment it is taken up, struck or caught in fire or a burst: 168 frames, 2.8 s | Thrown, from where it comes to lie: 16 frames of sputtering, then 110 of fire the way it flew |
+| What it does | 17 to everybody within 2.05 m, and it throws them | 3 every 16 frames along 3.4 m of floor, and pushes them out of it |
+| Thrown at somebody | 5, and it bounces off twice | 5, and it falls down before him |
+| How it is told | A ring that runs out, the seconds over it, a tick that comes faster and faster, and for its last second how far it will reach on the floor | The line of the stream on the floor, orange, then white |
+
+- **Nothing stops the clock.** Throwing a bomb, striking it out of the air, parrying it and picking it up again only change who it is next to. Whoever holds it when the time is up is in it.
+- A bomb's burst and a stream light kegs, lanterns and other bombs.
+- **Spouts** are dragon's heads that stand in the arena and breathe by turns (`RoadSpout`): 48 frames of warning, 96 of fire. They spare nobody, so a foe can be driven into one. A stream can be jumped and guarded.
+
+```csharp
+Spouts = new[] { new RoadSpout { X = 1600, Way = -1, Every = 6, First = 3 } },
+```
+
+Everything burns in [the game's fire](flame-system.md). Pictures: `py Tools/kage_unity.py gadgets -executeMethod Kage.Tests.ArenaGadgetReview.Render -quit`, into `Screenshots/review/arena-gadgets`.
 
 ## The data
 
@@ -67,7 +91,7 @@ A foe with `d.ledgeWay = LedgeWay.Throws` fetches a thing from his own floor whe
 
 `PickUp`, `CarryIdle`, `CarryWalk`, `CarryJump`, `ThrowObject`, `ThrowUp` and `ThrowDown` are shown as soon as a set, or the one beside it, has them.
 
-- The frame that counts is in `things.json`: `lifts` 12 of 36, and `leaves`, `leavesUp` and `leavesDown` 16 of 28: the shares of [the clips' notes](act3-sprite-moves/kage_climb_throw.md), played faster. The clip is fitted to it by its own drawings: the first with a `load` for the pick-up, the first without one for a throw (`Things.Exposure`). So a clip may be drawn at any pace.
+- The frame that counts is in `things.json`: for Kage `lifts` 2 of 9, and `leaves`, `leavesUp` and `leavesDown` 3 of 15; for a foe `foeLifts` 12 of 36 and `foeLeaves` 16 of 28, the shares of [the clips' notes](act3-sprite-moves/kage_climb_throw.md). The clip is fitted to it by its own drawings: the first with a `load` for the pick-up, the first without one for a throw (`Things.Exposure`). So a clip may be drawn at any pace.
 - Before his hands close on it he steps to 0.67 m from it, which the pick-up is drawn for.
 - The picture stands on `SpriteBridge.Carried`. Without a `load` it is before his chest, at `Things.Held`.
 - Where a throw begins for the fight is fixed (`Things.FromChest`, `FromOverhead`, `FromBelow`), by the points in `kage_climb.py`, so a fight without pictures is the same fight.

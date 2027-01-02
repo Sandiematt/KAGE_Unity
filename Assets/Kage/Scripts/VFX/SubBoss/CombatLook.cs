@@ -167,7 +167,7 @@ namespace Kage
             {
                 var r = ribbon.renderer;
                 var mat = r.sharedMaterial;
-                if (mat.GetFloat("_DstBlend") != (float)UnityEngine.Rendering.BlendMode.One) continue;
+                if (!mat.HasProperty("_DstBlend") || mat.GetFloat("_DstBlend") != (float)UnityEngine.Rendering.BlendMode.One) continue;
                 Vector4 color = mat.GetVector("_Color");
                 float gain = 1f + glow * 1.8f;
                 _flareBlock.SetVector("_Color", new Vector4(color.x * gain, color.y * gain, color.z * gain, color.w));

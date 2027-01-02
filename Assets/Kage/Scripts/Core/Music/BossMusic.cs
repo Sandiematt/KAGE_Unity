@@ -126,10 +126,12 @@ namespace Kage
                     if (e.Target == _boss) _state.bossDown = true;
                     else if (e.Target == _player) _state.playerDown = true;
                     break;
-                case CombatEventType.Clashed:
                 case CombatEventType.Parried:
-                case CombatEventType.Countered:
                 case CombatEventType.GuardBroken:
+                    if (_audio == null) _hitAt = Now;
+                    break;
+                case CombatEventType.Clashed:
+                case CombatEventType.Countered:
                 case CombatEventType.PerfectDodged:
                     _hitAt = Now;
                     break;
@@ -259,8 +261,8 @@ namespace Kage
             _voice = Approach(_voice, MusicDirector.VoiceDuck(Current, speaking), speaking ? 0.12f : 0.7f, dt);
             _pause = Approach(_pause, _paused ? PausedLevel : 1f, 0.25f, dt);
             float hit = MusicDirector.HitDuck((float)(now - _hitAt));
-            if (_audio != null) hit = Mathf.Min(hit, _audio.RingDuck(now));
-            float master = Volume * BaseLevel * _voice * _pause * hit * (_audio != null ? _audio.HushMusic : 1f);
+            if (_audio != null) hit = Mathf.Min(hit, Mathf.Min(_audio.ContactDuck, _audio.HushMusic));
+            float master = Volume * BaseLevel * _voice * _pause * hit;
 
             bool audible = false;
             foreach (var t in _tracks.Values)

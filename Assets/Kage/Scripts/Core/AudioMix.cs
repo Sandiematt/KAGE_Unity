@@ -159,6 +159,10 @@ namespace Kage
                 case "boss_akari_ring_burst": case "boss_akari_heart_open": case "boss_akari_prison_shatter":
                 case "boss_akari_ring_clang_heavy": case "boss_akari_requiem_last":
                     return SfxCategory.RingImpact;
+                case "boss_takashi_susanoo_gold": case "boss_takashi_susanoo_glint":
+                case "boss_takashi_domain_dives": case "boss_takashi_domain_line":
+                    return SfxCategory.Tell;
+                case "boss_takashi_deflect_palm": case "boss_takashi_deflect_steel":
                 case "boss_akari_blade_catch": return SfxCategory.Parry;
                 case "boss_akari_requiem_bell": return SfxCategory.Hud;
                 case "boss_akari_purple_plant": case "boss_akari_ivory_floor": return SfxCategory.Tell;
@@ -206,9 +210,9 @@ namespace Kage
             new Category { id = SfxCategory.Ui, level = 0.55f, priority = 40, voices = 4, pitchVariance = 0.02f, volumeJitter = 0f },
             new Category { id = SfxCategory.Splash, level = .76f, priority = 40, voices = 3, pitchVariance = 0f, volumeJitter = 0f },
             new Category { id = SfxCategory.Swing, level = 0.45f, priority = 115, voices = 4, pitchVariance = .045f, cooldown = .025f, ducked = true },
-            new Category { id = SfxCategory.Tell, level = .72f, priority = 28, voices = 3, pitchVariance = .01f, volumeJitter = 0f },
+            new Category { id = SfxCategory.Tell, level = .72f, priority = 28, voices = 5, pitchVariance = .02f, volumeJitter = 0f },
             new Category { id = SfxCategory.Ambient, level = 0.6f, priority = 200, voices = 2, pitchVariance = 0.04f, volumeJitter = 0.03f, ducked = true },
-            new Category { id = SfxCategory.RingFoley, level = .48f, priority = 125, voices = 3, pitchVariance = .055f, volumeJitter = .065f, cooldown = .022f, ducked = true },
+            new Category { id = SfxCategory.RingFoley, level = .48f, priority = 125, voices = 3, pitchVariance = .03f, volumeJitter = .065f, cooldown = .022f, ducked = true },
             new Category { id = SfxCategory.RingTail, level = .38f, priority = 145, voices = 2, pitchVariance = .025f, volumeJitter = .05f, cooldown = .095f, ducked = true },
             new Category { id = SfxCategory.RingImpact, level = .8f, priority = 36, voices = 3, pitchVariance = .025f, volumeJitter = .035f, ducks = true },
         };

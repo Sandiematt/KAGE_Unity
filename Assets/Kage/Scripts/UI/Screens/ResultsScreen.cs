@@ -300,6 +300,8 @@ namespace Kage
             Ui.Grad(c, 220, 200, 1160, 1, Color.clear, Color.clear, true, Ui.A(Ui.Gold, 0.45f));
             Ui.Label(c, (ch.Name + " · " + CampaignView.KindName(stage.Kind)).ToUpperInvariant(), UiFont.Title, 16, Ui.Gold, 0, 60, 1600, 24, TextAnchor.MiddleCenter, 6f);
             var nm = Ui.Label(c, name, UiFont.Mincho, 64, Ui.Bone, 0, 88, 1600, 84, TextAnchor.MiddleCenter);
+            if (stage.Kind == StageKind.Boss || stage.Kind == StageKind.SubBoss)
+                Hud.StageOpponent(c, stage.Enemy, nm);
             var nmSh = nm.gameObject.AddComponent<Shadow>();
             nmSh.effectColor = new Color(0f, 0f, 0f, 0.85f);
             nmSh.effectDistance = new Vector2(0f, -2.5f);

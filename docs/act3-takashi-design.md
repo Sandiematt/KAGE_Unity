@@ -13,7 +13,7 @@ Pictures: `Screenshots/review/act3-sprites/takashi-design.png` (everybody at the
 | `characters/takashi_head.py` | Kasa, face, hair, moustache and goatee, ribbons |
 | `characters/takashi_cloak.py` | Cloak, capelet, clasp, and the plates of light of phase III |
 | `characters/takashi_robe.py` | Kosode, sleeves, obi, hakama, shins, sandals |
-| `characters/takashi_weapons.py` | The ring-guard sword, its scabbard, the same sword on fire, its flames, the wave blade |
+| `characters/takashi_weapons.py` | The ring-guard sword, its scabbard, the same sword with its eclipse lit, the wave blade. What burns on them is [the game's fire](flame-system.md) and in no drawing |
 | `characters/takashi_cloth.py` | Draws what is printed on his cloth, with `takashi_cloak_cloth.py` and `takashi_robe_cloth.py`. `takashi_cloak_shape.py` and `takashi_cloak_lies.json` say where the streaming cloak lies in the picture, so that its waves are not bent by the folds |
 | `characters/takashi_susanoo_parts.py` | The pieces of the Susanoo and their pivots |
 | `takashi_proof.py`, `takashi_sheets.py` | Render his views and make the design sheets. `takashi_weapons_proof.py` and `takashi_susanoo_proof.py` do the same for the swords and the Susanoo |
@@ -63,8 +63,8 @@ Pictures: `Screenshots/review/act3-sprites/takashi-design.png` (everybody at the
 
 It is no part of his sprite sheets. Baked into them, he would shrink inside his cell and the set would break the texture budget. It is a puppet of separate pieces out of one atlas of 2048 x 2048 (`Assets/Kage/Art/Sprites/Susanoo/`), put together round his sprite by `TakashiSusanooView.cs`, and moves it in the fight (`TakashiSusanooView.Motion.cs`).
 
-- It is 2.7 times as tall as he is, from its flames to the tip of its hat: about 6.4 m.
-- Its back, head and far arm sort 5 below his sprite, its breast, flames and near arm 4 above. The lacquer before him is drawn at .45 (`frontFill`); its gold stays at full strength.
+- It is 2.7 times as tall as he is, from the deck to the tip of its hat: about 6.4 m. Its flames are no pieces of it: they burn live behind its plates, on its hands and at its feet.
+- Its back, head and far arm sort 5 below his sprite, its breast and near arm 4 above. The lacquer before him is drawn at .26 in the fight (`frontFill`); its gold stays at full strength.
 - Its joints (`Neck`, `ChestCore`, `ShoulderL/R`, `ElbowL/R`, `WristL/R`, `WeaponGrip`, and `Hair`, `Skirt`, `PauldronL/R`) and their places are in `takashi_susanoo.json`. R is the near arm. Each hand can be a fist, open, or a grip.
 - The eclipse on its breast is pitch black, as in the order, with the brown of the owner's picture only at its rim.
 
@@ -74,4 +74,4 @@ It is no part of his sprite sheets. Baked into them, he would shrink inside his 
 - The knot of the obi has two loops and two tassels, as on the sheet of parts. The picture of the whole man has a smaller one with one tassel.
 - The plates of light of phase III have three lames, as in the picture. The far one is faint on the pale sky.
 - The gold waves on his thighs are there, but the cloak hides them in nearly every view.
-- The Susanoo's flames are flatter than the glassy ones of the picture.
+- The Susanoo's flames are flat tones that move, not the glassy ones of the picture.

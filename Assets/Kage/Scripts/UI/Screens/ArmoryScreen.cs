@@ -168,7 +168,7 @@ namespace Kage
             if (C.AtMerchant)
             {
                 var portrait = Ui.Node(Root, "Merchant", 118, 0, 80, 95).gameObject.AddComponent<RawImage>();
-                portrait.texture = flow.ArmoryWorld.MerchantPortrait();
+                PortraitCards.Bind(portrait, flow.ArmoryWorld.MerchantPortrait());
                 portrait.raycastTarget = false;
                 Ui.Label(Root, A.CatalogueTitle, UiFont.Title, 32, Ui.Bone, 220, 8, 1080, 44, TextAnchor.MiddleLeft);
                 Ui.Label(Root, A.MerchantLine, UiFont.Mincho, 21, Ui.Gold, 220, 51, 1080, 34, TextAnchor.MiddleLeft);

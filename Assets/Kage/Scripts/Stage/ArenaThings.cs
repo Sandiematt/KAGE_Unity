@@ -50,6 +50,7 @@ namespace Kage
             for (int e = 0; e < road.Encounters.Length; e++)
             {
                 if (road.Encounters[e].Arena is not { } arena) continue;
+                BuildSpouts(e, arena);
                 foreach (var d in arena.Things)
                 {
                     var spot = new Spot { data = d, encounter = e };
@@ -131,8 +132,10 @@ namespace Kage
             (g.Holder, f.Thing) = (f, g);
             g.still = false;
             g.thrower = f;
+            g.bounced = 0;
             f.throwAim = null;
             Sound(g.Feet, "throw_grab", SfxKind.Grab, .5f);
+            Arm(g);
         }
 
         /// <summary>A foe who brings his own (<see cref="CharacterDef.ownThing"/>) has it in his hands.</summary>
@@ -186,6 +189,10 @@ namespace Kage
             var v = aim ?? (how == Things.ThrowUp ? new Vector2(t.upDrift * f.facing, Mathf.Sqrt(2f * pull * t.throwsUp))
                 : how == Things.ThrowDown ? new Vector2(t.downAhead * f.facing, -t.downSpeed) : new Vector2(k.speed * f.facing, k.up));
             if (g.Kind == RoadThing.Keg && g.fuse < 0) Light(g, t.fuse);
+            Arm(g);
+            g.bounced = 0;
+            g.spent = g.Kind == RoadThing.Flamer;
+            if (Mathf.Abs(v.x) > .1f) g.way = Mathf.Sign(v.x);
             Fly(g, f, f.Pos + new Vector2(from.x * f.facing, from.y + g.Height / 2f), v, how == Things.ThrowDown && f.Grounded ? f.FloorLedge : null);
             Sound(g.Centre, "proj_kunai_throw", SfxKind.Whoosh, .8f);
         }
@@ -221,7 +228,8 @@ namespace Kage
             var k = g.Numbers;
             if (p.Owner == null) p.Harmless = true;             // whoever threw it is off the road
             p.Def.hit.dmg = Mathf.Max(1, Mathf.RoundToInt(k.damage * Mathf.Clamp(p.Velocity.magnitude / new Vector2(k.speed, k.up).magnitude, t.slowShare, t.fastShare)));
-            g.spin -= p.Velocity.x * 34f * Time.fixedDeltaTime;
+            if (g.Kind == RoadThing.Flamer) g.spin = Mathf.Clamp(p.Velocity.y * 4f, -40f, 40f) * g.way;        // it flies mouth first
+            else g.spin -= p.Velocity.x * 34f * Time.fixedDeltaTime;
             g.Feet = p.Position - Vector2.up * (g.Height / 2f);
             if (p.Owner != null && StruckBy(p.Position, k.radius, p.Owner.team) is { } by) SendBack(p, by);
         }
@@ -251,6 +259,9 @@ namespace Kage
             var at = p.Position;
             g.Flight = null;
             p.Kill();
+            g.bounced = 0;
+            g.way = way;
+            Arm(g);
             Fly(g, by, at, new Vector2(way * k.speed * T.backFaster, Mathf.Max(k.up, 1.8f)), null);
             GameFeel.Hitstop(4);
             if (Shown) Vfx.I?.Glint(at, by.fxCore);
@@ -271,12 +282,15 @@ namespace Kage
             if (p.Tag is not ArenaThing g || g.Flight != p) return;
             g.Flight = null;
             var b = _ctx.Bounds;
+            g.spin = g.Kind == RoadThing.Flamer ? 0f : g.spin;
             float wall = StretchRoad.WallGap - p.Def.radius - .08f;
             bool walls = at.x < b.Left - wall || at.x > b.Right + wall;
             g.Feet = new Vector2(Mathf.Clamp(at.x, b.Left, b.Right), Mathf.Max(0f, at.y - p.Def.radius));
             g.fall = 0f;
-            // a crate stands where it lands, and a keg burns on where it falls; the other two break on anything
-            if (g.Kind == RoadThing.Keg || (g.Kind == RoadThing.Crate && !g.struck && !walls)) { Sound(at, "kind_thud", SfxKind.Thud, .7f); return; }
+            if (Bounces(g, p, at, walls)) return;
+            if (walls && g.Kind == RoadThing.Flamer) g.way = at.x < (b.Left + b.Right) * .5f ? 1f : -1f;        // off the wall, and it breathes back into the arena
+            // a crate stands where it lands, a keg and a bomb burn on where they fall, and the dragon's head breathes there; the other two break on anything
+            if (g.Explodes || g.Kind == RoadThing.Flamer || (g.Kind == RoadThing.Crate && !g.struck && !walls)) { Sound(at, "kind_thud", SfxKind.Thud, .7f); return; }
             Break(g);
         }
 
@@ -298,9 +312,12 @@ namespace Kage
 
         void Light(ArenaThing g, int frames)
         {
-            if (g.Kind != RoadThing.Keg || g.Gone || (g.fuse > 0 && g.fuse <= frames)) return;
-            if (g.fuse < 0 && g.picture != null) g.picture.Show(ArenaPropState.Burning);
+            if (!g.Explodes || g.Gone || (g.fuse > 0 && g.fuse <= frames)) return;
+            bool first = g.fuse < 0;
+            if (first && g.picture != null) g.picture.Show(ArenaPropState.Burning);
             g.fuse = frames;
+            g.whole = Mathf.Max(frames, first ? 0 : g.whole);
+            if (first && Shown) Vfx.I?.FuseBurns(g, _ctx, g.Kind == RoadThing.Bomb ? T.bombRadius : T.burstRadius);
         }
 
         /// <summary>
@@ -317,16 +334,14 @@ namespace Kage
             g.left = t.piecesLie;
             if (g.picture != null) g.picture.Show(ArenaPropState.Broken);
             var at = g.Centre;
-            if (Shown && Vfx.I != null)
-            {
-                Vfx.I.Shockwave(at, t.burstRadius, new Color(1f, .62f, .2f));
-                for (int i = 0; i < 12; i++) Vfx.I.Embers(at, KMath.Dir(i * 30f) * 4.5f, new Color(1f, .7f, .3f), .09f, .5f);
-            }
-            GameFeel.Shake(.45f);
+            bool bomb = g.Kind == RoadThing.Bomb;
+            float radius = bomb ? t.bombRadius : t.burstRadius;
+            if (Shown) Vfx.I?.ArenaBlast(at, radius, _ctx.Floors?.FloorUnder(g.Feet + Vector2.up * .1f) ?? 0f);
+            GameFeel.Shake(bomb ? .55f : .45f);
             GameFeel.Hitstop(6);
-            Sound(at, "boss_akari_ring_burst", SfxKind.Thud, 1f);
-            Blast(at, t.burstRadius, t.burstDamage, g.thrower, "thing.keg.burst", null);
-            Catches(at, t.burstRadius, g);
+            Sound(at, "arena_bomb_blast", SfxKind.Thud, 1f);
+            Blast(at, radius, bomb ? t.bombDamage : t.burstDamage, g.thrower, "thing." + g.Kind + ".burst", null);
+            Catches(at, radius, g);
         }
 
         /// <summary>The blow of a burst, a keg's or a whole rack's, on everybody near it but <paramref name="except"/>.</summary>
@@ -361,7 +376,8 @@ namespace Kage
             foreach (var other in _all.ToArray())
             {
                 if (other == burst || other.Gone || other.Holder != null || other.Flight != null || (other.Centre - at).magnitude > radius) continue;
-                if (other.Kind != RoadThing.Keg) Break(other);
+                if (other.Kind == RoadThing.Bomb) { other.thrower = other.thrower != null ? other.thrower : burst?.thrower; Arm(other); other.fuse = Mathf.Min(other.fuse, 16); }       // one sets off the next
+                else if (other.Kind != RoadThing.Keg) Break(other);
                 else if (!_powder || other.Burns || Alight() < MostAlight) Light(other, 14);
             }
         }
@@ -390,7 +406,9 @@ namespace Kage
                     }, out _);
                 },
             };
-            _fires.Add((Hazard.Spawn(_ctx, by, def, floor), floor.y));
+            var fire = Hazard.Spawn(_ctx, by, def, floor);
+            _fires.Add((fire, floor.y));
+            if (Shown) Vfx.I?.FloorBurns(fire, t.fireWidth);
         }
 
         // ---------------------------------------------------------------- a frame
@@ -415,14 +433,19 @@ namespace Kage
                     else g.Feet = f.Pos + new Vector2(Things.Held.x * f.facing, Things.Held.y);
                 }
                 if (ReferenceEquals(g.Holder, null) && g.Flight == null) Settle(g);
-                if (!g.Gone && g.Burns)
-                {
-                    if (g.Lies && StruckBy(g.Centre, g.Numbers.radius, -1) is { } by)       // he strikes it away before it goes off
+                // he strikes it away: a keg before it goes off, and a bomb whether it ticks yet or not
+                if (!g.Gone && g.Lies && (g.Burns || g.Kind == RoadThing.Bomb) && StruckBy(g.Centre, g.Numbers.radius, -1) is { } by)
                     {
                         Unlink(g);
+                        g.bounced = 0;
+                        Arm(g);
                         Fly(g, by, g.Centre + Vector2.up * .1f, new Vector2(g.Numbers.speed * T.backFaster * by.facing, g.Numbers.up), null);
                         GameFeel.Hitstop(4);
                     }
+                Spews(g);
+                if (!g.Gone && g.Burns)
+                {
+                    Ticks(g);
                     if (--g.fuse <= 0) Burst(g);
                     else if (Shown && g.fuse % 4 == 0) Vfx.I?.Spark(g.Centre + Vector2.up * (g.Height * .4f), new Vector2(0f, 1.2f), new Color(1f, .75f, .35f), .05f, .25f);
                 }
@@ -436,10 +459,10 @@ namespace Kage
                 float x = fire.Centre.x, half = t.fireWidth / 2f;
                 if (_ctx.Floors != null && _ctx.Floors.FloorUnder(new Vector2(x, y + .05f)) < y - .1f) { fire.Kill(); continue; }      // its ledge is out from under it
                 foreach (var g in _all) if (g.Lies && Mathf.Abs(g.Feet.x - x) < half && Mathf.Abs(g.Feet.y - y) < .2f && !g.Burns) Light(g, 60);
-                if (Shown && Vfx.I != null && fire.Age % 3 == 0)
-                    Vfx.I.Embers(new Vector2(x + Mathf.Sin(fire.Age * 2.4f) * half * .9f, y + .06f), new Vector2(0f, 1.5f), new Color(1f, .6f, .2f), .1f, .45f);
             }
 
+            TickStreams();
+            TickSpouts(encounter);
             TickRacks();
             if (encounter < 0 || _road.Encounters[encounter].Arena is not { } arena) return;
             int whole = Whole(encounter), most = arena.MostThings;
@@ -485,9 +508,9 @@ namespace Kage
             g.Feet = new Vector2(g.Feet.x, Mathf.Max(floor, g.Feet.y - g.fall * dt));
         }
 
-        void Sound(Vector2 at, string key, SfxKind kind, float loud)
+        void Sound(Vector2 at, string key, SfxKind kind, float loud, float pitch = 1f)
         {
-            if (Shown && Application.isPlaying) (_ctx.Audio ?? KageGame.I?.Audio)?.PlayAt(at, key, kind, loud);
+            if (Shown && Application.isPlaying) (_ctx.Audio ?? KageGame.I?.Audio)?.PlayAt(at, key, kind, loud, pitch);
         }
     }
 }

@@ -21,24 +21,28 @@ namespace Kage
         /// <summary>As he takes hold of it the middle of the thing is this far ahead of his feet (docs/act3-sprite-moves/kage_climb_throw.md): he steps to there first.</summary>
         internal const float TakenFrom = .67f;
 
-        internal sealed class Set { public MoveDef pickUp, ahead, up, down, airAhead, airUp, airDown; public ThingTuning of; }
-        static Set _set;
+        internal sealed class Set { public MoveDef pickUp, ahead, up, down, airAhead, airUp, airDown; public int lifts; }
+        static (ThingTuning of, Set quick, Set slow) _sets;
 
-        internal static Set Moves
+        /// <summary>The moves of <paramref name="f"/>: Kage has it in his hands and out of them again at once, a foe takes the time that it takes to see him do it.</summary>
+        internal static Set For(Fighter f) => f.isPlayer ? Sets.quick : Sets.slow;
+
+        static (ThingTuning of, Set quick, Set slow) Sets
         {
             get
             {
                 var t = Tuning.Get<ThingTuning>();
-                if (_set?.of == t) return _set;
-                var pick = new MoveDef(PickUp, "Pick Up", t.pickUp)
-                    .Key(t.lifts, Crouch().HandN(.5f, .3f).HandF(.5f, .3f)).Key(t.pickUp, Stance(), Ease.InOutQuad).Step(t.lifts, f => f.LiftsThing());
-                return _set = new Set
+                if (_sets.of == t) return _sets;
+                static Set Make(int pickUp, int lifts, int total, int leaves, int totalUp, int leavesUp, int totalDown, int leavesDown) => new()
                 {
-                    of = t, pickUp = pick,
-                    ahead = Hurl(Throw, "Throw", t.throwObject, t.leaves, .85f, 1.25f), airAhead = Hurl(Throw, "Throw", t.throwObject, t.leaves, .85f, 1.25f).Air(),
-                    up = Hurl(ThrowUp, "Throw Up", t.throwUp, t.leavesUp, .3f, 1.95f), airUp = Hurl(ThrowUp, "Throw Up", t.throwUp, t.leavesUp, .3f, 1.95f).Air(),
-                    down = Hurl(ThrowDown, "Throw Down", t.throwDown, t.leavesDown, .7f, .75f), airDown = Hurl(ThrowDown, "Throw Down", t.throwDown, t.leavesDown, .7f, .75f).Air(),
+                    lifts = lifts,
+                    pickUp = new MoveDef(PickUp, "Pick Up", pickUp).Key(lifts, Crouch().HandN(.5f, .3f).HandF(.5f, .3f)).Key(pickUp, Stance(), Ease.InOutQuad).Step(lifts, f => f.LiftsThing()),
+                    ahead = Hurl(Throw, "Throw", total, leaves, .85f, 1.25f), airAhead = Hurl(Throw, "Throw", total, leaves, .85f, 1.25f).Air(),
+                    up = Hurl(ThrowUp, "Throw Up", totalUp, leavesUp, .3f, 1.95f), airUp = Hurl(ThrowUp, "Throw Up", totalUp, leavesUp, .3f, 1.95f).Air(),
+                    down = Hurl(ThrowDown, "Throw Down", totalDown, leavesDown, .7f, .75f), airDown = Hurl(ThrowDown, "Throw Down", totalDown, leavesDown, .7f, .75f).Air(),
                 };
+                return _sets = (t, Make(t.pickUp, t.lifts, t.throwObject, t.leaves, t.throwUp, t.leavesUp, t.throwDown, t.leavesDown),
+                    Make(t.foePickUp, t.foeLifts, t.foeThrow, t.foeLeaves, t.foeThrow, t.foeLeaves, t.foeThrow, t.foeLeaves));
             }
         }
 
@@ -51,20 +55,21 @@ namespace Kage
         static MoveDef Hurl(string id, string name, int total, int leaves, float handsX, float handsY)
         {
             var m = new MoveDef(id, name, total)
-                .Key(leaves * 6 / 10, Stance().Chest(8f).HandN(.25f, 1.15f).HandF(.25f, 1.15f), Ease.OutQuad)
+                .Key(Mathf.Max(1, leaves * 6 / 10), Stance().Chest(8f).HandN(.25f, 1.15f).HandF(.25f, 1.15f), Ease.OutQuad)
                 .Key(leaves, Stance().Chest(-14f).HandN(handsX, handsY).HandF(handsX, handsY), Ease.OutExpo).Key(total, Stance(), Ease.InOutQuad);
             (m.projectileFrame, m.projectile) = (leaves, Sign);
             return m;
         }
 
         /// <summary>One of these moves.</summary>
-        public static bool Is(MoveDef m) => m != null && (m == Moves.pickUp || m.projectile == Sign);
+        public static bool Is(MoveDef m) => m != null && (Picks(m) || m.projectile == Sign);
+        internal static bool Picks(MoveDef m) => m != null && (m == Sets.quick.pickUp || m == Sets.slow.pickUp);
 
         /// <summary>The place in a clip at a frame of its move: the drawing in which the thing comes into his hands, or is gone from them, falls on the frame it does.</summary>
         internal static float Exposure(CombatLab.SpriteClip clip, MoveDef move, float frame)
         {
-            bool picks = move == Moves.pickUp;
-            int key = picks ? Moves.of.lifts : move.projectileFrame, turn = 0;
+            bool picks = Picks(move);
+            int key = picks ? move == Sets.quick.pickUp ? Sets.quick.lifts : Sets.slow.lifts : move.projectileFrame, turn = 0;
             for (bool held = !picks; turn < clip.frameCount && (clip.images[clip.At(turn)].load is { Length: >= 6 }) == held;) turn++;
             float last = clip.frameCount - .01f;
             if (turn <= 0 || turn >= clip.frameCount) return Mathf.Min(last, frame * clip.frameCount / Mathf.Max(1, move.total));       // no such drawing: straight through

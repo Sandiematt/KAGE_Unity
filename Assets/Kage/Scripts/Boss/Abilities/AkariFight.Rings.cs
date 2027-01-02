@@ -342,6 +342,9 @@ namespace Kage
                     if (foe == null || left < -5 || Gone(p)) { Spend(p); break; }
                     // as he comes or goes it slows or quickens, so that it is there on its beat
                     if (left >= 0) p.Velocity = new Vector2(Mathf.Clamp((foe.Pos.x - p.Position.x) / ((left + 1) * dt), -26f, 26f), 0f);
+                    // All five spawn together. Only the first pass sounds on spawn.
+                    if (d.Now == s.leaves && s.number > 0 && f.PresentsCombat)
+                        AkariRings.LockPass(f, p.Position, p.Velocity.magnitude);
                     break;
 
                 case Course.Beat:

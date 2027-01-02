@@ -195,8 +195,8 @@ namespace Kage.Tests
             Assert.IsTrue(foe.FinisherKO);
         }
 
-        static readonly string[] Mixed = { Finishers.BreakingWave, Finishers.RisingReed, Finishers.IronGate, Finishers.TurningSky };
-        static readonly string[] Quick = { Finishers.Thunderclap, Finishers.Hailfall, Finishers.BrokenGate };
+        static readonly string[] Mixed = { Finishers.BreakingWave, Finishers.IronGate, Finishers.TurningSky };
+        static readonly string[] Quick = { Finishers.Thunderclap, Finishers.BrokenGate };
 
         /// <summary>The owner replaced both of the old mini-boss choices with one pool, and on 2026-12-29, after playing it, asked for something fast on a sub-boss.</summary>
         [Test]
@@ -227,8 +227,8 @@ namespace Kage.Tests
                     var def = Finishers.Build(name, FinisherTier.MiniBoss, null);
                     Assert.AreEqual(def.move.total, clip.frameCount * 60 / clip.fps, name);
                     CollectionAssert.AreEqual(def.blows, clip.strikes.Select(e => e * 60 / clip.fps), name);
-                    Assert.That(def.move.total, Is.InRange(150, 240));
-                    Assert.That(def.blows.Length, Is.InRange(5, 8));
+                    Assert.That(def.move.total, Is.InRange(136, 240));
+                    Assert.That(def.blows.Length, Is.InRange(4, 8));
                     Assert.AreEqual(def.blows[^1], def.knockOut);
                     Assert.IsTrue(def.blowFx.Any(b => b.kick) && def.blowFx.Any(b => b.fist));
                     Assert.IsTrue(def.blowFx.All(b => b.kick != b.fist));

@@ -131,6 +131,7 @@ namespace Kage
             if (NextGroupSize.HasValue) { groupSize = NextGroupSize.Value; NextGroupSize = null; }
             var foeDef = (groupSize > 1 ? CharacterCatalog.Get(groupFoeId) : CharacterCatalog.Get(foeId)) ?? CharacterCatalog.Get(Ronin.Id);
             if (groupSize > 1) groupFoeId = foeDef.id; else foeId = foeDef.id;
+            Audio.SetOpponent(foeDef.id);
             enemy = fight.Spawn(foeDef, 1, _ai);
             foes.Add(enemy);
             _ais.Add(_ai);

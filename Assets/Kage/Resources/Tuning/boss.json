@@ -224,7 +224,10 @@
         { "id": "moro", "parry": 0.40, "dodge": 0 },
         { "id": "nagi", "parry": 0.42, "dodge": 0 },
         { "id": "soma", "parry": 0.52, "dodge": 0 },
-        { "id": "takashi", "parry": 0.54, "dodge": 0.06 }
+        {
+            "id": "takashi", "parry": 0.62, "dodge": 0.04,
+            "parries": [0.62, 0.66, 0.34, 0.46], "rest": [26, 22, 70, 48], "run": [3, 3, 2, 2], "heavy": 0.8, "cap": 0.84
+        }
     ],
     "deflectRest": 75,
     "deflectRun": 2,

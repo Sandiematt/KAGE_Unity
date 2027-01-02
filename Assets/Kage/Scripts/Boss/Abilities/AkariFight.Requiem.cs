@@ -31,6 +31,11 @@ namespace Kage
         /// <summary>The frame of the judgment on which ring <paramref name="n"/> (0 to 9) strikes.</summary>
         public static int BeatFrame(int n) => FirstBeat + Beats[n];
 
+        static void BeforeDrop(Fighter f)
+        {
+            if (f.PresentsCombat) f.CombatAudio?.Vacuum();
+        }
+
         static void BuildShifts()
         {
             // she sinks and is thrown open, and four rings leave her wrists
@@ -42,6 +47,7 @@ namespace Kage
                 .Invuln(0, 90).NoPush(0, 56)
                 .Step(0, FaceHim).Step(54, PushHimAway)
                 .Step(14, f => Piece(f, AkariRings.OrbitRise, f.Pos, f.TicksUntil(54) / 60f, follow: f.transform))
+                .Step(47, BeforeDrop)
                 .Step(54, f => Piece(f, AkariRings.OrbitWave, f.Pos, 0.6f, ShiftWave.size)));
 
             // the last rings leave her, a hand passes over her face, and the mask is there
@@ -56,6 +62,7 @@ namespace Kage
                 .Step(0, FaceHim).Step(78, PushHimAway)
                 .Step(6, f => Piece(f, AkariRings.MaskDim, f.Pos, f.TicksUntil(78) / 60f, follow: f.transform))
                 .Step(62, f => Piece(f, AkariRings.MaskOn, Head(f), f.TicksUntil(78) / 60f, follow: f.transform))
+                .Step(70, BeforeDrop)
                 .Step(78, f => Piece(f, AkariRings.MaskWave, f.Pos, 0.6f, ShiftWave.size)));
         }
 
@@ -101,6 +108,7 @@ namespace Kage
                 .Aloft((9, 0f), (30, HangHeight), (90, HangHeight))
                 .Step(0, RequiemBegin).Step(36, f => Foe(f)?.PushedByRequiem(f))
                 .Step(8, f => Piece(f, AkariRings.JudgmentRise, f.Pos, 22f / 60f, follow: f.transform))
+                .Step(29, BeforeDrop)
                 .Step(36, f => Piece(f, AkariRings.JudgmentWave, f.Pos, 0.6f, ShiftWave.size))
                 .ThenAgainst(TenfoldJudgment));
             Keep(2, TenfoldJudgment);

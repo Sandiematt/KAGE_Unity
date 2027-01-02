@@ -120,6 +120,61 @@ namespace Kage
             [TakashiAbilities.Awakening] = new[] { 62 },
         };
 
+        // ---------------------------------------------------------------- what is going to strike
+        /// <summary>A part of the giant that a blow comes from.</summary>
+        internal enum Limb_ { Trunk, Near, Far, Blade }
+
+        /// <summary>For each move what strikes, from the frame it is drawn back to the one it strikes on, and a little after: until then the rest of the giant stands in the shade.</summary>
+        static readonly Dictionary<string, (Limb_ limb, int from, int at)[]> Tells = new()
+        {
+            [TakashiAbilities.Tsunami] = new[] { (Limb_.Blade, 8, 54) }, [TakashiAbilities.TitanGauntlet] = new[] { (Limb_.Far, 12, 40) }, [TakashiAbilities.HeavenSplitter] = new[] { (Limb_.Blade, 20, 60) },
+            [TakashiAbilities.TitanGrasp] = new[] { (Limb_.Far, 8, 36) }, [TakashiAbilities.ColossalTrap] = new[] { (Limb_.Far, 10, 38) }, [TakashiAbilities.TitanSwipe] = new[] { (Limb_.Far, 8, 32), (Limb_.Near, 40, 58) },
+            [TakashiAbilities.SovereignPressure] = new[] { (Limb_.Trunk, 12, 34) }, [TakashiAbilities.EclipseBeam] = new[] { (Limb_.Trunk, 20, 62) },
+        };
+        /// <summary>How dark the rest of it gets.</summary>
+        const float Shade = .50f;
+        const int After = 9;
+
+        Limb_ _aims;
+        float _held, _shade;
+        Vector2 _handWas, _tipWas;
+
+        /// <summary>What it is about to strike with, and how far it has drawn that back: 0 as it begins to 1 as it comes, and down again after.</summary>
+        internal (Limb_ limb, float held) Aims => (_aims, _held);
+        /// <summary>Metres the fire on its fist and on its blade is left behind, and how its flames are blown.</summary>
+        internal Vector2 HandLag { get; private set; }
+        internal Vector2 BladeLag { get; private set; }
+        internal float Blown => _fire.x;
+        internal float Veil => _veil;
+        /// <summary>The upper edges of its two shoulder plates, from the outer end in.</summary>
+        internal (Vector2, Vector2) NearPlate => _drawn == null ? (default, default) : (_plateR.TransformPoint(new Vector3(-.95f, -.20f)), _plateR.TransformPoint(new Vector3(.62f, .22f)));
+        internal (Vector2, Vector2) FarPlate => _drawn == null ? (default, default) : (_plateL.TransformPoint(new Vector3(.52f, -.20f)), _plateL.TransformPoint(new Vector3(-.35f, .05f)));
+
+        float Lit(Limb_ limb) => _shade <= 0f || limb == _aims || _aims == Limb_.Blade && limb == Limb_.Near ? 1f : 1f - (1f - Shade) * _shade;
+
+        void Aim(float dt)
+        {
+            float held = 0f;
+            if (_f.IsAttacking && Tells.TryGetValue(_f.move.id, out var tells) && !(_f.move.id == TakashiAbilities.ColossalTrap && _watch.CalledOff))
+                foreach (var (limb, from, at) in tells)
+                {
+                    float t = _f.MoveTime;
+                    if (t < from || t >= at + After) continue;
+                    _aims = limb;
+                    held = t < at ? Mathf.Clamp01((t - from) / (at - from)) : 1f - (t - at) / After;
+                }
+            _held = held;
+            float was = _shade;
+            _shade = Mathf.MoveTowards(_shade, held > 0f ? Mathf.Clamp01(held * 2.6f) : 0f, dt * 6f);
+            if (_shade != was) Dress();
+            if (dt <= 0f) return;
+            Vector2 hand = _aims == Limb_.Near ? NearHand : FarHand, tip = AlongBlade(.8f);
+            float ease = 1f - Mathf.Exp(-12f * dt);
+            HandLag = Vector2.Lerp(HandLag, Vector2.ClampMagnitude((_handWas - hand) / dt * .05f, 1.6f), ease);
+            BladeLag = Vector2.Lerp(BladeLag, Vector2.ClampMagnitude((_tipWas - tip) / dt * .035f, 1.8f), ease);
+            (_handWas, _tipWas) = (hand, tip);
+        }
+
         static Stance Read(Beat[] beats, float frame)
         {
             if (frame <= beats[0].frame) return beats[0].stance;
@@ -229,6 +284,26 @@ namespace Kage
             var s = Read(beats, frame);
             return World(far ? s.far + KMath.Dir(s.palm - 36f) * .62f : s.near + new Vector2(.55f, -.1f));
         }
+        /// <summary>How far the point of its blade and its hands go, now and in the next half second of the blow it is in: metres behind him, ahead of him, and over the floor.</summary>
+        internal void Reach(out float behind, out float ahead, out float top)
+        {
+            float b = 0f, a = 0f, t = 0f;
+            void See(Vector2 at)
+            {
+                float x = (at.x - _f.Pos.x) * (_f.facing >= 0f ? 1f : -1f);
+                (b, a, t) = (Mathf.Max(b, -x), Mathf.Max(a, x), Mathf.Max(t, at.y - _f.Floor));
+            }
+            See(AlongBlade(1f));
+            See(NearHand);
+            See(FarHand);
+            if (_f.IsAttacking && Moves.ContainsKey(_f.move.id))
+                for (float on = 9f; on <= 27f; on += 9f)
+                {
+                    See(BladeOf(_f.move.id, _f.MoveTime + on, 1f));
+                    See(HandOf(_f.move.id, _f.MoveTime + on, true));
+                }
+            (behind, ahead, top) = (b, a, t);
+        }
         internal Vector2 NearHand => World(_shown.near);
         /// <summary>The middle of the far hand: the wrist is where it is held.</summary>
         internal Vector2 FarHand => World(_shown.far + KMath.Dir(_shown.palm - 36f) * .62f);
@@ -285,13 +360,16 @@ namespace Kage
             if (HisOrder != _baseOrder || UnderOrder != _underOrder) Sort();
             Hands();
             Thin(dt);
+            Aim(dt);
             Lay(dt);
             Gather();
+            _paint.SetVector(DeckId, new Vector4(_f.Floor - .02f, .38f));
             _paint.SetFloat(MeshKit.PropFlash, Mathf.Clamp01(_flash) * .92f);
             _paint.SetColor(MeshKit.PropFlashColor, FlashGold);
         }
 
         static readonly Color FlashGold = new(1f, .93f, .68f, 1f);
+        static readonly int DeckId = Shader.PropertyToID("_Deck");
         float _struckAt;
         string _struckIn;
 

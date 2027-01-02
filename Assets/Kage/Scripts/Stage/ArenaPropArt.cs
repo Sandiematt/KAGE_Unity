@@ -19,13 +19,13 @@ namespace Kage
         static readonly Dictionary<(string, ArenaPropState), Mesh> Pictures = new();
 
         /// <summary>
-        /// "crate", "lantern", "jar" or "keg". Burning is the keg with its fuse alight.
+        /// "crate", "lantern", "jar", "keg", "bomb", "flamer" or "spout", the dragon's head that stands in an arena. Burning is a keg or a bomb with its fuse alight; the flame on it is the game's fire (Vfx.Arena.cs).
         /// Local origin at the picture's centre, size in metres including its ink. Stand it at floor + size.y / 2.
         /// </summary>
         public static (Transform root, Vector2 size) Build(string kind, ArenaPropState state, Transform parent = null)
         {
-            if (state is ArenaPropState.Burning or ArenaPropState.Rolling && kind != "keg")
-                throw new ArgumentException("Only the powder keg has a fuse.", nameof(state));
+            if (state == ArenaPropState.Burning && kind is not ("keg" or "bomb") || state == ArenaPropState.Rolling && kind != "keg")
+                throw new ArgumentException("Only the powder keg and the bomb have a fuse.", nameof(state));
             if (!Pictures.TryGetValue((kind, state), out var mesh) || mesh == null)
             {
                 var p = new Faces();
@@ -37,6 +37,9 @@ namespace Kage
                     case "jar": Jar(p, broken); break;
                     case "keg" when state == ArenaPropState.Rolling: KegEnd(p); break;
                     case "keg": Keg(p, broken, state == ArenaPropState.Burning); break;
+                    case "bomb": Bomb(p, broken, state == ArenaPropState.Burning); break;
+                    case "flamer": Dragon(p, broken, false); break;
+                    case "spout": Dragon(p, broken, true); break;
                     default: throw new ArgumentException("Unknown arena prop: " + kind, nameof(kind));
                 }
                 var art = SceneryInk.Draw(p, .018f);
@@ -123,6 +126,60 @@ namespace Kage
             p.Add((Rect(-.12f, .515f, .12f, .54f), Gold));
         }
 
+        /// <summary>An iron ball with a clock's face of brass let into it, a collar and a wick. Armed, its seams glow.</summary>
+        static void Bomb(Faces p, bool broken, bool burning)
+        {
+            if (broken)
+            {
+                p.Add((new Vector2[] { new(-.22f, 0), new(-.27f, .15f), new(-.15f, .09f), new(-.11f, .17f), new(-.03f, .03f) }, Iron));
+                p.Add((new Vector2[] { new(.05f, 0), new(.10f, .13f), new(.20f, .05f), new(.29f, .12f), new(.27f, 0) }, Ink));
+                p.Add((Line(new(-.34f, .03f), new(-.19f, .06f), .05f), Gold));
+                return;
+            }
+            var ball = new Vector2(0, .225f);
+            p.Add((Ellipse(ball, .225f, .225f, 24), KMath.Hex("#2B2631")));
+            p.Add((new Vector2[] { new(-.175f, .215f), new(-.155f, .315f), new(-.085f, .395f), new(-.03f, .405f), new(-.10f, .335f), new(-.135f, .235f) }, KMath.Hex("#8A8394")));
+            // the seam round it, and the face of the clock
+            p.Add((Line(new(-.222f, .225f), new(.222f, .225f), .030f), burning ? KMath.Hex("#FF7A1E") : Gold));
+            p.Add((Ellipse(new(.045f, .215f), .118f, .118f, 18), burning ? Vermilion : Gold));
+            p.Add((Ellipse(new(.045f, .215f), .088f, .088f, 18), burning ? KMath.Hex("#FFD36A") : Paper));
+            p.Add((Line(new(.045f, .215f), new(.045f, .285f), .022f), Ink));
+            p.Add((Line(new(.045f, .215f), new(.098f, .190f), .022f), Vermilion));
+            p.Add((Rect(-.065f, .425f, .065f, .482f), Ink));
+            p.Add((Rect(-.050f, .447f, .050f, .470f), Gold));
+            p.Add((Line(new(0, .47f), new(.055f, .535f), .030f), KMath.Hex("#C9A06A")));
+            p.Add((Line(new(.050f, .532f), new(.110f, .515f), .030f), KMath.Hex("#C9A06A")));
+        }
+
+        /// <summary>A dragon's head of bronze with its jaws open to the right, on a short neck for the hand, or on a foot that is let into the floor.</summary>
+        static void Dragon(Faces p, bool broken, bool stands)
+        {
+            Color bronze = KMath.Hex("#B98336"), deep = KMath.Hex("#6B4520"), light = KMath.Hex("#EBC46C");
+            if (broken)
+            {
+                p.Add((new Vector2[] { new(-.28f, 0), new(-.31f, .17f), new(-.16f, .11f), new(-.08f, .22f), new(.02f, .08f), new(.13f, .15f), new(.18f, 0) }, KMath.Hex("#3A2C27")));
+                p.Add((new Vector2[] { new(.16f, .01f), new(.34f, .12f), new(.30f, .01f) }, deep));
+                return;
+            }
+            float up = stands ? .0f : -.02f;
+            Vector2 V(float x, float y) => new(x, y + up);
+            if (stands)
+            {
+                p.Add((new Vector2[] { V(-.36f, 0f), V(-.30f, .10f), V(-.14f, .18f), V(.02f, .16f), V(.10f, .06f), V(.13f, 0f) }, deep));
+                p.Add((Rect(-.39f, 0f, .16f, .045f), Ink));
+                p.Add((Rect(-.37f, .030f, .14f, .052f), Gold));
+            }
+            else p.Add((new Vector2[] { V(-.36f, .10f), V(-.38f, .30f), V(-.20f, .36f), V(-.18f, .12f) }, deep));
+            // horns and mane blown back, the skull, the two jaws with the dark between them, the teeth, an eye of fire
+            p.Add((new Vector2[] { V(-.10f, .40f), V(-.38f, .52f), V(-.26f, .36f), V(-.42f, .34f), V(-.25f, .26f), V(-.40f, .17f), V(-.16f, .17f) }, Vermilion));
+            p.Add((new Vector2[] { V(-.20f, .16f), V(-.22f, .33f), V(-.10f, .43f), V(.06f, .42f), V(.20f, .37f), V(.34f, .41f), V(.36f, .33f), V(.16f, .28f), V(.10f, .24f), V(.16f, .19f), V(.32f, .16f), V(.31f, .09f), V(.04f, .08f) }, bronze));
+            p.Add((new Vector2[] { V(.10f, .24f), V(.17f, .285f), V(.35f, .335f), V(.33f, .155f), V(.16f, .19f) }, Ink));
+            foreach (float x in new[] { .205f, .275f }) { p.Add((new Vector2[] { V(x, .30f), V(x + .045f, .31f), V(x + .020f, .235f) }, Paper)); p.Add((new Vector2[] { V(x, .18f), V(x + .045f, .17f), V(x + .020f, .225f) }, Paper)); }
+            p.Add((new Vector2[] { V(-.11f, .41f), V(.05f, .405f), V(.19f, .36f), V(.33f, .395f), V(.33f, .375f), V(.19f, .335f), V(.04f, .375f), V(-.10f, .38f) }, light));
+            p.Add((new Vector2[] { V(-.02f, .335f), V(.09f, .315f), V(.035f, .285f) }, KMath.Hex("#FFB52A")));
+            p.Add((Line(V(-.14f, .44f), V(-.30f, .56f), .040f), light));
+        }
+
         static void Keg(Faces p, bool broken, bool burning)
         {
             if (broken)
@@ -149,11 +206,7 @@ namespace Kage
             p.Add((Rect(-.065f, .56f, .065f, .615f), Ink));
             p.Add((Line(new(0, .59f), new(.045f, .708f), .037f), Ink));
             p.Add((Line(new(.036f, .7f), new(.135f, .654f), .037f), Ink));
-            if (!burning) return;
-            p.Add((Ellipse(new(.14f, .66f), .063f, .061f, 8), Vermilion));
-            p.Add((Ellipse(new(.14f, .66f), .037f, .035f, 8), Paper));
-            p.Add((Line(new(.19f, .685f), new(.25f, .715f), .02f), Vermilion));
-            p.Add((Line(new(.19f, .635f), new(.24f, .615f), .022f), Gold));
+            if (burning) p.Add((Ellipse(new(.14f, .66f), .034f, .032f, 8), Paper));       // the flame is the game's own
         }
 
         /// <summary>Its lid, and the wick burning beside the middle of it, so that it is seen to turn. The same all round: it stands on its rim however it lies.</summary>

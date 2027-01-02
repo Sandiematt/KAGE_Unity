@@ -11,6 +11,18 @@ namespace Kage
     /// </summary>
     public partial class KageAudio
     {
+        float _vacuumUntil = -1f;
+
+        // Called on the animation beat preceding a phase drop. The deadline
+        // also releases a cancelled transition, independently of story hush.
+        internal void Vacuum()
+        {
+            if (SfxOn && SfxVolume > 0f) _vacuumUntil = Time.unscaledTime + .14f;
+        }
+
+        internal void EndVacuum() => _vacuumUntil = -1f;
+        float VacuumGain => Time.unscaledTime < _vacuumUntil && !GameFeel.paused && !GameFeel.storyPaused ? .035f : 1f;
+
         /// <summary>Seconds it holds after it was last asked for: longer than the longest hit-stop, in which nobody asks.</summary>
         const float HushHolds = 0.4f;
 
@@ -27,9 +39,9 @@ namespace Kage
         public void BreakHush() => (_hushSound, _hushMusic, _hushUntil) = (1f, 1f, -1f);
 
         /// <summary>The music's share (<see cref="BossMusic"/>).</summary>
-        public float HushMusic => _hushMusic;
+        public float HushMusic => Mathf.Min(_hushMusic, VacuumGain);
 
-        float HushOf(SfxCategory of) => of is SfxCategory.Hud or SfxCategory.Ui or SfxCategory.Splash ? 1f : _hushSound;
+        float HushOf(SfxCategory of) => of is SfxCategory.Hud or SfxCategory.Ui or SfxCategory.Splash ? 1f : Mathf.Min(_hushSound, VacuumGain);
 
         void TickHush()
         {

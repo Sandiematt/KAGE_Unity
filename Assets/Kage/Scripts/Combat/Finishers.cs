@@ -369,14 +369,14 @@ namespace Kage
         /// <summary>A finisher id.</summary>
         public static bool IsFinisher(string id) => id != null && Specs.ContainsKey(id);
 
-        public const string BreakingWave = "FinisherBreakingWave", RisingReed = "FinisherRisingReed",
-            IronGate = "FinisherIronGate", TurningSky = "FinisherTurningSky";
+        public const string BreakingWave = "FinisherBreakingWave", IronGate = "FinisherIronGate", TurningSky = "FinisherTurningSky";
 
-        /// <summary>A sub-boss's, when his weapon has none of its own: four or five blows, each closer on the last, and he is down inside a second and a half.</summary>
-        public const string Thunderclap = "FinisherThunderclap", Hailfall = "FinisherHailfall", BrokenGate = "FinisherBrokenGate";
+        /// <summary>A sub-boss's, when his weapon has none of its own: four blows, each closer on the last, and he is down inside a second and a half.</summary>
+        public const string Thunderclap = "FinisherThunderclap", BrokenGate = "FinisherBrokenGate";
 
-        static readonly string[] Mixed = { BreakingWave, RisingReed, IronGate, TurningSky };
-        static readonly string[] Quick = { Thunderclap, Hailfall, BrokenGate };
+        // None of them is a barrage of bare fists any more (the owner, 2027-01-02): Hailfall, Rising Reed, the Hundred Fists and the Knockout Cross are out of the game. What is left is carried by his legs.
+        static readonly string[] Mixed = { BreakingWave, IronGate, TurningSky };
+        static readonly string[] Quick = { Thunderclap, BrokenGate };
         /// <summary>Hands and feet, cut together from the unarmed drawings with his weapon put away: a mini-boss's or a sub-boss's.</summary>
         public static bool IsMixed(string id) => System.Array.IndexOf(Mixed, id) >= 0 || IsQuick(id);
         public static bool IsQuick(string id) => System.Array.IndexOf(Quick, id) >= 0;
@@ -551,43 +551,29 @@ namespace Kage
                 new FinisherSpot(132, .98f, .55f, Ease.OutQuad), new FinisherSpot(140, .86f, .3f, Ease.InQuad),
                 new FinisherSpot(155, .98f),
             }),
-            // Sweep first, stand him up on the knee, then four short punches before the rising fist.
-            [RisingReed] = Sequence("Rising Reed", 200, new Vector2(2.4f, 6f), new[]
+            // Trap the guard, left and right, then sweep, drive the knee up, and the roundhouse meets him as he comes down. It ended on a rear cross until 2027-01-02.
+            [IronGate] = Sequence("Iron Gate", 164, new Vector2(6.2f, 3.4f), new[]
             {
-                (16, Technique.Sweep, 1.02f, 0f), (40, Technique.Knee, .52f, .22f),
-                (68, Technique.Jab, .82f, .05f), (88, Technique.Cross, .76f, .06f),
-                (108, Technique.Jab, .78f, .06f), (128, Technique.Cross, .76f, .08f),
-                (156, Technique.Uppercut, .59f, 0f),
+                (40, Technique.Jab, .82f, .05f), (60, Technique.Cross, .76f, .25f),
+                (80, Technique.Sweep, 1.02f, 0f), (104, Technique.Knee, .52f, .24f), (128, Technique.Roundhouse, 1.05f, 0f),
             }, new[]
             {
-                new FinisherBeat(8, FinisherCue.Whoosh), new FinisherBeat(34, FinisherCue.Whoosh),
-                new FinisherBeat(55, FinisherCue.Dust), new FinisherBeat(146, FinisherCue.SlowMo | FinisherCue.Whoosh),
+                new FinisherBeat(8, FinisherCue.Dust), new FinisherBeat(72, FinisherCue.Whoosh),
+                new FinisherBeat(98, FinisherCue.Whoosh), new FinisherBeat(119, FinisherCue.SlowMo | FinisherCue.Whoosh),
             }),
-            // Trap the guard, three punches, then sweep and drive the knee up. Step into the rear cross as he comes down.
-            [IronGate] = Sequence("Iron Gate", 192, new Vector2(5.8f, 2.6f), new[]
+            // Off his feet, caught by the collar, and the double palm turns into a pull down onto the knee. Switch feet as he pops up. Three punches opened it until 2027-01-02.
+            [TurningSky] = Sequence("Turning Sky", 140, new Vector2(5.2f, 4.8f), new[]
             {
-                (40, Technique.Jab, .82f, .05f), (60, Technique.Cross, .76f, .06f),
-                (80, Technique.Jab, .78f, .25f), (100, Technique.Sweep, 1.02f, 0f),
-                (124, Technique.Knee, .52f, .24f), (160, Technique.Cross, .81f, 0f),
+                (16, Technique.Sweep, 1.02f, 0f), (44, Technique.Palm, .77f, -.12f),
+                (88, Technique.Knee, .52f, .32f), (112, Technique.Roundhouse, 1.05f, 0f),
             }, new[]
             {
-                new FinisherBeat(8, FinisherCue.Dust), new FinisherBeat(92, FinisherCue.Whoosh),
-                new FinisherBeat(118, FinisherCue.Whoosh), new FinisherBeat(150, FinisherCue.SlowMo | FinisherCue.Whoosh),
+                new FinisherBeat(8, FinisherCue.Whoosh), new FinisherBeat(67, FinisherCue.Dust),
+                new FinisherBeat(82, FinisherCue.Whoosh), new FinisherBeat(103, FinisherCue.SlowMo | FinisherCue.Whoosh),
             }),
-            // The double palm turns into a pull down onto the knee. Switch feet as he pops up.
-            [TurningSky] = Sequence("Turning Sky", 188, new Vector2(5.2f, 4.8f), new[]
-            {
-                (24, Technique.Cross, .81f, .1f), (60, Technique.Jab, .78f, .05f),
-                (80, Technique.Cross, .76f, 0f), (92, Technique.Palm, .77f, -.12f),
-                (136, Technique.Knee, .52f, .32f), (160, Technique.Roundhouse, 1.05f, 0f),
-            }, new[]
-            {
-                new FinisherBeat(16, FinisherCue.Whoosh), new FinisherBeat(115, FinisherCue.Dust),
-                new FinisherBeat(130, FinisherCue.Whoosh), new FinisherBeat(151, FinisherCue.SlowMo | FinisherCue.Whoosh),
-            }),
-            // A sub-boss's three (the owner, 2026-12-29: "should be changed to fast paced, it is very slow, does not feel like a finisher"). He is on the foe with a dash and the first
-            // blow after 12 frames, every one of the next comes sooner or lands harder, then one breath and the last throws it across the deck. The knock-out is on frame 64, 60
-            // and 56: with the hit-stops and the breath about a second and a half after the press. The speed is in the cuts (SpriteSplices.Finishers.cs), not in fewer drawings.
+            // A sub-boss's two (the owner, 2026-12-29: "should be changed to fast paced, it is very slow, does not feel like a finisher"). He is on the foe with a dash and the first
+            // blow after 12 frames, every one of the next comes sooner or lands harder, then one breath and the last throws it across the deck. The knock-out is on frame 64
+            // and 52: with the hit-stops and the breath about a second and a half after the press. The speed is in the cuts (SpriteSplices.Finishers.cs), not in fewer drawings.
             // Straight left, the knee off it, the same leg on up into the roundhouse, round with it and the heel out of the air.
             [Thunderclap] = Sequence("Thunderclap", 96, new Vector2(9f, 4.4f), new[]
             {
@@ -602,25 +588,15 @@ namespace Kage
                 new FinisherSpot(46, 1.18f), new FinisherSpot(49, 1.12f, .12f, Ease.InQuad), new FinisherSpot(56, .98f, .5f, Ease.OutQuad),
                 new FinisherSpot(64, .86f, .28f, Ease.InQuad), new FinisherSpot(76, .98f),
             }, lastStop: 10, dash: QuickDash),
-            // Four straight punches, the last three eight frames apart, down into his heels and the fist up through the chin.
-            [Hailfall] = Sequence("Hailfall", 92, new Vector2(5.6f, 6f), new[]
-            {
-                (12, Technique.Jab, .82f, .04f), (24, Technique.Cross, .76f, .04f), (32, Technique.Jab, .78f, .04f),
-                (40, Technique.Cross, .76f, .1f), (60, Technique.Uppercut, .59f, 0f),
-            }, new[]
-            {
-                new FinisherBeat(2, FinisherCue.Dust), new FinisherBeat(20, FinisherCue.Whoosh), new FinisherBeat(46, FinisherCue.Dust),
-                new FinisherBeat(51, FinisherCue.SlowMo | FinisherCue.Whoosh),
-            }, lastStop: 10, dash: QuickDash),
-            // His legs from under it, the knee that stands it up again, a straight left to hold it there and the whole of him behind the right.
+            // His legs from under it, the knee that stands it up again, a straight left to hold it there and the whole of him behind the roundhouse.
             [BrokenGate] = Sequence("Broken Gate", 88, new Vector2(9.5f, 3.4f), new[]
             {
                 (12, Technique.Sweep, 1.02f, 0f), (28, Technique.Knee, .52f, .22f),
-                (40, Technique.Jab, .8f, .04f), (56, Technique.Cross, .81f, 0f),
+                (40, Technique.Jab, .8f, .2f), (52, Technique.Roundhouse, 1.05f, 0f),
             }, new[]
             {
                 new FinisherBeat(4, FinisherCue.Dust | FinisherCue.Whoosh), new FinisherBeat(24, FinisherCue.Whoosh),
-                new FinisherBeat(47, FinisherCue.SlowMo | FinisherCue.Whoosh),
+                new FinisherBeat(44, FinisherCue.SlowMo | FinisherCue.Whoosh),
             }, lastStop: 10, dash: QuickDash),
             // The leg combo: his heel takes the foe's legs from under it, the knee stands it up again, the roundhouse turns its head, and the heel
             // comes over the top out of the air. Each lands harder and stops the fight longer than the last. 2.2 seconds.
@@ -657,16 +633,6 @@ namespace Kage
             {
                 display = "Whirlwind Kick", total = 64, blows = new[] { 36 }, knockOut = 36, launch = new Vector2(6.5f, 3.6f), reach = 1.15f, kick = true,
                 rig = () => FinisherRigs.Katana(k => new[] { (k.kick2, 36) }),
-            },
-            [SpriteClips.FinisherKnockoutBlow] = new Spec
-            {
-                display = "Knockout Cross", total = 56, blows = new[] { 24 }, knockOut = 24, launch = new Vector2(3.6f, 3.2f), reach = .95f,
-                rig = () => FinisherRigs.Katana(k => new[] { (k.crossFist, 24) }),
-            },
-            [SpriteClips.FinisherPunchBarrage] = new Spec
-            {
-                display = "Hundred Fists", total = 148, blows = new[] { 16, 36, 56, 76, 104 }, knockOut = 104, launch = new Vector2(2.4f, 6f), reach = .8f,
-                rig = () => FinisherRigs.Katana(k => new[] { (k.jab, 16), (k.crossFist, 36), (k.jab, 56), (k.crossFist, 76), (k.uppercut, 104) }),
             },
             // The katana's: four fists, the heel of the Meia Lua de Compasso round through its head, a turn into the side kick that shoves it off, the
             // other heel as it staggers back into it, and he comes up out of that one low, his hand on the hilt. One breath, one draw, straight

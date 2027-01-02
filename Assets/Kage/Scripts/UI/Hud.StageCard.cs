@@ -42,6 +42,25 @@ namespace Kage
         /// <summary>The card's opacity now, 0..1.</summary>
         public float TitleCardAlpha => _cardGroup != null && TitleCardShowing ? _cardGroup.alpha : 0f;
 
+        /// <summary>Inset for campaign duel titles. Road titles have no single opponent.</summary>
+        internal static void StageOpponent(RectTransform band, string opponent, Text title)
+        {
+            if (string.IsNullOrEmpty(opponent)) return;
+            var face = PortraitCards.Find(CharacterCatalog.Get(opponent));
+            if (face == null) return;
+            const float side = 136f;
+            var pic = Ui.Node(band, "Opponent", 86f, 52f, side, side).gameObject.AddComponent<RawImage>();
+            pic.raycastTarget = false;
+            PortraitCards.Bind(pic, face);
+            Ui.Frame(band, 86f, 52f, side, side, 1.5f, Ui.Gold);
+            // Reserve the same space on both sides to keep the stage name centered.
+            title.rectTransform.sizeDelta = new Vector2(1100f, 84f);
+            title.rectTransform.anchoredPosition = new Vector2(250f, -88f);
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = 32;
+            title.resizeTextMaxSize = 64;
+        }
+
         void EnsureCard()
         {
             if (_card != null) return;

@@ -73,6 +73,8 @@ namespace Kage
             public string shownName, shownSub;
             public HudPortrait cam;
             public int portraitTicks;
+            public string portraitArmor, portraitHead, portraitStance;
+            public bool portraitPlain;
             public Fighter shownFighter;
             public bool portraitDone;
             // Minimal 3-dot timing indicator under Kage's health/rage bar (Ready ○○○ / Window ○●○ / Perfect ●●●)
@@ -312,21 +314,20 @@ namespace Kage
                 p.portraitTicks = 0;
                 p.portrait.color = Color.clear;
             }
-            // Kage put on other armour, hair, a helmet or a weapon: the picture is taken again, and the old one stays until then.
-            if (p.portraitDone && f != null && p.cam != null && p.cam.Stale(f)) { p.portraitDone = false; p.portraitTicks = 3; }
-            if (f == null || p.portraitDone) return;
+            if (f == null) return;
+            var def = f.Character;
+            string stance = f.Sprites?.Set?.Stance;
+            bool plain = f.CharacterId == KageCharacter.Id && f.Sprites?.Set != null &&
+                SpriteRoster.DrawnWithHair(f.Sprites.Set);
+            if (p.portraitDone && p.portraitArmor == def?.armor && p.portraitHead == def?.hairstyle &&
+                p.portraitPlain == plain && p.portraitStance == stance) return;
 
-            // The painted profiles are independent of the current attack, facing and gear.
-            Texture2D painted = f.Character?.id switch
-            {
-                YoungKage.Id => Ui.Tex("young_kage_hud_portrait"),
-                YoungRem.Id => Ui.Tex("young_rem_hud_portrait"),
-                _ => null
-            };
+            p.portraitDone = false;
+            (p.portraitArmor, p.portraitHead, p.portraitPlain, p.portraitStance) = (def?.armor, def?.hairstyle, plain, stance);
+            var painted = PortraitCards.Find(def, stance, plain);
             if (painted != null)
             {
-                p.portrait.texture = painted;
-                p.portrait.color = Color.white;
+                PortraitCards.Bind(p.portrait, painted, p.right);
                 p.portraitDone = true;
                 return;
             }
@@ -335,8 +336,7 @@ namespace Kage
             p.cam ??= new HudPortrait();
             if (p.cam.Capture(f))
             {
-                p.portrait.texture = p.cam.Texture;
-                p.portrait.color = Color.white;
+                PortraitCards.Bind(p.portrait, p.cam.Texture);
                 p.portraitDone = true;
             }
         }

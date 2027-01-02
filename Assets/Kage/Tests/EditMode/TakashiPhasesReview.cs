@@ -111,9 +111,9 @@ namespace Kage.Tests
         {
             S.Effects = false;
             foreach (string id in new[] { TakashiAbilities.SolarCuts, TakashiAbilities.InfiniteCuts, TakashiAbilities.FracturedHorizon, TakashiAbilities.FlashStep, TakashiAbilities.SolarCleave, TakashiAbilities.Sunfall, TakashiAbilities.VoidHeel,
-                TakashiAbilities.KneelingSun, TakashiAbilities.Palm, TakashiAbilities.RisingSun, TakashiAbilities.LastClick })
+                TakashiAbilities.KneelingSun, TakashiAbilities.Palm, TakashiAbilities.RisingSun, TakashiAbilities.LastClick, TakashiAbilities.SwordRush })
             {
-                float apart = id is TakashiAbilities.VoidHeel or TakashiAbilities.Palm ? 1.1f : id is TakashiAbilities.Sunfall ? 4.2f : id is TakashiAbilities.InfiniteCuts or TakashiAbilities.FracturedHorizon ? 3.6f : 2.0f;
+                float apart = id is TakashiAbilities.VoidHeel or TakashiAbilities.Palm ? 1.1f : id is TakashiAbilities.Sunfall ? 4.2f : id is TakashiAbilities.InfiniteCuts or TakashiAbilities.FracturedHorizon or TakashiAbilities.SwordRush ? 3.6f : 2.0f;
                 Begin(apart, 3);
                 T.StartMove(M(id));
                 Case("stands, " + id, 220, () => !T.IsAttacking && Void.Hanging == 0);
@@ -230,6 +230,16 @@ namespace Kage.Tests
         {
             yield return ("domain-cuts", () => Strip("domain-cuts", 4, () => { Stage(3.4f, 3); T.StartMove(M(TakashiAbilities.InfiniteCuts)); },
                 At(TakashiAbilities.InfiniteCuts, 28, 40, 49, 51, 57, 63), Then(() => { Stage(2.5f, 3); T.StartMove(M(TakashiAbilities.SolarCuts)); }), At(TakashiAbilities.SolarCuts, 19, 38, 52, 61, 74, 86)));
+            yield return ("domain-rush", () => Strip("domain-rush", 4, () => { Stage(3.6f, 3); T.StartMove(M(TakashiAbilities.SwordRush)); }, At(TakashiAbilities.SwordRush, 10, 24, 40, 50, 62, 74, 77, 79, 86, 98, 112, 128, 142, 157, 161, 166)));
+            yield return ("domain-rush-parried", () => Strip("domain-rush-parried", 4, () =>
+            {
+                Stage(4.4f, 3);
+                var taps = new ScriptedInput().Add(1);
+                int at = 1;
+                for (int i = 0; i < 5; i++) { int press = TakashiAbilities.RushFirst + i * TakashiAbilities.RushEvery - 3; taps.Add(Mathf.Max(1, press - at)).Add(3, buttons: "G"); at = press + 3; }
+                K.input = taps.Add(2000);
+                T.StartMove(M(TakashiAbilities.SwordRush));
+            }, At(TakashiAbilities.SwordRush, 76, 80, 82, 92, 95, 106, 120, 134)));
             yield return ("domain-stomp", () => Strip("domain-stomp", 4, () => { Stage(3.6f, 3); T.StartMove(M(TakashiAbilities.FracturedHorizon)); },
                 At(TakashiAbilities.FracturedHorizon, 18, 32, 44, 53, 56, 62), Then(() => { Stage(2.6f, 3); T.StartMove(M(TakashiAbilities.KneelingSun)); }), At(TakashiAbilities.KneelingSun, 24, 37, 41, 46),
                 Then(() => { Stage(3.0f, 3); T.StartMove(M(TakashiAbilities.FlashStep)); }), At(TakashiAbilities.FlashStep, 25, 32)));

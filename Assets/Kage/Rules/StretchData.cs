@@ -248,8 +248,10 @@ namespace Kage.Rules
                     Things = new[]
                     {
                         new RoadThing { X = 460, Kind = "crate" }, new RoadThing { X = 900, Kind = "jar", On = "low" }, new RoadThing { X = 1100, Kind = "keg" },
-                        new RoadThing { X = 1400, Kind = "lantern", On = "high" },
+                        new RoadThing { X = 1400, Kind = "lantern", On = "high" }, new RoadThing { X = 1290, Kind = "bomb" }, new RoadThing { X = 740, Kind = "flamer", On = "low" },
                     },
+                    MostThings = 6,
+                    Spouts = new[] { new RoadSpout { X = 1600, Way = -1, Every = 6, First = 3 } },
                 }),
             };
             return new StretchData
@@ -286,7 +288,7 @@ namespace Kage.Rules
         public bool HasLedges => Array.Exists(Encounters, e => e.Arena != null && !e.Arena.Empty);
 
         /// <summary>Things to pick up and throw lie in some arena of the road (SAN-339).</summary>
-        public bool HasThings => Array.Exists(Encounters, e => e.Arena != null && e.Arena.Things.Length > 0);
+        public bool HasThings => Array.Exists(Encounters, e => e.Arena != null && (e.Arena.Things.Length > 0 || e.Arena.Spouts.Length > 0));
 
         /// <summary>Waves in the whole road.</summary>
         public int TotalWaves

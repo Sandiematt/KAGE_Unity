@@ -9,9 +9,6 @@ namespace Kage
     /// </summary>
     public static class HudReader
     {
-        /// <summary>Boss ids with a painted card in the JS game (<c>src/img/boss_*.webp</c>, converted to <c>Content/CoreUI/UI/Img</c>).</summary>
-        static readonly HashSet<string> PaintedCards = new() { "raikon", "akari", "takashi", "witness" };
-
         /// <summary>A fighter's panel values. <paramref name="name"/> replaces the character's display name when not empty (the group fight's "× 4").</summary>
         public static HudFighterState Fighter(Fighter f, string name = null, int level = 0)
         {
@@ -123,11 +120,16 @@ namespace Kage
         {
             var info = new HudBossInfo { Id = boss != null ? boss.FighterId : def.id, Name = def.name, Title = def.title };
             info.PhaseNames = new string[def.Count];
+            string defaultArt = PortraitCards.Key(def.id);
+            info.ArtId = !string.IsNullOrEmpty(def.artCard) ? def.artCard : defaultArt;
+            info.PhaseArt = new string[def.Count];
             var marks = new List<float>();
             var stands = new List<float>();
             for (int i = 0; i < def.Count; i++)
             {
                 info.PhaseNames[i] = def.phases[i].name ?? "";
+                string key = PortraitCards.Key(def.id, def.phases[i].stance);
+                info.PhaseArt[i] = key == defaultArt ? info.ArtId : key;
                 bool goesOn = i > 0 && def.phases[i].sameBar;
                 if (goesOn && info.OnBar == null)
                 {
@@ -139,8 +141,6 @@ namespace Kage
             }
             info.Marks = marks.ToArray();
             info.LastStands = stands.ToArray();
-            string art = !string.IsNullOrEmpty(def.artCard) ? def.artCard : PaintedCards.Contains(def.id) ? "boss_" + def.id : null;
-            info.ArtId = art;
             var js = Rules.JsTables.Enemy(def.id);
             if (js != null && !string.IsNullOrEmpty(js.Accent) && ColorUtility.TryParseHtmlString(js.Accent, out var c)) info.Accent = c;
             return info;

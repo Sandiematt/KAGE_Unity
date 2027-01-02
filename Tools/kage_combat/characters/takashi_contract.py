@@ -95,6 +95,8 @@ MOVES = dict(
         'takashi.palm': M('Stand Back',54,[(17,21,'Mid',4,'Palm',.88,1.35)],[(8,17,.28)],takes=[MAGIC+'1H Magic Attack 01']),
         'takashi.risingSun': M('Sunrise',72,[(19,25,'Mid',10,'Blade',1.55,2.55)],[(8,18,.14)],takes=[GS+'slash (2)']),
         'takashi.lastClick': M('The Last Click',92,beats={20:'the blade goes home',42:'the click: every hanging line tears open',48:'the counter stance until 74'},takes=[T+'Sheathing Sword']),
+        'takashi.swordRush': M('Sword Rush',168,beats={18:'the burning sword is up: the swords of the sky gather over the two of them, one after the other until 40',48:'it comes down and points at Kage: they come',78:'the first strikes, and one more every 6 or 7 frames',158:'the great one, the last'},
+                               takes=[GS+'casting',GS+'slash'],true=True),
         # ---- the verdict, once at 16 % and again for a full Silence Ring
         'takashi.verdict': M('Absolute Silence',112,beats={24:'he leaves the deck',48:'2.2 m up, his cloak hanging as in water',84:'he points at Kage and holds it'},takes=[D+'Floating',D+'Pointing'],true=True),
         'takashi.verdictCuts': M('Five Judgments',112,beats={42:'the first',60:'the second',75:'the third',88:'the fourth',100:'the fifth'},takes=[D+'Pointing'],true=True),

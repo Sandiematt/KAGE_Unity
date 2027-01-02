@@ -44,8 +44,7 @@ namespace KageEditor
     }
 
     /// <summary>
-    /// The JS images in Content/CoreUI/UI/Img are UI pictures: no mipmaps, no compression, bilinear, original size, so they stay as
-    /// sharp as the JS art (a plain texture import would blur them when the screen scales).
+    /// Preserve original UI art. Portraits share a mip chain between cards and small HUD medals.
     /// </summary>
     public sealed class UiTexturePostprocessor : AssetPostprocessor
     {
@@ -55,18 +54,27 @@ namespace KageEditor
         {
             string path = assetPath.Replace('\\', '/');
             if (!path.StartsWith(CoreContent.Root + "UI/Img/")) return;
-            // The two 512px illustrations shrink to roughly 78px inside the HUD.
-            // Prefilter those lines while preserving the original JS textures.
-            bool sparPortrait = path.EndsWith("/young_kage_hud_portrait.png") || path.EndsWith("/young_rem_hud_portrait.png");
+            bool portrait = path.StartsWith(CoreContent.Root + "UI/Img/Portraits/") ||
+                path.EndsWith("_hud_portrait.png") || path.EndsWith("/boss_raikon.png") ||
+                path.EndsWith("/boss_akari.png") || path.EndsWith("/boss_takashi.png");
             var t = (TextureImporter)assetImporter;
             t.textureType = TextureImporterType.Default;
-            t.mipmapEnabled = sparPortrait;
+            t.mipmapEnabled = portrait;
             t.npotScale = TextureImporterNPOTScale.None;
-            t.alphaIsTransparency = true;
-            t.textureCompression = TextureImporterCompression.Uncompressed;
-            t.filterMode = sparPortrait ? FilterMode.Trilinear : FilterMode.Bilinear;
-            t.maxTextureSize = 2048;
+            t.alphaIsTransparency = !portrait;
+            t.textureCompression = portrait ? TextureImporterCompression.Compressed : TextureImporterCompression.Uncompressed;
+            t.filterMode = FilterMode.Bilinear;
+            t.maxTextureSize = portrait ? 512 : 2048;
             t.wrapMode = TextureWrapMode.Clamp;
+            if (!portrait) return;
+            foreach (string platform in new[] { "Standalone", "Android", "WebGL" })
+            {
+                var settings = t.GetPlatformTextureSettings(platform);
+                settings.overridden = true;
+                settings.maxTextureSize = 512;
+                settings.format = platform == "Standalone" ? TextureImporterFormat.BC7 : TextureImporterFormat.ASTC_6x6;
+                t.SetPlatformTextureSettings(settings);
+            }
         }
     }
 }

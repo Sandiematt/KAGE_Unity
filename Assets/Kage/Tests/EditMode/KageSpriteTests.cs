@@ -138,14 +138,14 @@ namespace Kage.Tests
             ["kage.stormWheel"] = "StormWheel", ["kage.fallingStar"] = "FallingStar",
 
             // the knockout finishers are moves of their own (Finishers.cs), shown by the clips of the same name
-            [SpriteClips.FinisherLegCombo] = SpriteClips.FinisherLegCombo, [SpriteClips.FinisherSpinKick] = SpriteClips.FinisherSpinKick, [SpriteClips.FinisherKnockoutBlow] = SpriteClips.FinisherKnockoutBlow,
-            [SpriteClips.FinisherPunchBarrage] = SpriteClips.FinisherPunchBarrage, [SpriteClips.FinisherBladeCut] = SpriteClips.FinisherBladeCut,
-            [Finishers.BreakingWave] = Finishers.BreakingWave, [Finishers.RisingReed] = Finishers.RisingReed,
+            [SpriteClips.FinisherLegCombo] = SpriteClips.FinisherLegCombo, [SpriteClips.FinisherSpinKick] = SpriteClips.FinisherSpinKick,
+            [SpriteClips.FinisherBladeCut] = SpriteClips.FinisherBladeCut,
+            [Finishers.BreakingWave] = Finishers.BreakingWave,
             [Finishers.IronGate] = Finishers.IronGate, [Finishers.TurningSky] = Finishers.TurningSky,
-            [Finishers.Thunderclap] = Finishers.Thunderclap, [Finishers.Hailfall] = Finishers.Hailfall, [Finishers.BrokenGate] = Finishers.BrokenGate,
+            [Finishers.Thunderclap] = Finishers.Thunderclap, [Finishers.BrokenGate] = Finishers.BrokenGate,
             // and the kills of a chained execution, the katana's and the bare hands' (Finishers.Chain.cs)
             [Finishers.PassingMoon] = Finishers.PassingMoon, [Finishers.StillHeart] = Finishers.StillHeart, [Finishers.CrossedRain] = Finishers.CrossedRain, [Finishers.ReedCutter] = Finishers.ReedCutter,
-            [Finishers.BrokenReed] = Finishers.BrokenReed, [Finishers.KneeGate] = Finishers.KneeGate, [Finishers.HeelGate] = Finishers.HeelGate, [Finishers.IronCross] = Finishers.IronCross,
+            [Finishers.KneeGate] = Finishers.KneeGate, [Finishers.HeelGate] = Finishers.HeelGate, [Finishers.TurningGate] = Finishers.TurningGate,
         };
 
         /// <summary>Every move he can do with what is in his hand: the move set's, his style's iai counter and the kunai, which no set holds.</summary>

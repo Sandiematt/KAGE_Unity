@@ -41,7 +41,7 @@ namespace Kage
         int Alight()
         {
             int n = 0;
-            foreach (var g in _all) if (!g.Gone && g.Burns) n++;
+            foreach (var g in _all) if (!g.Gone && g.Burns && g.Kind == RoadThing.Keg) n++;
             foreach (var r in _racks.Values) if (r.fuse > 0) n++;
             foreach (var f in _ctx.Fighters) if (f != null && OrderPowderMoves.WillLight(f)) n++;
             return n;

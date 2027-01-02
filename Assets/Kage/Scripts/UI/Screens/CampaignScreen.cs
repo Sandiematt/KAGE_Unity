@@ -299,7 +299,8 @@ namespace Kage
             bool subCard = cardShown && view.Card.PortraitFoe != null && CharacterCatalog.Get(view.Card.PortraitFoe) != null;
             if (!subCard && foe != null) foe.Rest();
             bool comingSoonCard = cardShown && view.Card.ComingSoon;
-            bool placeCard = cardShown && !subCard && !comingSoonCard && Screenplay.TryLocationOf(view.Card.StageId, out _);
+            bool placeCard = cardShown && !subCard && !comingSoonCard && view.Card.BossCardArt == null &&
+                Screenplay.TryLocationOf(view.Card.StageId, out _);
             if (!placeCard && place != null) place.Rest();
             if (subCard) SubBossCardPanel(view);
             else if (comingSoonCard) ComingSoonBossCardPanel(view);
@@ -692,7 +693,7 @@ namespace Kage
                 clip.gameObject.AddComponent<RectMask2D>();
                 Ui.Box(clip, 0, 0, cw, ch, Ui.Hex("#140b0a"));
                 var pic = Ui.Pic(clip, st.CardArt, 0, 0, cw, ch);
-                Ui.CoverUv(pic, cw, ch, 0.5f, 1f);
+                PortraitCards.Bind(pic, pic.texture);
                 Ui.Grad(clip, 0, ch - 26f, cw, 26f, Ui.PanelA(0f), Ui.PanelA(0.75f));
                 var plain = Ui.Node(cardNode, "Edge", 0, 0, cw, ch);
                 Ui.Frame(plain, 0, 0, cw, ch, 1.5f, Ui.GoldDim);
@@ -807,7 +808,7 @@ namespace Kage
             float x = 1120, y = 124, w = 440;
             // an act boss's title card stands under this one: as wide, in its picture's own shape, and this card takes the rest of the column
             var art = withBoss ? Ui.Tex("reveal_" + card.BossArt) : null;
-            float mat = withBoss && BareTitleArt(card.BossArt) ? 6f : 0f;
+            const float mat = 6f;
             float artH = withBoss ? Mathf.Round((w - 2 * mat) * art.height / art.width) : 0f;
             float revealH = artH + 2 * mat;
             float cardH = withBoss ? CardH - 18 - revealH : CardH;
@@ -840,8 +841,25 @@ namespace Kage
             }
             cy += 8;
 
-            // the strip above the body: the stage's own location, as the stage draws it (a sunset over the bridge for a stage with none)
-            if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceStrip(rt, card.StageId, location, w, top);
+            // Keep the chapter reveal below. The header shares the boss HUD's face.
+            bool placed = Screenplay.TryLocationOf(card.StageId, out var location);
+            if (card.BossCardArt != null && Ui.Tex(card.BossCardArt) is Texture2D face)
+            {
+                if (top > 0f)
+                {
+                    float side = Mathf.Min(top, w);
+                    var pic = Ui.Node(rt, "BossPortrait", w - side, 0, side, side).gameObject.AddComponent<RawImage>();
+                    pic.raycastTarget = false;
+                    PortraitCards.Bind(pic, face, mirror: true);
+                    if (card.Locked) pic.color = new Color(.25f, .2f, .2f);
+                    Ui.Grad(rt, w - side, 0, side * .3f, top, Ui.Panel, Color.clear, true);
+                    Ui.Grad(rt, 0, top * .72f, w, top * .28f, Color.clear, Ui.Panel);
+                    if (placed && top >= 60f) PlaceTag(rt, location, 28, 18, w - 56);
+                    if (top >= 110f && !string.IsNullOrEmpty(card.Kanji))
+                        Ui.Label(rt, card.Kanji, UiFont.Kanji, 56, Ui.A(CardEdge, .68f), 28, 40, 86, 70, TextAnchor.MiddleLeft);
+                }
+            }
+            else if (placed) PlaceStrip(rt, card.StageId, location, w, top);
             else Strip(rt, w, top);
             Ui.Box(rt, 0, 0, w, 2, CardGold);
             Ui.Frame(rt, 0, 0, w, cardH, 1.5f, CardEdge);
@@ -854,20 +872,23 @@ namespace Kage
             {
                 float ry = 124 + cardH + 18;
                 var reveal = Ui.Node(cardColumn, "BossReveal", x, ry, w, revealH);
-                if (mat > 0f) Ui.Box(reveal, 0, 0, w, revealH, Ui.Hex("#14060c"));
+                Ui.Box(reveal, 0, 0, w, revealH, Ui.Hex("#14060c"));
                 Ui.Pic(reveal, "reveal_" + card.BossArt, mat, mat, w - 2 * mat, artH);
-                if (mat > 0f) TitleFrame(reveal, w, revealH, mat, Ui.Hex("#f0719f"));
+                var line = card.BossArt switch
+                {
+                    "raikon" => Ui.Hex("#ef3938"),
+                    "akari" => Ui.Hex("#f0719f"),
+                    _ => Ui.Gold,
+                };
+                TitleFrame(reveal, w, revealH, mat, line);
                 var sheen = ButtonSheen.Add(reveal, w, revealH);
                 Ui.Frame(reveal, 0, 0, w, revealH, 1.5f, Ui.Gold);
                 if (enterCard) { UiRevealUp.On(reveal, revealH); sheen.PlayAfter(1.2f, 1.4f); }
             }
         }
 
-        /// <summary>Raikon's title card has its frame painted into it; Akari's picture runs to its own edges, so the screen draws one round it.</summary>
-        static bool BareTitleArt(string boss) { return boss == "akari"; }
-
         /// <summary>
-        /// The frame of a title card, after the one painted into Raikon's, on a mat so that none of the picture is lost under it: a fine line
+        /// The frame of a title card, on a mat so that none of the picture is lost under it: a fine line
         /// round the picture, a fretted knot in each corner and a small jewel in the middle of the top.
         /// </summary>
         static void TitleFrame(Transform p, float w, float h, float mat, Color line)
@@ -918,7 +939,7 @@ namespace Kage
             {
                 Ui.Box(port, 0, 0, pw, ph, Ui.Sky3);
                 var pic = Ui.Pic(port, card.BossCardArt, 0, 0, pw, ph);
-                Ui.CoverUv(pic, pw, ph, 0.5f, 1f);
+                PortraitCards.Bind(pic, pic.texture, mirror: true);
                 if (!string.IsNullOrEmpty(card.Kanji))
                     Ui.Label(port, card.Kanji, UiFont.Kanji, 64, Ui.A(Ui.Bone, 0.24f), 16, 42, 96, 96, TextAnchor.UpperLeft);
             }
@@ -1027,27 +1048,25 @@ namespace Kage
             UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, card.CanStart ? "戦" : "", card.Action.ToUpperInvariant(), 26, 28, 8.84f, !card.CanStart, () => C.BeginLoadout(), CardButtonTheme);
         }
 
-        /// <summary>The screen: the foe where he is fought, framed like a scroll painting, his name on a plate at the foot.</summary>
+        /// <summary>The foe's card faces the map, with a location tag and a nameplate.</summary>
         void Portrait(RectTransform card, StageCard c, float x, float y, float w, float h)
         {
             var port = Ui.Node(card, "Portrait", x, y, w, h);
             Ui.Box(port, 0, 0, w, h, fortress ? look.Ground : Ui.Sky3);
-            // he stands in his stage's location, as he is fought there
             bool placed = Screenplay.TryLocationOf(c.StageId, out var location);
-            var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null, c.StageId);
             var pic = Ui.Node(port, "Foe", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
-            // locked: only his shape shows through the dark
-            pic.color = k == null ? Color.clear : c.Locked ? new Color(0.2f, 0.13f, 0.12f, 1f) : Color.white;
-            if (k != null) ProfilePicture.Show(pic, k, w, h);
-
-            // Tall weapons can cross the location even on the brightest sky.
-            bool daylight = placed && !c.Locked && location == Location.Fortress;
-            if (daylight)
-                Ui.Grad(port, 0, 0, w, 84, Ui.A(look.SkyLow, .85f), Color.clear, false, Ui.A(look.SkyLow, .7f));
-
-            // The sub-boss mark sits on the sky below the location.
-            Ui.Label(port, (c.Kanji != "" ? c.Kanji : "鬼"), UiFont.Mincho, 48, fortress && !c.Locked ? ActLook.SkyInkSoft : Ui.A(CardInk, .9f), 16, 52, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
+            bool painted = ProfileKage.ShowCard(pic, CharacterCatalog.Get(c.PortraitFoe), foe, mirror: true);
+            if (c.Locked) pic.color = new Color(.2f, .13f, .12f, 1f);
+            if (!painted)
+            {
+                var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null, c.StageId);
+                if (k != null) ProfilePicture.Show(pic, k, w, h);
+                else pic.color = Color.clear;
+            }
+            bool daylight = !painted && placed && !c.Locked && location == Location.Fortress;
+            Ui.Label(port, c.Kanji != "" ? c.Kanji : "鬼", UiFont.Mincho, 48,
+                daylight ? ActLook.SkyInkSoft : Ui.A(CardInk, .9f), 16, 52, 90, 90, TextAnchor.UpperLeft);
 
             // the nameplate: a dark fade, an accent tick, his name and title
             NamePlate(port, w, h);

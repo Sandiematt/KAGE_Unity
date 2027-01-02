@@ -140,8 +140,7 @@ namespace Kage
             {
                 s.shownSpeaker = speaker;
                 var tex = portraits != null ? portraits.Get(speaker) : null;
-                s.portrait.texture = tex;
-                s.portrait.color = tex != null ? Color.white : Color.clear;
+                PortraitCards.Bind(s.portrait, tex, s == _dlgRight);
                 var machine = portraits != null ? portraits.MachineColour(speaker) : null;
                 s.machine.Root.gameObject.SetActive(machine.HasValue);
                 s.radio = portraits != null && portraits.IsRadio(speaker);
@@ -260,10 +259,7 @@ namespace Kage
             float mw = w - 2f * b - 16f;
             s.machine = MachineArt.Build(s.root, b + 8f, h * 0.5f - mw * 0.3f, mw, mw * 0.6f, Ui.Gold);
             s.machine.Root.gameObject.SetActive(false);
-            var pic = Ui.Node(s.root, "Portrait", b + 3f, b + 3f, w - 2 * b - 6f, h - 2 * b - 6f);
-            s.portrait = pic.gameObject.AddComponent<RawImage>();
-            s.portrait.raycastTarget = false;
-            s.portrait.color = Color.clear;
+            s.portrait = PortraitCards.Inset(s.root, b + 3f, w - 2 * b - 6f, h - 2 * b - 6f, 7f);
             Ui.Stroke(s.root, 0, 0, w, h, inner, 3f, LacquerRed, 0f, "RedRim");
             Ui.Stroke(s.root, 0, 0, w, h, Ui.Chamfer(b + 3f, b + 3f, w - 2 * b - 6f, h - 2 * b - 6f, 7), 1f, Ui.A(Ui.Gold, 0.35f), 0f, "InnerHairline");
             // a red seal on the frame's foot, the JS kit's mark

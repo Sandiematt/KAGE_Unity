@@ -1,17 +1,71 @@
 using System.Collections.Generic;
 using Kage.CombatLab;
+using Kage.Rules;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 namespace Kage
 {
+    /// <summary>Right-facing CoreUI busts. Only the consuming UI decides which way they look.</summary>
+    internal static class PortraitCards
+    {
+        public static string Key(string id, string stance = null) => (id, stance) switch
+        {
+            (Akari.Id, "demon") => "Portraits/akari_demon",
+            (Gonryu.Id, "broken") => "Portraits/gonryu_broken",
+            (Takashi.Id, "domain") => "Portraits/takashi_domain",
+            (Raikon.Id or Akari.Id or Takashi.Id or "witness", _) => "boss_" + id,
+            (YoungKage.Id or YoungRem.Id, _) => id + "_hud_portrait",
+            (TestHeavy.Id, _) => "Portraits/" + Ronin.Id,
+            (FootmanBoss.Id, _) => "Portraits/" + OrderFootman.Id,
+            (null or "", _) => null,
+            _ => "Portraits/" + SpriteRoster.SetId(id)
+        };
+
+        // The Tachi and Yari sheets include the hair and don't take equipment overlays.
+        public static Texture2D Find(CharacterDef def, string stance = null, bool? plain = null)
+        {
+            if (def == null) return null;
+            if (def.id == KageCharacter.Id)
+            {
+                if (plain ?? (SpriteRoster.KageSet(def.weaponId) is "kage_tachi" or "kage_yari"))
+                    return Ui.Tex("Portraits/kage_plain");
+                if (Hairstyles.Resolve(def.hairstyle) != Hairstyles.Default || def.armor != "tachibana_yoroi")
+                    return null;
+            }
+            return Key(def.id, stance) is string key ? Ui.Tex(key) : null;
+        }
+
+        // The opaque ink background must end at the diagonal edges of the lacquer frame.
+        public static RawImage Inset(Transform parent, float inset, float w, float h, float corner)
+        {
+            var clip = Ui.Shape(parent, inset, inset, w, h, Ui.Chamfer(0, 0, w, h, corner), Color.white, name: "PortraitMask");
+            clip.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var image = Ui.Node(clip.transform, "Portrait", 0, 0, w, h).gameObject.AddComponent<RawImage>();
+            image.raycastTarget = false;
+            image.color = Color.clear;
+            return image;
+        }
+
+        public static void Bind(RawImage image, Texture texture, bool mirror = false)
+        {
+            image.texture = texture;
+            image.color = texture != null ? Color.white : Color.clear;
+            if (texture == null) return;
+            var size = image.rectTransform.rect;
+            // Bias narrow crops towards the gaze so a mask or nose stays inside the frame.
+            Ui.CoverUv(image, size.width, size.height, texture is RenderTexture ? .5f : .78f);
+            // Studio shots are already posed for their slot.
+            if (!mirror || texture is RenderTexture) return;
+            var uv = image.uvRect;
+            image.uvRect = new Rect(uv.xMax, uv.y, -uv.width, uv.height);
+        }
+    }
+
     /// <summary>
-    /// The bust in a HUD medal (JS <c>drawPortrait</c>, SAN-108): the fighter framed on its head. Every sprite fighter (Act I and Act II foes)
-    /// uses a copy of its current Idle drawing (<see cref="CaptureIdle"/>), and Kage's is taken in the story portraits' studio
-    /// (<see cref="StoryPortraits.Shoot"/>): his Idle in the armour, hair or helmet he wears, on a ground of its own, and again when they change
-    /// (<see cref="Stale"/>).
-    /// For a part-set fighter with no sprite set (Akari, young Kage, young Rem), a hidden camera looks at the head bone and draws the fighter's
-    /// renderers on a spare layer. The medal shows the resulting transparent texture over its radial glow. Called in Update, never while a camera renders.
+    /// On-demand medal snapshot for custom equipment or an unillustrated fighter.
+    /// Standard cards bypass this studio entirely.
     /// </summary>
     public sealed class HudPortrait
     {
@@ -28,9 +82,6 @@ namespace Kage
         };
 
         public RenderTexture Texture { get; private set; }
-        /// <summary>The armour and the hair or helmet of the Kage in <see cref="Texture"/>, and whether his weapon's drawings take any.</summary>
-        string _armor, _head;
-        bool _kage, _plain;
         Camera _cam;
         SpriteRenderer _idle;
         GameObject _go;
@@ -38,7 +89,7 @@ namespace Kage
 
         public HudPortrait()
         {
-            Texture = new RenderTexture(Size, Size, 16, RenderTextureFormat.ARGB32) { name = "HudPortrait", antiAliasing = 4 };      // a halo is thin lines
+            Texture = new RenderTexture(Size, Size, 16, RenderTextureFormat.ARGB32) { name = "HudPortrait", antiAliasing = 1 };
             Texture.Create();
         }
 
@@ -49,10 +100,8 @@ namespace Kage
             if (OnSprites(f))
             {
                 StoryPortraits.Shoot(f.Character, 1f, Texture, KageHead, f.WeaponId, f.ctx?.StageSprites);
-                (_kage, _armor, _head, _plain) = (true, f.Character.armor, f.Character.hairstyle, SpriteRoster.DrawnWithHair(f.Sprites.Set));
                 return true;
             }
-            _kage = false;
             if (f.rig.def.parts.Count == 0 || f.Sprites != null) return CaptureIdle(f);
             var head = f.rig.Bone(B.Head);
             if (head == null) return false;
@@ -81,13 +130,6 @@ namespace Kage
             }
             return true;
         }
-
-        /// <summary>
-        /// True when the picture is of Kage in other gear than the fight shows him in now: take it again. A weapon alone changes nothing on his head, unless
-        /// its drawings take no gear.
-        /// </summary>
-        public bool Stale(Fighter f) => _kage && f != null && OnSprites(f) &&
-            (f.Character.armor != _armor || f.Character.hairstyle != _head || SpriteRoster.DrawnWithHair(f.Sprites.Set) != _plain);
 
         static bool OnSprites(Fighter f) => f.CharacterId == KageCharacter.Id && f.Sprites != null && f.Character != null;
 
@@ -126,6 +168,7 @@ namespace Kage
             _go = new GameObject("HudPortraitCamera") { hideFlags = HideFlags.HideAndDontSave };
             _cam = _go.AddComponent<Camera>();
             _cam.enabled = false;
+            _cam.allowMSAA = false;
             _cam.orthographic = true;
             _cam.clearFlags = CameraClearFlags.SolidColor;
             _cam.backgroundColor = new Color(0f, 0f, 0f, 0f);

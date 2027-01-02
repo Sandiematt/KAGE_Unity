@@ -40,7 +40,7 @@ from characters.takashi import BUTT, COLLAR, PAINT, RING, RING_R, TIP, TONES, UN
 from characters.takashi_head import Head, face, on_face
 from characters.takashi_cloak import Cloak, ease
 from characters.takashi_robe import Robe, waraji
-from characters.takashi_weapons import burning, flames, ribbons, ribbons_sheathed, saya, sword, wave_blade
+from characters.takashi_weapons import burning, ribbons, ribbons_sheathed, saya, sword, wave_blade
 
 # What the models of the others are painted with: Raikon's hand, and Soma's cloth where his own is still to come.
 DYE = dict(red='glove',plate='glove',rose='glovelit',knuckle='glovelit',hakama='plum',kosode='plum',plain='plum',soot='plumline',lemon='gold',wood='gold')
@@ -272,8 +272,8 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
         ob.hide_render = held.at=='none' or self.phase==3
         at, turn = (self.arms_now['Right'][2], self.turn_now) if held.at=='hand' else self.sword_now
         if self.phase==3:
+            # The blade alone. Its fire is the game's (SunFlame in TakashiFlames.cs): drawn here it was one stiff shape that turned with the sword and never burned.
             self.rigid('Burning sword','RightHand',burning,at,turn)
-            self.rigid('Blade flames','RightHand',flames,at+X*.6,turn)
         # The ribbons at the ring hang down, and the sword lies in its scabbard with its edge up: they are a model of their own for each way it is carried.
         tied = 'none' if held.at=='none' else 'Sheathed ribbons' if held.at!='hand' else 'Ribbons'
         models = {'Ribbons':ribbons,'Sheathed ribbons':ribbons_sheathed}
@@ -281,7 +281,7 @@ class TakashiCostume(Head, Cloak, Robe, SomaCostume):
             # With his back to us the ring is beyond him, and so are they.
             beyond = 14. if tied=='Sheathed ribbons' and (self.frame('Hips')@-Y).x>.3 else 0.
             self.rigid(tied,'RightHand',models[tied],at+X*beyond,turn)
-        for name,shown in (('Burning sword',self.phase==3),('Blade flames',self.phase==3 and held.at=='hand'),*((name,name==tied) for name in models)):
+        for name,shown in (('Burning sword',self.phase==3),*((name,name==tied) for name in models)):
             if name in self.parts:
                 self.parts[name].hide_render = not shown
 
