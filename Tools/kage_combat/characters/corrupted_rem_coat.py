@@ -145,7 +145,21 @@ TOLD['short end'][0]['root'] = TOLD['short end'][0]['root']+(KNOT_CALM,0)
 for tail,way in (('tail left',203),('tail right',212),('skirt right',212),('skirt left',236)):            # painted hanging still: the wind takes them both the same way
     a = TOLD[tail][0]['angles']
     TOLD[tail] = (TOLD[tail][0],dict(TOLD[tail][0],angles=way+.5*(a-a.mean())))
+BEND = 27.                  # degrees from one link to the next, at most
 STREAMS = .3, .62           # the winds of the two pictures
+
+
+def eased(way, led, free=1.):
+    """The ways of a chain's links, without the folds it is pushed into when he drops faster than it: cloth bends, it does not crumple into a zigzag, and near the belt it does not stand up against the way
+    it is led."""
+    off = (way-led+180)%360-180
+    far = (30+60*np.linspace(0,1,len(way)))*free
+    way = led+np.clip(off,-far,far)
+    for _ in range(2):
+        way = np.concatenate([way[:1],way[:-2]*.25+way[1:-1]*.5+way[2:]*.25,(way[-2:-1]+way[-1:])/2])
+    for i in range(1,len(way)):
+        way[i] = way[i-1]+min(BEND,max(-BEND,way[i]-way[i-1]))
+    return way
 
 
 class Coat:
@@ -153,19 +167,26 @@ class Coat:
         T, A = self.T, self.A
         facing = self.facing()
         front = min(1,max(0,(abs(A.get('hips_yaw',0))-44)/8))          # his belly toward us: the knot comes from the edge of him to the middle
-        blown, painted_ = (min(1,max(0,(w-STREAMS[0])/(STREAMS[1]-STREAMS[0]))) for w in (self.wind,self.paint_wind()))
+        part_of = lambda v: min(1,max(0,v))
+        blown, painted_ = (part_of((w-STREAMS[0])/(STREAMS[1]-STREAMS[0])) for w in (self.wind,self.paint_wind()))
+        yaw = (A.get('hips_yaw',0)+180)%360-180
         raised, other = self.bends('Right')[-1], self.bends('Left')[-1]
-        back = -155<(A.get('hips_yaw',0)+180)%360-180<-25
-        square = self.view()=='front' and max(abs(raised),abs(other))<30
+        # Which drawing of each: none changes before it is clearly the other one's turn.
+        behind = part_of(min((-yaw-28)/34,(yaw+172)/34))
+        upright = part_of((45-max(abs(raised),abs(other)))/30)*(self.view()=='front')
+        back = self.wear('coat from',{'back':behind,'side':1-behind})=='back'
+        square = self.wear('coat square',{'yes':upright,'no':1-upright})=='yes'
+        paint_ = self.wear('coat',{'blown':painted_,'calm':1-painted_},.6)=='blown'
+        ends = self.wear('belt ends',{'blown':front,'calm':1-front})=='blown'
         for part in PANELS:
-            turned, mix, paint = 0., blown, painted_
+            turned, mix, paint = 0., blown, paint_
             shown = part!='inner' or abs(raised-other)>32          # the far tail shows only between his legs
             away = [*(AHEAD if back else BEHIND),*(('coat side','coat back') if square else SQUARE)]
             shown = shown and part not in away
             if part=='robe side':
                 turned = max(0,raised-8)*.92
             elif 'end' in part:
-                mix = paint = front
+                mix, paint = front, ends
             self.panel(part,mix,turned,facing,shown,paint)
         self.lay('belt','belt',Fixed(JOINTS['wide']['belt'],T['belt']+rot((lerp(.9,0,front)*facing,0),T['hips_turn']),T['hips_turn'],facing,lerp(.93,1,front)))
         if not back:
@@ -200,8 +221,8 @@ class Coat:
             return
         # The chain keeps its length; the cloth is as long as it is painted at this wind.
         d = np.diff(np.array(path),axis=0)
-        path = self.walked(root,np.degrees(np.arctan2(d[:,1],d[:,0]*facing)),lerp(a['long'],b['long'],mix),facing)
-        over = paint>.5 and blown is not calm
+        path = self.walked(root,eased(np.degrees(np.arctan2(d[:,1],d[:,0]*facing)),way,.45 if part=='robe side' else 1.),lerp(a['long'],b['long'],mix),facing)
+        over = paint and blown is not calm
         print_ = f"{part}|{'blown' if over else 'calm'}"
         wide = lerp(*(np.array(self.parts_of[f'{part}|{w}']['reach']) for w in (('calm','blown') if blown is not calm else ('calm','calm'))),mix)
         line = np.array(path)

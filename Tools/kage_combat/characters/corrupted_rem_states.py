@@ -54,7 +54,8 @@ def with_arms(clip, near, far, /, legs=None, **more):
 
 # ---- on his feet ----------------------------------------------------------------------------------------------------
 STEPS = loop(33,16)
-WALK = dict(source=SHIELD+'walk', frames=STEPS, blade=sway(16,1.2,.3,2,-47), loop=True, fps=12, cancel=0, period=33, stance_yaw=3, chest_yaw=sway(16,4,.25,1,18), toes=(20,8),
+# The heel that lifts behind him would push him up by 3 cm in one drawing; the numbers take that back.
+WALK = dict(source=SHIELD+'walk', frames=STEPS, ground=['foot']*3+[-.4]*3+['foot']*5+[-.2,-.5,-1.2,-.4,'foot'], blade=sway(16,1.2,.3,2,-47), loop=True, fps=12, cancel=0, period=33, stance_yaw=3, chest_yaw=sway(16,4,.25,1,18), toes=(20,8),
             bend=dict(Spine=sway(16,1.2,.12,2,-7)), nod=sway(16,1.5,.2,2,7), wind=sway(16,.08,.1,2,.5), hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, point=arms(*ONE[1:]))
 STALK = with_arms(WALK, [(TWO[1][0]+b,TWO[1][1]+b) for b in sway(16,4,.25)], [(TWO[2][0]-b,TWO[2][1]-b) for b in sway(16,6,.25)], stance='siphon', blade=sway(16,3,.3,2,-15), hands='right', left='claw', slide=0,
                   hold=-6, chest_yaw=sway(16,6,.25,1,18), bend=dict(Spine=sway(16,2,.12,2,1)), nod=sway(16,3,.2,2,8))
@@ -62,11 +63,11 @@ STALK = with_arms(WALK, [(TWO[1][0]+b,TWO[1][1]+b) for b in sway(16,4,.25)], [(T
 GLIDE = loop(43,16)
 GLIDES = dict(source=CAST+'Strut Walking', frames=GLIDE, blade=sway(16,3,.2,1,-57), loop=True, fps=12, cancel=0, period=43, stance='hollow', stance_yaw=3, chest_yaw=sway(16,3,.25,1,18),
               bend=dict(Spine=sway(16,1.5,.1,1,-6)), nod=sway(16,2,.3,1,13), ground=sway(16,.9,.1,1,5.2), wind=sway(16,.1,.1,1,.7), hands='right', left='open', right='fist',
-              point={**arms(THREE[1],THREE[2]),'RightFoot':(-72,.55),'LeftFoot':(-66,.55)})
+              point={**arms(THREE[1],[(-40+b,-16+b) for b in sway(16,6,.25)]),'RightFoot':(-72,.55),'LeftFoot':(-66,.55)})
 
 # Low, the sword dragged after him.
 RUNS = loop(21,11)
-RUN = dict(source=SHIELD+'run', frames=RUNS, blade=sway(11,4,.2,2,197), loop=True, cancel=0, period=21, bend=dict(Spine=4), nod=10, wind=1.3, hands='right', left='loose', right='fist',
+RUN = dict(source=SHIELD+'run', frames=RUNS, ground=['foot']*6+[-1.2,-.8]+['foot']*3, blade=sway(11,4,.2,2,197), loop=True, cancel=0, period=21, bend=dict(Spine=4), nod=10, wind=1.3, hands='right', left='loose', right='fist',
            point=arms([(-142+b,-168+b) for b in sway(11,5,.1)],[(-66-b,-14-b) for b in sway(11,14,.1)],.9))
 DASHES = loop(17,9)
 SPRINT = dict(source=MAGIC+'Sprint Forward', frames=DASHES, blade=sway(9,5,.2,2,188), loop=True, cancel=0, period=17, stance='siphon', bend=dict(Spine=10), nod=14, wind=1.3, hands='right', left='claw', right='fist',
@@ -80,7 +81,7 @@ CROUCHES = dict(source=IDLE, frames=breath(1,28,16), loop=True, pendulum=True, f
 # Up off both feet, his knees under him, and into a deep knee: the last two exposures are the landing.
 LEAPS = [0,2,4,6,8,10,12,14,17,20]
 LEAP = dict(source=[(0,JUMP,1),(4,JUMP,4),(8,JUMP,8),(10,JUMP,8),(14,JUMP,4),(17,IDLE,1),(20,IDLE,4)], frames=LEAPS, blade=[-40,-58,-50,-24,-10,-14,-30,-44,-30,-47], cancel=1, enter=True, settle=True,
-            chest_yaw=[42,36,34,32,32,34,36,38,42,42], stance_yaw=[43,36,30,28,28,30,34,38,43,43], nod=[14,-4,-2,4,10,14,16,14,16,6], bend=dict(Spine=[16,-6,-8,6,16,14,4,0,16,-6]), wind=[.3,-.4,-.5,-.2,.3,.6,.9,1.,.2,.3],
+            chest_yaw=[42,36,34,32,32,34,36,38,42,42], stance_yaw=[43,36,30,28,28,30,34,38,43,43], nod=[14,-4,-2,4,10,14,16,14,16,6], bend=dict(Spine=[16,-6,-8,6,16,14,4,0,16,-6]), wind=[.3,0,-.1,0,.3,.6,.9,1.,.2,.3],
             hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, stand=STAND([12]*8+[14,7.5],[12]*8+[13,6.5],[.84]*8+[.80,.992],firm=[1,0,0,0,0,0,0,.2,1,1]),
             point={**arms([(-70,-44),(-62,-34),(-48,-14),(-50,-20),(-58,-30),(-56,-26),(-52,-22),(-58,-34),(-72,-50),ONE[1]],[(-68,-44),(-58,-32),(-44,-12),(-46,-18),(-54,-28),(-52,-24),(-50,-20),(-56,-32),(-70,-50),ONE[2]]),
                    'RightUpLeg':([-70,-100,-88,-50,-26,-32,-56,-76,-60,-80],[0,.8,.95,.95,.95,.95,.95,.8,0,0]),'RightLeg':([-110,-108,-128,-144,-146,-136,-116,-104,-110,-100],[0,.8,.95,.95,.95,.95,.95,.8,0,0]),
@@ -88,28 +89,28 @@ LEAP = dict(source=[(0,JUMP,1),(4,JUMP,4),(8,JUMP,8),(10,JUMP,8),(14,JUMP,4),(17
                    'LeftUpLeg':([-50,-86,-62,-28,-8,-14,-38,-60,-40,-70],[0,.8,.95,.95,.95,.95,.95,.8,0,0]),'LeftLeg':([-100,-104,-118,-126,-124,-112,-96,-92,-100,-90],[0,.8,.95,.95,.95,.95,.95,.8,0,0]),
                    'LeftFoot':([-43,-80,-90,-90,-80,-68,-54,-46,-43,-43],[0,.8,.95,.95,.95,.95,.95,.8,0,0])})
 # Head first under the blow and over his shoulders, the sword laid along his forearm.
-TUMBLE = dict(moves=['roll'], source=AGILE+'Stand To Roll', frames=[3,10,16,21,25,29,32,35,38,41,45,50,56,63], ground=['foot']*3+['natural']*2+[3,-11,-13,0,0,0]+['foot']*3, cancel=10, enter=True, settle=True,
+TUMBLE = dict(moves=['roll'], source=AGILE+'Stand To Roll', frames=[3,10,16,21,25,29,32,35,38,41,45,50,56,63], ground=['foot']*4+['natural',6.5,-14.5,-8,0,2,1]+['foot']*3, cancel=10, enter=True, settle=True,
               nod=[6,14,30,46,66,104,158,226,284,312,342,358,364,366], wind=[.3,.7,1.2,1.3,1.3,1.2,.8,.2,-.4,-.7,-.3,.3,.4,.3], hands='right', left=['fist','open','open','open','open','open']+['loose']*6+['fist']*2, right='fist',
               blade=[-47,-62,-110,-150,-172,-196,-230,-282,-340,-384,-400,-404,-406,-407])
 
 # One long low step back out of the blow's way, the sword left standing between them.
 RETREAT = dict(moves=['backflip'], source=AGILE+'Standing Dodge Backward', frames=[1,5,9,12,15,18,21,24,28,33,40], cancel=8, enter=True, settle=True, blade=[-47,-30,-14,-6,-4,-8,-18,-26,-34,-42,-47],
                stance_yaw=[43,38,34,32,32,34,36,38,40,42,43], chest_yaw=[42,36,32,30,30,32,36,40,42,42,42], nod=[6,10,12,10,8,8,12,16,14,10,6], bend=dict(Spine=[-6,2,4,2,-2,-4,0,4,2,-2,-6]),
-               wind=[.3,-.1,-.7,-1.,-1.1,-1.,-.8,-.4,0,.2,.3], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, stand=STAND(7.5,6.5,.985,firm=[1,.5,0,0,0,0,0,0,.35,.75,1]),
+               wind=[.3,0,-.3,-.45,-.5,-.45,-.35,-.15,.05,.2,.3], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, stand=STAND(7.5,6.5,.985,firm=[1,.5,0,0,0,0,0,0,.35,.75,1]),
                point=arms([ONE[1],(-66,-46),(-58,-26),(-54,-18),(-54,-18),(-58,-24),(-66,-38),(-70,-46),(-72,-54),(-72,-62),ONE[1]],[ONE[2],(-64,-46),(-56,-26),(-52,-18),(-52,-18),(-56,-24),(-64,-38),(-68,-46),(-70,-54),(-70,-62),ONE[2]]))
 
 # ---- hit and not hit ------------------------------------------------------------------------------------------------
 # Zankyo stands up between them, both hands on it and the slot before his face, and he sinks behind it.
 GUARD = dict(source=IDLE, frames=[1,4,8,14], cancel=0, enter=True, blade=[-47,10,66,72], toes=(60,10), stand=STAND([7.5,10,14,14.5],[6.5,11,16,16.5],[.992,.97,.935,.93]),
-             bend=dict(Spine=[-6,0,5,6]), nod=[6,8,11,12], wind=[.3,.1,.2,.25], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, point=arms([ONE[1],(-62,-16),(-62,24),(-62,26)],[ONE[2],(-60,-20),(-52,8),(-52,10)]))
+             bend=dict(Spine=[-6,0,5,6]), nod=[6,8,11,12], wind=[.3,.1,.2,.25], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, point=arms([ONE[1],(-62,-16),(-62,24),(-62,26)],[ONE[2],(-66,-16),(-84,26),(-84,28)]))
 # It takes the blow on its flat and leads it past him and down.
-TURNS = dict(source=IDLE, frames=[14,16,18,20,23,26], cancel=3, blade=[72,92,30,-6,24,66], stance_yaw=[68,62,50,46,56,66], chest_yaw=[59,62,32,24,40,56], toes=(60,10), stand=STAND([14.5,13,17,18,16,14.5],[16.5,17,16,15,16,16.5],[.93,.945,.91,.905,.92,.93]),
-             bend=dict(Spine=[6,-4,10,14,9,6]), nod=[12,6,12,14,12,12], wind=[.25,-.3,-.7,-.4,.1,.25], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6,
-             point=arms([(-62,26),(-84,40),(-36,8),(-30,-8),(-48,8),(-62,24)],[(-52,10),(-70,28),(-32,-4),(-28,-16),(-44,-4),(-52,8)]))
+TURNS = dict(source=IDLE, frames=[14,16,18,20,23,26], cancel=3, blade=[72,82,30,-6,24,66], stance_yaw=[68,62,50,46,56,66], chest_yaw=[59,62,32,24,40,56], toes=(60,10), stand=STAND([14.5,13,17,18,16,14.5],[16.5,17,16,15,16,16.5],[.93,.945,.91,.905,.92,.93]),
+             bend=dict(Spine=[6,-4,10,14,9,6]), nod=[12,6,12,14,12,12], wind=[.25,-.15,-.35,-.25,.1,.25], hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6,
+             point=arms([(-62,26),(-60,38),(-36,8),(-30,-8),(-48,8),(-62,24)],[(-84,28),(-82,38),(-44,2),(-34,-12),(-60,6),(-84,26)]))
 # His breast is thrown back, his head after it, his left hand torn off the grip, and he hangs forward over his own feet before he has himself again.
 REELS = dict(source=IDLE, frames=[1,3,6,10,15,21,28,35], cancel=4, settle=True, blade=[-47,-20,-6,-24,-52,-62,-54,-47], stance_yaw=[43,38,36,38,40,42,43,43], chest_yaw=[42,24,14,18,26,34,40,42], toes=(30,6),
              stand=STAND([7.5,8,9,10,11,10,8.5,7.5],[6.5,13,17,17,16,13,9,6.5],[.992,.985,.965,.94,.935,.955,.98,.992],sway=[0,-6,-8,-4,2,2,1,0]),
-             bend=dict(Spine=[-6,-38,-36,-8,22,20,3,-6],Neck=[0,-10,-8,2,6,4,1,0]), nod=[6,-46,-40,-4,30,28,14,6], wind=[.3,-1.1,-1.,-.4,.3,.5,.4,.3], hands=['both','right','right','right','right','right','both','both'],
+             bend=dict(Spine=[-6,-38,-36,-8,22,20,3,-6],Neck=[0,-10,-8,2,6,4,1,0]), nod=[6,-46,-40,-4,30,28,14,6], wind=[.3,-.5,-.45,-.15,.3,.45,.4,.3], hands=['both','right','right','right','right','right','both','both'],
              left=['fist','open','open','open','loose','loose','fist','fist'], right='fist', hold=AHEAD, slide=[4.6,3,1,0,1,3,4.6,4.6],
              point=arms([ONE[1],(-60,-20),(-48,0),(-62,-26),(-92,-62),(-90,-70),(-76,-66),ONE[1]],[ONE[2],(-20,20),(10,44),(-14,18),(-64,-38),(-82,-62),(-72,-64),ONE[2]]))
 
@@ -149,12 +150,14 @@ def down(stands, **more):
 FALLS = down(ONE[0])
 # His heels come over him and shoot out, he lands in a squat, and stands up out of it.
 RISES = dict(source=[(0,BACKWARD,92),(3,KIP,12),(5,KIP,18),(7,KIP,23),(8.5,KIP,26),(10,KIP,29),(12,KIP,33),(14,KIP,37),(16,KIP,42),(19,CROUCH,3),(22,CROUCH,9),(26,IDLE,1)],
-             frames=[0,3,5,7,8.5,10,12,14,16,19,22,26], nod=[-84,-84,-82,-74,-66,-60,-46,-14,12,16,12,6], ground=['body']*7+['foot']*5, settle=True, blend=[0], wind=[0,0,.1,.2,-.4,-.9,-.9,.2,.8,.7,.4,.3],
+             frames=[0,3,5,7,8.5,10,12,14,16,19,22,26], nod=[-84,-84,-82,-74,-66,-60,-46,-14,12,16,12,6], ground=['body']*7+['foot']*5, settle=True, blend=[0], wind=[0,0,.1,.1,.1,0,0,.1,.5,.6,.4,.3],
              hands=['right']*9+['both']*3, left=['open']*8+['loose']+['fist']*3, right='fist', hold=AHEAD, slide=[0]*9+[2.5,4.6,4.6], blade=[LIES,2,10,18,28,34,20,-10,-34,-44,-48,-47],
              stance_yaw=[20]*7+[24,30,36,41,43], chest_yaw=[20]*7+[24,30,36,41,42],
              # as Death has left him, and out of it
              bend={bone:[keys[0],keys[0]*.5]+[0]*10 for bone,keys in FALLS['GetUp']['bend'].items()},
-             point={bone:([dict(RightArm=LAID[-1][0],RightForeArm=LAID[-1][1]).get(bone,keys[0])]*12,[1,.6,.25]+[0]*9) for bone,(keys,_) in FALLS['GetUp']['point'].items()})
+             point={**{bone:([keys[0]]*12,[1,.6,.25]+[0]*9) for bone,(keys,_) in FALLS['GetUp']['point'].items()},
+                    **{bone:([a]*3+[b]*6+[c,d,e],w) for bone,a,b,c,d,e,w in (('RightArm',-7,-96,-84,-76,-71,[1,.6,.25,0,0,0,0,0,.5,.8,.9,.96]),('RightForeArm',-6,-60,-62,-64,-66,[1,.6,.25,0,0,0,0,0,.5,.8,.9,.96]),
+                                                                             ('LeftArm',-60,-60,-66,-69,-70,[0]*8+[.5,.8,.9,.96]),('LeftForeArm',-30,-30,-50,-60,-66,[0]*8+[.5,.8,.9,.96]))}})
 SPIKED = dict(impaled(blade=(ONE[0],-76),hands='right',left='open',right='fist',dies=57,wind='calm'), head='level', nod=[8,24,38,46,48])
 
 # ---- the same in his other stances ----------------------------------------------------------------------------------
@@ -198,11 +201,11 @@ OTHERS['GetUp@hollow'] = LIFTED
 
 # ---- the picture of the finale --------------------------------------------------------------------------------------
 # The mask has come off him. What held him up lets go: he drops out of the air onto one knee and catches himself on his left palm, the sword slides away behind him, and his own face looks up from under the fringe.
-KNEELS = dict(source=MAGIC+'Idle To Crouch', frames=[1,5,9,13,17], settle=False, ground=[5,2,0,0,0], stance_yaw=40, chest_yaw=[30,34,36,34,34], nod=[12,26,34,26,21], bend=dict(Spine=[-8,10,36,55,56],Neck=[0,4,4,0,0]),
+KNEELS = dict(source=MAGIC+'Idle To Crouch', frames=[1,5,9,13,17], settle=False, ground=[5,2,0,-.6,-.6], stance_yaw=40, chest_yaw=[30,34,36,34,34], nod=[12,24,26,15,8], bend=dict(Hips=[0,4,14,26,26],Spine=[-8,8,26,45,46],Neck=[0,2,2,0,0]),
               wind=[.6,1.,.6,.2,.1], hands='right', left='open', right='fist', toes=([40,30,20,10,0],8), blade=[-60,-92,-128,-150,-154],
-              point=dict(RightArm=([-122,-130,-138,-140,-138],.96),RightForeArm=([-92,-112,-132,-142,-142],.96),LeftArm=([-60,-38,-36,-42,-44],.96),LeftForeArm=([-50,-34,-42,-60,-63],.96),
-                         RightUpLeg=([-97,-88,-74,-65,-64],1),RightLeg=([-116,-132,-162,-181,-184],1),RightFoot=([-76,-90,-122,-154,-162],1),
-                         LeftUpLeg=([-72,-50,-20,-6,-4],1),LeftLeg=([-100,-97,-96,-97,-98],1),LeftFoot=([-66,-54,-43,-43,-43],1)))
+              point=dict(RightArm=([-122,-130,-138,-140,-138],.96),RightForeArm=([-92,-112,-132,-142,-142],.96),LeftArm=([-60,-40,-40,-50,-51],.96),LeftForeArm=([-50,-34,-44,-71,-73],.96),
+                         RightUpLeg=([-97,-88,-72,-58,-56],1),RightLeg=([-116,-132,-162,-181,-184],1),RightFoot=([-76,-90,-122,-154,-162],1),
+                         LeftUpLeg=([-72,-50,-20,-5,-3],1),LeftLeg=([-100,-97,-100,-111,-112],1),LeftFoot=([-66,-54,-43,-43,-43],1)))
 
 CLIPS = {
     'Walk': WALK, 'Walk@siphon': STALK, 'Walk@hollow': GLIDES,

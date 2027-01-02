@@ -41,14 +41,22 @@ class View(Head, Trunk, Coat, Legs, Figure):
     def lay(self, name, part, mapping):
         self.laid.append((name,part,mapping))
 
-    def picture(self, pose, k=11., window=(-48,-2,62,97)):
-        """RGBA of a pose, k px to a mm, of the window (ahead, up, ahead, up)."""
+    def parts_laid(self, pose):
+        """Which drawing lies in each place: {place: part}."""
+        self.take(pose)
+        return {name.split('|')[0]+('|'+name.split('|')[1] if name.split('|')[-1] in ('Right','Left') else ''):part for name,part,_ in self.laid}
+
+    def take(self, pose):
         self.J, self.A = {n:np.array(v) for n,v in pose['J'].items()}, pose['A']
         self.D = pose.get('D') or {n:0. for n in pose['J']}
         self.fields, self.wind, self.now, self.clip, self.sword = pose['fields'], pose['wind'], pose['now'], pose.get('clip',{}), None
         self.pose_now = pose
         self.laid = []
         drawn(self)
+
+    def picture(self, pose, k=11., window=(-48,-2,62,97)):
+        """RGBA of a pose, k px to a mm, of the window (ahead, up, ahead, up)."""
+        self.take(pose)
         f0, u0, f1, u1 = window
         W, H = round((f1-f0)*k), round((u1-u0)*k)
         out = np.zeros((H,W,4),np.uint8)

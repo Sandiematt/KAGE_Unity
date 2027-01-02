@@ -25,7 +25,7 @@ STRETCHED = dict(picture='wide', tones=('ink', 'cloth'), leg='Right',
 BENT = dict(picture='wide', tones=('ink', 'cloth'), leg='Left', taut=(6,34),
     outline=[(1215,602),(1232,597),(1255,608),(1264,609),(1280,603),(1290,597),(1310,592),(1342,593),(1362,599),(1400,610),(1425,620),(1441,629),(1452,667),(1470,708),(1448,751),(1453,775),(1427,790),(1427,796),(1395,793),(1380,796),(1363,805),(1344,810),(1330,803),(1311,796),(1309,789),(1269,766),(1250,754),(1230,738),(1212,724),(1206,700)],
     under=[([(1269,755),(1309,755),(1318,770),(1312,794),(1268,768)],'ink'),([(1158,530),(1232,530),(1260,560),(1300,573),(1342,594),(1300,620),(1215,640),(1214,725),(1198,708),(1176,660),(1160,600)],'ink'), ([(1360,796),(1427,786),(1427,800),(1362,806)],'ink')],
-    over=[([(1160,540),(1213,540),(1216,600),(1224,640),(1230,694),(1212,712),(1196,704),(1176,658),(1162,600)],'ink'), ([(1284,600),(1306,593),(1342,594),(1300,574),(1262,562),(1236,556),(1214,568),(1240,586)],'cloth')])
+    over=[([(1160,540),(1213,540),(1216,600),(1224,640),(1230,694),(1212,712),(1196,704),(1176,658),(1162,600)],'ink'),([(1167,566),(1180,552),(1189,600),(1183,652),(1172,634)],'cloth'),([(1192,552),(1208,556),(1215,640),(1211,702),(1194,684),(1198,612)],'cloth'), ([(1284,600),(1306,593),(1342,594),(1300,574),(1262,562),(1236,556),(1214,568),(1240,586)],'cloth')])
 # The far panel of the coat, hanging down the far leg and lying on it when it is raised: it goes with the cloth under it. more: it stands out before that (OUT).
 FLAP_DOWN = dict(picture='side', tones=('ink', 'coat'), torn=True,
     outline=[(309,552),(322,590),(334,640),(345,684),(336,682),(326,664),(322,660),(327,690),(333,698),(339,726),(331,718),(327,722),(321,740),(316,735),(317,700),(313,640)],
@@ -159,12 +159,39 @@ class Legs:
 
     def facing(self):
         """1: his hips look where the picture does, -1: he has turned round."""
-        return 1 if cos(radians(self.A.get('hips_yaw',0)))>-.3 else -1
+        turned = min(1,max(0,(abs((self.A.get('hips_yaw',0)+180)%360-180)-85)/70))
+        return 1 if self.wear('facing',{'ahead':1-turned,'round':turned})=='ahead' else -1
+
+    # ---- which print ----
+    def wear(self, what, weights, keep=.35):
+        """The print that weighs most, but the one worn last stays until another weighs clearly more: in a hold nothing flickers, and a change falls where the pose itself changes. weights: {print: 0 to 1}.
+        What was worn is kept in the snapshots beside the chains, and drawings read it there."""
+        if not hasattr(self,'worn'):
+            self.worn = {}
+        self.wearing = getattr(self,'wearing',{})
+        tween = getattr(self,'tween',None)
+        told = (tween[0 if tween[2]<.5 else 1] if tween else self.fields or {}).get('worn',{}).get(what)
+        if told not in weights:
+            best, last = max(weights,key=weights.get), self.worn.get(what)
+            told = last if last in weights and weights[last]>weights[best]-keep else best
+            if not tween:
+                self.worn[what] = told
+        self.wearing[what] = told
+        return told
+
+    def snapshot(self):
+        return dict(super().snapshot(),worn=dict(self.worn))
+
+    def reset(self):
+        super().reset()
+        self.worn = {}
 
     def view(self):
         """'front' or 'back' when his hips stand square to us."""
         yaw = (self.A.get('hips_yaw',0)+180)%360-180
-        return 'front' if 62<yaw<118 else 'back' if -118<yaw<-62 else None
+        front, back = (max(0,1-abs(yaw-at)/56) for at in (90,-90))
+        seen = self.wear('view',{'front':front,'back':back,'':1-max(front,back)},.25)
+        return seen or None
 
     def leg_parts(self):
         P, T = JOINTS, self.T
@@ -176,7 +203,7 @@ class Legs:
             facing, swing, bent, bend, thigh, _ = self.bends(side)
             self.trousers('leg '+name,leg(waist_of(T['belt'],hip,down)+unit(down),hip,knee,ankle,down),swing,bent,bend,thigh,facing,side)
             # ---- shin and sandal: those of the wide stance as soon as the leg is in it
-            wide = 'ahead' if bent>.5 else 'behind' if swing<-.5 else None
+            wide = {'bent':'ahead','behind':'behind'}.get(self.wearing.get('leg '+name))
             part = 'shin '+(wide or name)
             J, s = P[STOOD[part][0]], STOOD[part][1]
             self.lay('shin '+name+'|'+part,part,Along(*([K[a+'knee'],lerp(K[a+'knee'],K[a+'ankle'],.5),K[a+'ankle'],lerp(K[a+'knee'],K[a+'ankle'],1.2)] for K,a in ((J,s),(now,'')))))
@@ -189,6 +216,8 @@ class Legs:
         belt, ahead = T['belt'], rot((self.facing(),0),T['hips_turn'])
         behind, before = (sorted(edges,key=lambda p: (p-belt)@ahead) for edges in zip(*self.hips_of)) if self.hips_of else ((),())
         down = rot((0,-1),T['hips_turn'])
+        if isinstance(self.fields,dict):
+            self.fields['worn'] = dict(self.wearing)          # for the quick view
         self.lay('seat','seat',Net((0.,10.),[belt-ahead*5.6+down*.6,behind[0]],[belt+ahead*3.8+down*.6,before[-1]]))
 
     def trousers(self, name, line, swing, bent, bend, thigh, facing, side):
@@ -204,12 +233,18 @@ class Legs:
             up = np.sin(radians(min(90,max(0,thigh)*1.17)))
             for rib,least,more in ((2,5.,4.6),(3,5.5,6.2),(4,5.5,8.3),(5,6.,9.9)):
                 wide[rib,0] = min(wide[rib,0],least+more*up*up)
+        # Crouched, thigh and calf part behind the knee: else he is a sack.
+        deep = slope(bend,68,104)
+        for rib,least in ((3,6.2),(4,4.2),(5,4.6)):
+            wide[rib,0] = lerp(wide[rib,0],min(wide[rib,0],least),deep)
         # Around the outside of a hip bent far the cloth is tight, and on the inside there is no room.
         for c,far in ((0,thigh),(1,-thigh)):
             tight = slope(far,70,110)
             wide[1,c] = lerp(wide[1,c],min(wide[1,c],5.5),tight)
             wide[1,1-c] = min(wide[1,1-c],max(4.,7./max(.3,np.sin(radians(min(170,max(0,far)))/2))))
-        view = self.view() if bent<=.5 and abs(swing)<=.5 else None
+        weights = {'straight':(1-abs(swing))*(1-bent),'behind':max(0,-swing)*(1-bent),'ahead':max(0,swing)*(1-bent),'bent':bent}
+        worn = self.wear(name,weights)
+        view = self.view() if worn=='straight' else None
         if view:
             wide, facing = np.array(self.parts_of[f'leg|{view} {side}']['reach']), 1
         back, front = ribs(*line,wide,facing)
@@ -219,14 +254,14 @@ class Legs:
             out = (edge[0]-self.T['belt'])@ahead
             edge[0] += ahead*(min(3.8,max(-6.2,out))-out)
         self.hips_of.append((back[2],front[2]) if self.facing()==facing else (front[2],back[2]))
-        part = f'leg|{view} {side}' if view else 'leg|bent' if bent>.5 else 'leg|stretched' if abs(swing)>.5 else name+'|straight'
-        if part=='leg|stretched' and swing>0:
+        part = f'leg|{view} {side}' if view else {'bent':'leg|bent','straight':name+'|straight'}.get(worn,'leg|stretched')
+        if worn=='ahead':
             back, front = front, back
         net = Net(STEPS,back,front,near=[.9,.9,.9,.9,.6,.3,.1,0])
         self.lay(name+'|'+part,part,net)
         if name=='leg far side' and part=='leg|bent':
             self.lay('flap','flap|bent',net)
-        elif name=='leg far side' and not view and swing<.5:
+        elif name=='leg far side' and not view and worn!='ahead':
             # A strong wind blows it flat against the leg.
             out = np.array(OUT)*(1-.8*slope(self.wind,.6,1.3))*(1-.8*max(0,swing))*(1+.18*np.sin(self.beat(.21)-np.arange(len(STEPS))*.7))
             wide = np.stack([wide[:,0],wide[:,1]+out],1)

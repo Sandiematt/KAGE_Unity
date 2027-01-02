@@ -210,6 +210,30 @@ class Held:
         return rot(rot(p-self.p0,-self.a0)*np.array((1,self.flip)),self.a1)+self.p1
 
 
+class Gripped(Held):
+    """Carries a hand on a grip: the fist as the grip lies, and the back of the hand bent toward the forearm, so that the two always meet. painted, now: degrees the forearm goes, in the picture and
+    now. wrist: where it ends in the picture."""
+    MOST = 84.          # degrees a wrist bends
+
+    def __init__(self, p0, p1, a0, a1, flip, wrist, painted, now):
+        Held.__init__(self,p0,p1,a0,a1,flip)
+        self.bend = max(-self.MOST,min(self.MOST,self.off(a0,a1,flip,painted,now)))
+        self.long = np.hypot(*(wrist-self.p0))
+        self.up = (wrist-self.p0)/self.long
+
+    @staticmethod
+    def off(a0, a1, flip, painted, now):
+        """How much further the wrist is bent than in the picture, degrees."""
+        return turn(turn(a0,painted),turn(a1,now)*flip)
+
+    def __call__(self, p, spot=None):
+        t = np.clip(((p-self.p0)@self.up-.3)/(self.long-.5),0,1)
+        t = t*t*(3-2*t)
+        a, q = np.radians(self.bend*t), p-self.p0-self.up*1.2
+        q = np.stack([q[:,0]*np.cos(a)-q[:,1]*np.sin(a),q[:,0]*np.sin(a)+q[:,1]*np.cos(a)],1)+self.p0+self.up*1.2
+        return np.concatenate([Held.__call__(self,q),.6*(1-t)[:,None]],1)
+
+
 # ---- the figure ----------------------------------------------------------------------------------------------------
 class Figure:
     """What the parts of him share. The costume (corrupted_rem_parts.py) and the quick view (corrupted_rem_view.py) each say how a part is laid and how a chain moves.
@@ -224,6 +248,26 @@ class Figure:
             d['at'] = np.array((d['at'][0]-x0/k,deck/k-d['at'][1]))          # its pivot: ahead of his hips, over the deck
             d['sheet'] = name
             self.parts_of[part] = d
+
+    def keep(self, what, now, near):
+        """A choice between drawings or places, with slack: the one of before stays as long as it is among near, what poses a little off this one would get. now: what this pose gets by itself.
+        Between two exposures it is the choice of the nearer one that stays. It is kept in the snapshots as the prints of the legs are (Legs.wear), so a loop carries it over its seam."""
+        if not hasattr(self,'worn'):
+            self.worn = {}
+        self.wearing = getattr(self,'wearing',{})
+        tween = getattr(self,'tween',None)
+        told = (tween[0 if tween[2]<.5 else 1] if tween else self.fields or {}).get('worn',{}).get(what)
+        if told is None and not tween:
+            told = self.worn.get(what)
+        told = told if told in near else now
+        if not tween:
+            self.worn[what] = told
+        self.wearing[what] = told
+        return told
+
+    def more(self, what, x, limit, slack):
+        """Whether x is over a limit, with slack."""
+        return self.keep(what,bool(x>limit),{bool(x>limit-slack),bool(x>limit+slack)})
 
     def line_of(self, part):
         return np.array(self.parts_of[part]['line'])+self.parts_of[part]['at']
@@ -295,10 +339,11 @@ class Figure:
             rate = max(1,round(rate*whole/tau))*tau/whole
         return rate*(self.now-min(frames_))
 
-    def loose(self, part, root, turned, k, hang=265., stream=185., calm=.3, wave=(3.,9.), stiff=.34, drag=.70, links=8, line=None, flip=1, sway=1., lull=None, ahead=350.):
+    def loose(self, part, root, turned, k, hang=265., stream=185., calm=.3, wave=(3.,9.), stiff=.34, drag=.70, links=8, line=None, flip=1, whole=0., lull=None, ahead=350., slot=None):
         """Hang a part on a chain from root. turned: how far what it hangs on has turned, which its root follows and its end does not. k: a number of its own, so that no two swing as one.
         line: a line of its own to hang it along at calm, in place of the painted one. flip -1: turned over, for a man who looks the other way.
-        sway: how much of its swing is shown, for a thing that is stiff near its root. lull: (wind, line) as a second picture has it, in less wind."""
+        whole: for a thing that bends as one and never curls: at most so many degrees, as far as the end of its chain has swung. lull: (wind, line) as a second picture has it, in less wind.
+        slot: its place in ORDER, if that is not its name."""
         before = self.line_of(part)
         rest = dense(before if line is None else line,links+1)
         step = np.diff(rest,axis=0)
@@ -312,8 +357,31 @@ class Figure:
         path = [np.asarray(root,float)]
         for a,l in zip(way,long):
             path.append(path[-1]+l*np.array((cos(radians(a)),sin(radians(a)))))
-        path = [p+(np.asarray(q)-p)*sway*min(1,2*i/links)**(0 if sway==1 else 1) for i,(p,q) in enumerate(zip(path,self.hang(part,path,stiff,drag)))]
-        self.lay(part,part,Along(before,path,flip=flip))
+        swung = self.hang(part,path,stiff,drag)
+        if whole:
+            turned_by = whole*np.tanh(turn(ang(path[-1]-path[0]),ang(np.asarray(swung[-1])-path[0]))/whole)
+            steps, swung = np.diff(np.array(path),axis=0), [path[0]]
+            for i,d in enumerate(steps):
+                swung.append(swung[-1]+rot(d,turned_by*min(1,(i+1)/links*1.6)))
+        else:
+            # However hard the chain is pulled, a ribbon is as long as it is painted, and it never turns so sharply that it knots.
+            links_ = np.diff(np.array([np.asarray(p,float) for p in swung]),axis=0)
+            slack = np.hypot(*links_.T)<.15*long
+            links_[slack] = np.diff(np.array(path),axis=0)[slack]
+            way, swung = ang(links_[0]), [path[0]]
+            for d,l in zip(links_,long):
+                way += max(-48.,min(48.,turn(way,ang(d))))
+                swung.append(swung[-1]+l*np.array((cos(radians(way)),sin(radians(way)))))
+        # What would go into the deck lies on it.
+        for i in range(1,len(swung)):
+            d = np.asarray(swung[i])-swung[i-1]
+            if swung[i-1][1]+d[1]<2.:
+                down = max(-long[i-1],min(0,2.-swung[i-1][1]))
+                lies = np.array(((1 if d[0]>.3*long[i-1] else -1)*(long[i-1]**2-down*down)**.5,down))
+                for j in range(i,len(swung)):
+                    swung[j] = swung[j]+lies-d
+        path = swung
+        self.lay(slot or part,part,Along(before,path,flip=flip))
 
     def hold(self):
         """The sword in his right hand, and his left one on its grip where the clip has it there. Both arms are bent to where the hands are."""
@@ -324,19 +392,32 @@ class Figure:
         on, lift = np.array(self.sword['on']), np.array((0,self.sword['lift']))
         T['Righthand'] = T['Righthand']+lift
         T['grip'] = T['Righthand']+on*f['slide']
-        level = np.hypot(*on)>.3            # else it points at us, or away
+        level = self.more('level',float(np.hypot(*on)),.3,.06)            # else it points at us, or away
         hands = [('Right',T['Righthand'])]
         if f['hands']=='both':
             there = T['Righthand']+on*f['hold']
             if np.hypot(*(there-T['Leftshoulder']))<1.25*(np.hypot(*(P['Leftelbow']-P['Leftshoulder']))+np.hypot(*(P['Leftwrist']-P['Leftelbow']))):
                 hands.append(('Left',there))
-        self.gripping = {s for s,_ in hands}
+        self.gripping, self.grips = {s for s,_ in hands}, {}
         for s,there in hands:
             T[s+'hand'] = there
-            if level:
-                T[s+'hand_turn'] = turn(GRIP,ang(on))
-            # The wrist gives half of what the hand is turned against the arm.
-            T[s+'wrist'] = there-rot(P[s+'hand']-P[s+'wrist'],T[s+'ForeArm_turn']+.5*turn(T[s+'ForeArm_turn'],T[s+'hand_turn']))
             upper, lower = (np.hypot(*(K[s+b]-K[s+a])) for K,a,b in ((P if s=='Left' else T,'shoulder','elbow'),(P if s=='Left' else T,'elbow','wrist')))
-            grow = max(1,np.hypot(*(T[s+'wrist']-T[s+'shoulder']))/(upper+lower)*1.001)
-            T[s+'elbow'] = two(T[s+'shoulder'],T[s+'wrist'],upper*grow,lower*grow,T[s+'elbow'])
+            painted, fore = ang(P[s+'wrist']-P[s+'elbow']), ang(T[s+'wrist']-T[s+'elbow'])
+            way = None
+            if level:
+                # The hand as it is painted on this grip, turned over, or with its other end to the guard: the one whose wrist has least to bend. It rather stays as the sword lies in it.
+                lies = 1 if on[0]*self.sword['up'][1]-on[1]*self.sword['up'][0]>=0 else -1
+                ways = {f'{flip}|{back}':abs(Gripped.off(GRIP,ang(on)+back,flip,painted,fore))-45*(flip==lies and not back)+25*(back>0) for flip in (1,-1) for back in (0,180)}
+                best = min(ways,key=ways.get)
+                way = self.keep('grip '+s,best,{w for w in ways if ways[w]<ways[best]+30})
+            side = T[s+'elbow']
+            for _ in range(3):          # where the wrist is says how the forearm goes, and that where the wrist is
+                if level:
+                    flip, back = (int(v) for v in way.split('|'))
+                    self.grips[s] = Gripped(P[s+'hand'],there,GRIP,ang(on)+back,flip,P[s+'wrist'],painted,fore)
+                    T[s+'wrist'] = self.grips[s](P[s+'wrist'][None])[0][:2]
+                else:
+                    T[s+'wrist'] = there-rot(P[s+'hand']-P[s+'wrist'],turn(painted,fore))
+                grow = max(1,np.hypot(*(T[s+'wrist']-T[s+'shoulder']))/(upper+lower)*1.001)
+                T[s+'elbow'] = two(T[s+'shoulder'],T[s+'wrist'],upper*grow,lower*grow,side)
+                fore = ang(T[s+'wrist']-T[s+'elbow'])

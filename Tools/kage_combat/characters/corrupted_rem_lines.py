@@ -9,7 +9,7 @@ what changes. Everything between two lines is filled in here, an exposure for ev
   tip=(x, z, b)   where the long point is to be, metres of the game ahead of his hips and over the deck, the blade at b degrees: the arm that goes with it
   fist=(x, z)     the same for his right fist      palm=(x, z)   for his left hand      claw=(x, z)   his left arm straight at a place his hand does not reach: there the claw lands
   sh=(x, z)       where his shoulders are on this line, where the sum below does not find them      ln   the degrees the take bows him by itself, where LEANS does not know
-  b y r       blade, weapon_yaw, roll (1: the edge is up)
+  b y r       blade, weapon_yaw, roll (1: the edge is up). Written as the blow goes through the room; drawn, the sword never points at us or shows its edge: see broad()
   F B R       stand: front, back, reach         p  1: his feet are planted so. 0: the take has his legs, as in a kick, a spin or a leap
   K           head_yaw: where he looks. 2 is at Kage, 180 behind him: his head is a painted profile, so nothing between. A turn of more than 60 is made in one exposure
   H C L N nod hips and chest toward us, Spine and Neck bowed, head bowed. H, C or nod None: as the take has it
@@ -40,6 +40,12 @@ METRE = 49.24
 LEANS = {SS+'slash (2)':9, SS+'slash':13, 'Agile/Thrust Slash':-8, AXE+'melee attack backhand':-15, GS+'slash (4)':-20, 'Agile/Stabbing':-28, GS+'casting':20, GS+'slash (5)':32, T+'Great Sword High Spin Attack':8,
          AXE+'melee attack horizontal':-12, T+'Withdrawing Sword':-14, T+'Stable Sword Inward Slash':6, T+'Stable Sword Outward Slash':10, SS+'slash (3)':4, GS+'jump attack':16, GS+'slash (2)':13, S+'Mutant Jump Attack':30,
          AXE+'melee combo attack ver. 2':0, D+'Floating':1}
+
+
+def broad(yaw, most=38):
+    """A sword that swings through the room is drawn long and broad all the way: it stays so near the picture, and what lies between passes between two drawings."""
+    side = 180*round(yaw/180)
+    return side+max(-most,min(most,yaw-side))
 
 
 def known(stance):
@@ -258,6 +264,8 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
             clip['point'][bone] = (flat(values),flat(weights))
     for short,field in NAMES.items():
         values = column(short)
+        if short in ('y','r'):
+            values = [broad(v or 0) if short=='y' else round(v or 0) for v in values]
         if short=='b':
             clip['blade'] = values
         elif any(v is None for v in values):

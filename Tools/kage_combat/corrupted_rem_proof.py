@@ -2,7 +2,9 @@
 
   py corrupted_rem_proof.py render <folder> [View ...]          views at full size, several Blenders side by side (as many as kage_blender.py lets in). All by default
   py corrupted_rem_proof.py sheets <folder>                     Screenshots/review/act4-rem/rem-*.png out of what is there: each stance beside the picture it is held to, at the same size
-  py corrupted_rem_proof.py poses <folder> Clip ...             every exposure of clips as the rig has it, without a picture: <folder>/<Clip>.json. A minute for some 150 exposures
+  py corrupted_rem_proof.py poses <folder> Clip ... [--fine]    every exposure of clips as the rig has it, without a picture: <folder>/<Clip>.json. A minute for some 150 exposures.
+                                                                --fine: every drawing the game gets, with those between the exposures
+  py corrupted_rem_proof.py flicker <folder> Clip ...           where a part goes from one drawing to another and back within a few drawings, in what poses --fine wrote
   py corrupted_rem_proof.py strip <folder> <out.png> Clip[:every][:from-to] ... [--mm 8] [--cols 8] [--box -52,-4,62,112]     those exposures by the quick view (corrupted_rem_view.py), a row for each clip
 
 A view is one of his stances (family, siphon, hollow), the empty-handed stance of hollow-rem.png (empty), or an upright turn of him for the design sheet: side, front, threequarter, back.
@@ -64,6 +66,15 @@ def inside():
     asked = sys.argv[at:]
     sys.path.insert(0,str(here))
     sys.dont_write_bytecode = True
+    if '--fine' in asked:
+        # As --measure, but with every drawing of the finished clip.
+        sys.argv[at:] = ['--character','CorruptedRem',*(a for a in asked if a!='--fine'),'--measure']
+        path = here/'render.py'
+        code = path.read_text(encoding='utf-8')
+        old = "draft = '--draft' in args or measure"
+        assert old in code, old
+        exec(compile(code.replace(old,"draft = False"),str(path),'exec'),{'__name__':'__main__','__file__':str(path)})
+        return
     from characters import corrupted_rem
     clips = corrupted_rem.CHARACTER['clips']
     clips.update({name:cut(clip) for name,clip in views().items()})
@@ -77,8 +88,8 @@ def inside():
     exec(compile(code,str(path),'exec'),{'__name__':'__main__','__file__':str(path)})
 
 
-def blender(asked, out):
-    """One Blender, when kage_blender.py has a place for it. Returns what it said if it failed."""
+def blender(asked, out, **more):
+    """One Blender, when kage_blender.py has a place for it. Returns what it said if it failed. more: environment"""
     sys.path.insert(0,str(here.parent))
     import kage_blender as gate
     gate.SLOTS = int(os.environ.get('KAGE_BLENDERS',3))
@@ -89,7 +100,7 @@ def blender(asked, out):
             break
         time.sleep(1)
     with place:
-        run = subprocess.run([gate.BLENDER,'-b','--factory-startup','--python-exit-code','1','-P',str(Path(__file__).resolve()),'--',*asked],env={**os.environ,'KAGE_OUT':str(out)},
+        run = subprocess.run([gate.BLENDER,'-b','--factory-startup','--python-exit-code','1','-P',str(Path(__file__).resolve()),'--',*asked],env={**os.environ,'KAGE_OUT':str(out),**more},
                              capture_output=True,text=True,encoding='utf-8',errors='replace')
     return (run.stdout+run.stderr)[-1500:] if run.returncode else ''
 
@@ -147,12 +158,16 @@ def poses(out, asked):
     from concurrent.futures import ThreadPoolExecutor
     out = Path(out).resolve()
     out.mkdir(parents=True,exist_ok=True)
+    fine, asked = '--fine' in asked, [a for a in asked if a!='--fine']
     began, count = time.time(), min(3,len(asked))
     def go(i):
-        raw = out/f'raw{i}.txt'
-        raw.unlink(missing_ok=True)
-        run = subprocess.run(['py',str(here.parent/'kage_blender.py'),'--character','CorruptedRem',*asked[i::count],'--measure'],capture_output=True,text=True,encoding='utf-8',errors='replace',
-                             env={**os.environ,'KAGE_POSES':str(raw),'KAGE_BLENDERS':os.environ.get('KAGE_BLENDERS','3'),'KAGE_OUT':str(out/'measured')})
+        raw = out/f'raw{i}-{os.getpid()}.txt'
+        if fine:
+            said = blender([*asked[i::count],'--fine'],out/'measured',KAGE_POSES=str(raw))
+        else:
+            run = subprocess.run(['py',str(here.parent/'kage_blender.py'),'--character','CorruptedRem',*asked[i::count],'--measure'],capture_output=True,text=True,encoding='utf-8',errors='replace',
+                                 env={**os.environ,'KAGE_POSES':str(raw),'KAGE_BLENDERS':os.environ.get('KAGE_BLENDERS','3'),'KAGE_OUT':str(out/'measured')})
+            said = (run.stdout+run.stderr)[-1500:] if run.returncode else ''
         found = {}
         for line in raw.read_text().splitlines() if raw.exists() else ():
             name, pose = json.loads(line)
@@ -160,7 +175,7 @@ def poses(out, asked):
         for name,all_ in found.items():
             (out/f'{name}.json').write_text(json.dumps(all_))
         raw.unlink(missing_ok=True)
-        return '' if run.returncode==0 else (run.stdout+run.stderr)[-1500:]
+        return said
     with ThreadPoolExecutor(count) as pool:
         said = list(pool.map(go,range(count)))
     if any(said):
@@ -176,12 +191,30 @@ def exposure(asked):
     from characters.corrupted_rem_view import View
     global VIEW
     VIEW = globals().get('VIEW') or View()
+    VIEW.worn = {}          # a tile knows of no other but by what Blender wrote of it
     folder, name, i, k, box = asked
     im = VIEW.picture(json.loads((Path(folder)/f'{name}.json').read_text())[i],k*1.6,box).resize((round((box[2]-box[0])*k),round((box[3]-box[1])*k)),Image.Resampling.LANCZOS)
     paper = Image.new('RGBA',im.size,(247,233,220,255))
     paper.alpha_composite(im)
     ImageDraw.Draw(paper).text((6,4),f'{name} {i}',fill=(150,40,40))
     return paper.convert('RGB')
+
+
+def flicker(folder, asked, near=5):
+    """Which drawing of each part is laid, drawing by drawing. A part that changes and is back within a few drawings flickers."""
+    import json
+    sys.path.insert(0,str(here))
+    from characters.corrupted_rem_view import View
+    view = View()
+    for name in asked:
+        before, rows = {}, [view.parts_laid(p) for p in json.loads((Path(folder)/f'{name}.json').read_text())]
+        slots = sorted({s for r in rows for s in r})
+        found = []
+        for s in slots:
+            line = [r.get(s) for r in rows]
+            turns = [i for i in range(1,len(line)) if line[i]!=line[i-1]]
+            found += [(a,s,line[a-1],line[a],b-a) for a,b in zip(turns,turns[1:]) if b-a<=near and line[b]==line[a-1]]
+        print(name,len(rows),'drawings;',sum(sum(x!=y for x,y in zip(a.items(),b.items())) for a,b in zip(rows,rows[1:])),'changes;','no flicker' if not found else found)
 
 
 def strip(folder, to, asked):
@@ -224,5 +257,7 @@ if __name__=='__main__':
             sheets(folder)
         elif what=='poses':
             poses(folder,rest)
+        elif what=='flicker':
+            flicker(folder,rest)
         else:
             strip(folder,rest[0],rest[1:])
