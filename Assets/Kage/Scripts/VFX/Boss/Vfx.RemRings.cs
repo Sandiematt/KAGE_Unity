@@ -73,12 +73,11 @@ namespace Kage
         {
             var mind = RemMind.Peek(f);
             if (mind == null) return;
-            float began = Time.time;
             GameFeel.Shake(.24f);
-            Track("RemPrison", MeshKit.Alpha, Order + 34, 4f, (r, _) =>
+            Track("RemPrison", MeshKit.Alpha, Order + 34, 4f, (r, clock) =>
             {
                 if (f == null || f.rig == null || mind.PrisonFrom < 0) return false;
-                float t = Time.time - began, open = TkQuick(t * 4f), shake = .012f * mind.PulsesParried;
+                float t = clock * (4f), open = TkQuick(t * 4f), shake = .012f * mind.PulsesParried;
                 Vector2 him = f.opponent != null && f.opponent.rig != null ? Chest(f.opponent) : at + Vector2.up;
                 int beat = (int)(t * 14f);
                 for (int i = 0; i < 4; i++)
@@ -103,11 +102,10 @@ namespace Kage
         /// <summary>A pulse comes in from both sides, pale, and is in the middle on the frame it strikes: that is when it is parried.</summary>
         internal void RemPulse(Fighter f, Vector2 at, Vector2 size, float seconds, Transform on)
         {
-            float began = Time.time;
-            Track("RemPulse", MeshKit.Alpha, Order + 58, seconds + .1f, (r, _) =>
+            Track("RemPulse", MeshKit.Alpha, Order + 58, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), go = u * u;
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), go = u * u;
                 Vector2 c = at + Vector2.up * 1.15f;
                 float x = Mathf.Lerp(size.x * .5f, .16f, go), y = Mathf.Lerp(size.y * .5f, .26f, go), half = .016f + .020f * u;
                 TkArcEllipse(r, c, x, y, half + .014f, RmInk);
@@ -135,12 +133,11 @@ namespace Kage
         // =====================================================================================  the nodes, and the two that come back
         internal void RemNode(Vector2 at, Vector2 size, float seconds, Transform on)
         {
-            float began = Time.time;
             int seed = Mathf.RoundToInt(at.x * 29f);
-            Track("RemNode", MeshKit.Alpha, Order + 56, seconds + .1f, (r, _) =>
+            Track("RemNode", MeshKit.Alpha, Order + 56, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), open = TkQuick(t * 8f);
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), open = TkQuick(t * 8f);
                 Vector2 c = at + Vector2.up * 1.12f;
                 float rx = size.x * .46f * open * (1f - .12f * u), ry = size.y * .44f * open * (1f - .12f * u);
                 RmRing(r, c, rx, ry, .038f, -t * 140f, 11, RmLight, RmSoft, seed);
@@ -155,12 +152,11 @@ namespace Kage
         internal void RemSerrated(Transform on)
         {
             if (on == null) return;
-            float began = Time.time;
             Vector2 before = on.position;
-            Track("RemSerrated", MeshKit.Alpha, Order + 45, 2f, (r, _) =>
+            Track("RemSerrated", MeshKit.Alpha, Order + 45, 2f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began;
+                float t = clock * (2f);
                 Vector2 c = on.position, way = c - before;
                 before = c;
                 for (int i = 2; i >= 1; i--) TkHoop(r, c - way * (1.6f * i), .30f - .03f * i, .014f, i == 1 ? RmLight : RmMid);
@@ -173,10 +169,9 @@ namespace Kage
         /// <summary>A calm ring of ivory on the mirror, and nothing in it that moves: here nothing will strike.</summary>
         internal void RemIvory(Vector2 at, float wide, float seconds)
         {
-            float began = Time.time;
-            Track("RemIvory", MeshKit.Alpha, Order + 24, seconds + .3f, (r, _) =>
+            Track("RemIvory", MeshKit.Alpha, Order + 24, seconds + .3f, (r, clock) =>
             {
-                float t = Time.time - began, here = TkQuick(t * 5f) * (1f - Brush.Smooth(seconds, seconds + .3f, t)), half = wide * .5f;
+                float t = clock * (seconds + .3f), here = TkQuick(t * 5f) * (1f - Brush.Smooth(seconds, seconds + .3f, t)), half = wide * .5f;
                 if (here <= .01f) return t < seconds + .3f;
                 Vector2 c = at + Vector2.up * .02f;
                 TkHoop(r, c, half * here, .050f, RmInk, .17f);
@@ -197,11 +192,10 @@ namespace Kage
         {
             var mind = RemMind.Peek(f);
             if (on == null || mind == null) return;
-            float began = Time.time;
-            Track("RemGathersIn", MeshKit.Alpha, Order + 23, seconds + .1f, (r, _) =>
+            Track("RemGathersIn", MeshKit.Alpha, Order + 23, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), floor = on.position.y, from = on.position.x - wide * .5f;
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), floor = on.position.y, from = on.position.x - wide * .5f;
                 int beat = (int)(t * 12f);
                 for (float x = 0f; x < wide; x += .34f)
                 {

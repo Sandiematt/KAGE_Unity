@@ -56,14 +56,14 @@ namespace Kage
         {
             var mind = RemMind.Peek(f);
             if (mind == null) return;
-            float began = Time.time, out_ = -1f;
-            Track("RemTen", MeshKit.Alpha, FightBuilder.FoeSortOrder - 9, 12f, (r, _) =>
+            float out_ = -1f;
+            Track("RemTen", MeshKit.Alpha, FightBuilder.FoeSortOrder - 9, 12f, (r, clock) =>
             {
                 if (f == null || f.rig == null) return false;
-                float t = Time.time - began;
+                float t = clock * (12f);
                 bool on = A.InTenfold(f);
-                if (!on && out_ < 0f) out_ = Time.time;
-                float here = TkQuick(t * 2.5f) * (out_ < 0f ? 1f : 1f - Mathf.Clamp01((Time.time - out_) * 2.5f));
+                if (!on && out_ < 0f) out_ = t;
+                float here = TkQuick(t * 2.5f) * (out_ < 0f ? 1f : 1f - Mathf.Clamp01((t - out_) * 2.5f));
                 if (here <= .01f) return t < .3f;
                 int now = A.Plays(f, A.TenfoldBeats) ? RmBeat(f) : 0;
                 Vector2 c = Chest(f) + Vector2.up * .1f;
@@ -87,12 +87,11 @@ namespace Kage
         internal void RemBeatComes(Fighter f, Vector2 from, float wide, float seconds, Transform on)
         {
             if (on == null) return;
-            float began = Time.time;
             bool great = wide > 2f;
-            Track("RemBeat", MeshKit.Alpha, Order + 57, seconds + .1f, (r, _) =>
+            Track("RemBeat", MeshKit.Alpha, Order + 57, seconds + .1f, (r, clock) =>
             {
                 if (on == null || f == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), go = Mathf.Clamp01((u - .45f) / .55f);
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), go = Mathf.Clamp01((u - .45f) / .55f);
                 Vector2 to = (Vector2)on.position + Vector2.up * 1.15f, p = Vector2.Lerp(from, to, go * go);
                 float radius = (great ? .62f : .34f) * (u < .45f ? TkQuick(u * 3f) : 1f - .45f * go);
                 RmRing(r, p, radius, radius, great ? .060f : .036f, t * 400f, great ? 14 : 9, RmLight, RmPale, 31);

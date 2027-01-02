@@ -262,8 +262,8 @@ namespace Kage
         static void Band(Ribbon r, float lo, float hi, Color a, Color b)
         {
             r.Break();
-            r.Add(new Vector2(-3.4f, lo), new Vector2(3.4f, lo), a, a);
-            r.Add(new Vector2(-3.4f, hi), new Vector2(3.4f, hi), b, b);
+            r.Add(new Vector2(-4.2f, lo), new Vector2(4.2f, lo), a, a);
+            r.Add(new Vector2(-4.2f, hi), new Vector2(4.2f, hi), b, b);
         }
 
         static void Arc(Ribbon r, Vector2 p, float radius, float w, float a, float b, int n, Color c, float squash = 1f)

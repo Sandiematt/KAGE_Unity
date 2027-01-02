@@ -61,11 +61,10 @@ namespace Kage
         internal void RemThread(Fighter f, Vector2 at, Vector2 dir, Vector2 size, float seconds)
         {
             var mind = RemMind.Peek(f);
-            float began = Time.time;
             int seed = Mathf.RoundToInt(at.x * 71f);
-            Track("RemThread", MeshKit.Alpha, Order + 55, seconds + .1f, (r, _) =>
+            Track("RemThread", MeshKit.Alpha, Order + 55, seconds + .1f, (r, clock) =>
             {
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), grown = TkQuick(t * 7f);
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), grown = TkQuick(t * 7f);
                 if (f == null || mind == null || mind.Threads.Count == 0 || t >= seconds) return false;
                 Vector2 a = at - dir * (size.x * .5f * grown), b = at + dir * (size.x * .5f * grown);
                 float last = Mathf.Clamp01((u - .8f) * 5f);
@@ -124,11 +123,10 @@ namespace Kage
         internal void RemSpireMark(Transform on, float wide, float seconds)
         {
             if (on == null) return;
-            float began = Time.time;
-            Track("RemSpireMark", MeshKit.Alpha, Order + 30, seconds + .1f, (r, _) =>
+            Track("RemSpireMark", MeshKit.Alpha, Order + 30, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds));
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds));
                 Vector2 c = (Vector2)on.position + Vector2.up * .02f;
                 int beat = (int)(t * 16f);
                 RmHoop(r, c, Mathf.Lerp(wide * .95f, wide * .5f, u), .024f + .018f * u, RmDoom, .20f);
@@ -250,11 +248,10 @@ namespace Kage
         internal void RemRendShown(Fighter f, Vector2 at, Vector2 dir, float length, float seconds, Transform on)
         {
             (_rendWay, _rendAt) = (dir, at);
-            float began = Time.time;
-            Track("RemRendShown", MeshKit.Alpha, Order + 57, seconds + .1f, (r, _) =>
+            Track("RemRendShown", MeshKit.Alpha, Order + 57, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds));
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds));
                 for (int s = -1; s <= 1; s += 2)
                 {
                     Vector2 a = at + dir * (s * length * .5f), b = at + dir * (s * length * .5f * (1f - TkQuick(u * 1.2f)));
@@ -347,12 +344,11 @@ namespace Kage
         internal void RemTitanMark(Transform on, float wide, float seconds, bool doom)
         {
             if (on == null) return;
-            float began = Time.time;
             Color c = doom ? RmDoom : RmPale;
-            Track("RemTitanMark", MeshKit.Alpha, Order + 28, seconds + .1f, (r, _) =>
+            Track("RemTitanMark", MeshKit.Alpha, Order + 28, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), half = wide * .5f;
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), half = wide * .5f;
                 Vector2 at = (Vector2)on.position + Vector2.up * .02f;
                 if (!doom)
                 {

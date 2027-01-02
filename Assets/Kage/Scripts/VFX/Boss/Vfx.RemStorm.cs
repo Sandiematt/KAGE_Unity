@@ -53,12 +53,11 @@ namespace Kage
         internal void RemLineHangs(Transform on, float wide, float seconds)
         {
             if (on == null) return;
-            float began = Time.time;
             int seed = Mathf.RoundToInt(on.position.x * 31f);
-            Track("RemLine", MeshKit.Alpha, Order + 36, seconds + .1f, (r, _) =>
+            Track("RemLine", MeshKit.Alpha, Order + 36, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds));
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds));
                 Vector2 c = (Vector2)on.position + Vector2.up * .24f, half = new(wide * .5f * TkQuick(t * 9f), 0f);
                 int beat = (int)(t * 18f);
                 RmVein(r, c - half, c + half, seed + beat, .05f + .05f * u, .030f + .022f * u, RmInk, 12, .8f);
@@ -99,10 +98,10 @@ namespace Kage
             if (on == null) return;
             float began = Time.time;
             int seed = Mathf.RoundToInt(began * 60f) % 997;
-            Track("RemSkyRift", MeshKit.Alpha, Order + 35, seconds + .1f, (r, _) =>
+            Track("RemSkyRift", MeshKit.Alpha, Order + 35, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), open = TkQuick(t * 5f);
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), open = TkQuick(t * 5f);
                 Vector2 foot = on.position, sky = foot + new Vector2(.25f * (TkDie(seed) - .5f), 4.55f);
                 int beat = (int)(t * 16f);
                 for (int i = 0; i < 3; i++)
@@ -151,14 +150,13 @@ namespace Kage
         {
             var mind = RemMind.Peek(f);
             if (mind == null) return;
-            float began = Time.time;
             int seed = Mathf.RoundToInt(at.x * 23f);
             for (int i = -1; i <= 1; i += 2) { RemDeckRing(f, at.x + i * size.x * .5f, .8f, .3f); RemDeckBurst(f, at.x + i * size.x * .5f, .4f, .5f, RmMid); }
             GameFeel.Shake(.34f);
-            Track("RemCage", MeshKit.Alpha, Order + 34, 4f, (r, _) =>
+            Track("RemCage", MeshKit.Alpha, Order + 34, 4f, (r, clock) =>
             {
                 if (f == null || f.rig == null || mind.CageFrom < 0) return false;
-                float t = Time.time - began, high = size.y;
+                float t = clock * (4f), high = size.y;
                 int beat = (int)(t * 15f);
                 for (int s = -1; s <= 1; s += 2)
                     for (int i = 0; i < 2; i++)
@@ -190,11 +188,10 @@ namespace Kage
         {
             if (on == null) return;
             var hazard = on.GetComponent<Hazard>();
-            float began = Time.time;
-            Track("RemStormEye", MeshKit.Alpha, Order + 35, seconds + .1f, (r, _) =>
+            Track("RemStormEye", MeshKit.Alpha, Order + 35, seconds + .1f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), open = TkQuick(t * 3f);
+                float t = clock * (seconds + .1f), u = Mathf.Clamp01(t / Mathf.Max(.05f, seconds)), open = TkQuick(t * 3f);
                 bool has = hazard == null || hazard.Age > hazard.Def.followFrames;
                 Vector2 foot = on.position, sky = foot + Vector2.up * 4.1f;
                 for (int i = 0; i < 5; i++)
@@ -214,11 +211,11 @@ namespace Kage
         internal void RemWave(Transform on, float way)
         {
             if (on == null) return;
-            float face = way < 0f ? -1f : 1f, began = Time.time;
-            Track("RemWave", MeshKit.Alpha, Order + 37, 2f, (r, _) =>
+            float face = way < 0f ? -1f : 1f;
+            Track("RemWave", MeshKit.Alpha, Order + 37, 2f, (r, clock) =>
             {
                 if (on == null) return false;
-                float t = Time.time - began, grow = TkQuick(t * 8f);
+                float t = clock * (2f), grow = TkQuick(t * 8f);
                 Vector2 c = (Vector2)on.position + Vector2.down * .20f;
                 int beat = (int)(t * 16f);
                 for (int i = 0; i < 6; i++)

@@ -14,7 +14,7 @@ namespace Kage.Tests
     /// What broke on the way is in Logs/rem-phases.txt.
     /// <code>py Tools/kage_unity.py rem -executeMethod Kage.Tests.RemPhasesReview.Render -quit -only rem.clawRend,rem.voidRain:2:3.5:8:60 [-backdrop bright]</code>
     /// A take is id[:phase[:metres apart[:frames between two pictures[:frames after the move that are shown as well]]]]. The phase is the first that has the move unless it says so. With +parry after the id Kage's
-    /// guard goes up just before each blow, with +jump he jumps then. Without -only every move of his is taken, eight pictures each.
+    /// guard goes up just before each blow, with +jump he jumps then, with +cut he strikes at any goblin that comes near. Without -only every move of his is taken, eight pictures each.
     /// </summary>
     public static class RemPhasesReview
     {
@@ -88,11 +88,11 @@ namespace Kage.Tests
             for (int i = 0; i < 3; i++) S.Step();
             if (phase > 0) R.Phases.JumpTo(phase);
             for (int i = 0; i < 40; i++) S.Step();
-            S.Place(apart);
+            S.Place(apart, phase: phase);       // placing him begins a round anew, and with it his first phase
             R.StartMove(m);
             var tiles = new List<Texture2D>();
             var said = new List<string>();
-            int over = -1, met = -1;
+            int over = -1, met = -1, turned = -99;
             for (int i = 0; i < 1200; i++)
             {
                 S.Step();
@@ -101,6 +101,13 @@ namespace Kage.Tests
                 {
                     met = R.move.hits.IndexOf(w);
                     K.input = does == "jump" ? new ScriptedInput().Add(8, dy: 1).Add(3000) : new ScriptedInput().Add(10, buttons: "G").Add(3000);
+                }
+                // what strikes by itself: a goblin in its leap, a wisp. With +cut he strikes at a goblin that has come near on the deck
+                bool comes = does == "parry" && (RemMind.Peek(R)?.Nears(true, .95f) == true || R.ctx.Projectiles.Any(p => p.Def.parryable && Mathf.Abs(p.Position.x - K.Pos.x) < .95f));
+                if ((comes || does == "cut" && RemMind.Peek(R)?.Nears(false, 1.3f) == true) && i > turned + 30)
+                {
+                    turned = i;
+                    K.input = new ScriptedInput().Add(6, buttons: comes ? "G" : "P").Add(3000);
                 }
                 if (!plays && over < 0) over = i;
                 if (over >= 0 && i - over > after) break;

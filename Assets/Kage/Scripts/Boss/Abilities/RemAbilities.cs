@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static Kage.RemAbilities;
 
 namespace Kage
 {
@@ -275,13 +276,41 @@ namespace Kage
 
         public void LateTick()
         {
-            if (_f == null || _f.ctx == null || _over) return;
-            if (_f.state == FState.KO || _f.health <= 0f) return;
+            if (_f == null || _f.ctx == null) return;
+            MakesRoom();
+            if (_over || _f.state == FState.KO || _f.health <= 0f) return;
             TickGoblins();
             TickStorm();
             TickRings();
             TickSeverance();
             TickFinale();
+        }
+
+        CameraRig _opened;
+
+        /// <summary>Metres over the deck that have to be in the picture for what he does now: himself where he hangs, and whatever he has put into the sky. 0: as ever.</summary>
+        float Tall() => !_f.IsAttacking || _f.move == null || _over ? 0f : _f.move.id switch
+        {
+            TenfoldEclipse or TenfoldBeats => 5.9f, TenfoldSpent or TenfoldBroken => _f.MoveTime < 30f ? 5.9f : 0f, FivefoldVerdict => 4.8f, VoidRain or EclipseVerdict => 4.9f, AbyssalGuillotine => 4.7f,
+            ShadowTitanClaw => 4.3f, ShadowLeap => 4.4f, EclipseCollapse => 3.9f, VoidSpearCage => 3.4f, _ => 0f,
+        };
+
+        /// <summary>The camera goes back for the tall ones, as it does for Takashi's swords, and lets go of itself when the move is over, however it ended.</summary>
+        void MakesRoom()
+        {
+            float tall = _ctx.Camera != null && Kage != null ? Tall() : 0f;
+            if (tall > 0f)
+            {
+                _opened = _ctx.Camera;
+                float left = Mathf.Min(_f.Pos.x, Kage.Pos.x) - 1.5f, right = Mathf.Max(_f.Pos.x, Kage.Pos.x) + 1.5f;
+                if (CageFrom >= 0) (left, right) = (Mathf.Min(left, CageCentre.x - 3.1f), Mathf.Max(right, CageCentre.x + 3.1f));
+                _opened.Contain(this, left, right, _f.Floor + tall);
+            }
+            else if (_opened != null)
+            {
+                _opened.LetGo(this);
+                _opened = null;
+            }
         }
 
         // ---- RemAbilities.Goblins.cs

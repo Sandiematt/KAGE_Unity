@@ -19,7 +19,7 @@ namespace Kage.CombatLab
         {
             int[] beats = { 20, 34, 47, 59, 65, 76, 82, 87, 97, 114 };
             int at = 0;
-            void Show(int exposure, int until) { for (; at < until; at++) ten.Cut(of, exposure, exposure); }
+            void Show(int exposure, int until) { ten.Hold(of, exposure, 0, until - at); at = until; }
             for (int i = 0; i < beats.Length - 1; i++)
             {
                 bool left = i % 2 == 0;

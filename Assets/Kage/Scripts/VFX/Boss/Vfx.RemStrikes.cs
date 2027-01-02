@@ -539,10 +539,9 @@ namespace Kage
         {
             if (seconds <= 0f) return;
             int beats = 0;
-            float began = Time.time;
-            Track("RemDread", MeshKit.Alpha, UnderThem(f, 7), seconds + .5f, (r, _) =>
+            Track("RemDread", MeshKit.Alpha, UnderThem(f, 7), seconds + .5f, (r, clock) =>
             {
-                float t = Time.time - began;
+                float t = clock * (seconds + .5f);
                 if (f == null || f.rig == null || f.state == FState.KO) return false;
                 if (t < seconds && !f.IsAttacking && t > beats * .33f) { beats++; GameFeel.vignettePulse = Mathf.Max(GameFeel.vignettePulse, .11f); }
                 float left = (1f - Brush.Smooth(seconds, seconds + .5f, t)) * TkQuick(t * 4f), floor = Floor(f);

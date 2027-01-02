@@ -107,6 +107,8 @@ namespace Kage
         /// <summary>Metres a second; of one that was cut, the way the blade went.</summary>
         public Vector2 way;
         public float face, floor;
+        /// <summary>Where its pool is.</summary>
+        public float well;
         /// <summary>He is about to come out of its back. It is near enough, and waits for its turn.</summary>
         public bool taken, waits;
     }
@@ -165,7 +167,7 @@ namespace Kage
         // ---------------------------------------------------------------- it comes and goes
         internal void Comes(float x, int pool, int seed)
         {
-            look = new GoblinLook { pool = pool, seed = seed, at = new Vector2(x, _rem.Floor), floor = _rem.Floor, face = Kage != null && Kage.Pos.x < x ? -1f : 1f };
+            look = new GoblinLook { pool = pool, seed = seed, at = new Vector2(x, _rem.Floor), floor = _rem.Floor, well = x, face = Kage != null && Kage.Pos.x < x ? -1f : 1f };
             (_lived, _misses, _met) = (0, 0, false);
             _go.SetActive(true);
             To(GoblinState.Pool);
@@ -479,6 +481,14 @@ namespace Kage
                 if (_goblins != null) foreach (var g in _goblins) if (g.Alive) n++;
                 return n;
             }
+        }
+
+        /// <summary>One of them is this near to Kage, in its leap or on the deck: for whoever shows the fight (RemPhasesReview).</summary>
+        public bool Nears(bool leaps, float metres)
+        {
+            if (_goblins == null || Kage == null) return false;
+            foreach (var g in _goblins) if ((leaps ? g.look.state == GoblinState.Leaps : g.Afoot) && Mathf.Abs(g.look.at.x - Kage.Pos.x) < metres) return true;
+            return false;
         }
 
         /// <summary>A goblin may crouch: Kage can answer, and he neither holds him nor is still rising.</summary>
