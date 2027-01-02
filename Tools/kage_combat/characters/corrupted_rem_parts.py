@@ -16,7 +16,7 @@ Clip fields over those of moves.py. One value for the clip, or one per exposure:
 """
 import json
 import os
-from math import atan2, degrees
+from math import atan2, degrees, hypot
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector as V
@@ -38,6 +38,12 @@ CELL = .7               # mm between the places of the net a part is drawn on
 STEP = 1.5              # mm of depth between one part and the next
 NUMBERS = dict(slide=0.,roll=0.,air=0.,hold=AHEAD)
 WORDS = dict(hands='right',left='loose',right='fist')
+
+
+def broad(way, least=.78):
+    """A direction of the sword in the picture, never shorter than it is 38 degrees out of it."""
+    long = hypot(*way)
+    return way if long>=least or long<1e-4 else [v*least/long for v in way]
 
 
 def nothing():
@@ -211,7 +217,8 @@ class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
         f = self.fields
         self.turn_now, lift = self.cleared('zankyo',held.solid.vertices,held.aim,held.yaw,float(hand[1]),f['slide'],f['roll'])
         on, up = self.turn_now@X, self.turn_now@Z
-        return dict(on=[-on.y,on.z],up=[-up.y,up.z],lift=float(lift))
+        # broad() in corrupted_rem_lines.py keeps the sword near the picture in every exposure. Between two of them it may pass through edge-on, and was gone for one drawing: it stays as broad there
+        return dict(on=broad([-on.y,on.z]),up=broad([-up.y,up.z]),lift=float(lift))
 
     def step(self, frame, travel, cuffs, draw):
         hip = self.position('Hips')
