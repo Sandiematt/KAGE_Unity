@@ -184,7 +184,7 @@ class Legs:
 
     def facing(self):
         """1: his hips look where the picture does, -1: he has turned round."""
-        turned = min(1,max(0,(abs((self.A.get('hips_yaw',0)+180)%360-180)-85)/70))
+        turned = min(1,max(0,(abs((self.A.get('hips_yaw',0)+180)%360-180)-85)/80))
         return 1 if self.wear('facing',{'ahead':1-turned,'round':turned})=='ahead' else -1
 
     # ---- which print ----
@@ -273,7 +273,9 @@ class Legs:
             wide[1,1-c] = min(wide[1,1-c],max(4.,7./max(.3,np.sin(radians(min(170,max(0,far)))/2))))
         weights = {'straight':(1-abs(swing))*(1-bent),'behind':max(0,-swing)*(1-bent),'ahead':max(0,swing)*(1-bent),'bent':bent}
         # He walks all the time, and there a change of print is a flash: one print for the whole of a step.
-        worn = self.wear(name,{'straight':1.} if self.walks() else weights)
+        # A straight and a bent leg are alike enough to wait; one stretched out behind him is not.
+        alike = {max(weights,key=weights.get),getattr(self,'worn',{}).get(name)}<={'straight','bent'}
+        worn = self.wear(name,{'straight':1.} if self.walks() else weights,.6 if alike else .35)
         view = self.view() if worn=='straight' else None
         if view:
             wide, facing = np.array(self.parts_of[f'leg|{view} {side}']['reach']), 1
@@ -286,7 +288,25 @@ class Legs:
         # A leg that is swung out makes his outline there: it comes from the end of the belt on that side, and not from the middle.
         edge, end = (front,3.6) if swing>0 else (back,-5.8)
         edge[0] += ahead*(end-(edge[0]-self.T['belt'])@ahead)*min(1,abs(swing)*2)
-        straight_down(front,back,(2.2,lerp(1.6,5.2,max(0,-swing))),1.2)
+        # The fork of the trousers hangs there only as far as the other leg is ahead of this one, and not under a leg that is kicked up.
+        ways, *_, other = self.bends('Left' if side=='Right' else 'Right')
+        other *= ways*facing
+        apart = slope(other-self.bends(side)[5],15,60)*(1-slope(other,71,76)*(1-slope(-self.bends(side)[5],20,38)))
+        plain = front.copy()
+        straight_down(plain,back,(2.2,1.6),1.2)
+        straight_down(front,back,(2.2,lerp(1.6,5.2,max(0,-swing)*apart)),1.2)
+        if other<-60:          # kicked up behind him: the leg he stands on has no seat to be round under
+            round_ = back.copy()
+            straight_down(back,front,(1.2,.8),1.2)
+            back[:] = lerp(round_,back,slope(-other,60,84))
+        down, along = rot((0,-1),self.T['hips_turn']), lambda v, way: (np.asarray(v)-self.T['belt'])@way
+        if side=='Left':
+            self.far_front = along(front,down), along(front,ahead)
+        elif facing==self.facing():          # and it is never an outline of its own, ahead of the other leg
+            deep, out = self.far_front
+            for rib in (1,2):
+                most = max(along(plain[rib],ahead),apart and np.interp(along(front[rib],down),np.maximum.accumulate(deep),out)-.2)
+                front[rib] -= ahead*max(0,along(front[rib],ahead)-most)
         self.hips_of.append((back[2],front[2]) if self.facing()==facing else (front[2],back[2]))
         part = f'leg|{view} {side}' if view else {'bent':'leg|bent','straight':name+'|straight'}.get(worn,'leg|stretched')
         if worn=='ahead':

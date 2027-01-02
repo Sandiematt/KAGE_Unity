@@ -180,7 +180,7 @@ class Coat:
         ends = self.wear('belt ends',{'blown':front,'calm':1-front})=='blown'
         for part in PANELS:
             turned, mix, paint = 0., blown, paint_
-            shown = part!='inner' or abs(raised-other)>32          # the far tail shows only between his legs
+            shown = part!='inner' or self.more('inner tail',abs(raised-other),30,9)          # the far tail shows only between his legs
             away = [*(AHEAD if back else BEHIND),*(('coat side','coat back') if square else SQUARE)]
             shown = shown and part not in away
             if part=='robe side':
@@ -232,7 +232,12 @@ class Coat:
         print_ = f"{part}|{'blown' if over else 'calm'}"
         wide = lerp(*(np.array(self.parts_of[f'{part}|{w}']['reach']) for w in (('calm','blown') if blown is not calm else ('calm','calm'))),mix)
         line = np.array(path)
-        self.lay((OVER.get(part,part) if over else {**BEHIND,**SQUARE}.get(part,part))+'|'+print_,print_,OnDeck(Net(STEPS,*ribs(line,frames(line)[0],wide,facing))))
+        back, front = ribs(line,frames(line)[0],wide,facing)
+        if part=='coat side':          # at the belt it stays within the belt, however he is bent over
+            ahead = rot((facing,0),self.T['hips_turn'])
+            for edge in front[:4]:
+                edge -= ahead*max(0,(edge-self.T['belt'])@ahead-6)
+        self.lay((OVER.get(part,part) if over else {**BEHIND,**SQUARE}.get(part,part))+'|'+print_,print_,OnDeck(Net(STEPS,back,front)))
 
     def walked(self, root, way, long, facing):
         """The places of a chain that goes these ways from its root. What would go into the deck lies on it."""

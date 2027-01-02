@@ -18,7 +18,7 @@ what changes. Everything between two lines is filled in here, an exposure for ev
   dn fw       sink: mm his hips go down and forward over feet that stay where they are
   up          mm from the deck to the lowest of him: he hangs there (phase III). 0 is the deck
   g           'foot', or 'body' for a leap, a fall and a knee        air  1: he is off the deck, which does not tip up his sword
-  w           wind, -1.3 to 1.3: how his coat, hair and headband are blown back        h hands ('right', 'both')     hd  mm along the sword from his right hand to his left, -6 on the grip; beyond the guard, 10, it holds the back of the blade     l r  his hands: 'fist', 'loose', 'open', 'claw', 'point'
+  w           wind, -1.3 to 1.3: how his coat, hair and headband are blown back        h hands ('right', 'both')     hd  mm along the sword from his right hand to his left: 3.9 by the guard, as he stands; -6 at the end of the grip, for whatever goes over his head, or it does not reach; beyond the guard, 10, it holds the back of the blade     l r  his hands: 'fist', 'loose', 'open', 'claw', 'point'
 """
 from math import acos, atan2, cos, degrees, hypot, radians, sin
 from characters.corrupted_rem_contract import MOVES
@@ -62,7 +62,7 @@ def stance_of(stance):
     arm = lambda bone: aim[bone][0] if bone in aim and aim[bone][1] else None
     ground = first(idle.get('ground','foot'))
     found = dict(b=first(idle.get('blade',0)), y=first(idle.get('weapon_yaw',0)) or 0, r=0, F=first(stand.get('front',15)), B=first(stand.get('back',15)), R=first(stand.get('reach',.985)), p=int(bool(stand)),
-                H=first(idle.get('stance_yaw',50)), C=first(idle.get('chest_yaw',43)), L=first((idle.get('bend') or {}).get('Spine',0)), N=0, nod=first(idle.get('nod',0)) or 0, K=2, air=0, hd=-6, w=first(idle.get('wind',.3)),
+                H=first(idle.get('stance_yaw',50)), C=first(idle.get('chest_yaw',43)), L=first((idle.get('bend') or {}).get('Spine',0)), N=0, nod=first(idle.get('nod',0)) or 0, K=2, air=0, hd=first(idle.get('hold',corrupted_rem.AHEAD)), w=first(idle.get('wind',.3)),
                 **{k:arm(v) for k,v in ARMS.items()}, **{k:None if stand else arm(v) for k,v in LEGS.items()}, dn=0, fw=0, up=ground if isinstance(ground,(int,float)) else 0,
                 g='foot' if ground=='foot' or isinstance(ground,(int,float)) else ground, h=first(idle.get('hands','both')), l=first(idle.get('left','fist')), rr='fist')
     if stance=='hollow' and not known(stance):          # as long as nobody has drawn how he hangs there
@@ -169,6 +169,8 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
         aims = {a:fields.pop(a) for a in ('tip','fist','palm','claw','sh') if a in fields}
         unknown = set(fields)-set(now)
         assert not unknown, (name,frame,unknown)
+        if fields.get('h')=='both':          # a hand on the grip is a fist
+            fields.setdefault('l','fist')
         pose = {**now,**fields}
         for a,to in aims.items():
             if a=='sh':
@@ -272,7 +274,7 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, **more):
             assert all(v is None for v in values), (name,short,'is the take\'s in some lines and not in others')
             clip[field] = None
         elif short=='hd':
-            if any(v!=-6 for v in values):
+            if any(v!=corrupted_rem.AHEAD for v in values):
                 clip['hold'] = values
         elif short not in ('r','nod','air') or any(values):
             clip[field] = flat(values)
