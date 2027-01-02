@@ -43,7 +43,8 @@ namespace Kage
             for (int i = 0; i < TakashiAbilities.Judgments.Length; i++)
             {
                 int n = i, at = 64 + TakashiAbilities.Judgments[i] - TakashiAbilities.Judgments[0];
-                five.Step(at - TakashiAbilities.JudgmentShown, f => RemMind.Of(f)?.Judge(n, at));
+                // One pale line at a time, even on the last two beats.
+                five.Step(at - RemLines.PaleWarns, f => RemMind.Of(f)?.Judge(n, at));
             }
             Art(Eclipse, five, 48, 26, .6f, 12f, .76f, SetPiece).weight = .76f;
 
@@ -64,10 +65,11 @@ namespace Kage
             public readonly Vector2 Centre, Direction;
             public readonly float Length, HalfWidth;
             public readonly int From, Opens;
-            internal ThreadLine(Vector2 foot, float angle, int now, int opens)
+            internal ThreadLine(Vector2 deck, float angle, int now, int opens)
             {
                 Direction = KMath.Dir(angle);
-                (Centre, Length, HalfWidth, From, Opens) = (foot + Direction * 1.8f, 3.6f, .18f, now, opens);
+                // All three cross chest height on their mark. At a wall a single step clears the fan.
+                (Centre, Length, HalfWidth, From, Opens) = (deck + Vector2.up + Direction * .8f, 3.6f, .15f, now, opens);
             }
         }
 
@@ -120,8 +122,8 @@ namespace Kage
         {
             if (Kage == null) return;
             // Tick one is the frame the mark is laid. It follows through at - 16, then stays put.
-            Lay(at, Deck(Kage.Pos.x), new Vector2(.84f, 2.7f), EclipseHit(7, true, 5, .45f, StrikeVector.Upward),
-                RemCues.SpireMark, RemCues.SpireStands, 9, canHit: (h, t) => t is Fighter k && Mathf.Abs(k.Pos.x - h.Centre.x) <= .42f);
+            Lay(at, Deck(Kage.Pos.x), new Vector2(.46f, 2.7f), EclipseHit(7, true, 5, .45f, StrikeVector.Upward),
+                RemCues.SpireMark, RemCues.SpireStands, 9, canHit: FeetInside);
         }
 
         public sealed class RainSpear
@@ -217,14 +219,19 @@ namespace Kage
             if (Kage == null || _over) return;
             var dir = KMath.Dir(Rends[n]);
             dir.x *= _f.facing;
-            var h = Lay(at, Deck(Kage.Pos.x), new Vector2(2f, 5f), EclipseHit(5, way: StrikeVector.Thrust), null, RemCues.RendOpens, at - _f.moveFrame - 2, JudgeHit);
+            var centre = TakashiVoid.ChestOf(Kage);
+            var h = Lay(at, Deck(centre.x), new Vector2(8f, 6f), EclipseHit(5, way: StrikeVector.Thrust), null, RemCues.RendOpens, touch: JudgeHit);
             if (h == null) return;
-            h.Tag = dir;
-            Directed(RemCues.RendShown, TakashiVoid.ChestOf(Kage), dir, new Vector2(8f, .2f), h.TelegraphFrames, follow: h.transform);
+            h.Tag = (centre, dir);
+            Directed(RemCues.RendShown, centre, dir, new Vector2(8f, .2f), h.TelegraphFrames, follow: h.transform);
         }
         void JudgeHit(Hazard h, Fighter who)
         {
-            if (Pale(h, who, (Vector2)h.Tag) == HitResult.Parried) RendsParried++;
+            var (centre, dir) = ((Vector2, Vector2))h.Tag;
+            Vector2 offset = TakashiVoid.ChestOf(who) - centre;
+            // Project his trunk and the stroke onto the normal of the line. He can leave the mark after it shows.
+            if (Mathf.Abs(Vector2.Dot(offset, dir)) > 4f || Mathf.Abs(offset.x * dir.y - offset.y * dir.x) > .32f + .5f * Mathf.Abs(dir.x)) return;
+            if (Pale(h, who, dir) == HitResult.Parried) RendsParried++;
         }
         internal void EndFive()
         {
@@ -251,6 +258,7 @@ namespace Kage
         public IReadOnlyList<TitanArm> Arms => _arms;
         internal void RaiseArms()
         {
+            if (_over) return;
             _arms.Clear();
             _arms.Add(new TitanArm(Deck(_f.Pos.x + _f.facing * 2.4f), new Vector2(1.85f, 3.5f), Now, Now + _f.TicksUntil(62), false));
             _arms.Add(new TitanArm(Deck(_f.Pos.x + _f.facing * 2.25f), new Vector2(5.5f, .48f), Now, Now + _f.TicksUntil(84), true));

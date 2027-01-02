@@ -34,7 +34,7 @@ namespace Kage
                 .Key(12, Hands(Tall(), .2f, 1.8f, .4f, 1.7f)).Key(36, Hands(Wide(), .6f, 1.7f, -.5f, 1.6f)).Key(74, Coiled())
                 .Key(80, Afloat()).Key(88, Leaning().FootN(1f, 1.1f)).Key(103, Deep()).Key(132, Hangs())
                 .Step(12, f => RemMind.Of(f)?.Bolt(50)).Step(24, f => RemMind.Of(f)?.Bolt(74)).Step(36, f => RemMind.Of(f)?.Bolt(98))
-                .Step(74, TurnsToHim).Travel(78, 88, 2.20f).NoNearer(78, 88, .8f).Floats((74, 0f), (80, 1.50f), (89, 0f))
+                .Step(74, TurnsToHim).NoPush(12, 87).Travel(78, 88, 2.20f).NoNearer(78, 88, .8f).Floats((74, 0f), (80, 1.50f), (89, 0f))
                 .Blow(88, 92, HitLevel.Mid, 10, 1.00f, 1.10f, push: 1f, stun: 6);
             Art(Eclipse, verdict, 12, 14, .5f, 7f, 1f);
 
@@ -162,8 +162,11 @@ namespace Kage
 
         internal void Bolt(int frame)
         {
-            if (Kage != null) Lay(frame, Deck(Kage.Pos.x), new Vector2(.74f, 5f), EclipseHit(6, true, way: StrikeVector.HighOverhead), RemCues.SkyRift, RemCues.SkyBolt, 22);
+            if (Kage != null) Lay(frame, Deck(Kage.Pos.x), new Vector2(.52f, 5f), EclipseHit(6, true, way: StrikeVector.HighOverhead), RemCues.SkyRift, RemCues.SkyBolt, 22, canHit: FeetInside);
         }
+
+        // A hand or the tail of a dodge that still overlaps the mark cannot pull him back into it.
+        static bool FeetInside(Hazard h, IHittable t) => t is Fighter k && Mathf.Abs(k.Pos.x - h.Centre.x) <= h.Def.size.x * .5f;
 
         public Vector2 CageCentre { get; private set; }
         public int CageFrom { get; private set; } = -1;
