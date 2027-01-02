@@ -1,0 +1,40 @@
+"""What lies before what on Corrupted Rem, and the order in which a drawing is made. Plain Python: the costume and the quick view both go by it."""
+import numpy as np
+from characters.corrupted_rem_sword import shaped
+
+# From the furthest to the nearest. A new part gets its place here.
+ORDER = ['coat far', 'collar far', 'coat rear', 'shin far side', 'foot far side', 'leg far side', 'mouth far', 'forearm far', 'sleeve far', 'shin near side', 'foot near side', 'coat back', 'leg near side',
+         'robe side', 'belt end', 'coat side', 'ribbon b', 'ribbon a', 'ponytail', 'head', 'trunk side', 'mouth side', 'ribbon of zankyo', 'zankyo', 'hand far side', 'hand near side', 'forearm side', 'sleeve side', 'plate side']
+
+
+def placed(d, gx, gy):
+    """The places (ahead, up) of a net over a part: gx, gy 0 to 1 from its upper left corner."""
+    return np.stack([d['at'][0]+d['left']+d['wide']*gx,d['at'][1]+d['top']-d['high']*gy],1)
+
+
+class Blade:
+    """Carries the sword to where it is: its two axes as the picture sees them. Turned on its edge it is a thin line."""
+    def __init__(self, d, at, on, up):
+        self.p0, self.at, self.on, self.up = d['at'], np.asarray(at,float), np.asarray(on,float), np.asarray(up,float)
+
+    def spot(self, p):
+        return None
+
+    def __call__(self, p, spot=None):
+        q = shaped(p-self.p0)
+        return self.at+q[:,:1]*self.on+q[:,1:]*self.up
+
+
+def drawn(him):
+    """One drawing. him: the costume or the quick view, with J, A, fields, wind, now, clip and sword of this moment."""
+    him.P, him.T = him.skeleton('side')
+    him.hold()
+    him.coat_parts()
+    him.leg_parts()
+    him.head_parts()
+    him.trunk_parts()
+    if him.sword:
+        s = him.sword
+        him.lay('zankyo','zankyo',Blade(him.parts_of['zankyo'],him.T['grip'],s['on'],s['up']))
+        root = him.T['grip']+np.array(s['on'])*(-9.7)+np.array(s['up'])*(-.7)
+        him.loose('ribbon of zankyo',root,0.,9,hang=268.,stream=188.,calm=.3,wave=(2.5,9.))

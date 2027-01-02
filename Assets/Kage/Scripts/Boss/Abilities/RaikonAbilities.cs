@@ -506,34 +506,34 @@ namespace Kage
             go.transform.SetParent(a.follow, false);
             go.transform.localPosition = Vector3.zero;
             var wave = go.AddComponent<ThunderWaveLook>();
-            wave.Init(a.follow, a.dir.x >= 0f ? 1f : -1f, a.owner != null ? a.owner.Pos.y : 0f);
+            wave.Init(a.follow, a.dir.x >= 0f ? 1f : -1f, a.owner != null ? a.owner.Pos.y : 0f, a.noGuard && Vfx.Hollow);
             // The first spark comes off the sword. The wave itself always rides the projectile.
             if (a.owner?.CharacterId == Raikon.Id && a.owner.Sprites != null)
                 wave._launch = RaikonAnchors.Blade(a.owner, 1f);
         }
 
-        void Init(Transform proj, float dir, float deck)
+        void Init(Transform proj, float dir, float deck, bool warns)
         {
-            _hollow = Vfx.Hollow;
+            _voice = warns ? Vfx.Voices.Warning : Vfx.Hollow ? Vfx.Voices.Hollow : Vfx.Voices.Plain;
             _proj = proj;
             _dir = dir;
             _spear = proj.position.y - deck > 0.7f;
             _low = _spear ? 0f : deck - proj.position.y + 0.02f;
             _seed = Random.Range(0f, 100f);
             _ink = new Ribbon("WaveInk", transform, MeshKit.Alpha, Vfx.Order + 30);
-            _hot = new Ribbon("WaveHot", transform, Vfx.I.AddHDR(2.6f), Vfx.Order + 31);
+            _hot = new Ribbon("WaveHot", transform, Vfx.I.AddHDR(warns ? 0.7f : 2.6f), Vfx.Order + 31);       // a hot heart in the magenta would look white
             if (Application.isPlaying) gameObject.AddComponent<MeshOwner>().meshes.AddRange(new[] { _ink.mesh, _hot.mesh });
             Shape();
         }
 
         void Update() => Draw(Time.deltaTime);
 
-        bool _hollow;           // an echo threw it
+        Vfx.Voices _voice;          // whose it is, and for an echo whether anything stops it
 
         void Draw(float dt)
         {
             if (_proj == null || Vfx.I == null) return;
-            using var voice = Vfx.As(_hollow);
+            using var voice = Vfx.As(_voice);
             _t += dt;
             Shape();
             _spark += dt;

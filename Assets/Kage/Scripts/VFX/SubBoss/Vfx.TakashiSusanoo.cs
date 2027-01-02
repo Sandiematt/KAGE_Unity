@@ -283,9 +283,22 @@ namespace Kage
         void TitanWarns(Fighter f)
         {
             if (TitanOf(f) is not { } t) return;
-            Color red = Danger(TitanLace), core = Within(TitanGold, Stops.Nothing);
-            MotifGlint(t.EyesAt, 1.5f, red, core, .42f, 1.7f, 8f);
-            MotifGlint(f.move?.id == TitanGrasp ? t.FarHand : t.AlongBlade(.9f), 2.1f, red, core, .5f, 1.9f, 20f);
+            Vector2 eyes = t.EyesAt, hand = f.move?.id == TitanGrasp ? t.FarHand : t.AlongBlade(.9f);
+            if (Hollow)
+            {
+                // flat colour: light laid over the act's pale ground comes out white, and white in magenta would say that a parry helps
+                Dyn("TitanWarns", MeshKit.Alpha, Order + 64, .5f, true, (r, u) =>
+                {
+                    float pop = u < .2f ? KMath.Apply(Ease.OutExpo, u / .2f) : 1f - KMath.Apply(Ease.InQuad, (u - .2f) / .8f);
+                    Brush.Spark(r, eyes, 8f, .8f * pop, EchoPalette.UnblockableDark, EchoPalette.Unblockable);
+                    Brush.Spark(r, hand, 20f, 1.2f * pop, EchoPalette.UnblockableDark, EchoPalette.Unblockable);
+                });
+            }
+            else
+            {
+                MotifGlint(eyes, 1.5f, TitanLace, TitanGold, .42f, 1.7f, 8f);
+                MotifGlint(hand, 2.1f, TitanLace, TitanGold, .5f, 1.9f, 20f);
+            }
             GameFeel.Shake(.10f);
         }
 

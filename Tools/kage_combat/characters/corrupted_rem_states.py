@@ -166,7 +166,7 @@ swung = lambda *by: [(a,round(a*.6),0) for a in by]
 LETS_GO = dict(hands=['right','right','both','both'],left=['open','open','fist','fist'],slide=[0,2,4.6,4.6])
 ONE_HAND = lambda n, left: dict(hands='right',left=[left]+['open']*(n-3)+['loose',left],slide=0,hold=-6)
 OTHERS = {
-    'Block@siphon': ends(GUARD,TWO,{0:-16,1:22},stance='siphon',chest_yaw=[52,57,59,59],**{**LETS_GO,'left':['claw','open','fist','fist']}),
+    'Block@siphon': ends(GUARD,TWO,{0:-16,1:22},stance='siphon',chest_yaw=[59,62,64,64],**{**LETS_GO,'left':['claw','open','fist','fist']}),
     'Block@hollow': aloft(ends(GUARD,THREE,{0:-60,1:2},**LETS_GO),swung(0,14,30,32),swung(0,10,22,24),[5,5.2,5.6,5.6]),
     'Parry@hollow': aloft(TURNS,swung(32,40,12,4,18,30),swung(24,32,4,-4,10,22),[5.6,6.4,6,5,5,5.5]),
     'HitRecoil@siphon': ends(REELS,TWO,{0:-16,1:-2,2:8,6:-30,7:-16},stance='siphon',**ONE_HAND(8,'claw')),
@@ -184,11 +184,11 @@ OTHERS['GetUp@hollow'] = LIFTED
 
 # ---- the picture of the finale --------------------------------------------------------------------------------------
 # The mask has come off him. What held him up lets go: he drops out of the air onto one knee and catches himself on his left palm, the sword slides away behind him, and his own face looks up from under the fringe.
-KNEELS = dict(source=MAGIC+'Idle To Crouch', frames=[1,5,9,13,17], settle=False, ground=[5,2,0,0,0], stance_yaw=40, chest_yaw=[30,34,36,34,34], nod=[12,26,34,24,18], bend=dict(Spine=[-8,10,34,50,50],Neck=[0,4,4,0,-2]),
+KNEELS = dict(source=MAGIC+'Idle To Crouch', frames=[1,5,9,13,17], settle=False, ground=[5,2,0,0,0], stance_yaw=40, chest_yaw=[30,34,36,34,34], nod=[12,26,34,26,21], bend=dict(Spine=[-8,10,36,55,56],Neck=[0,4,4,0,0]),
               wind=[.6,1.,.6,.2,.1], hands='right', left='open', right='fist', toes=([40,30,20,10,0],8), blade=[-60,-92,-128,-150,-154],
-              point=dict(RightArm=([-122,-130,-138,-140,-138],.96),RightForeArm=([-92,-112,-132,-142,-142],.96),LeftArm=([-60,-40,-42,-50,-52],.96),LeftForeArm=([-50,-36,-48,-67,-70],.96),
+              point=dict(RightArm=([-122,-130,-138,-140,-138],.96),RightForeArm=([-92,-112,-132,-142,-142],.96),LeftArm=([-60,-38,-36,-42,-44],.96),LeftForeArm=([-50,-34,-42,-60,-63],.96),
                          RightUpLeg=([-97,-88,-74,-65,-64],1),RightLeg=([-116,-132,-162,-181,-184],1),RightFoot=([-76,-90,-122,-154,-162],1),
-                         LeftUpLeg=([-72,-50,-20,-6,-4],1),LeftLeg=([-100,-96,-92,-88,-88],1),LeftFoot=([-66,-54,-43,-43,-43],1)))
+                         LeftUpLeg=([-72,-50,-20,-6,-4],1),LeftLeg=([-100,-97,-96,-97,-98],1),LeftFoot=([-66,-54,-43,-43,-43],1)))
 
 CLIPS = {
     'Walk': WALK, 'Walk@siphon': STALK, 'Walk@hollow': GLIDES,

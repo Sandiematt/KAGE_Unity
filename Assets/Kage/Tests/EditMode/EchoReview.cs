@@ -78,6 +78,7 @@ namespace Kage.Tests
             yield return ("takashi-bursts", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, () => Move(2, 2.6f, TakashiAbilities.AwakeningMove, .2f, .4f, .42f, .47f)));
             yield return ("raikon-steel", n => Both(n, "act1.boss", Raikon.Id, HollowEchoes.RaikonId, Steel));
             yield return ("takashi-steel", n => Both(n, "act3.boss", Takashi.Id, HollowEchoes.TakashiId, Steel));
+            yield return ("signs", Warned);
             yield return ("in-their-stages", InPlace);
             yield return ("foes", Foes);
             yield return ("tears", Tears);
@@ -141,6 +142,37 @@ namespace Kage.Tests
                 S.Game();
             }
             return tiles;
+        }
+
+        /// <summary>
+        /// The two warnings of the echoes as they stand in the act, at the size of the game. Above, a parry stops it and a guard doesn't: the eyes before Crimson Flash, the mark of Zenith Guillotine, the ring at his hip before the Flash-Draw,
+        /// the lane of the last draw and the ring of his rage art. Below, nothing does: the aura of the Static Palm, the wave of the Raijin Arc, the hand of the Sovereign's Grip, the ground of Takashi's giant and of its grasp.
+        /// </summary>
+        static void Warned(string name)
+        {
+            List<Texture2D> parried = new(), nothing = new();
+            List<Texture2D> At(int phase, float apart, MoveDef m, int frame) => Move(phase, apart, m, frame / (float)m.total);
+            using (S = Open("act4.sub1"))
+            {
+                S.Enter(HollowEchoes.RaikonId);
+                S.Effects = true;
+                parried.AddRange(At(1, 2.6f, RaikonAscendant.CrimsonFlash, 8));
+                parried.AddRange(At(2, 2.6f, RaikonAscendant.ZenithGuillotine, 29));
+                nothing.AddRange(At(1, 2.6f, RaikonAscendant.StaticPalm, 20));
+                nothing.AddRange(At(1, 3.4f, RaikonAscendant.RaijinArc, 34));
+            }
+            using (S = Open("act4.sub3"))
+            {
+                S.Enter(HollowEchoes.TakashiId);
+                S.Effects = true;
+                parried.AddRange(At(1, 2.6f, AbilityCatalog.Get(TakashiAbilities.IaiFlash).move, 9));
+                parried.AddRange(At(3, 3f, TakashiAbilities.ErasureMove, 31));
+                parried.AddRange(At(1, 3f, TakashiAbilities.RageCatchMove, 15));
+                nothing.AddRange(At(0, 1.6f, AbilityCatalog.Get(TakashiAbilities.Grip).move, 8));
+                nothing.AddRange(At(2, 3.2f, AbilityCatalog.Get(TakashiAbilities.HeavenSplitter).move, 33));
+                nothing.AddRange(At(2, 2.6f, AbilityCatalog.Get(TakashiAbilities.TitanGrasp).move, 24));
+            }
+            Save(name, parried, nothing);
         }
 
         /// <summary>The four signs of her rings: what can be parried, what nothing stops, where nothing strikes, and what comes late.</summary>

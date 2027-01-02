@@ -39,11 +39,16 @@ The controls are the same as in Act III.
 | Colour | What it means |
 | --- | --- |
 | **Pale lavender, nearly white** | You can guard and parry it |
-| **Magenta** | A guard does not help. Get out of it |
+| **Magenta with a bright lavender-white heart** (Hollow Raikon, Hollow Takashi) | A guard does not help, but a parry stops it. Parry it, or get out of it |
+| **Magenta all through** | Nothing stops it. Get out of it |
 | **Ivory floor** (Hollow Akari) | Nothing strikes here. Stand on it |
 | **Deep violet ring** (Hollow Akari) | It comes late. Wait for it |
 
-There is one thing to watch. **Rem's magenta can't be parried either.** Some of the echoes' magenta can, as it could with the bosses they repeat: the flash in Hollow Raikon's eyes, and Hollow Takashi's draw from the hip. Tell us if that confuses you.
+**Look for the bright heart.** It means what crimson and gold meant before. Hollow Raikon shows it in his eyes before a dash, and on the floor where he will drop from the cloud. Hollow Takashi shows it at his hip before he draws, along the line of his last draw, and in the ring round his sword before his great rush.
+
+**All of Rem's magenta is magenta all through.** You can't parry any of it. The last of Hollow Akari's ten rings is pale with a magenta wreath: parry that one, or guard it.
+
+Tell us if you ever take one sign for the other.
 
 ---
 

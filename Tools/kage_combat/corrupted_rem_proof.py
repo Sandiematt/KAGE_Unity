@@ -19,11 +19,12 @@ REVIEW = ROOT/'Screenshots/review/act4-rem'
 REFERENCE = ROOT/'docs/reference'
 STANCES = dict(family='Idle',siphon='Idle@siphon',hollow='Idle@hollow')
 VIEWS = ['family','siphon','hollow','empty','side','front','threequarter','back']
+MOVES = ['lunge','cut','kick','run']       # moments of a fight, for the eye alone: no clip of his is made of them
 TALL = 91.8             # mm of the files from his soles to the top of his tail, upright
 # picture, the part of it that is shown, and where in it he stands: the top of his tail (of a figure at full height, which the crouched one is measured against too) and his soles
 PICTURES = dict(
     family=('hollow-rem-zankyo.png',(0,78,590,960),85,944), back=('hollow-rem-zankyo.png',(520,85,815,960),85,944),
-    empty=('hollow-rem-zankyo.png',(820,160,1530,962),85,944), front=('hollow-rem-front.png',(130,0,900,1536),12,1502))
+    empty=('hollow-rem.png',(820,160,1530,962),-56,948), front=('hollow-rem-front.png',(130,0,900,1536),12,1502))
 PICTURES.update(side=PICTURES['family'],threequarter=PICTURES['front'],siphon=PICTURES['family'],hollow=PICTURES['family'])
 
 
@@ -37,8 +38,13 @@ def views():
                     stand=dict(front=apart,back=apart,reach=.998,flat=True,splay=(way,way)),
                     point={**rem.arms(near,far),'LeftUpLeg':(ahead,1.),'RightUpLeg':(-180-ahead,1.),'LeftLeg':(-90,.5),'RightLeg':(-90,.5)},**more)
     out = {name:rem.CLIPS[key] for name,key in STANCES.items()}
-    out['empty'] = dict(idle,stance_yaw=52,chest_yaw=46,stand=dict(front=27,back=27,reach=.985,flat=True,splay=(8,60)),toes=(50,12),point=rem.arms((-150,-10),(8,10)),
-                        left='open',right='fist',hands='right',wind=.62,nod=4,bend=dict(Spine=0))
+    out['empty'] = dict(idle,stance_yaw=52,chest_yaw=50,stand=dict(front=22,back=25,reach=.865,flat=True,splay=(8,60)),toes=(75,8),point=rem.arms((-142,-12),(-8,16)),
+                        left='open',right='fist',hands='right',wind=.62,nod=0,bend=dict(Spine=-16))
+    fight = dict(idle,hands='right',left='loose',blade=[10]*32)
+    out['lunge'] = dict(fight,stand=dict(front=27,back=24,reach=.93,flat=True,splay=(10,20)),point=rem.arms((20,10),(-150,-120)),stance_yaw=10,chest_yaw=5,wind=.9)
+    out['cut'] = dict(fight,blade=[150]*32,stand=dict(front=17,back=18,reach=.95,flat=True,splay=(10,30)),point=rem.arms((70,130),(40,110)),hands='both',stance_yaw=30,chest_yaw=40,wind=.5)
+    out['kick'] = dict(fight,blade=[-30]*32,point={**rem.arms((-100,-40),(-60,20)),'LeftUpLeg':(20,1.),'LeftLeg':(0,1.),'RightUpLeg':(-95,1.),'RightLeg':(-92,1.)},stand=None,wind=.7,bend=dict(Spine=-14))
+    out['run'] = dict(source='Pro Sword and Shield Pack/sword and shield run',frames=[1,5],loop=True,cancel=0,period=16,hands='right',left='fist',right='fist',blade=[190,190],wind=1.1,bend=dict(Spine=10))
     out['side'] = turned(20,6,(-96,-78),(-84,-70),left='loose',right='loose')
     out['front'] = turned(90,9,(-132,-128),(-48,-52),left='open',right='open')
     out['threequarter'] = turned(45,7.5,(-112,-100),(-70,-62),left='loose',right='loose')
@@ -86,7 +92,7 @@ def blender(asked, out):
     with place:
         run = subprocess.run([gate.BLENDER,'-b','--factory-startup','--python-exit-code','1','-P',str(Path(__file__).resolve()),'--',*asked],env={**os.environ,'KAGE_OUT':str(out)},
                              capture_output=True,text=True,encoding='utf-8',errors='replace')
-    return (run.stdout+run.stderr)[-3000:] if run.returncode else ''
+    return (run.stdout+run.stderr)[-1500:] if run.returncode else ''
 
 
 def render(out, asked):

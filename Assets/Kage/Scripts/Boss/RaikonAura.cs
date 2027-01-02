@@ -391,9 +391,11 @@ namespace Kage
             // hers lights up with every blow, so it is brighter pink then: the white is kept for what nothing stops
             float hot = Mathf.Clamp01(_flare * 1.6f), white = _driven ? Mathf.InverseLerp(0.5f, 0.75f, _flare) : hot, wide = 1f + 0.6f * _surge;
             Color line = Color.Lerp(Color.Lerp(_style.dark, _style.flame, look.lineLit * Mathf.Lerp(1f, flick, 0.5f)), Vfx.Danger(Color.white), white);
-            _line.Draw(body, Mathf.Lerp(look.line * wide, _style.hotLine, hot), line, _alive, Vfx.Hollow ? 1f : 1f + hot, _groundY - 0.012f, _cloth);
+            // light laid over the act's pale ground comes out white, and white in magenta would say that a parry helps: an echo's warning is a broad flat line with hardly a glow
+            bool warns = Vfx.Hollow && white > 0.3f;
+            _line.Draw(body, Mathf.Lerp(look.line * wide, warns ? Mathf.Max(_style.hotLine, 0.055f) : _style.hotLine, hot), line, _alive, Vfx.Hollow ? 1f : 1f + hot, _groundY - 0.012f, _cloth);
             float glow = Mathf.Lerp(look.glow * wide * (1f + 0.25f * sway), 0.078f, hot);
-            _glowRing.Draw(body, glow, white > 0.3f ? Vfx.Danger(_style.glow) : _style.glow, Mathf.Lerp(look.glowAdd * (1f + _surge), _style.hotGlow, hot) * _alive, Vfx.Hollow && white > 0.3f ? 0.8f : 1.4f, _groundY - 0.012f, _cloth);
+            _glowRing.Draw(body, glow, white > 0.3f ? Vfx.Danger(_style.glow) : _style.glow, Mathf.Lerp(look.glowAdd * (1f + _surge), _style.hotGlow, hot) * _alive, warns ? 0.15f : 1.4f, _groundY - 0.012f, _cloth);
         }
 
         /// <summary>

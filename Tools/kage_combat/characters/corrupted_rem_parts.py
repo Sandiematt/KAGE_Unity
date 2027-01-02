@@ -1,138 +1,155 @@
 """Corrupted Rem, put together. Needs Blender. Millimetres, upright: +X his left, -Y ahead, +Z up.
 
-Each part of him is a module with a class that this one inherits: corrupted_rem_body.py (Body: the owner's own model, posed by its weights), corrupted_rem_head.py, corrupted_rem_hands.py (Hands),
-corrupted_rem_cloth.py (Cloth) and corrupted_rem_sword.py (Zankyo). This file holds what they share: where his arms and his sword are, and the order of a drawing.
+He is made of parts traced from the owner's pictures: each garment by itself, with a few flat hard-edged tones and its ink line, laid in the picture plane and led by the skeleton. How that works is in
+corrupted_rem_flat.py, what lies before what and the order of a drawing in corrupted_rem_order.py. Each part of him is a module with its patterns (pixels of the pictures) and a class that this one
+inherits: corrupted_rem_head.py, corrupted_rem_trunk.py, corrupted_rem_coat.py, corrupted_rem_legs.py; the sword is corrupted_rem_sword.py. corrupted_rem_trace.py makes their sheets, and
+corrupted_rem_view.py shows a pose without Blender.
 
 Clip fields over those of moves.py. One value for the clip, or one per exposure:
   blade    the sword in his right hand. He has no scabbard: with carry 'none' it is not there
   hands    'right', or 'both': his left hand is on the grip where it can reach it
+  hold     mm from his right hand to his left one on the grip: -6 (behind it) by itself, ahead of it in his stance. Between the two it slides along the grip
+  slide    mm the grip has slid forward through his right hand      roll   the sword turned about its haft, in half turns: 1 has the edge up
   left, right   what an empty hand does: 'fist', 'loose', 'open', 'claw' (spread and hooked: the live claw sits on it) or 'point'
-  hold     mm from his right hand to his left one on the grip: BEHIND (-6, by itself) or AHEAD, as in his stance. Between the two it slides along the grip
-  slide    mm the grip has slid forward through his right hand  roll   the sword turned about its haft, in half turns: 1 has the edge up
   wind     0 hangs, .3 is his stance, 1.3 streams straight back, below 0 it blows from behind
-  nod      degrees his head is bowed
-  toes     (right, left): degrees each foot points toward the camera. Each may be a list
-  air      1: the deck does not tip his sword up
-
-The camera looks along +X from his right side, so what is nearer has the smaller x. Nobody sees a thing move along X: what covers what is settled that way and by nothing else.
+  nod      degrees his head is bowed          toes   (right, left): degrees each foot points toward the camera          air   1: the deck does not tip his sword up
 """
-from math import cos, radians, sin
-from pathlib import Path
+import json
+import os
+from math import atan2, degrees
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector as V
-from costume import X, Y, Z, srgb
+from costume import X, Y, Z
 from wardrobe import SIDES, ArmorCostume
-from characters.raikon_parts import INNER, Shape, WIND
-from characters.shizune_parts import Screen, ShizuneCostume
+from characters.raikon_parts import WIND
 from characters.soma_parts import SomaCostume
-from characters.corrupted_rem import BEHIND, CHARACTER, PAINT, TONES, UNLIT
-from characters.corrupted_rem_body import Body, matrix
-from characters.corrupted_rem_cloth import BELT, Cloth
-from characters.corrupted_rem_garments import Garments
-from characters.corrupted_rem_hands import Hands
-from characters.corrupted_rem_head import BAND, TIE, at as head_at, band, crescent, face, hair, knot, skin, tail
-from characters.corrupted_rem_sword import LINE, zankyo
+from characters.corrupted_rem import BEHIND, TIP
+from characters.corrupted_rem_body import Body
+from characters.corrupted_rem_coat import Coat
+from characters.corrupted_rem_flat import HERE, Figure
+from characters.corrupted_rem_head import Head
+from characters.corrupted_rem_legs import Legs
+from characters.corrupted_rem_order import ORDER, drawn, placed
+from characters.corrupted_rem_sword import LINE
+from characters.corrupted_rem_trunk import Trunk
 
-CONTOUR = .46           # the strong line round him: as fine as in the owner's pictures
-WRIST = 3.0             # from his wrist to the middle of his fist, mm
+CELL = .7               # mm between the places of the net a part is drawn on
+STEP = 1.5              # mm of depth between one part and the next
 NUMBERS = dict(slide=0.,roll=0.,air=0.,hold=BEHIND)
 WORDS = dict(hands='right',left='loose',right='fist')
-SEAT = V(CHARACTER['head']['offset'])   # the middle of his skull from the Head bone, in the head's own axes
 
 
-def boot():
-    """Nothing: his feet are the model's."""
+def nothing():
+    """What the wardrobe wants to mount, and he has not: a speck, never drawn."""
     from parts import Solid
     s = Solid()
-    s.profile(V(),X,Y,[(-.1,.1,.1),(.1,.1,.1)],['dark'],n=4)
+    s.profile(V(),X,Y,[(-.1,.1,.1),(.1,.1,.1)],['seam'],n=4)
     return s
 
 
-class RemCostume(Hands, Garments, Body, Cloth, SomaCostume):
+def boot():
+    return nothing()
+
+
+def face():
+    return nothing(), nothing()
+
+
+def zankyo():
+    """The sword as a bar, for the deck to push against. What is seen is the traced one."""
+    from parts import Solid
+    s = Solid()
+    s.loft([[V((x,y,z)) for y,z in ((-.1,-1.),(.1,-1.),(.1,1.),(-.1,1.))] for x in (LINE[0][0],20,40)]+[[V((TIP[0],y,TIP[1])) for y in (-.01,.01,.01,-.01)]],['seam']*3)
+    return s
+
+
+class RemCostume(Head, Trunk, Coat, Legs, Figure, Body, SomaCostume):
     legs, shins, torso = 1.074, .890, 1.307       # the owner's model at 51 mm a metre. His hips and ankles stand where the rig's do, his trunk is longer
 
     def __init__(self, rig, body, emission, who):
-        self.outer, self.hand_axes, self.fields, self.sheets_ink = {}, {}, None, {}
+        self.outer, self.hand_axes, self.fields = {}, {}, None
         ArmorCostume.__init__(self,rig,body,emission,who)
-        self.dye = dict(rose='glovelit',knuckle='glovelit',red='glove',plate='glove')
-        for name,index in self.paint.items():
-            if name in TONES:
-                ShizuneCostume.cel(self.materials[index],PAINT[name],*TONES[name])
-            elif name in UNLIT:
-                self.flat_paint(self.materials[index],PAINT[name])
-        self.pictured(self.materials[self.paint['body']],'corrupted_rem_paint.png')
-        self.pictured(self.materials[self.paint['cloth']],'corrupted_rem_cloth.png',inside=.50)
-        self.ink_sheet = bpy.data.materials.new('Cloth ink')
-        self.ink_sheet.use_nodes = True
-        nodes = self.ink_sheet.node_tree.nodes
-        nodes.clear()
-        e, o = nodes.new('ShaderNodeEmission'), nodes.new('ShaderNodeOutputMaterial')
-        self.ink_sheet.node_tree.links.new(e.outputs[0],o.inputs[0])
-        self.pictured(self.ink_sheet,'corrupted_rem_cloth_ink.png',flat=PAINT['seam'])
-        self.edge_line = self.materials[-1]
         for side in SIDES:
             bpy.data.objects.remove(self.parts.pop(side+' boot'))
-        self.parts['Mask'].modifiers['Ink contour'].thickness = -INNER*self.ink
-        self.models, self.casts, self.caught = {}, {}, None
+        for name in ('Mask','Eyes'):
+            bpy.data.objects.remove(self.parts.pop(name))
+        self.eyes = None
+        self.models, self.casts, self.caught, self.front = {}, {}, None, None
         self.weights, self.sheets, self.steel, self.scabbard_way, self.corners = {}, {}, None, None, None
-        self.lows, self.turns_of, self.front, self.tail_grids = {}, {}, None, {}
+        self.lows, self.nets, self.painted_, self.paints = {}, {}, {}, {}
+        for name in ('head','trunk','coat','legs','sword'):
+            self.open_sheet(name)
+        # A painted edge is as sharp as the pixels it falls on: Blender's own filter would spread it over one and a half.
+        bpy.context.scene.render.filter_size = .9
         self.begin()
 
-    # ---- paint ----
-    @staticmethod
-    def flat_paint(material, paint):
-        tree = material.node_tree
-        glow = next(n for n in tree.nodes if n.type=='EMISSION').inputs[0]
-        for wire in list(glow.links):
-            tree.links.remove(wire)
-        glow.default_value = (*srgb(paint),1)
+    # ---- paint and nets ----
+    def paint_of(self, sheet):
+        """One material for each sheet: its flat tones as they are, and nothing where it is clear."""
+        if sheet in self.paints:
+            return self.paints[sheet]
+        m = self.paints[sheet] = bpy.data.materials.new('Traced '+sheet)
+        m.use_nodes = True
+        nodes, link = m.node_tree.nodes, m.node_tree.links.new
+        nodes.clear()
+        at, picture, glow, clear, mix, out, cut = (nodes.new('ShaderNode'+n) for n in ('UVMap','TexImage','Emission','BsdfTransparent','MixShader','OutputMaterial','Math'))
+        at.uv_map = 'paint'
+        picture.image = bpy.data.images.load(str(HERE/f'corrupted_rem_{sheet}.png'))
+        picture.extension = 'CLIP'
+        cut.operation, cut.inputs[1].default_value = 'GREATER_THAN', .42
+        for a,b in ((at.outputs[0],picture.inputs[0]),(picture.outputs[0],glow.inputs[0]),(picture.outputs[1],cut.inputs[0]),(cut.outputs[0],mix.inputs[0]),(clear.outputs[0],mix.inputs[1]),
+                    (glow.outputs[0],mix.inputs[2]),(mix.outputs[0],out.inputs[0])):
+            link(a,b)
+        return m
 
-    @staticmethod
-    def pictured(material, name, inside=1., flat=None):
-        """A material that is a picture beside this file, as it stands: flat tones, and nothing where the picture is clear. inside: how dark the other side of a cloth is."""
-        tree = material.node_tree
-        nodes, link = tree.nodes, tree.links.new
-        glow, out = next(n for n in nodes if n.type=='EMISSION'), next(n for n in nodes if n.type=='OUTPUT_MATERIAL')
-        for wire in list(glow.inputs[0].links):
-            tree.links.remove(wire)
-        place, picture = nodes.new('ShaderNodeUVMap'), nodes.new('ShaderNodeTexImage')
-        place.uv_map = 'paint'
-        picture.image = bpy.data.images.load(str(Path(__file__).with_name(name)))
-        picture.interpolation = 'Linear'
-        link(place.outputs[0],picture.inputs[0])
-        if flat:
-            glow.inputs[0].default_value = (*srgb(flat),1)
-        elif inside<1:
-            side, mix = nodes.new('ShaderNodeNewGeometry'), nodes.new('ShaderNodeVectorMath')
-            mix.operation = 'SCALE'
-            level = nodes.new('ShaderNodeMapRange')
-            level.inputs[3].default_value, level.inputs[4].default_value = 1., inside
-            link(side.outputs['Backfacing'],level.inputs[0])
-            link(picture.outputs[0],mix.inputs[0])
-            link(level.outputs[0],mix.inputs['Scale'])
-            link(mix.outputs[0],glow.inputs[0])
-        else:
-            link(picture.outputs[0],glow.inputs[0])
-        if name.startswith('corrupted_rem_cloth'):
-            clear, blend, cut = nodes.new('ShaderNodeBsdfTransparent'), nodes.new('ShaderNodeMixShader'), nodes.new('ShaderNodeMath')
-            cut.operation = 'GREATER_THAN'
-            cut.inputs[1].default_value = .5
-            link(picture.outputs[1],cut.inputs[0])
-            link(cut.outputs[0],blend.inputs[0])
-            link(clear.outputs[0],blend.inputs[1])
-            link(glow.outputs[0],blend.inputs[2])
-            link(blend.outputs[0],out.inputs[0])
+    def net(self, part):
+        """The net a part is drawn on: its places in the picture, their places in the sheet, and the faces that have paint."""
+        if part in self.nets:
+            return self.nets[part]
+        d = self.parts_of[part]
+        image = self.paint_of(d['sheet']).node_tree.nodes['Image Texture'].image
+        if d['sheet'] not in self.sheets:
+            self.sheets[d['sheet']] = np.array(image.pixels[:],np.float32).reshape(image.size[1],image.size[0],4)[::-1,:,3]
+        x, y, w, h = d['px']
+        cover = self.sheets[d['sheet']][y:y+h,x:x+w]
+        n, m = max(1,int(np.ceil(d['wide']/CELL))), max(1,int(np.ceil(d['high']/CELL)))
+        gx, gy = np.meshgrid(np.linspace(0,1,n+1),np.linspace(0,1,m+1))
+        faces = [(j*(n+1)+i,(j+1)*(n+1)+i,(j+1)*(n+1)+i+1,j*(n+1)+i+1) for j in range(m) for i in range(n)
+                 if cover[max(0,int(j/m*h)-1):int((j+1)/m*h)+2,max(0,int(i/n*w)-1):int((i+1)/n*w)+2].max()>.2]
+        used = np.unique(np.array(faces))
+        new = np.full((n+1)*(m+1),-1)
+        new[used] = np.arange(len(used))
+        gx, gy = gx.ravel()[used], gy.ravel()[used]
+        u0, v0, u1, v1 = d['uv']
+        self.nets[part] = placed(d,gx,gy), np.stack([u0+(u1-u0)*gx,v1-(v1-v0)*gy],1), [tuple(new[list(f)].tolist()) for f in faces]
+        return self.nets[part]
 
-    def cloth_contour(self, name, ob):
-        """The strong line round him goes round his loose cloth as well: a black copy far behind him, a little larger."""
-        copy = bpy.data.objects.new(name+' ink',ob.data)
-        bpy.context.scene.collection.objects.link(copy)
-        copy.parent = ob
-        for slot in range(len(copy.material_slots)):
-            copy.material_slots[slot].link = 'OBJECT'
-            copy.material_slots[slot].material = self.ink_sheet
-        self.sheets_ink[name] = copy
+    def lay(self, name, part, mapping):
+        if not self.drawing:
+            return
+        places, uv, faces = self.net(part)
+        if name not in self.painted_:
+            data = bpy.data.meshes.new(name)
+            data.from_pydata(np.zeros((len(places),3)).tolist(),[],faces)
+            data.materials.append(self.paint_of(self.parts_of[part]['sheet']))
+            corner = np.empty(len(data.loops),int)
+            data.loops.foreach_get('vertex_index',corner)
+            data.uv_layers.new(name='paint').data.foreach_set('uv',uv[corner].astype(np.float32).ravel())
+            ob = self.painted_[name] = bpy.data.objects.new(name,data)
+            ob.scale = (.001,)*3
+            bpy.context.scene.collection.objects.link(ob)
+        ob = self.painted_[name]
+        q = mapping(places)
+        ob.data.vertices.foreach_set('co',np.stack([np.full(len(q),(len(ORDER)/2-ORDER.index(name))*STEP),-q[:,0],q[:,1]],1).astype(np.float32).ravel())
+        ob.data.update()
+        ob.hide_render = False
+        self.shown.add(name)
+
+    def hang(self, part, path, stiff, drag):
+        guide = [V((0,-p[0],p[1]))+self.travel_now for p in path]
+        chain = self.solve('Chain '+part,guide,V((0,.03*(self.wind-.3),0)),stiff,drag,(),.6)
+        return [np.array((-(p-self.travel_now).y,(p-self.travel_now).z)) for p in chain]
 
     # ---- fields ----
     def asked(self, clip, frame):
@@ -160,158 +177,68 @@ class RemCostume(Hands, Garments, Body, Cloth, SomaCostume):
     def at_frame(self, name, default, frame):
         return self.fields[name] if self.fields and name in self.fields else super().at_frame(name,default,frame)
 
-    @property
-    def toes(self):
-        return {side:self.read({**self.clip,'toes':way},'toes',0,self.now) for side,way in zip(SIDES,self.clip.get('toes',(0,0)))}
-
     # ---- a drawing ----
-    def step(self, frame, travel, cuffs, draw):
-        hip = self.position('Hips')
-        speed, spin = self.advance(hip+travel,self.frame('Hips')@X)
-        self.now = frame
-        self.settle_fields(frame)
-        s = self.strength = self.fields['wind']
-        self.lean = .5*min(14.,(abs(s)/.3)**2.5)*(1 if s>=0 else -1)
-        self.pose_body()
-        self.legs_now = {side:[V(self.bones_now[side+n][1]) for n in ('UpLeg','Leg','Foot')] for side in SIDES}
-        head, q = self.position('Head'), self.frame('Head')
-        self.skull_now = head+q@SEAT
-        self.tie_now = self.skull_now+q@head_at(*TIE), q
-        # The knot of the headband slides round to the side we see.
-        turn = self.head_turn(q)
-        self.knot_way = radians(104+70*turn) if turn>=0 else radians(104)
-        near = -1 if (q@X).x>=0 else 1
-        self.near = near
-        # The ends of the band come from the back of it.
-        y, w = BAND(3.0)
-        self.knot_now = self.skull_now+q@skin(near*2.75,y,.3), q
-        self.flesh = Screen(self.shape_now[self.screened]) if draw else None
-        self.tails(frame,travel,speed,spin,draw)
-        if draw:
-            self.front = Screen(np.concatenate([self.shape_now[self.screened],*(g.reshape(-1,3) for g in self.tail_grids.values())]))
-        self.arms_now = self.reach_arms(frame)
+    def flat_rig(self):
+        """The joints and the lean of hips, chest, head and feet, as the picture sees them: ahead and up, mm, and degrees."""
+        self.J = {n:np.array((-p[1],p[2])) for n,p in self.bones().items()}
+        lean = lambda n: -degrees(atan2(-(self.frame(n)@Z).y,(self.frame(n)@Z).z))
+        up = self.J['Neck']-self.J['Spine1']
+        self.A = dict(hips=lean('Hips'),chest=-degrees(atan2(*up)),head=lean('Head'),RightFoot=lean('RightFoot'),LeftFoot=lean('LeftFoot'),
+                      hips_yaw=self.yaw_of('Hips'),chest_yaw=self.yaw_of('Spine2'),head_yaw=self.yaw_of('Head'),toes=[float(t) for t in self.toes_now()])
+
+    def yaw_of(self, name):
+        """Degrees a bone is turned from profile toward us."""
+        across = self.frame(name)@X
+        return -degrees(atan2(across.y,across.x))
+
+    def toes_now(self):
+        return [self.read({**self.clip,'toes':way},'toes',0,self.now) for way in self.clip.get('toes',(0,0))]
+
+    def sword_at(self, hand):
         held = self.held[0]
-        hand, axis = self.arms_now['Right'][2], self.turn_now
-        self.pommel_now = hand+axis@V((-9.9+self.fields['slide'],0,-.5))
-        self.ribbons(frame,travel,speed,spin,draw)
-        self.belt(frame,travel,speed,spin,draw)
-        self.tassel(frame,travel,speed,spin,draw)
-        swing = self.swing_tail(frame,travel,speed,spin,draw)
-        if not draw:
-            return
-        self.body_drawn()
-        self.collar()
-        self.head_drawn(swing)
-        for side in SIDES:
-            _, elbow, hand, haft = self.arms_now[side]
-            low = (hand-elbow).normalized()
-            self.hand(side,elbow,hand,haft,low)
-            # The last turn of the wrapping, over the seam between the arm and the hand.
-            cuff = Shape()
-            cuff.cord([hand-low*d for d in (5.0,4.7,3.4,2.2,1.9)],[1.45,1.62,1.60,1.50,1.30],'glovelit' if side=='Left' else lambda i,j: 'bandage' if i==1 else 'glovelit',n=14)
-            self.articulated(side+' cuff',side+'ForeArm',cuff)
-            self.bell(side)
-        ob = self.parts['Held weapon']
-        hull = ob.modifiers['Ink contour']
-        if not hull.vertex_group:
-            self.share(ob,held.solid.ink)
-            self.wash(ob,held.solid.tones)
-            ob.data.polygons.foreach_set('use_smooth',[True]*len(ob.data.polygons))
-            ob.data.set_sharp_from_angle(angle=radians(30))
-        hull.thickness = -.24*self.ink
-        self.contour('Held weapon',self.turn_now.transposed()@X)
-        ob.hide_render = held.at=='none'
-        for o in self.outer.values():
-            o.modifiers['Ink contour'].thickness = -CONTOUR*self.ink
-        for key,o in self.outer.items():
-            o.hide_render = self.parts[key[:-8]].hide_render
-
-    def head_turn(self, q):
-        """-1 when he looks at us, 0 from beside, 1 when his back is to us."""
-        return max(-1.,min(1.,(q@-Y).x))
-
-    def head_drawn(self, swing):
-        q, at = self.frame('Head'), self.skull_now
-        turn = q.to_matrix()
-        self.contour('Mask',q.inverted()@X)
-        self.rigid('Hair','Head',hair,at,turn)
-        neck = Shape()
-        low, high = V(self.bones_now['Neck'][1]), at+q@V((0,1.4,-4.6))
-        neck.cord([low-self.frame('Spine2')@Z*1.5,low.lerp(high,.5)-q@Y*.0,high],[2.7,2.9,3.3],'face',n=16)
-        self.articulated('Neck','Head',neck,0)
-        self.rigid('Band','Head',band,at,turn)
-        look = self.head_turn(q)
-        # The crescent: in the middle of his brow from ahead, on our side of it from beside.
-        a = self.near*radians(43)*(1-abs(look))**.7
-        outer, inner = crescent()
-        y, w = BAND(a)
-        points = []
-        for ring in (outer,inner):
-            for px,pz in ring:
-                points.append(skin(a+self.near*px*-.16,y-pz/.0190-4,.66))
-        n = len(outer)
-        if 'Crescent' not in self.models:
-            m = self.models['Crescent'] = Shape()
-            m.vertices, m.faces = points, [(i,i+1,n+i+1,n+i) for i in range(n-1)]
-            m.colors = ['white']*len(m.faces)
-        self.lay('Crescent','Head',np.array([tuple(at+q@p) for p in points]),self.models['Crescent'],0,contour=False).hide_render = look>.55
-        way = self.knot_way
-        y, w = BAND(way)
-        place, out = skin(self.near*way,y,.35), (skin(self.near*way,y,3.)-skin(self.near*way,y,.35)).normalized()
-        side = Z.cross(out).normalized()
-        self.rigid('Knot','Head',knot,at+q@place,(q.to_matrix()@Matrix((out,side,out.cross(side))).transposed()))
-        if 'Ponytail' not in self.models:
-            m = self.models['Ponytail'] = tail()
-            self.tail_points = np.array([tuple(v) for v in m.vertices])
-        root, way, moved = swing
-        p = self.tail_points@matrix(q).T+np.array(tuple(at))
-        along = np.clip((p-np.array(tuple(root)))@np.array(tuple(way))/11.,0,1)
-        k = along*5
-        low = np.minimum(4,k.astype(int))
-        p += moved[low]+(moved[low+1]-moved[low])*(k-low)[:,None]
-        self.lay('Ponytail','Head',p,self.models['Ponytail'],INNER)
-        self.eyes.hide_render = not self.clip.get('wake',-1e9)<=self.now<self.clip.get('dies',1e9)
-        self.eye_facing = (q@Y).x>-.3
-        self.eye = (at+q@skin(self.near*radians(38),676,.1))*.001
-
-    # ---- arms and sword ----
-    def room(self, points):
-        """How far toward the camera his sword must be held to pass outside all he wears, mm."""
-        return min(40,max(0,float(self.front.need(points,True,1.5).max()))) if self.front is not None else 0
-
-    def reach_arms(self, frame):
-        held, = self.held
-        f, scale = self.fields, self.rig.matrix_world.to_scale()
         held.world = None
         self.turn_now = Matrix.Identity(3)
-        out = {}
-        for side in SIDES:
-            shoulder, bend, wrist = (V(self.bones_now[side+n][1]) for n in ('Arm','ForeArm','Hand'))
-            upper, lower = (bend-shoulder).length, (wrist-bend).length+WRIST
-            hand, haft = wrist+(wrist-bend).normalized()*WRIST, None
-            if side=='Right' and held.at=='hand':
-                turn, lift = self.cleared('zankyo',held.solid.vertices,held.aim,held.yaw,hand.z,f['slide'],f['roll'])
-                hand = hand+Z*lift
-                spine = (LINE+np.array((f['slide'],0,0)))@np.array(turn).T
-                hand.x -= self.room(spine+np.array(tuple(hand)))
-                self.turn_now, haft = turn, turn@X
-                held.world = Matrix.LocRotScale((hand+haft*f['slide'])/1000,turn.to_quaternion(),scale)
-            elif side=='Left' and f['hands']=='both' and held.at=='hand':
-                right, blade = out['Right'][2], out['Right'][3]
-                # As near to where the clip has it as his arm reaches, on the grip and off his other hand.
-                want = f['hold']
-                spots = [want+d for d in (0,.5,-.5,1,-1,1.5,-1.5)]
-                spot = next((d for d in spots if V((0,*(right+blade*d-shoulder).yz)).length<=(upper+lower)*1.03),None)
-                if spot is not None:
-                    hand, haft = right+blade*spot, blade
-            elbow = self.bent(shoulder,bend,hand,upper,lower)
-            out[side] = shoulder, elbow, hand, haft
-            self.aim_arm(side,shoulder,elbow,hand)
-        return out
+        if held.at!='hand':
+            return None
+        f = self.fields
+        self.turn_now, lift = self.cleared('zankyo',held.solid.vertices,held.aim,held.yaw,float(hand[1]),f['slide'],f['roll'])
+        on, up = self.turn_now@X, self.turn_now@Z
+        return dict(on=[-on.y,on.z],up=[-up.y,up.z],lift=float(lift))
+
+    def step(self, frame, travel, cuffs, draw):
+        hip = self.position('Hips')
+        self.advance(hip+travel,self.frame('Hips')@X)
+        self.now, self.drawing, self.shown, self.travel_now = frame, draw, set(), travel
+        self.settle_fields(frame)
+        self.wind = self.strength = self.fields['wind']
+        self.flat_rig()
+        drawn(self)
+        q = self.frame('Head')
+        self.eye, self.eye_facing = V((-.02,-(self.T['skull'][0]+5.2)/1000,(self.T['skull'][1]+1.4)/1000)), (q@Y).x>-.3
+        if not draw:
+            return
+        for name,ob in self.painted_.items():
+            ob.hide_render = name not in self.shown
+        held = self.held[0]
+        self.parts['Held weapon'].hide_render = True
+        if self.sword:
+            at = self.T['grip']
+            held.world = Matrix.LocRotScale(V((0,-at[0],at[1]))/1000,self.turn_now.to_quaternion(),self.rig.matrix_world.to_scale())
+        if os.environ.get('KAGE_POSES'):
+            self.write_pose(os.environ['KAGE_POSES'])
+
+    def write_pose(self, path):
+        """For corrupted_rem_view.py: what the rig says of this drawing."""
+        plain = lambda v: [round(float(x),3) for x in v]
+        name = next(k for k,c in self.who['clips'].items() if c.get('source')==self.clip.get('source') and c.get('frames')==self.clip.get('frames') and c.get('point')==self.clip.get('point'))
+        data = dict(J={n:plain(p) for n,p in self.J.items()},A=self.A,fields=self.fields,wind=self.wind,now=self.now,sword=self.sword,exposure=self.exposure,
+                    clip={k:self.clip[k] for k in ('frames','loop','pendulum','period') if k in self.clip})
+        with open(path,'a') as f:
+            f.write(json.dumps([name,data])+'\n')
 
     def measure(self):
-        """The soles of the model, with their ink, where this pose has them."""
-        sole = self.soles()-.45*self.ink
+        """The soles, with their ink, where this pose has them."""
+        sole = self.soles()
         pads = {**self.who.get('pads',{})}
         if getattr(self,'falls',False):
             pads.update(self.who.get('lying',{}))
@@ -319,6 +246,5 @@ class RemCostume(Hands, Garments, Body, Cloth, SomaCostume):
         return sole/1000, body, [self.position(s+'Leg').lerp(self.position(s+'Foot'),.55) for s in SIDES]
 
     def anchors(self):
-        arms = {name+side[0]:self.arms_now[side][k]/1000 for side in SIDES for name,k in (('elbow',1),('hand',2))}
-        q = self.frame('Head')
-        return dict(eyes=(self.skull_now+q@skin(self.near*radians(38),676,.4))/1000, **arms)
+        spot = lambda name: V((0,-self.T[name][0],self.T[name][1]))/1000
+        return dict(eyes=self.eye,handR=spot('Righthand'),handL=spot('Lefthand'),elbowR=spot('Rightelbow'),elbowL=spot('Leftelbow'))
