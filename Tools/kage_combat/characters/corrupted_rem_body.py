@@ -20,6 +20,15 @@ def matrix(q):
     return np.array(q.to_matrix())
 
 
+def held(rest, now, free=45., more=13.):
+    """A collar bone stays within what a shoulder can do, degrees from how it rests on the chest. Blended between two poses, the rig's may go round the long way, and his arms would change sides."""
+    a, b = V(rest), V(now)
+    angle = np.degrees(a.angle(b))
+    if angle<=free:
+        return now
+    return np.array(tuple(a.normalized().slerp(b.normalized(),(free+more*(1-np.exp((free-angle)/25)))/angle)))*b.length
+
+
 class Body:
     def begin(self):
         self.joint = {n:np.array(p) for n,p in JOINT.items()}
@@ -50,7 +59,8 @@ class Body:
             place = out['Spine2']+chest@(self.joint[side+'Shoulder']-self.joint['Spine2'])
             out[side+'Shoulder'] = place
             for b,end in (('Shoulder','Arm'),('Arm','ForeArm'),('ForeArm','Hand')):
-                place = place+turn(side+b)@(self.joint[side+end]-self.joint[side+b])
+                bone = self.joint[side+end]-self.joint[side+b]
+                place = place+(held(chest@bone,turn(side+b)@bone) if b=='Shoulder' else turn(side+b)@bone)
                 out[side+end] = place
         return out
 

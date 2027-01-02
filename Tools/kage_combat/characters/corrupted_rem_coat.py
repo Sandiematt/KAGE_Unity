@@ -7,6 +7,7 @@ without any it hangs. Its breadth goes over from one to the other without a step
 from math import cos, radians, sin
 import numpy as np
 from characters.corrupted_rem_flat import JOINTS, Fixed, dense, frames, lerp, place, rot
+from characters.corrupted_rem_legs import mirrored
 from characters.corrupted_rem_net import Net, ribs
 
 BACK = dict(picture='side', tones=('ink', 'coat', 'violet'), torn=True,
@@ -33,7 +34,7 @@ SIDE = dict(picture='side', tones=('ink', 'coat', 'violet'), torn=True,
     over=[([(229,466),(240,460),(287,500),(287,530),(262,522),(250,509),(234,492)],'ink'), ([(207,446),(207,432),(246,430),(246,470),(228,458)],'ink'), ([(222,462),(229,455),(244,470),(240,520),(232,560),(222,575),(215,520),(226,487)],'coat'), ([(246,520),(242,470),(246,462),(264,500),(262,530)],'ink')],
     line=[(226,440),(222,500),(206,560),(182,620),(150,680),(112,738),(76,790),(44,850)])
 SIDE_BLOWN = dict(picture='wide', tones=('ink', 'coat', 'violet'), torn=True,
-    outline=[(1104,546),(1100,553),(1074,554),(1060,580),(1040,593),(1002,622),(966,648),(942,668),(928,682),(918,690),(880,708),(845,745),(845,775),(880,772),(900,760),(930,752),(946,735),(947,726),(958,732),(980,710),(996,692),(1014,674),(1042,660),(1052,634),(1063,622),(1086,618),(1128,616),(1150,602),(1166,580),(1180,548)],
+    outline=[(1104,546),(1100,553),(1074,554),(1060,580),(1040,593),(1002,622),(966,648),(942,668),(928,682),(918,690),(880,708),(845,745),(843,765),(857,765),(866,761),(884,766),(900,760),(930,752),(946,735),(947,726),(958,732),(980,710),(996,692),(1014,674),(1042,660),(1052,634),(1063,622),(1086,618),(1128,616),(1150,602),(1166,580),(1180,548)],
     under=[([(1104,534),(1184,534),(1180,552),(1100,554)],'ink')],
     over=[([(1034,645),(1046,629),(1062,632),(1044,662)],'ink')],
     line=[(1142,546),(1116,574),(1082,600),(1042,624),(1002,648),(962,680),(922,712),(868,752)])
@@ -71,6 +72,23 @@ KNOT = dict(picture='wide', tones=('ink', 'tail'),
     outline=[(1188,546),(1194,536),(1198,529),(1210,528),(1217,533),(1219,542),(1212,548),(1204,549),(1203,546),(1194,552)],
     at=(1203,540))
 
+# From behind: the two tails, violet along the slit and along the hem.
+TAIL_LEFT = dict(picture='back', tones=('ink','coat','violet'), torn=True,
+    outline=[(626,436),(673,436),(674,500),(668,560),(661,612),(658,660),(658,698),(654,700),(648,692),(640,685),(636,689),(630,682),(625,676),(612,686),(602,692),(597,697),(596,690),(602,676),(601,668),(590,682),(580,684),(574,690),(566,698),(560,710),(552,730),(546,728),(540,716),(528,716),(528,700),(545,680),(560,660),(549,664),(552,650),(566,612),(584,570),(592,545),(600,508),(604,490),(613,468),(612,448)],
+    under=[([(626,438),(626,424),(676,424),(674,500),(660,470)],'ink')],
+    line=[(650,428),(641,500),(626,570),(606,630),(586,680),(558,722)])
+TAIL_RIGHT = dict(picture='back', tones=('ink','coat','violet'), torn=True,
+    outline=[(672,436),(726,436),(737,448),(736,466),(746,494),(754,530),(763,575),(771,608),(775,640),(788,664),(797,690),(806,715),(812,740),(806,748),(796,740),(786,726),(776,712),(768,712),(760,700),(748,686),(738,678),(728,684),(722,668),(716,660),(704,648),(694,643),(687,646),(684,600),(680,560),(674,515)],
+    under=[([(670,438),(670,424),(726,424),(726,438)],'ink')],
+    line=[(700,428),(708,500),(720,570),(736,630),(758,680),(800,738)])
+
+# Square to us: the two front panels, cut away to both sides.
+SKIRT_RIGHT = dict(picture='front', tones=('ink','coat','violet'), torn=True,
+    outline=[(418,596),(484,596),(476,640),(440,720),(397,836),(372,895),(342,960),(322,1014),(315,1004),(312,992),(305,997),(298,986),(288,1000),(278,1010),(262,1024),(250,1042),(238,1034),(225,1052),(210,1077),(195,1092),(178,1088),(180,1040),(200,1000),(236,950),(286,880),(320,830),(348,770),(383,685),(403,628),(406,612)],
+    under=[([(408,612),(416,580),(500,580),(484,640),(440,660)],'ink')],
+    line=[(456,588),(436,680),(396,780),(344,870),(288,950),(206,1070)])
+SKIRT_LEFT = mirrored(SKIRT_RIGHT,1026)
+
 # Paints of this sheet alone.
 TONES = dict(sash=(140,122,143),tail=(192,168,176),violetdim=(119,76,127))
 LINKS, LONG = 8, 52.
@@ -86,9 +104,18 @@ PANELS = {
     'coat side':  (SIDE, SIDE_BLOWN, 3, 266., 196., (2.,8.)),
     'long end':   (END_LONG, END_LONG_BLOWN, 5, 270., 226., (1.5,7.)),
     'short end':  (END_SHORT, END_SHORT, 7, 272., 218., (1.5,8.)),
+    'skirt right':(SKIRT_RIGHT, SKIRT_RIGHT, 10, 262., 196., (1.5,6.)),
+    'skirt left': (SKIRT_LEFT, SKIRT_LEFT, 11, 278., 204., (1.5,6.)),
+    'tail left':  (TAIL_LEFT, TAIL_LEFT, 8, 262., 186., (2.,8.)),
+    'tail right': (TAIL_RIGHT, TAIL_RIGHT, 9, 268., 192., (2.,8.)),
 }
 # Blown, it flies behind the tail it lay on.
 OVER = {'coat back':'coat behind'}
+# What is seen of it from behind, and only from there, with the place each takes.
+BEHIND = {'tail left':'coat back','tail right':'coat side'}
+# And what is seen only when he stands square to us.
+SQUARE = {'skirt right':'coat side','skirt left':'coat back'}
+AHEAD = ('coat side','coat back','robe side','long end','short end','knot')
 PRINTS = {f'{part}|{way}':key for part,(calm,blown,*_) in PANELS.items() for way,key in (('calm',calm),('blown',blown)) if way=='calm' or key is not calm}
 STAMPS = {'belt':BELT, 'knot':KNOT}
 
@@ -115,6 +142,9 @@ def told(key):
 TOLD = {part:(told(calm),told(blown)) for part,(calm,blown,*_) in PANELS.items()}
 KNOT_CALM = 3.5            # mm the knot is further ahead in the side view than in the wide stance
 TOLD['short end'][0]['root'] = TOLD['short end'][0]['root']+(KNOT_CALM,0)
+for tail,way in (('tail left',203),('tail right',212),('skirt right',212),('skirt left',236)):            # painted hanging still: the wind takes them both the same way
+    a = TOLD[tail][0]['angles']
+    TOLD[tail] = (TOLD[tail][0],dict(TOLD[tail][0],angles=way+.5*(a-a.mean())))
 STREAMS = .3, .62           # the winds of the two pictures
 
 
@@ -123,34 +153,44 @@ class Coat:
         T, A = self.T, self.A
         facing = self.facing()
         front = min(1,max(0,(abs(A.get('hips_yaw',0))-44)/8))          # his belly toward us: the knot comes from the edge of him to the middle
-        blown = min(1,max(0,(self.wind-STREAMS[0])/(STREAMS[1]-STREAMS[0])))
+        blown, painted_ = (min(1,max(0,(w-STREAMS[0])/(STREAMS[1]-STREAMS[0]))) for w in (self.wind,self.paint_wind()))
         raised, other = self.bends('Right')[-1], self.bends('Left')[-1]
+        back = -155<(A.get('hips_yaw',0)+180)%360-180<-25
+        square = self.view()=='front' and max(abs(raised),abs(other))<30
         for part in PANELS:
-            turned, mix = 0., blown
+            turned, mix, paint = 0., blown, painted_
             shown = part!='inner' or abs(raised-other)>32          # the far tail shows only between his legs
+            away = [*(AHEAD if back else BEHIND),*(('coat side','coat back') if square else SQUARE)]
+            shown = shown and part not in away
             if part=='robe side':
                 turned = max(0,raised-8)*.92
             elif 'end' in part:
-                mix = front
-            self.panel(part,mix,turned,facing,shown)
+                mix = paint = front
+            self.panel(part,mix,turned,facing,shown,paint)
         self.lay('belt','belt',Fixed(JOINTS['wide']['belt'],T['belt']+rot((lerp(.9,0,front)*facing,0),T['hips_turn']),T['hips_turn'],facing,lerp(.93,1,front)))
-        self.lay('knot','knot',Fixed(JOINTS['wide']['belt'],T['belt']+rot((lerp(KNOT_CALM,0,front)*facing,0),T['hips_turn']),T['hips_turn'],facing))
+        if not back:
+            self.lay('knot','knot',Fixed(JOINTS['wide']['belt'],T['belt']+rot((lerp(KNOT_CALM,0,front)*facing,0),T['hips_turn']),T['hips_turn'],facing))
 
-    def led(self, calm, blown, mix, hang, stream):
+    def paint_wind(self):
+        """The wind that says which of its two pictures a panel shows. In a loop it is the mean one: else the paint would change to and fro with every breath of it."""
+        winds = self.clip.get('wind')
+        return float(np.mean(winds)) if self.clip.get('loop') and isinstance(winds,(list,tuple)) and not any(isinstance(w,str) for w in winds) else self.wind
+
+    def led(self, calm, blown, mix, hang, stream, still=False):
         """The way a panel is led at the wind of now, link by link."""
         s, w = np.linspace(0,1,LINKS), self.wind
         a = lerp(calm,blown,mix)
-        keys = [(-1.2,np.full(LINKS,350.)),(-.35,300+20*s),(0.,hang+.35*(calm-calm.mean())),(STREAMS[0],a),(STREAMS[1],a),(1.3,stream+.4*(blown-blown.mean()))]
+        keys = [(-1.2,np.full(LINKS,350.)),(-.35,300+20*s),(0.,calm if still else hang+.35*(calm-calm.mean())),(STREAMS[0],a),(STREAMS[1],a),(1.3,stream+.4*(blown-blown.mean()))]
         for (w0,a0),(w1,a1) in zip(keys,keys[1:]):
             if w<=w1:
                 break
         return a0+(a1-a0)*min(1,max(0,(w-w0)/(w1-w0)))
 
-    def panel(self, part, mix, turned, facing, shown=True):
+    def panel(self, part, mix, turned, facing, shown, paint):
         calm, blown, k, hang, stream, wave = PANELS[part]
         a, b = TOLD[part]
         s = np.linspace(0,1,LINKS)
-        way = self.led(a['angles'],b['angles'],mix,hang,stream)+turned+self.T['hips_turn']*(1-s)*.8*facing
+        way = self.led(a['angles'],b['angles'],mix,hang,stream,part in BEHIND or part in SQUARE)+turned+self.T['hips_turn']*(1-s)*.8*facing
         way = way+(wave[0]+wave[1]*max(0,abs(self.wind)-.3))*s*np.sin(self.beat(.21)+1.9*k-3.6*s)
         root = self.T['belt']+rot(lerp(a['root'],b['root'],mix)*(facing,1),self.T['hips_turn'])
         if turned:
@@ -161,11 +201,11 @@ class Coat:
         # The chain keeps its length; the cloth is as long as it is painted at this wind.
         d = np.diff(np.array(path),axis=0)
         path = self.walked(root,np.degrees(np.arctan2(d[:,1],d[:,0]*facing)),lerp(a['long'],b['long'],mix),facing)
-        over = mix>.5 and blown is not calm
+        over = paint>.5 and blown is not calm
         print_ = f"{part}|{'blown' if over else 'calm'}"
         wide = lerp(*(np.array(self.parts_of[f'{part}|{w}']['reach']) for w in (('calm','blown') if blown is not calm else ('calm','calm'))),mix)
         line = np.array(path)
-        self.lay(OVER.get(part,part) if over else part,print_,Net(STEPS,*ribs(line,frames(line)[0],wide,facing)))
+        self.lay((OVER.get(part,part) if over else {**BEHIND,**SQUARE}.get(part,part))+'|'+print_,print_,Net(STEPS,*ribs(line,frames(line)[0],wide,facing)))
 
     def walked(self, root, way, long, facing):
         """The places of a chain that goes these ways from its root. What would go into the deck lies on it."""

@@ -18,8 +18,10 @@ HERE = Path(__file__).resolve().parent
 K = 6               # a picture is traced so many times as fine as it is
 FINE, OVER = 20, 2  # pixels of a print to a mm, and how much finer it is made
 STAMP = 24          # pixels of a stamp to a mm
+sys.path.insert(0,str(HERE.parent))
+sys.dont_write_bytecode = True
 from characters.corrupted_rem_net import HALF, REACH, Net, across, ribs, unit
-from characters.corrupted_rem_trace import PICTURE, TONE, feel, figure
+from characters.corrupted_rem_trace import PICTURE, REFERENCE, TONE, feel, figure
 from characters.corrupted_rem_flat import PLACE
 
 kept = {}
@@ -48,7 +50,7 @@ def traced(key):
     """A key read down to its tones: which tone each pixel has (-1 outside), K times as fine, the tones, and its box in the picture."""
     spots = [*key['outline'],*(p for group in (*key.get('under',()),*key.get('over',())) for p in group[0])]
     xs, ys = zip(*spots)
-    wide, high = Image.open(HERE_PICTURES/PICTURE[key['picture']]).size
+    wide, high = Image.open(REFERENCE/PICTURE[key['picture']]).size
     box = max(0,int(min(xs))-14), max(0,int(min(ys))-14), min(wide,int(max(xs))+15), min(high,int(max(ys))+15)
     torn, tones = key.get('torn',False), list(key['tones'])
     if (key['picture'],box,torn) not in kept:
@@ -58,7 +60,8 @@ def traced(key):
     paint = cv2.resize((rgba[...,:3]*255).astype(np.float32),size,interpolation=cv2.INTER_CUBIC)
     cover = cv2.resize(rgba[...,3].astype(np.float32),size,interpolation=cv2.INTER_CUBIC)
     paint = cv2.bilateralFilter(cv2.GaussianBlur(paint,(0,0),1.1*K/2).clip(0,255).astype(np.uint8),9,18,9).astype(np.float32)
-    far = np.stack([((feel(paint)-feel(np.array(SEEN_AS.get(t,TONE[t]),float)))**2).sum(-1) for t in tones],-1)
+    seen = {**TONE,**SEEN_AS,**key.get('seen',{})}
+    far = np.stack([((feel(paint)-feel(np.array(seen[t],float)))**2).sum(-1) for t in tones],-1)
     q = far.argmin(-1)
     there = (cover>.5)&polygon(key['outline'],box,q.shape)
     whole = clean(there,(.3 if torn else .55)*K,(1.5 if torn else 12.)*K*K)
@@ -185,18 +188,18 @@ def build(name, out=HERE):
         lab, tones, box = traced(key)
         places, ways, steps, long = module.painted(key)
         wide = reach(key,lab,box,places,ways) if 'on' not in key else reach(key['on'],*(traced(key['on'])[i] for i in (0,2)),places,ways)
-        wide[:,1] += key.get('more',0)
+        if key.get('more'):
+            wide[:,1] += module.OUT
         q = unrolled(key,lab,tones,box,Net(steps,*ribs(places,ways,wide)),long)
         if 'taut' in key:
             (from_,to), (rows,columns) = key['taut'], q.shape
             q[int(from_/long*rows):int(to/long*rows),:int((1-1/REACH)/2*columns)] = -1
-        return part, coloured([(t,q==i) for i,t in enumerate(tones)],q>=0,OVER), dict(flat,high=long,more=key.get('more',0),reach=[[round(float(v),3) for v in r] for r in wide])
+        return part, coloured([(t,q==i) for i,t in enumerate(tones)],q>=0,OVER), dict(flat,high=long,reach=[[round(float(v),3) for v in r] for r in wide])
 
     with ThreadPoolExecutor(6) as pool:
-        sheet(name,[*pool.map(made,module.PRINTS.items()),*((part,*m) for part,m in zip(module.STAMPS,pool.map(stamp,module.STAMPS.values())))],out)
+        plain = [(part,np.full((12,round(2*HALF*REACH*12/10),4),(*TONE[tone],255),np.uint8),dict(flat,left=-HALF,wide=2*HALF,high=10.)) for part,tone in getattr(module,'PLAIN',{}).items()]
+        sheet(name,[*plain,*pool.map(made,module.PRINTS.items()),*((part,*m) for part,m in zip(module.STAMPS,pool.map(stamp,module.STAMPS.values())))],out)
 
-
-from characters.corrupted_rem_trace import REFERENCE as HERE_PICTURES
 
 if __name__=='__main__':
     for name in sys.argv[1:] or ['legs','coat']:

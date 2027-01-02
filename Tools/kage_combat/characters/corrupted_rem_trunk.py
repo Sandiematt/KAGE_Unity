@@ -98,8 +98,6 @@ PATTERNS = [
          under=[([(1288,368),(1262,374),(1244,392),(1240,420),(1246,452),(1262,468),(1275,466),(1275,420),(1292,372)],'ink')]),
     dict(name='palm', picture='wide', tones=('ink', 'wrap'),
          outline=[(1450,377),(1460,360),(1465,350),(1464,334),(1472,317),(1473,307),(1478,305),(1482,308),(1482,325),(1488,310),(1489,302),(1494,301),(1497,308),(1496,325),(1501,317),(1507,318),(1507,328),(1496,347),(1490,358),(1487,375),(1491,378),(1502,373),(1513,375),(1515,381),(1502,388),(1493,394),(1481,395),(1469,401),(1458,405),(1452,404)]),
-    dict(name='wing wide', picture='wide', tones=('ink', 'coat', 'coatlit'), speck=16.,
-         outline=[(1116,339),(1126,341),(1140,341.5),(1158,352),(1172,374),(1176,396),(1170,420),(1150,446),(1128,461),(1124,457),(1131,431),(1137.5,405),(1143,392),(1152,381),(1151,372),(1141,357),(1122,346)], line=[(1186,536),(1188,473),(1190,409),(1192,346)]),
     # ---- from behind: the crescent on his back
     dict(name='trunk back', picture='back', tones=('ink', 'coat', 'coatlit', 'linen', 'linendeep'), speck=3.,
          outline=[(635,229),(647,221.5),(660,217),(680,215),(700,217),(713,222),(722,229.5),(718,244.5),(730,250),(745,256),(753,264),(752,280),(748,294),(741,306),(734,322),(726,337.5),(722.5,346),(722,370),(727,387),(727.5,401),
@@ -149,7 +147,9 @@ ARMS = dict(
     left=('back','Left','mouth left','forearm left','sleeve left'))
 # His shoulder plate in each picture, px: the middle of its upper and of its lower edge, and its breadth
 PLATES = dict(side=((207,254),(188,337),58),wide=((1123,360),(1071,408),64),back=((745,256),(770,335),34),front=((388,318),(327,441),86))
-HANDS = dict(fist=('wide','Right','fist'), open=('wide','Left','palm'), claw=('wide','Left','palm'), loose=('back','Right','loose'), point=('wide','Right','fist'))
+# An empty hand: picture, whose it is there, its part, and where its wrist begins, px. It sits on the end of the forearm that is drawn: ENDS
+HANDS = dict(fist=('wide','Right','fist',(1124,501.5)), open=('wide','Left','palm',(1456,391)), claw=('wide','Left','palm',(1456,391)), loose=('back','Right','loose',(773.5,518)), point=('wide','Right','fist',(1124,501.5)))
+ENDS = dict(side=(294,498),far=(316,498),bent=(1122,501.5),level=(1455,391),back=(773.5,516),left=(569,515))
 
 
 def view_of(yaw):
@@ -245,7 +245,8 @@ class Trunk:
 
     def arm(self, side, yaw, name, chest):
         """One arm with its sleeve, over his trunk or behind it as it is nearer to us or further."""
-        P, T, D, mid = self.P, self.T, self.D, self.D['Spine2']
+        P, T, D = self.P, self.T, self.D
+        mid = (D['RightArm']+D['LeftArm'])/2
         a, b, c = T[side+'shoulder'], T[side+'elbow'], T[side+'wrist']
         upper = ang(b-a)
         bend = turn(upper,ang(c-b))
@@ -259,16 +260,16 @@ class Trunk:
         arm = (Bent if kind=='bent' else Along)(round_joint(*(p[whose+j] for j in ('shoulder','elbow','wrist'))),round_joint(a,b,c),flip=flip)
         over = lambda near, far: near*(D[side+'Arm']-mid)+(1-near)*(D[side+far]-mid)<-1.5
         sleeve_over, arm_over = over(.35,'ForeArm'), .4*(D[side+'ForeArm']-mid)+.6*(D[side+'Hand']-mid)<-1.5
-        place = lambda part, front: (part+' side' if side=='Right' else part+' far front') if front else part+' far|'+side
-        self.lay(place('mouth',arm_over and sleeve_over),mouth,arm)
-        self.lay(place('forearm',arm_over),forearm,arm)
-        self.lay(place('sleeve',sleeve_over),sleeve,arm)
+        slot = lambda part, front: (part+' side' if side=='Right' else part+' far front') if front else part+' far|'+side
+        self.lay(slot('mouth',arm_over and sleeve_over),mouth,arm)
+        self.lay(slot('forearm',arm_over),forearm,arm)
+        self.lay(slot('sleeve',sleeve_over),sleeve,arm)
         if side=='Right':
             plate = name if name in ('side','wide','front','back') else 'side'
-            self.lay('plate side' if sleeve_over else 'plate far','plate '+plate,Strapped(plate,a,upper,yaw))
-        self.hand(side,flip,c-b,arm_over)
+            self.lay('plate side' if sleeve_over or 0<yaw<110 else 'plate far','plate '+plate,Strapped(plate,a,upper,yaw))
+        self.hand(side,flip,c-b,arm_over,arm(place(picture,*ENDS[kind])[None])[0][:2])
 
-    def hand(self, side, flip, fore, over):
+    def hand(self, side, flip, fore, over, end):
         T, f = self.T, self.fields
         slot = ('hand near side' if side=='Right' else 'hand far side') if over or side in getattr(self,'gripping',()) else 'hand back|'+side
         if self.sword and side in self.gripping:
@@ -280,6 +281,6 @@ class Trunk:
                 return
             self.lay(slot,part,Held(JOINTS['side'][side+'hand'],T[side+'hand'],ang(JOINTS['side'][side+'wrist']-JOINTS['side'][side+'elbow']),ang(fore),flip))
             return
-        picture, whose, part = HANDS[f['right' if side=='Right' else 'left']]
+        picture, whose, part, wrist = HANDS[f['right' if side=='Right' else 'left']]
         p = JOINTS[picture]
-        self.lay(slot,part,Held(p[whose+'wrist'],T[side+'wrist'],ang(p[whose+'wrist']-p[whose+'elbow']),ang(fore),flip))
+        self.lay(slot,part,Held(place(picture,*wrist),end,ang(p[whose+'wrist']-p[whose+'elbow']),ang(fore),flip))

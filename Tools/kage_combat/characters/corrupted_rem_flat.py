@@ -9,7 +9,7 @@ knows its own place in that picture, in mm: how far ahead of his hips and how hi
   fixed      a part that keeps its shape: turned about a joint
   loose      a part on a chain: along its painted line at the wind it was painted in (calm), down without any, out behind him in a storm
 
-f is ahead of him and u is up, mm. What covers what is its place in ORDER (corrupted_rem_parts.py): the camera looks along +X, and a part is laid as deep as its place says.
+f is ahead of him and u is up, mm. What covers what is its place in ORDER (corrupted_rem_order.py): the camera looks along +X, and a part is laid as deep as its place says.
 """
 import json
 from math import atan2, cos, degrees, radians, sin, sqrt, tau
@@ -22,7 +22,7 @@ SIDES = ('Right','Left')
 PLACE = dict(side=(214,943,9.355), wide=(1165,948,10.94), back=(667,941,9.355), front=(512,1500,16.23))
 # The joints in the pictures, px. belt is the middle of his belt, neck the root of his neck, skull where neck and head meet.
 SEEN = dict(
-    side=dict(belt=(238,440),neck=(246,238),skull=(246,208),Rightshoulder=(222,275),Rightelbow=(258,387),Rightwrist=(293,498),Righthand=(293,528),Leftshoulder=(300,285),Leftelbow=(312,402),
+    side=dict(belt=(238,440),neck=(246,238),skull=(246,208),Rightshoulder=(222,275),Rightelbow=(258,387),Rightwrist=(293,498),Righthand=(293,528),Leftshoulder=(288,286),Leftelbow=(312,402),
               Leftwrist=(327,502),Lefthand=(321,552),Righthip=(215,537),Rightknee=(181,735),Rightankle=(150,890),Lefthip=(256,532),Leftknee=(272,730),Leftankle=(277,886)),
     wide=dict(belt=(1186,536),neck=(1192,346),skull=(1198.75,320),Rightshoulder=(1140,385),Rightelbow=(1022,478),Rightwrist=(1112,497),Righthand=(1142,497),Leftshoulder=(1268,392),Leftelbow=(1385,410),
               Leftwrist=(1462,388),Lefthand=(1480,372),Righthip=(1140,628),Rightknee=(1010,765),Rightankle=(893,892),Lefthip=(1215,628),Leftknee=(1400,700),Leftankle=(1405,884)),
@@ -276,21 +276,12 @@ class Figure:
         here = np.array([np.interp(yaw,[k[0] for k in keys],[k[1][i] for k in keys]) for i in (0,1)])
         return self.J[bone]+rot(here+np.array((0,down*low)),self.A[part])
 
-    def trunk_lines(self, P, T):
-        """The line of his trunk from the belt to the neck, painted and now: it leaves the belt as his hips lean and comes to the neck as his chest does."""
-        b0, n0, b1, n1 = P['belt'], P['neck'], T['belt'], T['neck']
-        v = n0-b0
-        t0, t1 = rot(v,T['hips_turn']), rot(v,T['chest_turn'])
-        at = lambda s: b1*(1+2*s)*(1-s)**2+t0*s*(1-s)**2+n1*s*s*(3-2*s)+t1*s*s*(s-1)
-        steps = (0,.25,.5,.75,1)
-        return [b0-v*.25]+[lerp(b0,n0,s) for s in steps]+[n0+v*.3], [b1-t0*.25]+[at(s) for s in steps]+[n1+t1*.3]
-
-    def blown(self, painted, w, calm, hang, stream, lull=None):
+    def blown(self, painted, w, calm, hang, stream, lull=None, ahead=350.):
         """The angles a loose thing goes along at wind w, from those it was painted with at the wind calm. 180 is straight back, 270 straight down.
-        lull: (wind, angles) of a second picture, where there was less of it."""
+        lull: (wind, angles) of a second picture, where there was less of it. ahead: the way it is blown from behind."""
         a, s = painted, np.linspace(0,1,len(painted))
         own = a-a.mean()
-        keys = [(-1.2,np.full_like(a,350.)),(-.35,300+20*s),(0.,hang+.35*own),*([lull] if lull else []),(calm,a),(calm+.32,lerp(a,stream+.55*own,.62)),(1.3,stream+.3*own)]
+        keys = [(-1.2,np.full_like(a,ahead)),(-.35,lerp(hang,ahead,.45)+(ahead-hang)*.25*s),(0.,hang+.35*own),*([lull] if lull else []),(calm,a),(calm+.32,lerp(a,stream+.55*own,.62)),(1.3,stream+.3*own)]
         for (w0,a0),(w1,a1) in zip(keys,keys[1:]):
             if w<=w1:
                 break
@@ -304,7 +295,7 @@ class Figure:
             rate = max(1,round(rate*whole/tau))*tau/whole
         return rate*(self.now-min(frames_))
 
-    def loose(self, part, root, turned, k, hang=265., stream=185., calm=.3, wave=(3.,9.), stiff=.34, drag=.70, links=8, line=None, flip=1, sway=1., lull=None):
+    def loose(self, part, root, turned, k, hang=265., stream=185., calm=.3, wave=(3.,9.), stiff=.34, drag=.70, links=8, line=None, flip=1, sway=1., lull=None, ahead=350.):
         """Hang a part on a chain from root. turned: how far what it hangs on has turned, which its root follows and its end does not. k: a number of its own, so that no two swing as one.
         line: a line of its own to hang it along at calm, in place of the painted one. flip -1: turned over, for a man who looks the other way.
         sway: how much of its swing is shown, for a thing that is stiff near its root. lull: (wind, line) as a second picture has it, in less wind."""
@@ -314,7 +305,7 @@ class Figure:
         along = lambda d: np.degrees(np.unwrap(np.arctan2(d[:,1],d[:,0])))%360
         less = (lull[0],along(np.diff(dense(lull[1],links+1),axis=0))) if lull else None
         painted, long, s = np.degrees(np.arctan2(step[:,1],step[:,0]))%360, np.hypot(*step.T), np.linspace(0,1,links)
-        way = self.blown(painted,self.wind,calm,hang,stream,less)+turned*(1-s)*.8
+        way = self.blown(painted,self.wind,calm,hang,stream,less,ahead)+turned*(1-s)*.8
         way = way+(wave[0]+wave[1]*max(0,abs(self.wind)-.3))*s*np.sin(self.beat(.21)+1.9*k-3.6*s)
         if flip<0:
             way = 180-way

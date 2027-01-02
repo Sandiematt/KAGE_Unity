@@ -58,11 +58,11 @@ WALK = dict(source=SHIELD+'walk', frames=STEPS, blade=sway(16,1.2,.3,2,-47), loo
             bend=dict(Spine=sway(16,1.2,.12,2,-7)), nod=sway(16,1.5,.2,2,7), wind=sway(16,.08,.1,2,.5), hands='both', left='fist', right='fist', hold=AHEAD, slide=4.6, point=arms(*ONE[1:]))
 STALK = with_arms(WALK, [(TWO[1][0]+b,TWO[1][1]+b) for b in sway(16,4,.25)], [(TWO[2][0]-b,TWO[2][1]-b) for b in sway(16,6,.25)], stance='siphon', blade=sway(16,3,.3,2,-15), hands='right', left='claw', slide=0,
                   hold=-6, chest_yaw=sway(16,6,.25,1,18), bend=dict(Spine=sway(16,2,.12,2,1)), nod=sway(16,3,.2,2,8))
-# Nothing of him touches the deck, and still he walks: slow steps of hanging feet.
+# Nothing of him touches the deck, and still he walks, as if he had forgotten that there is no floor: whole slow steps, and his feet hang from them.
 GLIDE = loop(43,16)
 GLIDES = dict(source=CAST+'Strut Walking', frames=GLIDE, blade=sway(16,3,.2,1,-57), loop=True, fps=12, cancel=0, period=43, stance='hollow', stance_yaw=3, chest_yaw=sway(16,3,.25,1,18),
               bend=dict(Spine=sway(16,1.5,.1,1,-6)), nod=sway(16,2,.3,1,13), ground=sway(16,.9,.1,1,5.2), wind=sway(16,.1,.1,1,.7), hands='right', left='open', right='fist',
-              point={**arms(THREE[1],THREE[2]),**hang(weight=.45),'RightFoot':(-76,.85),'LeftFoot':(-66,.85)})
+              point={**arms(THREE[1],THREE[2]),'RightFoot':(-72,.55),'LeftFoot':(-66,.55)})
 
 # Low, the sword dragged after him.
 RUNS = loop(21,11)
@@ -118,6 +118,18 @@ LIES = -4            # the blade on the deck beside him
 ONTO = [2*k for k in range(10)]
 
 
+# His sword arm lets go of the blow and hangs: the point drags on the deck (which tips the blade up by itself) until hand and sword lie on it. Launched ends where Death is as it lands.
+LAID = [(-24,-18),(-14,-12),(-10,-9),(-8,-7),(-7,-6),(-7,-6),(-7,-6)]
+LOW = [-12,-8,-6,-5,LIES,LIES,LIES]
+limp = lambda keys: {bone:([k[i] for k in keys],.92) for i,bone in enumerate(('RightArm','RightForeArm'))}
+SWORD_ARM = dict(
+    Death=limp([ONE[1],(-100,-80),(-106,-92),(-102,-90),(-98,-87),(-95,-85),(-93,-83),(-91,-81),(-88,-76),(-84,-70),(-76,-60),(-62,-46),(-42,-30),*LAID]),
+    Launched=limp([ONE[1],(-96,-70),(-84,-56),(-72,-46),(-60,-38),(-50,-32),(-42,-27),(-34,-23),(-28,-20),LAID[0]]),
+    KnockOutLoser=limp([ONE[1],(-96,-76),(-98,-84),(-96,-86),(-94,-86),(-93,-86),(-92,-85),(-90,-82),(-86,-76),(-76,-64),(-58,-46),(-38,-28),*LAID]))
+SINKS = dict(Death=[ONE[0],-52,-56,-54,-52,-50,-48,-46,-44,-42,-36,-28,-20,*LOW], Launched=[ONE[0],-50,-46,-42,-36,-30,-25,-20,-16,LOW[0]],
+             KnockOutLoser=[ONE[0],-52,-56,-55,-54,-53,-51,-48,-42,-34,-25,-18,*LOW])
+
+
 def down(stands, **more):
     """His four falls. falls.py would leave his head to the take, which rolls it about: how far it is bowed is told here, -90 is his face to the sky."""
     look = dict(Death=[0,-18,-26,-14,0,8,12,14,12,6,-4,-24,-56,-78]+[-84]*6, Launched=[0,-20,-32,-42,-52,-62,-70,-76,-79,-79], GetUp=[-84]*10,
@@ -128,6 +140,8 @@ def down(stands, **more):
         for bone,(angle,_) in arms(*ONE[1:]).items():
             angles, weights = point.get(bone,([angle]*len(look[key]),[0]*len(look[key])))
             point[bone] = [angle]+angles[1:], [.96,max(.45,weights[1])]+weights[2:]
+        clips[key]['point'] = {**point,**SWORD_ARM[key]}
+        clips[key]['blade'] = SINKS[key]
         clips[key].update(hands=['both']+['right']*(len(look[key])-1), hold=AHEAD, slide=[4.6,2]+[0]*(len(look[key])-2))
     return {key:{**clip,'head':'level','nod':look[key]} for key,clip in clips.items()}
 
@@ -140,7 +154,7 @@ RISES = dict(source=[(0,BACKWARD,92),(3,KIP,12),(5,KIP,18),(7,KIP,23),(8.5,KIP,2
              stance_yaw=[20]*7+[24,30,36,41,43], chest_yaw=[20]*7+[24,30,36,41,42],
              # as Death has left him, and out of it
              bend={bone:[keys[0],keys[0]*.5]+[0]*10 for bone,keys in FALLS['GetUp']['bend'].items()},
-             point={bone:([keys[0]]*12,[1,.6,.25]+[0]*9) for bone,(keys,_) in FALLS['GetUp']['point'].items()})
+             point={bone:([dict(RightArm=LAID[-1][0],RightForeArm=LAID[-1][1]).get(bone,keys[0])]*12,[1,.6,.25]+[0]*9) for bone,(keys,_) in FALLS['GetUp']['point'].items()})
 SPIKED = dict(impaled(blade=(ONE[0],-76),hands='right',left='open',right='fist',dies=57,wind='calm'), head='level', nod=[8,24,38,46,48])
 
 # ---- the same in his other stances ----------------------------------------------------------------------------------

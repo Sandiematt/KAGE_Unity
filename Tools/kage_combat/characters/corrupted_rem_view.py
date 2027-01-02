@@ -96,7 +96,10 @@ def painting(name, k, window):
     from characters.corrupted_rem_trace import PICTURE, REFERENCE
     x0, deck, s = PLACE[name]
     f0, u0, f1, u1 = window
-    return Image.open(REFERENCE/PICTURE[name]).convert('RGB').transform((round((f1-f0)*k),round((u1-u0)*k)),Image.Transform.EXTENT,(x0+f0*s,deck-u1*s,x0+f1*s,deck-u0*s),Image.Resampling.BICUBIC)
+    cut = Image.open(REFERENCE/PICTURE[name]).convert('RGBA').transform((round((f1-f0)*k),round((u1-u0)*k)),Image.Transform.EXTENT,(x0+f0*s,deck-u1*s,x0+f1*s,deck-u0*s),Image.Resampling.BICUBIC)
+    paper = Image.new('RGBA',cut.size,(247,233,220,255))
+    paper.alpha_composite(cut)
+    return paper.convert('RGB')
 
 
 if __name__=='__main__':

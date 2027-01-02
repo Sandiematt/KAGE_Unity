@@ -1,8 +1,9 @@
-"""Corrupted Rem beside the owner's pictures.
+"""Corrupted Rem beside the owner's pictures, and his moves as strips.
 
-  py corrupted_rem_proof.py render <folder> [View ...]      views at full size, several Blenders side by side (as many as kage_blender.py lets in). All by default
-  py corrupted_rem_proof.py sheets <folder>                 Screenshots/review/act4-rem/rem-*.png out of what is there: each view beside the picture it is held to, at the same size
-  py corrupted_rem_proof.py look <folder> <out.png> View ...     those views side by side, at the size of the game's own cells with --game
+  py corrupted_rem_proof.py render <folder> [View ...]          views at full size, several Blenders side by side (as many as kage_blender.py lets in). All by default
+  py corrupted_rem_proof.py sheets <folder>                     Screenshots/review/act4-rem/rem-*.png out of what is there: each stance beside the picture it is held to, at the same size
+  py corrupted_rem_proof.py poses <folder> Clip ...             every exposure of clips as the rig has it, without a picture: <folder>/<Clip>.json. A minute for some 150 exposures
+  py corrupted_rem_proof.py strip <folder> <out.png> Clip[:every][:from-to] ... [--mm 8] [--cols 8] [--box -52,-4,62,112]     those exposures by the quick view (corrupted_rem_view.py), a row for each clip
 
 A view is one of his stances (family, siphon, hollow), the empty-handed stance of hollow-rem.png (empty), or an upright turn of him for the design sheet: side, front, threequarter, back.
 empty and the turns are in no clip of his. This same file runs inside Blender: render.py at the full resolution, one picture a view.
@@ -16,16 +17,13 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 ROOT = here.parents[1]
 REVIEW = ROOT/'Screenshots/review/act4-rem'
-REFERENCE = ROOT/'docs/reference'
 STANCES = dict(family='Idle',siphon='Idle@siphon',hollow='Idle@hollow')
 VIEWS = ['family','siphon','hollow','empty','side','front','threequarter','back']
 MOVES = ['lunge','cut','kick','run']       # moments of a fight, for the eye alone: no clip of his is made of them
-TALL = 91.8             # mm of the files from his soles to the top of his tail, upright
-# picture, the part of it that is shown, and where in it he stands: the top of his tail (of a figure at full height, which the crouched one is measured against too) and his soles
-PICTURES = dict(
-    family=('hollow-rem-zankyo.png',(0,78,590,960),85,944), back=('hollow-rem-zankyo.png',(520,85,815,960),85,944),
-    empty=('hollow-rem.png',(820,160,1530,962),-56,948), front=('hollow-rem-front.png',(130,0,900,1536),12,1502))
-PICTURES.update(side=PICTURES['family'],threequarter=PICTURES['front'],siphon=PICTURES['family'],hollow=PICTURES['family'])
+# the sheets: views, and the part of each that is shown, mm ahead of his hips and over the deck (ahead, up, ahead, up)
+SHEETS = {'rem-side':(('family',),(-26,-4,34,99),13), 'rem-wide':(('empty',),(-34,-4,38,82),16), 'rem-head-side':(('family',),(-20,64,20,98),24), 'rem-head-wide':(('empty',),(-32,46,16,80),24),
+          'rem-turns':(('back','front'),(-26,-4,26,99),11)}
+BESIDE = dict(family='side',empty='wide',back='back',front='front')
 
 
 def views():
@@ -34,7 +32,7 @@ def views():
     idle = {k:v for k,v in rem.CLIPS['Idle'].items() if k not in ('blade','hold','slide')}
     def turned(way, apart, near, far, **more):
         ahead = -70 if way>=0 else -110         # his left foot is on the right of the picture, unless his back is to us
-        return dict(idle,stance_yaw=way,chest_yaw=way,head_yaw=way,nod=0,wind=.05,hands='right',toes=(way+14,way-14) if abs(way)>20 else (8,0),
+        return dict(idle,stance_yaw=way,chest_yaw=way,head_yaw=way,nod=0,wind=.3,hands='right',toes=(way+14,way-14) if abs(way)>20 else (8,0),
                     stand=dict(front=apart,back=apart,reach=.998,flat=True,splay=(way,way)),
                     point={**rem.arms(near,far),'LeftUpLeg':(ahead,1.),'RightUpLeg':(-180-ahead,1.),'LeftLeg':(-90,.5),'RightLeg':(-90,.5)},**more)
     out = {name:rem.CLIPS[key] for name,key in STANCES.items()}
@@ -108,66 +106,123 @@ def render(out, asked):
     print(f'{len(asked)} views in {time.time()-began:.0f} s')
 
 
-def picture(out, view):
+def picture(out, view, k, box):
+    """A view as Blender drew it: the part of it in box, k px to a mm, on paper."""
     from PIL import Image
-    return Image.open(Path(out)/f'{view}_00.png').convert('RGBA')
+    im = Image.open(Path(out)/f'{view}_00.png').convert('RGBA')
+    mm, x, deck = 768/(172/1.07), im.width/2, im.height*.85
+    im = im.transform((round((box[2]-box[0])*k),round((box[3]-box[1])*k)),Image.Transform.EXTENT,(x+box[0]*mm,deck-box[3]*mm,x+box[2]*mm,deck-box[1]*mm),Image.Resampling.BICUBIC)
+    paper = Image.new('RGBA',im.size,(247,233,220,255))
+    paper.alpha_composite(im)
+    return paper.convert('RGB')
 
 
-def beside(out, view, to, zoom=2.4):
-    """The owner's picture on the left, the drawing on the right, as large as it and on the same ground."""
+def row(tiles, to, gap=8):
     from PIL import Image
-    sheet, box, top, feet = PICTURES[view]
-    mine = picture(out,view)
-    b = mine.getchannel('A').getbbox()
-    deck = mine.height*.85                          # 768 px are 172 / 1.07 mm
-    grow = 768/(172/1.07)*TALL/(feet-top)*zoom      # from a pixel of his picture to one of this sheet
-    his = Image.open(REFERENCE/sheet).convert('RGB').crop(box)
-    his = his.resize((round(his.width*grow),round(his.height*grow)),Image.Resampling.LANCZOS)
-    mine = mine.crop((b[0]-10,b[1]-10,b[2]+10,b[3]+10))
-    mine = mine.resize((round(mine.width*zoom),round(mine.height*zoom)),Image.Resampling.LANCZOS)
-    up, high = (feet-box[1])*grow, (deck-b[1]+10)*zoom
-    ground = max(up,high)+20
-    low = max(his.height-up,mine.height-high,0)+20
-    im = Image.new('RGB',(his.width+mine.width+90,round(ground+low)),(246,232,220) if 'front' not in sheet else (240,240,240))
-    im.paste(his,(20,round(ground-up)))
-    im.paste(mine,(his.width+60,round(ground-high)),mine)
+    im = Image.new('RGB',(sum(t.width+gap for t in tiles)-gap,max(t.height for t in tiles)),(120,40,40))
+    x = 0
+    for t in tiles:
+        im.paste(t,(x,0))
+        x += t.width+gap
     im.save(to)
     print(to,im.size)
 
 
-def look(out, to, asked, game=False):
-    """Views side by side on one ground. game: as large as a cell of 384 draws them."""
-    from PIL import Image
-    pictures = [picture(out,v) for v in asked]
-    boxes = [p.getchannel('A').getbbox() for p in pictures]
-    top, low = min(b[1] for b in boxes)-20, max(b[3] for b in boxes)+20
-    im = Image.new('RGBA',(sum(b[2]-b[0]+50 for b in boxes),low-top),(236,226,214,255))
-    x = 25
-    for p,b in zip(pictures,boxes):
-        im.alpha_composite(p.crop((b[0],top,b[2],low)),(x,0))
-        x += b[2]-b[0]+50
-    if game:
-        im = im.resize((im.width//2,im.height//2),Image.Resampling.LANCZOS)
-    im.convert('RGB').save(to)
-    print(to,im.size)
-
-
 def sheets(out):
+    """His picture on the left, ours on the right, as large as it and on the same ground."""
+    sys.path.insert(0,str(here))
+    from PIL import Image
+    from characters.corrupted_rem_view import painting
     REVIEW.mkdir(parents=True,exist_ok=True)
-    for view in VIEWS:
-        beside(out,view,REVIEW/f'rem-{view}.png')
-    look(out,REVIEW/'rem-stances.png',['family','siphon','hollow','empty'])
-    look(out,REVIEW/'rem-game-size.png',VIEWS,True)
+    for name,(shown,box,k) in SHEETS.items():
+        row([t for v in shown for t in (painting(BESIDE[v],k,box),picture(out,v,k,box))],REVIEW/f'{name}.png')
+    game = 384/(172/1.07)          # a cell of the game
+    small = [t for v,box in (('family',(-26,-4,54,99)),('empty',(-34,-4,40,99))) for t in (painting(BESIDE[v],game,box),picture(out,v,game,box))]+[picture(out,v,game,(-40,-4,54,99)) for v in ('siphon','hollow')]
+    row(small,REVIEW/'rem-game-size.png')
+
+
+def poses(out, asked):
+    """render.py --measure goes through every exposure and draws none. The costume writes down what the rig says of each (KAGE_POSES)."""
+    import json
+    from concurrent.futures import ThreadPoolExecutor
+    out = Path(out).resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    began, count = time.time(), min(3,len(asked))
+    def go(i):
+        raw = out/f'raw{i}.txt'
+        raw.unlink(missing_ok=True)
+        run = subprocess.run(['py',str(here.parent/'kage_blender.py'),'--character','CorruptedRem',*asked[i::count],'--measure'],capture_output=True,text=True,encoding='utf-8',errors='replace',
+                             env={**os.environ,'KAGE_POSES':str(raw),'KAGE_BLENDERS':os.environ.get('KAGE_BLENDERS','3'),'KAGE_OUT':str(out/'measured')})
+        found = {}
+        for line in raw.read_text().splitlines() if raw.exists() else ():
+            name, pose = json.loads(line)
+            found.setdefault(name,[]).append(pose)
+        for name,all_ in found.items():
+            (out/f'{name}.json').write_text(json.dumps(all_))
+        raw.unlink(missing_ok=True)
+        return '' if run.returncode==0 else (run.stdout+run.stderr)[-1500:]
+    with ThreadPoolExecutor(count) as pool:
+        said = list(pool.map(go,range(count)))
+    if any(said):
+        raise SystemExit('\n'.join(said))
+    print(f'{len(asked)} clips in {time.time()-began:.0f} s')
+
+
+def exposure(asked):
+    """One tile of a strip."""
+    import json
+    from PIL import Image, ImageDraw
+    sys.path.insert(0,str(here))
+    from characters.corrupted_rem_view import View
+    global VIEW
+    VIEW = globals().get('VIEW') or View()
+    folder, name, i, k, box = asked
+    im = VIEW.picture(json.loads((Path(folder)/f'{name}.json').read_text())[i],k*1.6,box).resize((round((box[2]-box[0])*k),round((box[3]-box[1])*k)),Image.Resampling.LANCZOS)
+    paper = Image.new('RGBA',im.size,(247,233,220,255))
+    paper.alpha_composite(im)
+    ImageDraw.Draw(paper).text((6,4),f'{name} {i}',fill=(150,40,40))
+    return paper.convert('RGB')
+
+
+def strip(folder, to, asked):
+    import json
+    from concurrent.futures import ProcessPoolExecutor
+    from PIL import Image
+    given = lambda flag, default: asked.pop(asked.index(flag)+1) if flag in asked else default
+    k, cols, box = float(given('--mm',8)), int(given('--cols',99)), tuple(float(v) for v in given('--box','-52,-4,62,112').split(','))
+    rows = []
+    for a in (a for a in asked if not a.startswith('--')):
+        name, *how = a.split(':')
+        every, first, last = 1, 0, len(json.loads((Path(folder)/f'{name}.json').read_text()))-1
+        for h in how:
+            if '-' in h:
+                first, last = (int(v) for v in h.split('-'))
+            else:
+                every = int(h)
+        tiles = [(folder,name,i,k,box) for i in range(first,last+1,every)]
+        rows += [tiles[i:i+cols] for i in range(0,len(tiles),cols)]
+    with ProcessPoolExecutor(min(6,os.cpu_count() or 2)) as pool:
+        drawn = [list(pool.map(exposure,r)) for r in rows]
+    w, h = drawn[0][0].size
+    im = Image.new('RGB',(w*max(len(r) for r in drawn),h*len(drawn)),(247,233,220))
+    for y,r in enumerate(drawn):
+        for x,t in enumerate(r):
+            im.paste(t,(x*w,y*h))
+    im.save(to)
+    print(to,im.size)
 
 
 if __name__=='__main__':
     if 'bpy' in sys.modules:
         inside()
     else:
+        sys.dont_write_bytecode = True
         what, folder, *rest = sys.argv[1:]
         if what=='render':
             render(folder,rest)
         elif what=='sheets':
             sheets(folder)
+        elif what=='poses':
+            poses(folder,rest)
         else:
-            look(folder,rest[0],[a for a in rest[1:] if not a.startswith('--')],'--game' in rest)
+            strip(folder,rest[0],rest[1:])
