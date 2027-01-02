@@ -19,6 +19,14 @@ namespace Kage
                 if (there.Count > 0) BossTuning.Current.Chain(CorruptedRem.Id, id, there.ToArray());
             }
 
+            // Whoever wants it, a string, an escape or his style: nothing begins whose blows would come down together with something else of his. (Those of the last phase ask it in RemAbilities.Finale.cs.)
+            foreach (string id in AllIds)
+            {
+                if (Kits[Eclipse].Contains(id) || AbilityCatalog.Get(id) is not { } art) continue;
+                var allowed = art.mayStart;
+                art.mayStart = f => (allowed == null || allowed(f)) && RemMind.Peek(f)?.Fair(art.move) != false;
+            }
+
             // ---- I, and what of it he still has in II
             From(ClawRend, QuadFlurry, KneeExecution, SpiderSweep, TwinImpale, VoidNodeBlitz);
             From(QuadFlurry, SpiderSweep, ChokeSlam, FlipCrush, GoblinBlink);

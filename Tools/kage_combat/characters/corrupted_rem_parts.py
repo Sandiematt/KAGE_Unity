@@ -131,12 +131,19 @@ class RemCostume(Costume):
 
     def legs_about(self):
         """Turn each leg about its own length, so that knee and foot point where the foot goes. render.py turns hips and chest toward the camera and leaves the legs as the take has them.
-        The clip field toes (right, left) says where: degrees from straight ahead toward the camera. Without it a foot points as the take has it."""
+        The clip field toes (right, left) says where: degrees from straight ahead toward the camera, or one (degrees, share) for each exposure, whose rest is the take's own turn. Without it a foot points
+        as the take has it."""
         toes, hips = self.clip.get('toes'), self.turned('Hips')
+        if toes:
+            toes = [v[min(self.exposure,len(v)-1)] if isinstance(v,list) else v for v in toes]
+            toes = [v if isinstance(v,tuple) else (v,1.) for v in toes]
         for k,side in enumerate(('Right','Left')):
             thigh, shin, foot = (self.index[side+n] for n in ('UpLeg','Leg','Foot'))
             fore = self.turns[foot]@np.array([0,-1.,0])
-            way = np.radians(toes[k] if toes else np.degrees(np.arctan2(-fore[0],-fore[1])))
+            way = np.arctan2(-fore[0],-fore[1])
+            share = toes[k][1] if toes else 0.
+            if share:
+                way = way+((np.radians(toes[k][0])-way+np.pi)%(2*np.pi)-np.pi)*share
             hip = np.arctan2(hips[0,1],hips[1,1])
             between = way+((hip-way+np.pi)%(2*np.pi)-np.pi)*.4
             for bone,child,yaw in ((thigh,shin,between),(shin,foot,way)):
@@ -144,7 +151,7 @@ class RemCostume(Costume):
                 axis = self.turns[bone]@rest
                 down = V((0,0,-1))
                 self.turns[bone] = np.array((down.rotation_difference(V(axis))@Quaternion((0,0,1),-yaw)@V(rest).rotation_difference(down)).to_matrix())
-            if toes:
+            if share:
                 pitch = np.arcsin(np.clip(-fore[2],-1,1))
                 turned = np.array((Quaternion((0,0,1),-way)@Quaternion((1,0,0),pitch)).to_matrix())
                 for name in ('Foot','ToeBase','Toe_End'):

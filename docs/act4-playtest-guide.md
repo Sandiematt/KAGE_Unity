@@ -140,26 +140,36 @@ Everybody from the act. The second and the last fight are climbing arenas. The l
 
 ### 12. Corrupted Rem
 
-Kage's brother, or what was made of the memory of him: the family's sword in one hand, a claw on the other.
+Kage's brother, or what was made of the memory of him. He has no sword any more. His hands are enough.
 
-- **Half-Corrupted** (to 66 %): the spar of their childhood, grown up. Parry the sword, jump or roll the magenta claw. His third cut comes late.
-  - When he holds the blade level at his eyes, wait. Whoever strikes is stabbed.
-- **Borrowed Scars** (66 to 33 %): Raikon's bolt, Akari's shards and Takashi's hanging cut, one blow each. Time begins to stutter.
-  - Parry all three shards, or the cut from behind you, and it costs him much of his guard.
-  - Two rings turning before him are a trap. Wait until they are gone.
-- **Full Hollow Singularity** (33 % to the end): he hangs over the floor, wears a mask of light and hardly rests. Leave him alone for more than three seconds and his guard recovers, so stay on him.
-  - Parry all three blows when he comes from the left, the right and above, and he falls and lies open for a second.
-  - After his dive the floor burns for three seconds. Don't stand in it.
-- **The finale, once, at 15 %:** the arena goes dark. Leave the bolt, parry or guard the three shards, parry Takashi's cut and the one that hangs after it. Then he comes down himself. **Parry that one:** the mask breaks, and he kneels for a second and a half. Miss it, and the fight goes on.
+**Three colours tell you everything.** A **pale star**: guard it or parry it. A **magenta tear**: nothing stops it, so jump, roll or step away. An **ivory ring** on the floor: nothing strikes there.
 
-**How to beat him:** parry the pale sword as often as you can, never the magenta. Change your blows, because he reads the same button three times in a row.
+- **The Hollow Predator** (to 65 %): fists, elbows, knees and heels, and a claw that reaches further than an arm should. After a string he sometimes stops, and only walks. Get ready: he comes out of that walk from far away.
+  - Don't hide behind your guard. He takes you by the throat (magenta) or dives at your legs (magenta). Break a grab as you break any throw, or jump it.
+  - Don't mash one button. He goes over backwards, or falls through you, and is behind you.
+- **Arise** (65 to 30 %): he calls goblins out of the floor.
+  - **Parry one as it leaps, on its pale star, and it flies back into him.** That hurts him, costs him a fifth of his guard and stops what he was casting. This is the best thing you can do to him.
+  - Cut one and it falls in two. Leave one alone and it bites.
+  - A magenta pool under your feet: hands come out of it. Move.
+  - A goblin that flickers pale for no reason: Rem is about to come out of its back.
+- **Hollow Eclipse** (30 % to the end): the stage is gone. Now he has the last tricks of Raikon, Akari and Takashi, in his own colours.
+  - Four rings round you with eyes in them: parry two of their pale pulses and the prison breaks.
+  - Thin lines through the air, and then silence: step out of them before his hand shuts.
+  - Spears from the sky: parry those that fall on you.
+  - Everything runs into his chest: stand on the ivory ring.
+- **Tenfold Eclipse, once, at 15 %:** he hangs out of reach and ten rings come, one after the other, faster and faster. The arch of lights over him shows which you have parried. **All ten, and his mask breaks:** he kneels for two seconds.
+
+**How to beat him:** parry the pale, leave the magenta, and send his goblins home.
+
+**In the dev arena:** F11 takes him to just under his next phase, F12 and Shift+F12 go through what he can do in it.
 
 **Only you can say, besides the questions at the top:**
 
-- Are the three parts three different fights?
-- Does he leave you enough room to strike in the last part?
-- When he kneels, do you understand that it is your turn?
-- Does it feel like fighting a brother?
+- Are you afraid of him? Where not?
+- Is there a moment that feels unfair, where you saw nothing coming, or saw it and had no answer? Say which blow.
+- Do the goblins come too often, or not often enough? Does throwing one back feel as good as it should?
+- The stalking walk: does it build dread, or does it only wait?
+- Are the three parts three different fights, and is the last one too much at once?
 
 ---
 

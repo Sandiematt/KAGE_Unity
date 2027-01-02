@@ -684,6 +684,7 @@ namespace Kage
                 if (_f != null && _f.rig != null)
                 {
                     bool there = !_f.Vanished && _f.state != FState.KO;
+                    Pall();
                     Embers(there);
                     Wisps(there);
                     Halo(there);
@@ -726,6 +727,8 @@ namespace Kage
                     RmPlate(_front, _lit[i] > .6f ? RmSoft : _lit[i] > .3f ? RmLight : RmMid, p + up, p + side, p - up, p - side);
                 }
             }
+            /// <summary>What lies over the stage in the second phase (Vfx.RemPall.cs).</summary>
+            partial void Pall();
             /// <summary>The three that go round him in the second phase (Vfx.RemArise.cs).</summary>
             partial void Wisps(bool there);
             /// <summary>The black arch behind his head with its three eyes (Vfx.RemEclipse.cs).</summary>

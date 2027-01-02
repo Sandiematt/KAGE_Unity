@@ -228,7 +228,8 @@ def drawn(name, keys, stance=None, start='', move=None, limbs=None, still=False,
     firm = column('p')
     if any(firm):
         clip['stand'] = dict(splay=(idle.get('stand') or {}).get('splay',(16,42)),front=column('F'),back=column('B'),reach=[firmer(b,r) for b,r in zip(column('B'),column('R'))],flat=True)
-        clip['toes'] = tuple(flat([round(way*v,2) for v in firm]) for way in idle.get('toes',(34,8)))
+        # a foot that is planted by half is turned by half: what is left is the take's own (corrupted_rem_parts.legs_about)
+        clip['toes'] = tuple(way if all(v>=1 for v in firm) else [(way,round(float(v),3)) for v in firm] for way in idle.get('toes',(34,8)))
         if any(v<1 for v in firm):
             clip['stand']['firm'] = firm
         clip['point'].update({bone:(a,flat([float(v) for v in firm])) for bone,a in (('LeftUpLeg',-70),('RightUpLeg',-110),('LeftLeg',-80),('RightLeg',-100))})
