@@ -165,6 +165,7 @@ namespace Kage
             EffectCues.Play(def.flightCue, pos, new CueArgs
             {
                 owner = owner, dir = new Vector2(dir, 0f), scale = 1f, follow = transform, seconds = def.lifeFrames / 60f,
+                noGuard = Vfx.StopsOf(def.hit, def.parryable) == Vfx.Stops.Nothing,
             });
         }
 

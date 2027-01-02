@@ -9,8 +9,11 @@ namespace Kage
     public static class EchoPalette
     {
         public static readonly Color Dark = KMath.Hex("#1B102E"), Mid = KMath.Hex("#7B46D4"), Light = KMath.Hex("#C79BFF"), Rim = KMath.Hex("#F1DEFF");
-        /// <summary>No guard and no parry stops it. Steel that can be parried glints in <see cref="Rim"/>.</summary>
-        public static readonly Color Unblockable = KMath.Hex("#FF4FD8"), UnblockableDark = KMath.Hex("#3B0A59");
+        /// <summary>
+        /// No guard stops it. Alone it means that no parry does either. Round a clear heart of <see cref="Rim"/> it means that a parry does, as crimson and gold do with the bosses the echoes repeat.
+        /// Steel that can be guarded and parried glints in <see cref="Rim"/> alone.
+        /// </summary>
+        public static readonly Color Unblockable = KMath.Hex("#FF4FD8"), UnblockableDark = KMath.Hex("#3B0A59"), UnblockableLit = KMath.Hex("#FF9DEB");
         /// <summary>Where nothing will strike.</summary>
         public static readonly Color SafeFloor = KMath.Hex("#FFF8F0");
         /// <summary>A beat that comes late.</summary>
@@ -34,11 +37,11 @@ namespace Kage
             return violet || magenta ? c : Of(c);
         }
 
-        /// <summary>A colour of a warning that no guard stops the blow: black to dark violet, whatever was red to magenta, white stays.</summary>
+        /// <summary>A colour of a warning that nothing stops the blow: black to dark violet, whatever was red to magenta, white to a light magenta, for a white heart would say that a parry helps.</summary>
         public static Color Warns(Color c)
         {
             float v = Mathf.Clamp01(c.r * .299f + c.g * .587f + c.b * .114f);
-            return (v < .34f ? Color.Lerp(UnblockableDark, Unblockable, v / .34f) : Color.Lerp(Unblockable, Color.white, (v - .60f) / .40f)).WithA(c.a);
+            return (v < .34f ? Color.Lerp(UnblockableDark, Unblockable, v / .34f) : Color.Lerp(Unblockable, UnblockableLit, (v - .60f) / .40f)).WithA(c.a);
         }
     }
 }

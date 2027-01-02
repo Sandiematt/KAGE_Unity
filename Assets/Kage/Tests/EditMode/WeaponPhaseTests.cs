@@ -4,11 +4,11 @@ using NUnit.Framework;
 
 namespace Kage.Tests
 {
-    /// <summary>Which weapons an act takes (docs/act3-design.md "Two phases of weapons"): Act III the second phase's alone, every act before it the first's alone.</summary>
+    /// <summary>Which weapons an act takes (docs/act3-design.md "Two phases of weapons"): from Act III on the second phase's alone, every act before it the first's alone.</summary>
     public class WeaponPhaseTests
     {
         static readonly string[] Early = { "prologue.1", "act1.stretch1", "act1.boss", "interlude.spar", "act2.stretch4", "act2.boss", GameRules.PreludeStageId };
-        static readonly string[] Late = { "act3.stretch1", "act3.sub3", "act3.boss" };
+        static readonly string[] Late = { "act3.stretch1", "act3.sub3", "act3.boss", "act4.stretch1", "act4.sub1", "act4.boss" };
 
         static SaveData Save(string first = "kagetsu", string second = "tenkai")
         {

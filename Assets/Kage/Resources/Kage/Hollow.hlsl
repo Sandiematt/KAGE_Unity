@@ -6,8 +6,8 @@
 
 // EchoPalette's Dark, Mid, Light and Rim, in sRGB. A sprite's shader has its own (_HollowDark...), set from the same.
 static const float3 EchoDark = float3(0.1059, 0.0627, 0.1804), EchoMid = float3(0.4824, 0.2745, 0.8314), EchoLight = float3(0.7804, 0.6078, 1), EchoRim = float3(0.9451, 0.8706, 1);
-// Unblockable and UnblockableDark
-static const float3 EchoNoGuard = float3(1, 0.3098, 0.8471), EchoNoGuardDark = float3(0.2314, 0.0392, 0.3490);
+// Unblockable, UnblockableDark and UnblockableLit
+static const float3 EchoNoGuard = float3(1, 0.3098, 0.8471), EchoNoGuardDark = float3(0.2314, 0.0392, 0.3490), EchoNoGuardLit = float3(1, 0.6157, 0.9216);
 
 float3 HollowRamp(float v, float3 dark, float3 mid, float3 light, float3 rim)
 {
@@ -28,9 +28,9 @@ float3 HollowFx(float3 c, float kind, float additive)
     float ivory = kind > 1.5 ? smoothstep(0.88, 0.91, green) * (1 - smoothstep(0.965, 0.985, green)) * smoothstep(0.76, 0.80, blue) * (1 - smoothstep(0.92, 0.95, blue)) : 0;
     float3 seen = LinearToSRGB(n);
     float v = dot(seen, float3(0.299, 0.587, 0.114));
-    if (kind > 2.5)         // a warning: magenta on black, its white stays white
+    if (kind > 2.5)         // a warning that nothing stops it: magenta on black, with no white in it
     {
-        float3 warns = SRGBToLinear(v < 0.34 ? lerp(EchoNoGuardDark, EchoNoGuard, v / 0.34) : lerp(EchoNoGuard, 1, saturate((v - 0.60) / 0.40)));
+        float3 warns = SRGBToLinear(v < 0.34 ? lerp(EchoNoGuardDark, EchoNoGuard, v / 0.34) : lerp(EchoNoGuard, EchoNoGuardLit, saturate((v - 0.60) / 0.40)));
         return warns * lerp(1, saturate(v * 8), additive) * over;
     }
     float3 to = SRGBToLinear(HollowRamp(v, EchoDark, EchoMid, EchoLight, EchoRim));

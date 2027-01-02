@@ -96,7 +96,7 @@ namespace Kage
             EffectCues.Register(SteelCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Tip(a, p, a.owner?.Sprites != null ? 1f : .9f), on: OnBlade(a.owner)));
             EffectCues.Register(SteelHandCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.HandF, p), 0.32f, OnBody(a.owner, B.HandF)));
             EffectCues.Register(SteelFootCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => { var boot = RaikonAnchors.LeftKick(a.owner) ? B.FootF : B.FootN; V?.SteelGlint(Bone(a, boot, p), 0.32f, OnBody(a.owner, boot)); });
-            EffectCues.Register(EyeCue, "boss_raikon_tell_eye", (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p), on: OnEye(a.owner)));
+            EffectCues.Register(EyeCue, "boss_raikon_tell_eye", (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p), on: OnEye(a.owner), stops: Vfx.WhatStops(a.owner)));
             EffectCues.Register(AuraCue, "boss_raikon_tell_aura", PlayAura);
             RegisterPhaseCue(GhostCue, (Vector2 p, in CueArgs a) => V?.BlinkGhost(RaikonAnchors.SnapshotSource(a.owner)));
             EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.FeintCopy(RaikonAnchors.SnapshotSource(a.owner), DecoyPop.telegraphFrames / 60f, Face(a)));

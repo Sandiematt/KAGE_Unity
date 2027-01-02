@@ -82,6 +82,35 @@ namespace Kage.Tests
                 ["act2.stretch4"] = "kage hollow_shade hollow_mimic hollow_flicker hollow_ward hollow_husk",
                 ["act2.sub4"] = "kage kasane",
                 ["act2.boss"] = "kage akari",
+                ["interlude2.road"] = "kage kage_bare order_guard",      // he loses his weapon there
+                ["act3.stretch1"] = "kage kage_climb order_mirror order_guard",
+                ["act3.stretch2"] = "kage kage_climb order_stalker order_guard order_mirror",
+                ["act3.sub1"] = "kage gonryu",
+                ["act3.stretch3"] = "kage kage_climb order_halberdier order_guard order_mirror order_stalker",
+                ["act3.sub2"] = "kage shizune",
+                ["act3.stretch4"] = "kage kage_climb order_lamp order_guard order_halberdier order_mirror order_stalker",
+                ["act3.stretch5"] = "kage kage_climb order_powder order_guard order_mirror order_stalker order_halberdier order_lamp",
+                ["act3.sub3"] = "kage moro",
+                ["act3.stretch6"] = "kage kage_climb order_dancer order_guard order_stalker order_lamp order_mirror order_powder",
+                ["act3.sub4"] = "kage nagi",
+                ["act3.stretch7"] = "kage kage_climb order_breaker order_guard order_mirror order_halberdier order_dancer order_powder",
+                ["act3.stretch8"] = "kage kage_climb order_mute order_guard order_mirror order_stalker order_lamp order_halberdier order_dancer order_breaker order_powder",
+                ["act3.sub5"] = "kage soma",
+                ["act3.boss"] = "kage takashi",
+                // the echoes bring the sets of those they repeat, and none of their own
+                ["act4.stretch1"] = "kage hollow_shade hollow_husk",
+                ["act4.stretch2"] = "kage kage_climb order_stalker hollow_flicker hollow_ward",
+                ["act4.sub1"] = "kage raikon",
+                ["act4.stretch3"] = "kage hollow_mimic hollow_shade hollow_ward",
+                ["act4.stretch4"] = "kage kage_climb order_dancer hollow_mimic hollow_flicker",
+                ["act4.sub2"] = "kage akari",
+                ["act4.stretch5"] = "kage order_halberdier hollow_ward hollow_husk",
+                ["act4.stretch6"] = "kage kage_climb order_mute hollow_husk hollow_mimic",
+                ["act4.sub3"] = "kage takashi",
+                ["act4.stretch7"] = "kage order_breaker hollow_shade hollow_flicker hollow_husk hollow_ward hollow_mimic",
+                ["act4.stretch8"] = "kage kage_climb hollow_ward hollow_flicker hollow_shade hollow_husk order_stalker hollow_mimic order_halberdier order_breaker order_dancer order_mute",
+                ["act4.boss"] = "kage " + (System.IO.File.Exists(AddressableSprites.Folder + CorruptedRem.Id + ".asset") ? CorruptedRem.Id : YoungRem.Id),       // the boy he was, until his own drawings are there
+                ["act5.witness"] = "",        // coming soon: a name on the map
             };
             CollectionAssert.AreEquivalent(GameRules.Stages.Select(s => s.Id), expected.Keys);
             foreach (var stage in GameRules.Stages)

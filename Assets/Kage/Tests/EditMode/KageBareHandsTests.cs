@@ -452,14 +452,16 @@ namespace Kage.Tests
             var loads = new List<string>();
             foreach (var stage in GameRules.Stages)
             {
-                bool hasKage = stage.Kind != StageKind.Spar;
+                bool hasKage = stage.Kind != StageKind.Spar && !stage.ComingSoon;
+                // from Act III on a new save has no weapon to bring, and on the walk before it he loses his
+                bool bare = hasKage && (GameRules.PhaseAt(stage.Id) == WeaponPhase.Second || stage.Id == GameRules.PreludeStageId);
                 bool Brings(StageSprites sprites, SaveData save)
                 {
                     loads.Clear();
                     sprites.Prepare(stage.Id, save);
                     return loads.Contains(SpriteRoster.KageBare);
                 }
-                Assert.IsFalse(Brings(new StageSprites(id => Stub(id, loads)), GameRules.DefaultSave(false)), stage.Id + " with a katana");
+                Assert.AreEqual(bare, Brings(new StageSprites(id => Stub(id, loads)), GameRules.DefaultSave(false)), stage.Id + " with a katana");
                 Assert.AreEqual(hasKage, Brings(new StageSprites(id => Stub(id, loads)), fists), stage.Id + " with fists");
                 Assert.AreEqual(hasKage, Brings(new StageSprites(id => Stub(id, loads)) { AnyHands = true }, null), stage.Id + " on a dev road");
             }

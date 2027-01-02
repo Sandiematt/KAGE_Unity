@@ -279,12 +279,13 @@ namespace Kage
             WardenInk.Lay(r, -1f, 1f, 0f, c, c);
         }
 
-        /// <summary>No guard stops what comes: crimson with gold in it, at its eyes and in the hand.</summary>
+        /// <summary>Nothing stops what comes: crimson with gold in it, at its eyes and in the hand. An echo's is magenta all through.</summary>
         void TitanWarns(Fighter f)
         {
             if (TitanOf(f) is not { } t) return;
-            MotifGlint(t.EyesAt, 1.5f, Danger(TitanLace), TitanGold, .42f, 1.7f, 8f);
-            MotifGlint(f.move?.id == TitanGrasp ? t.FarHand : t.AlongBlade(.9f), 2.1f, Danger(TitanLace), TitanGold, .5f, 1.9f, 20f);
+            Color red = Danger(TitanLace), core = Within(TitanGold, Stops.Nothing);
+            MotifGlint(t.EyesAt, 1.5f, red, core, .42f, 1.7f, 8f);
+            MotifGlint(f.move?.id == TitanGrasp ? t.FarHand : t.AlongBlade(.9f), 2.1f, red, core, .5f, 1.9f, 20f);
             GameFeel.Shake(.10f);
         }
 

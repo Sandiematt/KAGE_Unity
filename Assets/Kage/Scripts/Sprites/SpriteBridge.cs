@@ -580,6 +580,7 @@ namespace Kage
             if (move == moves.getUp || move == moves.getUpFront)
                 return Has(GetUp, out var rise) ? Part(rise, part) : Part(Death, 1f - part);
             var clip = Set.ForMove(move.id);
+            if (move.id == RemAbilities.HollowRewind && RemMemory.Peek(_f)?.Undoes == RemAbilities.CorruptionCrush && Has(SpriteSplices.CrushRewound, out var undone)) clip = undone;
             if (clip == null && move == moves.roll && !Has("Roll", out clip)) return Steps(Set.Clips[SpriteClips.Run], moved);
             if (clip == null && move == moves.backflip) return Guard(_clock);       // straight back, as a dash back: his guard up, not a run in reverse
             if (clip == null && move == SparHands.Drop) Has(SpriteClips.DropWeapon, out clip);

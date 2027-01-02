@@ -26,6 +26,11 @@ namespace Kage.Tests
             { "kuroe", 1.05f }, { "garan", 1.0f }, { "hisame", 1.74f }, { "shiden", 1.75f }, { "raikon", 2.6f },
             { "tsugumi", 2.40f }, { "sayo", 2.20f }, { "utsushi", 2.80f }, { "kasane", 2.60f },
             { "akari", 4.16f },     // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
+            // Act III (SAN-358), and Act IV as it was balanced on paper (2027-01-02)
+            { "order_guard", 0.7f }, { "order_halberdier", 0.6f }, { "order_stalker", 0.85f }, { "order_powder", 1.5f }, { "order_mute", 1.1f }, { "order_mirror", 0.75f }, { "order_lamp", 0.8f }, { "order_dancer", 1.45f }, { "order_breaker", 0.65f },
+            { "gonryu", 3f }, { "shizune", 3f }, { "moro", 3f }, { "nagi", 3.05f }, { "soma", 3.05f }, { "takashi", 4.2f },
+            { "hollow_raikon", 4.2f }, { "hollow_akari", 4.5f }, { "hollow_takashi", 4.5f }, { "corrupted_rem", 5.7f },
+            { "hollow_stalker", 1.25f }, { "hollow_dancer", 2.7f }, { "hollow_halberdier", 0.82f }, { "hollow_mute", 1.5f }, { "hollow_breaker", 0.9f },
             { "young_kage", 1.5f }, { "young_rem", 1.5f },      // the brothers' spar is fought until a bar is empty (GameRules.Spar.cs)
         };
 
@@ -33,6 +38,8 @@ namespace Kage.Tests
         {
             "hollow_tutorial", "hollow_shade", "order_footman", "order_runner", "order_chainthrower", "order_shieldbearer", "hollow_flicker",
             "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon", "tsugumi", "sayo", "utsushi", "kasane",
+            "order_guard", "order_halberdier", "order_stalker", "order_powder", "order_mute", "order_mirror", "order_lamp", "order_dancer", "order_breaker", "gonryu", "shizune", "moro", "nagi", "soma", "takashi",
+            "hollow_raikon", "hollow_akari", "hollow_takashi", "hollow_stalker", "hollow_dancer", "hollow_halberdier", "hollow_mute", "hollow_breaker", "corrupted_rem",
         };
 
         [Test]
@@ -247,7 +254,9 @@ namespace Kage.Tests
         public void No_move_damage_changed_in_the_pacing_pass()
         {
             // Akari is a sprite fighter with moves of her own since 2026-12-30: AkariMoveSetTests holds every blow of hers, and the hash holds for everybody else
-            var lines = DamageSignature().Split('\n').Where(line => !line.StartsWith("ability:akari.")).Concat(OldAkari).ToArray();
+            // Acts III and IV came later: what their bosses do is an addition, and an echo's abilities are those of the one it repeats
+            var later = new[] { "gonryu.", "shizune.", "moro.", "nagi.", "soma.", "takashi.", "rem." };
+            var lines = DamageSignature().Split('\n').Where(line => !line.StartsWith("ability:akari.") && !later.Any(who => line.StartsWith("ability:" + who))).Concat(OldAkari).ToArray();
             var actTwo = lines.Where(OfActTwosSubBosses).ToArray();
             CollectionAssert.AreEquivalent(new[]
             {

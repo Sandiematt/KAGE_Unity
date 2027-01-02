@@ -75,7 +75,7 @@ MOVES = dict(
                                     [(6,14,.35),(20,28,.55),(36,44,.30),(72,82,.40)],beats={50:'gone until 53, then behind Kage',68:'his left hand goes back: 14 frames of warning'},
                                     takes=[AXE+'melee combo attack ver. 2','Capoeira/chapa giratoria 2','Bosses/Mutant Swiping']),
         'rem.p3.corruptionCrush': M('Corruption Crush',74,[(36,40,'Overhead',15,'Claw',.90,.35)],[(10,34,1.80)],beats={10:'off the deck',28:'2.4 m up, his left hand over his head',36:'the hand in the deck: the rift opens, 2.2 m wide, for 3 s'},
-                                    takes=[D+'Floating',SS+'casting',D+'Stomp']),
+                                    takes=[D+'Floating',GS+'casting',SS+'casting',D+'Stomp']),
         'rem.p3.hollowRewind': M('Singularity Rewind',66,[(30,34,'Mid',11,'Blade',2.05,1.20)],[(22,30,2.20)],beats={0:'the blow before, backwards, until 16: a splice'},takes=['Agile/Thrust Slash']),
         'rem.p3.voidShove': M('Void Implosion',38,[(12,16,'Mid',4,'Knee',.65,1.05)],[(5,12,.15)],beats={3:'armoured until 11'},takes=[MAGIC+'2H Magic Area Attack 02',T+'Illegal Knee']),
         # ---- once, at 15 %: Chorus of Hollows. The clash parried is Kneel for 90 frames, his mask broken

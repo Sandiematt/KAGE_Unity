@@ -52,7 +52,7 @@ namespace Kage.Tests
                 if (st.Kind != StageKind.Stretch) continue;
                 foreach (var e in StretchData.FromId(st.Id).Encounters)
                     foreach (var wave in e.Waves)
-                        foreach (string foe in wave) Assert.IsTrue(names.Contains(foe), st.Id + " brings in " + foe);
+                        foreach (string foe in wave) Assert.IsTrue(names.Contains(HollowEchoes.Original(foe)), st.Id + " brings in " + foe);      // an echo has the rig of the one it repeats
             }
             foreach (var a in JsTables.Armors) Assert.IsTrue(names.Contains(a.Id), a.Id);
             foreach (string id in Hairstyles.Ids) Assert.IsTrue(names.Contains(id), id);

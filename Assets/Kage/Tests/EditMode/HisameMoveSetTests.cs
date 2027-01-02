@@ -193,10 +193,16 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void OnlyHisameHasALimit()
+        public void OnlyTheseHaveALimit()
         {
+            // Hisame alone in the first two acts. From Act III on everybody but Shizune steps out once, and Takashi and Rem twice
+            var once = new[] { Hisame.Id, OrderGuard.Id, OrderHalberdier.Id, OrderMute.Id, OrderMirror.Id, OrderStalker.Id, OrderPowder.Id, OrderDancer.Id, OrderLamp.Id, OrderBreaker.Id, Gonryu.Id, Moro.Id, Nagi.Id, Soma.Id };
+            var twice = new[] { Takashi.Id, CorruptedRem.Id };
             foreach (string id in CharacterCatalog.Ids)
-                Assert.AreEqual(id == Hisame.Id ? 1 : 0, CharacterCatalog.Get(id).evadeLimit, id);
+            {
+                string who = HollowEchoes.Original(id);
+                Assert.AreEqual(System.Array.IndexOf(once, who) >= 0 ? 1 : System.Array.IndexOf(twice, who) >= 0 ? 2 : 0, CharacterCatalog.Get(id).evadeLimit, id);
+            }
             var ai = new AIInputSource();
             ai.Configure(CharacterCatalog.Get(Shiden.Id));
             Assert.IsTrue(ai.MayEvade);

@@ -168,16 +168,20 @@ namespace Kage
             if (f.move != null)
                 foreach (var w in f.move.hits)
                     if (w.to >= f.MoveTime) { red |= w.unguardable; break; }
+            // an echo says by the heart of it whether a parry helps, and is half as large again
+            var stops = grab || f.move?.id == A.TitanGrasp ? Stops.Nothing : Stops.Parry;
+            Color ring = red ? Within(TakashiLook.Sun, stops) : TakashiLook.Sun, hot = red && Hollow ? stops == Stops.Nothing ? EchoPalette.UnblockableLit : EchoPalette.Rim : TakashiLook.Hot;
+            float k = red && Hollow ? 1.5f : 1f;
             Dyn("Master's ring", MeshKit.Alpha, Order + 63, .23f, false, (r, u) =>
             {
                 if (f == null || f.rig == null) return;
                 Vector2 p = grip ? Point(f, SpritePoint.Guard, Hips(f) + new Vector2(f.facing * .32f, .05f)) : HandR(f);
-                float a = 1 - u * u, radius = .13f + .07f * u;
+                float a = 1 - u * u, radius = (.13f + .07f * u) * k;
                 var c = red ? UnguardableRed : TakashiLook.Sun;
-                TakashiLook.Circle(r, p, radius + .02f, .068f, TakashiLook.Ink.WithA(a));
-                TakashiLook.Circle(r, p, radius, .034f, TakashiLook.Sun.WithA(a));
-                if (red) TakashiLook.Circle(r, p, radius + .076f, .043f, c.WithA(a));
-                Brush.Spark(r, p + KMath.Dir(45 + 62 * u) * radius, 13, .29f * a, c, TakashiLook.Hot);
+                TakashiLook.Circle(r, p, radius + .02f * k, .068f * k, TakashiLook.Ink.WithA(a));
+                TakashiLook.Circle(r, p, radius, .034f * k, ring.WithA(a));
+                if (red) TakashiLook.Circle(r, p, radius + .076f * k, .043f * k, c.WithA(a));
+                Brush.Spark(r, p + KMath.Dir(45 + 62 * u) * radius, 13, .29f * k * a, c, hot);
             });
         }
 

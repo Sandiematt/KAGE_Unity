@@ -224,10 +224,12 @@ namespace Kage
         /// <summary>
         /// The mark where a bolt will fall: a scorched plate on the deck with a burning ragged rim, as wide as the blow, there in full from its first frame. Crimson fills it from the middle: when
         /// it is full, the bolt falls. Low thorns stand up from the rim and grow with it, because the deck is seen nearly from the side. In the last frames the fill flashes white. It has its
-        /// own black edge, so it reads on the dark deck and on a bright stage.
+        /// own black edge, so it reads on the dark deck and on a bright stage. Where a parry stops what comes, an echo's fills with lavender-white inside a magenta rim.
         /// </summary>
-        public void BoltMark(Marking on)
+        public void BoltMark(Marking on, Stops stops = Stops.Nothing)
         {
+            bool hearted = Hollow && stops == Stops.Parry;
+            Color red = hearted ? EchoPalette.Unblockable : Crimson, fill = hearted ? EchoPalette.Rim : Crimson;
             const int N = 16, Points = 6;
             float seed = Random.Range(0f, 100f);
             DynFx fx = null;
@@ -247,7 +249,7 @@ namespace Kage
                         rib.Add(g + new Vector2(s * rx, y), g + new Vector2(s * rx, -y), c, c);
                     }
                 }
-                Color rim = Color.Lerp(Crimson, HotWhite, u > 0.8f && strike % 2 == 0 ? 0.55f : 0f);
+                Color rim = Color.Lerp(red, HotWhite, u > 0.8f && strike % 2 == 0 ? 0.55f : 0f);
                 for (int layer = 0; layer < 2; layer++)
                     for (int i = 0; i < Points; i++)
                     {
@@ -258,7 +260,7 @@ namespace Kage
                 Plate(half + 0.05f, deep + 0.026f, BloodBlack);
                 Plate(half + 0.02f, deep, rim);
                 Plate(half * 0.9f, deep * 0.7f, new Color(0.2f, 0.01f, 0.03f, 1f));
-                Plate(half * 0.9f * u, deep * 0.7f * Mathf.Min(1f, 0.4f + u), u > 0.86f ? Color.white : Crimson);
+                Plate(half * 0.9f * u, deep * 0.7f * Mathf.Min(1f, 0.4f + u), u > 0.86f ? Color.white : fill);
             });
         }
 

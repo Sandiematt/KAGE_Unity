@@ -111,13 +111,20 @@ namespace Kage.Tests
         [Test] public void HollowMimic_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowMimic.Id, chapter: ActTwoRoadStyles.Chapter,
             allowed: ("mimic.chase", FoeCheck.Travel, "it runs him down with the picture of its Stolen Step, which has one stride where the chase takes two"));
 
-        /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
+        /// <summary>
+        /// The tutorial Hollow and the like may share a set, and an echo has that of the one he repeats. Everyone else of the first two acts who names one has a test above. Those of Acts III and IV were measured
+        /// over their pictures (docs/act3-sprite-moves, docs/act4-sprite-moves) and are only named here.
+        /// </summary>
         [Test]
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
             var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id,
                 Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, Akari.Id, HollowWard.Id, HollowMimic.Id };
-            CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
+            var later = new[] { OrderGuard.Id, OrderHalberdier.Id, OrderMute.Id, OrderMirror.Id, OrderStalker.Id, OrderPowder.Id, OrderDancer.Id, OrderLamp.Id, OrderBreaker.Id,
+                Gonryu.Id, Shizune.Id, Moro.Id, Nagi.Id, Soma.Id, Takashi.Id, CorruptedRem.Id };
+            CollectionAssert.AreEquivalent(tested.Concat(later), CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id) is { moveSet: not null, echoOf: null }));
+            foreach (string id in HollowEchoes.Ids)
+                Assert.AreSame(CharacterCatalog.Get(HollowEchoes.Original(id)).moveSet, CharacterCatalog.Get(id).moveSet, id + " fights with the moves of the one it repeats");
         }
 
         // ---------------------------------------------------------------------------------------------- who gets which set

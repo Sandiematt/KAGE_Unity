@@ -139,7 +139,7 @@ namespace Kage
                 float w = lane ? Mathf.Lerp(.010f, .034f, near * near) : judged ? Mathf.Lerp(.0045f, .0125f, near * near) : Mathf.Lerp(.008f, .019f, near * near);
                 Brush.Splinter(r, a, b, 0f, w + .016f, .5f, TkVoid);
                 if (lane) Brush.Splinter(r, a, b, 0f, w + .006f, .5f, TkCrimson);
-                Brush.Splinter(r, a, b, 0f, lane ? w * .55f : w, .5f, Color.Lerp(TkSun, TkHot, near));
+                Brush.Splinter(r, a, b, 0f, lane ? w * .55f : w, .5f, lane ? Within(Color.Lerp(TkSun, TkHot, near)) : Color.Lerp(TkSun, TkHot, near));
                 // the two marks that close on it
                 float apart = (lane ? 2.2f : judged ? 1.35f : .62f) * (1f - near) + .05f, tall = lane ? .26f : judged ? .17f : .11f;
                 for (int side = -1; side <= 1; side += 2)
@@ -148,7 +148,9 @@ namespace Kage
                     Brush.Splinter(r, p - n * (tall + .02f), p + n * (tall + .02f), 0f, .026f, .5f, TkVoid);
                     Brush.Splinter(r, p - n * tall, p + n * tall, 0f, .013f, .5f, lane ? TkCrimson : TkSun);
                 }
-                if (judged || lane) Brush.Spark(r, s.at, s.angle + 90f * near, (judged ? .20f : .30f) * (.55f + .6f * near), TkVoid, lane ? TkCrimson : TkHot);
+                float spark = (judged ? .20f : .30f) * (.55f + .6f * near);
+                if (judged || lane) Brush.Spark(r, s.at, s.angle + 90f * near, spark, TkVoid, lane ? TkCrimson : TkHot);
+                if (lane && Hollow) Brush.Spark(r, s.at, s.angle + 90f * near, spark * 1.25f, TkCrimson, EchoPalette.Rim);
                 return true;
             });
         }
@@ -166,7 +168,7 @@ namespace Kage
                 Vector2 a = at - d * along, b = at + d * along;
                 float w = wide * open;
                 if (lane) TkGash(r, a, b, w * 1.9f, 0f, seed + 5, .24f, TkCrimson);
-                TkGash(r, a, b, w * 1.42f + .012f * open, 0f, seed, .30f, u < .5f ? TkSun : TkFire);
+                TkGash(r, a, b, w * 1.42f + .012f * open, 0f, seed, .30f, lane ? Within(u < .5f ? TkSun : TkFire) : u < .5f ? TkSun : TkFire);
                 TkGash(r, a, b, w, 0f, seed + 41, .36f, TkVoid);
                 // on its first two frames it is all light
                 if (u < .11f) Brush.Splinter(r, a, b, 0f, wide * .8f, .5f, Color.white);
@@ -367,7 +369,7 @@ namespace Kage
             {
                 float s = size * (u < .18f ? TkQuick(u / .18f) : 1f - Brush.Smooth(.18f, 1f, u));
                 if (danger) Brush.Spark(r, at, 0f, s * 1.25f, TkVoid, TkCrimson);
-                Brush.Spark(r, at, 0f, danger ? s * .78f : s, danger ? TkCrimson : TkVoid, TkHot);
+                Brush.Spark(r, at, 0f, danger ? s * .78f : s, danger ? TkCrimson : TkVoid, danger ? Within(TkHot) : TkHot);
             });
         }
 
@@ -379,7 +381,7 @@ namespace Kage
                 float rad = Mathf.Lerp(from, to, to > from ? TkQuick(u) : u * u), w = half * (to > from ? 1f - u : .5f + .5f * u);
                 TkHoop(r, at, rad, w + .014f, TkVoid, 1f);
                 TkHoop(r, at, rad, w, danger ? TkCrimson : TkSun, 1f);
-                if (danger) TkHoop(r, at, rad, w * .38f, TkHot, 1f);
+                if (danger) TkHoop(r, at, rad, w * (Hollow ? .5f : .38f), Within(TkHot), 1f);
             });
         }
 
@@ -623,7 +625,7 @@ namespace Kage
                         Brush.Splinter(r, c + d * (rad * .97f), c + d * rad + w * h, -.16f * h, (pass == 0 ? .082f : pass == 1 ? .058f : .026f) * came * (.6f + lick), .18f, pass == 0 ? TkVoid : pass == 1 ? TkCrimson : TkSun);
                     }
                 TkHoop(r, c, rad, .060f * came, TkVoid, 1f);
-                TkHoop(r, c, rad, .042f * came, TkSun, 1f);
+                TkHoop(r, c, rad, .042f * came, Within(TkSun), 1f);
                 TkHoop(r, c, rad, .016f * came, TkHot, 1f);
                 // the lane on the deck
                 Vector2 foot = new(f.Pos.x + face * .4f, Floor(f) + .02f);
@@ -638,8 +640,8 @@ namespace Kage
                     {
                         float x = far * Mathf.Repeat(i * .25f + u * .9f, 1f);
                         Vector2 p = foot + new Vector2(face * x, -.01f);
-                        TkBar(r, p + new Vector2(-face * .10f, .05f), p, w, pass == 0 ? TkVoid : TkSun);
-                        TkBar(r, p + new Vector2(-face * .10f, -.05f), p, w, pass == 0 ? TkVoid : TkSun);
+                        TkBar(r, p + new Vector2(-face * .10f, .05f), p, w, pass == 0 ? TkVoid : Within(TkSun));
+                        TkBar(r, p + new Vector2(-face * .10f, -.05f), p, w, pass == 0 ? TkVoid : Within(TkSun));
                     }
                 }
                 return true;

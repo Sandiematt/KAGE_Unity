@@ -289,15 +289,16 @@ namespace Kage
         /// <summary>
         /// The eye tell: a bright red star on the eye and a long horizontal lens streak. Iaijutsu and blinks only. The flare and its streak are red to their points,
         /// set off by a black edge; only the middle of the eye is white. It rides <paramref name="on"/> and goes out with it; without one it stays where it is.
+        /// <para>An echo's says what stops the blow (<paramref name="stops"/>): magenta with a large lavender-white star in it when a parry does, magenta all through when nothing does, lavender-white when a guard does too.</para>
         /// </summary>
-        public void EyeFlash(Vector2 eye, float size = 0.34f, Rider on = null)
+        public void EyeFlash(Vector2 eye, float size = 0.34f, Rider on = null, Stops stops = Stops.Parry)
         {
             const float Life = 0.24f;
-            using var voice = Warning();
-            bool lost = false;
-            void Draw(Ribbon rib, float u, float edge, float share)
+            bool lost = false, hearted = Hollow && stops == Stops.Parry;
+            Color red = !Hollow ? EyeRed : stops == Stops.Guard ? EchoPalette.Rim : EchoPalette.Unblockable, core = !Hollow ? Color.white : stops == Stops.Nothing ? EchoPalette.UnblockableLit : EchoPalette.Rim;
+            if (hearted) size *= 1.35f;
+            void Draw(Ribbon rib, float u, float edge, float share, Color c)
             {
-                Color c = edge > 0f ? BloodBlack : EyeRed;
                 float open = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.35f + u / 0.18f)), close = 1f - Mathf.Clamp01((u - 0.45f) / 0.55f);
                 for (int i = 0; i < 6; i++)
                     Kite(rib, eye, KMath.Dir(30f + i * 60f), 0f, size * open * (i % 3 == 1 ? 1.25f : 0.8f) * Mathf.Lerp(0.3f, 1f, close) * share, size * 0.13f * close * share, c, edge * close, 0.2f);
@@ -311,17 +312,18 @@ namespace Kage
                     if (on(out var at)) eye = at; else lost = true;
                 }
                 if (lost) return;
-                Draw(rib, u, 0.014f, 1f);
-                Draw(rib, u, 0f, 1f);
+                Draw(rib, u, 0.014f, 1f, BloodBlack);
+                Draw(rib, u, 0f, 1f, red);
+                if (hearted) Draw(rib, u, 0f, 0.62f, core);
             });
             Dyn("EyeFlashGlow", AddHDR(1.5f), Order + 75, Life, true, (rib, u) =>
             {
                 if (lost) return;
                 float close = 1f - Mathf.Clamp01((u - 0.3f) / 0.7f);
-                SoftBlob(rib, eye, size * 1.1f, size * 0.8f, EyeRed.WithA(0.45f * close), 0.05f, 20);
-                Draw(rib, u, 0f, 0.8f);
+                SoftBlob(rib, eye, size * 1.1f, size * 0.8f, red.WithA(0.45f * close), 0.05f, 20);
+                if (!hearted) Draw(rib, u, 0f, 0.8f, red);
             });
-            Dyn("EyeFlashCore", AddHDR(2.4f), Order + 76, Life * 0.6f, true, (rib, u) => { if (!lost) SoftBlob(rib, eye, 0.034f * (1f - u), 0.028f * (1f - u), Color.white, 0.9f, 10); });
+            Dyn("EyeFlashCore", AddHDR(2.4f), Order + 76, Life * 0.6f, true, (rib, u) => { if (!lost) SoftBlob(rib, eye, (hearted ? 0.10f : 0.034f) * (1f - u), (hearted ? 0.085f : 0.028f) * (1f - u), core, 0.9f, 10); });
         }
 
         /// <summary>

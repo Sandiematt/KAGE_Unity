@@ -21,7 +21,7 @@ namespace Kage
         public Vector2 size;
         /// <summary>The hit window a strike cue rides (Raikon's close-quarters set follows its blade or limb while the window runs).</summary>
         public HitWindow window;
-        /// <summary>It announces a blow that no guard stops. An echo's is magenta then (<see cref="Vfx.Warning"/>); nobody else's changes.</summary>
+        /// <summary>It announces a blow, or is one, that neither guard nor parry stops. An echo's is magenta then (<see cref="Vfx.Warning"/>); nobody else's changes.</summary>
         public bool noGuard;
     }
 

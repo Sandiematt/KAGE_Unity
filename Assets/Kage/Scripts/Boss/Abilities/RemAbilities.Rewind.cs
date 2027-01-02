@@ -80,6 +80,7 @@ namespace Kage
             if (into == null || kage == null || f.MoveConnected || !f.Grounded || RemMemory.Of(f) is not { Wound: not null } mind || !mind.MayRewind) return false;
             if (kage.state is FState.KO or FState.Down or FState.Launched or FState.Thrown or FState.Hitstun || Mathf.Abs(kage.Pos.x - f.Pos.x) > 4.5f) return false;
             mind.Rewinds(every);
+            mind.Undoes = f.move?.id;
             f.StartMove(into);
             return true;
         }
@@ -232,6 +233,8 @@ namespace Kage
         internal (float from, float first, float second) Lines;
         /// <summary>The three shards in the air, whoever of them is left (RemAbilities.Siphon.cs).</summary>
         internal object Volley;
+        /// <summary>The move he last took back: what runs backwards is drawn from that one (SpriteSplices.CrushRewound).</summary>
+        internal string Undoes;
 
         RemMemory(Fighter f)
         {

@@ -17,6 +17,8 @@ namespace Kage.Tests
         AIInputSource _ai;
 
         static readonly string[] SubBosses = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id };
+        /// <summary>They came later, with odds of their own: a boss may meet more than a sub-boss.</summary>
+        static readonly string[] Later = { Gonryu.Id, Shizune.Id, Moro.Id, Nagi.Id, Soma.Id, Takashi.Id, CorruptedRem.Id };
         static readonly string[] ActTwo = { Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id };
 
         [SetUp] public void SetUp() => _mode = Physics2D.simulationMode;
@@ -61,8 +63,8 @@ namespace Kage.Tests
         public void EverySubBossHasItsOdds_AndActTwoMeetsMore()
         {
             var t = BossTuning.Current;
-            CollectionAssert.AreEquivalent(SubBosses, t.deflects.Select(d => d.id));
-            foreach (var d in t.deflects) Assert.That(d.parry + d.dodge, Is.InRange(.2f, .6f), d.id + ": seen in every fight, and no wall");
+            CollectionAssert.AreEquivalent(SubBosses.Concat(Later), t.deflects.Select(d => d.id));
+            foreach (var d in t.deflects) Assert.That(d.parry + d.dodge, Is.InRange(.2f, d.id == Takashi.Id ? .68f : .6f), d.id + ": seen in every fight, and no wall");
             Assert.Greater(ActTwo.Min(id => t.DeflectOf(id).parry + t.DeflectOf(id).dodge), SubBosses.Except(ActTwo).Max(id => t.DeflectOf(id).parry + t.DeflectOf(id).dodge));
             foreach (string id in ActTwo) Assert.Greater(t.DeflectOf(id).dodge, 0f, id + " dodges too");
         }

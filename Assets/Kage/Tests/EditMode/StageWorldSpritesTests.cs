@@ -166,7 +166,7 @@ namespace Kage.Tests
                 _world.Player.health = _world.Player.maxHealth;
                 foreach (var f in road.Foes.Where(f => f != null && f.state != FState.KO).ToList())
                 {
-                    met.Add(f.CharacterId);
+                    met.Add(f.OwnId);
                     if (road.FoesLeft > 0) Fell(f, felled++ % 2 == 0);
                 }
                 if (road.FoesLeft == 0 && !road.GateClosed)
@@ -209,7 +209,7 @@ namespace Kage.Tests
             Assert.AreEqual(10, (int)_world.Player.Sprites.Exposure, "and stays there");
 
             _world.Story.PlayDone(true);
-            if (stage.StartsWith("act2")) return;       // no scene after its duels yet
+            if (GameRules.Stage(stage).SceneAfter == null) return;       // no scene after the duels of Acts II to IV yet
             Assert.IsTrue(_world.Story.SceneRunning, "the scene after the win");
             for (int i = 0; i < 1200 && !_world.Foe.Kneeling; i++) { _world.Story.Update(1f / 60f); if (i % 60 == 59) _world.Story.Advance(); Step(); }
             Assert.IsTrue(_world.Foe.Kneeling, "he kneels");

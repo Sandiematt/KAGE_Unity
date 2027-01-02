@@ -9,8 +9,8 @@ namespace Kage
     /// <para><b>The seam.</b> Every mesh effect asks <see cref="MeshKit"/> or <see cref="AddHDR"/> for its material as it is made. While the code of an echo runs (<see cref="As(Fighter)"/>: his tick, his cues, his
     /// shots and hazards, what hangs on him) those hand out a twin of the material that lays its light on the ramp of <see cref="EchoPalette"/> (Hollow.hlsl). An effect remembers whose it was, so what it
     /// makes later is violet too. What has no such material goes through <see cref="Violet"/>: particles, screen flashes, and shaders with colours of their own.</para>
-    /// <para><b>Signs.</b> Magenta and violet go through the ramp as they are. So a mark that means "no guard stops this" says <see cref="Danger"/>, and comes out magenta; Akari's tones are turned in
-    /// <see cref="AkariRings"/>.</para>
+    /// <para><b>Signs.</b> Magenta and violet go through the ramp as they are. So a mark that means "no guard stops this" says <see cref="Danger"/>, and comes out magenta. Whether a parry does
+    /// (<see cref="StopsOf"/>, <see cref="WhatStops"/>) is told by its heart: lavender-white when it does, magenta all through when nothing helps. Akari's tones are turned in <see cref="AkariRings"/>.</para>
     /// </summary>
     public partial class Vfx
     {
@@ -27,7 +27,7 @@ namespace Kage
         internal static Voice As(Voices voice) => new(voice);
         /// <summary>As it is now.</summary>
         internal static Voice Same() => new(_voice);
-        /// <summary>What is made until then says that no guard stops the blow: for an echo all of it is magenta on black.</summary>
+        /// <summary>What is made until then says that neither guard nor parry stops the blow: for an echo all of it is magenta on black.</summary>
         internal static Voice Warning() => new(Hollow ? Voices.Warning : Voices.Plain);
 
         public readonly struct Voice : IDisposable
@@ -42,6 +42,41 @@ namespace Kage
 
         /// <summary>The colour of a blow that no guard stops: an echo's is the act's magenta.</summary>
         public static Color Danger(Color otherwise) => Hollow ? EchoPalette.Unblockable.WithA(otherwise.a) : otherwise;
+
+        // ---- what stops a blow
+        /// <summary>What saves the one it is meant for: a guard or a parry, a parry alone, or only not being there.</summary>
+        public enum Stops { Guard, Parry, Nothing }
+
+        /// <summary><paramref name="parried"/>: something thrown is parried only when it says so (<see cref="ProjectileDef.parryable"/>); a melee blow always may be.</summary>
+        internal static Stops StopsOf(HitWindow w, bool parried = true) =>
+            w == null ? Stops.Guard : w.level == HitLevel.Unblockable ? Stops.Nothing : !w.unguardable ? Stops.Guard : parried ? Stops.Parry : Stops.Nothing;
+
+        /// <summary>
+        /// What stops the next blow of the move he is in, for the sign that goes before it. When a cut and something he throws come on the same beat, it is the worse of the two. His hazards are left out:
+        /// they lay marks of their own.
+        /// </summary>
+        internal static Stops WhatStops(Fighter f)
+        {
+            var m = f != null ? f.move : null;
+            if (m == null) return Stops.Guard;
+            if (m.isThrow) return Stops.Nothing;
+            const int Beat = 3;
+            int first = int.MaxValue;
+            foreach (var w in m.hits) if (w.to >= f.moveFrame) first = Mathf.Min(first, w.from);
+            if (m.projectile != null && m.projectileFrame >= f.moveFrame) first = Mathf.Min(first, m.projectileFrame);
+            foreach (var t in m.extraThrows) if (t.frame >= f.moveFrame) first = Mathf.Min(first, t.frame);
+            if (first == int.MaxValue) return Stops.Guard;
+            var worst = Stops.Guard;
+            void Meet(Stops s) { if (s > worst) worst = s; }
+            foreach (var w in m.hits) if (w.to >= f.moveFrame && w.from <= first + Beat) Meet(StopsOf(w));
+            if (m.projectile != null && m.projectileFrame >= f.moveFrame && m.projectileFrame <= first + Beat) Meet(StopsOf(m.projectile.hit, m.projectile.parryable));
+            foreach (var t in m.extraThrows) if (t.frame >= f.moveFrame && t.frame <= first + Beat) Meet(StopsOf(t.def.hit, t.def.parryable));
+            return worst;
+        }
+
+        /// <summary>The colour that lies within the crimson of a warning: gold for the bosses, and for an echo the lavender-white that says a parry stops it, or magenta again when it doesn't.</summary>
+        internal static Color Within(Color otherwise, Stops stops = Stops.Parry) =>
+            !Hollow ? otherwise : (stops == Stops.Nothing ? EchoPalette.Unblockable : EchoPalette.Rim).WithA(otherwise.a);
 
         // ---- materials
         internal static readonly int HollowId = Shader.PropertyToID("_Hollow");

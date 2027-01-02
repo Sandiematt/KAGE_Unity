@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -107,7 +108,9 @@ namespace Kage.Tests
                 Assert.IsNotNull(w.Hud.Boss, "the boss bar of " + st.Enemy + " when it has phases");
         }
 
-        static string[] StageIds() => GameRules.Stages.Select(s => s.Id).ToArray();
+        static string[] StageIds() => Played.Select(s => s.Id).ToArray();
+        /// <summary>Every stage but the Witness, who is only a name on the map.</summary>
+        static IEnumerable<CampaignStage> Played => GameRules.Stages.Where(s => !s.ComingSoon);
 
         [UnityTest]
         public IEnumerator InterludeSpar_shows_actions_at_the_point_of_impact()
@@ -197,10 +200,10 @@ namespace Kage.Tests
             yield return null;
             flow.Controller.OpenCampaign();
             var store = new SaveStore(dir);
-            foreach (var st in GameRules.Stages)
+            foreach (var st in Played)
             {
                 Assert.AreEqual(st.Id, flow.Controller.SelectedStage, "the map lands on the stage that just opened");
-                var later = GameRules.Stages.SkipWhile(s => s.Id != st.Id).Skip(1).FirstOrDefault();
+                var later = Played.SkipWhile(s => s.Id != st.Id).Skip(1).FirstOrDefault();
                 if (later != null) Assert.IsFalse(GameRules.IsStageUnlocked(flow.Controller.Save, later.Id), later.Id + " waits for " + st.Id);
                 ToLoadout(st.Id);
                 flow.Controller.StartStage();

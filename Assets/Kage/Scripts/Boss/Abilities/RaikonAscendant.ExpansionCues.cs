@@ -283,7 +283,7 @@ namespace Kage
             float x = s.zenithLocked || a.owner.opponent == null ? s.zenithX : a.owner.opponent.Pos.x;
             var cam = Vfx.ViewCam(a.owner);
             float y = cam != null ? Vfx.CloudBaseY(cam) - 0.35f : s.zenithGround + 4f;
-            v.EyeFlash(new Vector2(x, y));
+            v.EyeFlash(new Vector2(x, y), stops: Vfx.WhatStops(a.owner));
         }
 
         /// <summary>The fall out of the cloud over the lock: white heat along his sword until he lands (<see cref="Vfx.Meteor"/>). The slam's cue at f38 draws the deck.</summary>
@@ -335,8 +335,7 @@ namespace Kage
             r._life = Mathf.Max(0.1f, seconds);
             go.transform.position = r.Target();
             ThunderCloud.Gather(go.transform.position.x, 2.2f, r._life * 0.9f, RaikonStorm.PowerOf(owner), go.transform, owner);
-            using var voice = Vfx.Warning();        // no guard stops what comes down on it
-            Vfx.I.BoltMark(r.Where);
+            Vfx.I.BoltMark(r.Where, Vfx.Stops.Parry);        // no guard stops what comes down on it, and a parry does
         }
 
         Vector2 Target()

@@ -75,7 +75,7 @@ namespace Kage.Tests
                     prevGate = e.Gate;
                 }
             }
-            Assert.AreEqual(9, n, "the Prologue walk, the four Act I stretches and the four Act II stretches (SAN-161)");
+            Assert.AreEqual(26, n, "the Prologue walk, four roads in Act I and four in Act II (SAN-161), the walk before Act III, and eight each in Acts III and IV");
         }
 
         [Test]
