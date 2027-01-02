@@ -1,7 +1,8 @@
-"""Bake and verify KAGE's 177-key combat bank (305 variants).
+"""Bake the shipped combat mix, or explicitly export the legacy 177-key arena bank.
 
     python -m pip install numpy scipy
-    python Tools/sfx/combat/generate_all.py
+    python Tools/sfx/combat/generate_all.py --polish
+    python Tools/sfx/combat/generate_all.py --legacy
 
 Set OUT_DIR to choose a different destination. Paths in the default bank are
 relative to the Unity project, independent of the current working directory.
@@ -141,4 +142,19 @@ def generate(out_dir=OUT_DIR):
 
 
 if __name__ == "__main__":
-    generate()
+    import argparse
+    import sys
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--polish", action="store_true", help="Only combat refinements and peak trims")
+    mode.add_argument("--legacy", action="store_true", help="Export the previous arena bank to OUT_DIR")
+    parser.add_argument("--check", action="store_true", help="Compare the shipped bake without writing")
+    args = parser.parse_args()
+    if args.legacy:
+        if args.check or OUT_DIR.resolve() == DEFAULT_ROOT.resolve():
+            parser.error("--legacy needs a separate OUT_DIR and does not support --check")
+        generate()
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from foley import bake as foley
+        foley.build(OUT_DIR, check=args.check, polish_only=args.polish)

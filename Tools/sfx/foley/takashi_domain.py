@@ -77,6 +77,13 @@ def register(cue, layer):
     domain("kneel", -9, layer("sing", 0, .74, 0, 500, 9000, 420), synth(tone(320, 760, 0, .2), 420, -13))
     domain("burst", -1.6, layer("snap", -3, .7, 0, 300, 9000, 150), synth(weight(43, 7), 560, 0), synth(rent(260, 6400, 5), 700, -4), layer("ring", -9, .5, 6, 200, 3800, 700))
 
+    # ---- Sword Rush. The steel of a whole sky answers his; then each one: a rim of glass as it joins the row (the game raises its pitch from one to the next), a thin fall, a dry stick in the mirror.
+    domain("rally", -4.5, layer("sing", 0, .66, 0, 420, 11000, 640), toll(196, 1300, -8, 10, 2.2), synth(scatter(2600, 12000, 30, .03, 2.2), 900, -11, 60))
+    domain("gathers", -12, synth(hair(1760), 240), layer("sing", -5, 1.5, 0, 1800, 14000, 200))
+    domain("rush", -3.5, layer("edge", 0, .78, 0, 300, 13000, 200, 12), layer("air", -2, .74, 0, 90, 4200, 320, 40), synth(weight(52, 12), 300, -5))
+    domain("dives", -9, synth(air(900, 7000, .22, 6), 270, 0), synth(tone(3200, 1500, 0, .2), 270, -12))
+    domain("sticks", -4.5, layer("edge", 0, 1.3, 0, 900, 14500, 130, 8), layer("snap", -3, 1.25, 0, 700, 13000, 90), synth(weight(70, 20), 160, -7), synth(bell(1480, GLASS, 10), 260, -14, 4), n=2)
+
     # ---- the verdict. It falls silent: the bell, backwards, is drawn in. Then ticks, and dry cuts.
     domain("verdict", -6, layer("ring", -5, -.42, 0, 90, 2400, 700), toll(74, 1500, 0, 690, 1.3))
     domain("rises", -12, synth(tone(110, 164, 0, .5), 1300, 0), synth(air(200, 1400, .5, .7), 1300, -10))

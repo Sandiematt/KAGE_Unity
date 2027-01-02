@@ -1,6 +1,6 @@
 # KAGE foley
 
-The game reads finished mono WAVs from `Assets/Kage/Resources/Audio/SFX`. The 15 files in `plates/` are original stereo Sound generations. The rage arts add seeded NumPy and SciPy layers to edits of those takes. The 11 original 44.1 kHz masters restored separately are validated in place and never overwritten.
+The game reads finished PCM WAVs from `Assets/Kage/Resources/Audio/SFX`. The 15 files in `plates/` are original stereo Sound generations. The rage arts add seeded NumPy and SciPy layers to edits of those takes. The 11 separately restored 44.1 kHz masters are validated in place. Six received gain-only peak trims. The baker never resynthesizes them.
 
 ## Reproduce the bank
 
@@ -15,9 +15,15 @@ python Tools/sfx/foley/preview.py
 
 The check compares every render to disk, flags unmanaged WAVs and checks contact onsets. The default bake writes only changed files and preserves Unity GUIDs. Keep numbered variants contiguous, starting at `_01`. The previous scripts in `Tools/sfx/combat` and the legacy Arena editor bake target overlapping files and can overwrite the new bank.
 
+## Akari and Takashi
+
+Run `python Tools/sfx/combat/generate_all.py --polish` for the focused bake and append `--check` to compare. The full Foley bake applies the same pass. The original steel plate is still the source of the parry. `boss_mix.py` layers the contact and shapes each take before encoding. Perfect chimes, guard breaks and Susanoo impacts carry a short stereo side signal. The existing unsuffixed sword dive is take one of a three-clip pool.
+
+Run `python Tools/sfx/combat/audit_mix.py` with FFmpeg on PATH. It scans both banks with 4x interpolation, checks full-clip crest and time to 75% peak on the contact set, and mixes four six-second sequences using the category levels and pool sizes in the shipped asset. These are nominal centre-panned estimates. They omit hitstop gaps, unrelated voices, device codecs and runtime scheduling. The Takashi scenes have no score in the current catalog. An optional `--limiter` command can process raw stereo float blocks at 48 kHz for normal and 3x overload checks.
+
 ## Edit a sound
 
-Find the key in `bake.py`. Each cue has a folder, key, variant count, target sample peak in dBFS and a list of layers. The layer controls in order are the source cut, relative dB, playback rate, delay in ms, lower and upper filter frequencies in Hz, maximum length in ms and optional peak position in ms. Negative rates reverse the cut. `CUTS` holds the source windows in ms. Keep files mono so Unity can pan each event from its screen position.
+Find the key in `bake.py`. Each cue has a folder, key, variant count, target sample peak in dBFS and a list of layers. The layer controls in order are the source cut, relative dB, playback rate, delay in ms, lower and upper filter frequencies in Hz, maximum length in ms and optional peak position in ms. Negative rates reverse the cut. `CUTS` holds the source windows in ms. Use mono for positioned spots and preserve the short stereo exceptions in SfxImportSettings.
 
 - Weight and body come from filtered stomps at 45–150 Hz and close impacts at 200–600 Hz. The dry crack occupies 1.5–4 kHz. Chain and debris supply the 7.2–18 kHz air layer.
 - Ordinary tells use the visual tell frame, with different ticks for light, heavy and unguardable attacks. Boss moves keep their authored cues. At 60 Hz the light and heavy air passes start two and four frames before the active window, adjusted for playback speed. The strike itself follows resolution, including armour, chip and posture breaks.
@@ -91,3 +97,5 @@ Run `python Tools/sfx/foley/preview.py --raikon` for `AudioReview/Raikon.wav`. A
 `AudioReview/Kage-foley.wav` is a 15-second offline cue sequence with nominal gains and stereo positions. It includes a dash and chip block, parry, armour, guard break, six-hit string, chain clash, perfect deflect, unarmed attacks and a stomp. It excludes music, dialogue and random runtime variation. The Unity playback tests cover voice assignment, hit-stop, mute, priority and limiter installation.
 
 `AudioReview/Kage-storm-and-Act-II.wav` is the 24-second boss and feedback preview. It starts with Raikon, then Tsugumi at 9 s, Sayo at 11.4 s, Utsushi at 13.7 s, Kasane at 16.2 s and action feedback at 19.3 s. Both previews use the game clips at fixed example positions and gains.
+
+`arena_gadgets.py` holds the bomb and the flamethrower of the arenas: `arena_bomb_arm`, `arena_bomb_tick`, `arena_bomb_blast`, `arena_flame_spark` and `arena_flame_jet`. The tick is played faster and higher as the clock runs down (`ArenaThings.Gadgets.cs`), so there is one of it.

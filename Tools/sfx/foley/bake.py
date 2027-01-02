@@ -8,9 +8,9 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, resample_poly
 if __package__:
-    from . import epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
+    from . import arena_gadgets, boss_mix, epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
 else:
-    import epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
+    import arena_gadgets, boss_mix, epic_weapons, legendary_weapons, rage_arts, rare_weapons, takashi_domain, takashi_one, takashi_susanoo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2] / "Assets/Kage/Resources/Audio/SFX"
@@ -743,7 +743,7 @@ def akari():
         bronze(146, 1710, -4), bronze(391, 1170, -9, 11), layer("shards", -8, .76, 78))
 
 
-def build(root, check=False, arts_only=False, akari_only=False):
+def build(root, check=False, arts_only=False, akari_only=False, polish_only=False):
     BANK.clear()
     expected = set()
     if not arts_only:
@@ -756,6 +756,8 @@ def build(root, check=False, arts_only=False, akari_only=False):
         legendary_weapons.register(cue, layer)
         for takashi in (takashi_one, takashi_susanoo, takashi_domain):
             takashi.register(cue, layer)
+        boss_mix.register(cue, layer)
+        arena_gadgets.register(cue, layer)
         # Retain the historical loop key for saved mix trims.
         cue("Ambience", "amb_wind_taiko_loop", 1, -15)
     if not akari_only:
@@ -764,13 +766,16 @@ def build(root, check=False, arts_only=False, akari_only=False):
     game = root.resolve() == ROOT.resolve()
     menu = MENU if game else root
     for key, (folder, count, db, layers) in BANK.items():
+        if polish_only and key not in boss_mix.CONTACTS | boss_mix.PASSES and db < -2.0:
+            continue
         for i in range(count):
             name = key if count == 1 else f"{key}_{i + 1:02d}"
             path = (menu if folder == "UI" else root) / folder / (name + ".wav")
             path.parent.mkdir(exist_ok=True, parents=True)
             pcm = courtyard() if key == "amb_wind_taiko_loop" else render(layers, db, i, int.from_bytes(key.encode(), "little"))
             if layers:
-                assert 20 * MS < pcm.size < 2400 * MS and not pcm[-1], name
+                pcm = boss_mix.polish(key, pcm, db, i)
+                assert 20 * MS < len(pcm) < 2400 * MS and not np.any(pcm[-1]), name
             expected.add(path)
             if layers and (key in rage_arts.CONTACTS or "_hit_" in key or key.startswith(("def_parry_", "def_block_", "kind_clash", "ultimate_stomp",
                                                                                      "boss_akari_ring_clang", "boss_akari_blade_catch", "boss_akari_requiem"))):
@@ -784,29 +789,32 @@ def build(root, check=False, arts_only=False, akari_only=False):
                     wavfile.write(tmp, RATE, pcm)
                 Path(tmp.name).replace(path)
             files += 1
+    # SAN-261 standalone masters have no recipes. Check the delivered files
+    # in place. Never overwrite them or require them in a scratch bake.
+    if game and check and not arts_only and not akari_only:
+        for stem in (
+            "Defence/def_rage_countered", "HUD/hud_rage_ready", "RageArts/art_cutin_freeze",
+            "RageArts/art_earth_rise", "RageArts/art_earth_smash", "RageArts/art_earth_wave_01",
+            "RageArts/art_earth_wave_02", "RageArts/art_requiem_dark", "RageArts/art_requiem_finisher",
+            "RageArts/hud_screen_crack", "RageArts/hud_screen_shatter",
+        ):
+            path = root / (stem + ".wav")
+            rate, pcm = wavfile.read(path)
+            if rate != 44100 or pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.any():
+                raise ValueError(f"Invalid original master: {path}")
+            safe = boss_mix.ceiling(pcm)
+            if not np.array_equal(safe, pcm):
+                raise ValueError(f"Excess true peak: {path}")
+            expected.add(path)
     if check and akari_only:
         extra = set((root / "Boss").glob("boss_akari_*.wav")) - expected
         if extra:
             raise ValueError(f"Unmanaged Akari WAVs: {extra}")
-    elif check and not arts_only:
-        # SAN-261 restored these original 44.1 kHz masters separately. Validate
-        # them in the game bank, but never render over them or require them in --out.
-        if game:
-            for stem in (
-                "Defence/def_rage_countered", "HUD/hud_rage_ready", "RageArts/art_cutin_freeze",
-                "RageArts/art_earth_rise", "RageArts/art_earth_smash", "RageArts/art_earth_wave_01",
-                "RageArts/art_earth_wave_02", "RageArts/art_requiem_dark", "RageArts/art_requiem_finisher",
-                "RageArts/hud_screen_crack", "RageArts/hud_screen_shatter",
-            ):
-                path = root / (stem + ".wav")
-                rate, pcm = wavfile.read(path)
-                if rate != 44100 or pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.any():
-                    raise ValueError(f"Invalid original master: {path}")
-                expected.add(path)
+    elif check and not arts_only and not polish_only:
         extra = (set(root.rglob("*.wav")) | set(menu.rglob("*.wav"))) - expected
         if extra:
             raise ValueError(f"Unmanaged WAVs: {extra}")
-    print(f"{len(BANK)} keys, {files} mono PCM clips in {root}")
+    print(f"{files} PCM clips in {root}")
 
 
 if __name__ == "__main__":

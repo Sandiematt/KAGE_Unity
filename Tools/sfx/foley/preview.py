@@ -15,13 +15,17 @@ mix = np.zeros((RATE * 15, 2))
 def spot(ms, name, pan=0, gain=.8, pitch=1, folder=None):
     path = folder / (name + ".wav") if folder else next(ROOT.glob("*/" + name + ".wav"))
     rate, pcm = wavfile.read(path)
-    assert rate in (44100, RATE) and pcm.ndim == 1
+    assert rate in (44100, RATE) and (pcm.ndim == 1 or pcm.shape[1] == 2)
     x = pcm / 32768
     if pitch != 1 or rate != RATE:
         x = resample_poly(x, RATE * 1000, rate * round(pitch * 1000))
     start = round(ms * MS)
     x = x[:len(mix) - start]
-    mix[start:start + len(x)] += x[:, None] * gain * np.sqrt([.5 - pan / 2, .5 + pan / 2])
+    if x.ndim == 1:
+        x = x[:, None] * np.sqrt([.5 - pan / 2, .5 + pan / 2])
+    else:
+        x *= [min(1, 1 - pan), min(1, 1 + pan)]
+    mix[start:start + len(x)] += x * gain
     return start + len(x)
 
 
