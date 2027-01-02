@@ -1,0 +1,403 @@
+{
+  "image": "hollow-rem-parts.png",
+  "size": [
+    1536,
+    1024
+  ],
+  "facing": "right",
+  "coordinates": "Pixels from top left, x right and y down. rect is [x,y,width,height] in sheet space. pivot is a suggested [x,y] relative to rect top left. seed is a pixel inside the part in sheet space.",
+  "slicing": "Use connected alpha islands (alpha > 80 of 255, 8-neighbor) for identification and preserve the antialiased fringe. The two headband tail bounding boxes overlap. A/B mark screen order, so choose depth when rigging. Scale individually to match the reference pose.",
+  "parts": [
+    {
+      "name": "Coat_Tail_A",
+      "rect": [
+        1158,
+        13,
+        149,
+        334
+      ],
+      "pivot": [
+        75,
+        22
+      ],
+      "seed": [
+        1233,
+        35
+      ]
+    },
+    {
+      "name": "Head",
+      "rect": [
+        24,
+        17,
+        236,
+        271
+      ],
+      "pivot": [
+        119,
+        236
+      ],
+      "seed": [
+        143,
+        253
+      ]
+    },
+    {
+      "name": "Torso",
+      "rect": [
+        686,
+        21,
+        171,
+        275
+      ],
+      "pivot": [
+        88,
+        253
+      ],
+      "seed": [
+        774,
+        274
+      ]
+    },
+    {
+      "name": "Coat_Tail_B",
+      "rect": [
+        1350,
+        22,
+        165,
+        320
+      ],
+      "pivot": [
+        56,
+        21
+      ],
+      "seed": [
+        1406,
+        43
+      ]
+    },
+    {
+      "name": "Ponytail",
+      "rect": [
+        275,
+        59,
+        143,
+        146
+      ],
+      "pivot": [
+        126,
+        79
+      ],
+      "seed": [
+        401,
+        138
+      ]
+    },
+    {
+      "name": "Pauldron",
+      "rect": [
+        871,
+        67,
+        108,
+        136
+      ],
+      "pivot": [
+        58,
+        19
+      ],
+      "seed": [
+        929,
+        86
+      ]
+    },
+    {
+      "name": "Headband_Top",
+      "rect": [
+        433,
+        83,
+        240,
+        101
+      ],
+      "pivot": [
+        221,
+        9
+      ],
+      "seed": [
+        654,
+        92
+      ]
+    },
+    {
+      "name": "Obi",
+      "rect": [
+        1005,
+        94,
+        140,
+        183
+      ],
+      "pivot": [
+        70,
+        25
+      ],
+      "seed": [
+        1075,
+        119
+      ]
+    },
+    {
+      "name": "Headband_Bottom",
+      "rect": [
+        427,
+        174,
+        251,
+        100
+      ],
+      "pivot": [
+        230,
+        10
+      ],
+      "seed": [
+        657,
+        184
+      ]
+    },
+    {
+      "name": "Sleeve_A",
+      "rect": [
+        61,
+        334,
+        149,
+        213
+      ],
+      "pivot": [
+        82,
+        36
+      ],
+      "seed": [
+        143,
+        370
+      ]
+    },
+    {
+      "name": "Sleeve_B",
+      "rect": [
+        281,
+        337,
+        142,
+        211
+      ],
+      "pivot": [
+        64,
+        32
+      ],
+      "seed": [
+        345,
+        369
+      ]
+    },
+    {
+      "name": "Forearm_A",
+      "rect": [
+        511,
+        351,
+        108,
+        200
+      ],
+      "pivot": [
+        42,
+        27
+      ],
+      "seed": [
+        553,
+        378
+      ]
+    },
+    {
+      "name": "Forearm_B",
+      "rect": [
+        681,
+        354,
+        104,
+        193
+      ],
+      "pivot": [
+        41,
+        28
+      ],
+      "seed": [
+        722,
+        382
+      ]
+    },
+    {
+      "name": "Hand_Open",
+      "rect": [
+        1293,
+        356,
+        161,
+        155
+      ],
+      "pivot": [
+        25,
+        130
+      ],
+      "seed": [
+        1318,
+        486
+      ]
+    },
+    {
+      "name": "Hand_Grip",
+      "rect": [
+        855,
+        393,
+        161,
+        112
+      ],
+      "pivot": [
+        23,
+        61
+      ],
+      "seed": [
+        878,
+        454
+      ]
+    },
+    {
+      "name": "Hand_Fist",
+      "rect": [
+        1091,
+        407,
+        143,
+        87
+      ],
+      "pivot": [
+        23,
+        57
+      ],
+      "seed": [
+        1114,
+        464
+      ]
+    },
+    {
+      "name": "Thigh_A",
+      "rect": [
+        89,
+        569,
+        205,
+        267
+      ],
+      "pivot": [
+        111,
+        39
+      ],
+      "seed": [
+        200,
+        608
+      ]
+    },
+    {
+      "name": "Thigh_B",
+      "rect": [
+        390,
+        568,
+        217,
+        267
+      ],
+      "pivot": [
+        97,
+        40
+      ],
+      "seed": [
+        487,
+        608
+      ]
+    },
+    {
+      "name": "Shin_A",
+      "rect": [
+        717,
+        599,
+        92,
+        217
+      ],
+      "pivot": [
+        46,
+        20
+      ],
+      "seed": [
+        763,
+        619
+      ]
+    },
+    {
+      "name": "Shin_B",
+      "rect": [
+        891,
+        602,
+        88,
+        212
+      ],
+      "pivot": [
+        42,
+        21
+      ],
+      "seed": [
+        933,
+        623
+      ]
+    },
+    {
+      "name": "Sandal_A",
+      "rect": [
+        1055,
+        702,
+        173,
+        113
+      ],
+      "pivot": [
+        52,
+        27
+      ],
+      "seed": [
+        1107,
+        729
+      ]
+    },
+    {
+      "name": "Sandal_B",
+      "rect": [
+        1296,
+        703,
+        188,
+        112
+      ],
+      "pivot": [
+        52,
+        27
+      ],
+      "seed": [
+        1348,
+        730
+      ]
+    },
+    {
+      "name": "Zankyo",
+      "rect": [
+        158,
+        855,
+        1255,
+        162
+      ],
+      "pivot": [
+        238,
+        58
+      ],
+      "seed": [
+        396,
+        913
+      ]
+    }
+  ]
+}
