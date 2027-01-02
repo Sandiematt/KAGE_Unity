@@ -1135,7 +1135,7 @@ for key in wanted:
     # An attack of a fighter with enter flows out of the Idle stance over its first exposure, instead of standing wound up in one frame.
     # A blow in the air (leaps of the character file) flows out of the top of his jump.
     early = key in APPROVED and key in contract.EARLY.get(who['id'],())
-    who['creep'], spec['saya_free'] = CREEP and not early, early
+    who['creep'], spec['saya_free'] = CREEP and not early and not spec.get('frozen'), early       # frozen: each held pose of this clip is one picture
     enter = not early and spec.get('enter', bool(who.get('enter')) and spec.get('kind','none')!='none')
     rested = begun = None
     if enter:

@@ -29,7 +29,7 @@ namespace Kage
             .Key(36, Hands(Deep().Chest(12f), -.50f, 1.06f, .20f, .90f), Ease.OutQuad).Key(47, Hands(Deep().Chest(14f), -.54f, 1.08f, .20f, .90f))
             .Key(50, Claw(Driven(), .66f, 1.20f), Ease.OutExpo).Key(56, Claw(Driven().Chest(-28f), .60f, 1.00f)).Key(72, Claw(Deep(), .48f, .70f), Ease.InOutQuad).Key(88, Rests, Ease.InOutQuad)
             .Travel(4, 10, .25f).Travel(13, 19, .15f).Travel(22, 28, .15f).Travel(40, 50, .45f)
-            .Blow(10, 12, HitLevel.Mid, 4, .90f, 1.35f, RemWay.Thrust, last: false, push: .3f).Blow(19, 21, HitLevel.Mid, 4, .90f, 1.20f, RemWay.Thrust, last: false, push: .3f).Blow(28, 30, HitLevel.High, 4, .95f, 1.50f, RemWay.Thrust, last: false, push: .4f, stun: 14)
+            .Blow(10, 12, HitLevel.Mid, 4, .90f, 1.35f, RemWay.Thrust, last: false, push: .3f).Blow(19, 21, HitLevel.Mid, 4, .80f, 1.24f, RemWay.Thrust, last: false, push: .3f).Blow(28, 30, HitLevel.High, 4, .80f, 1.44f, RemWay.Thrust, last: false, push: .4f, stun: 14)
             .Rend(50, 54, HitLevel.Mid, 10, 1.80f, 1.20f, posture: 1.6f, push: 3.2f)
             .Gust(50, new Vector2(10f, 1f), .2f);
 
@@ -40,8 +40,8 @@ namespace Kage
             .Key(25, Hands(Driven().Chest(-16f), .44f, 1.48f, -.10f, 1.16f), Ease.OutExpo).Key(31, Hands(Coiled(), .20f, 1.30f, -.14f, 1.04f)).Key(39, Hands(Deep().Chest(-34f), .16f, 1.06f, -.20f, .56f), Ease.InOutQuad)
             .Key(44, Fist(Tall().Chest(12f).Head(-12f), .60f, 1.70f), Ease.OutExpo).Key(52, Fist(Tall().Chest(14f).Head(-12f), .50f, 1.80f)).Key(78, Rests, Ease.InOutQuad)
             .Travel(4, 12, .65f).Travel(17, 25, .35f).Travel(35, 44, .35f).NoNearer(4, 44, .50f)
-            .Blow(12, 15, HitLevel.Mid, 6, .72f, 1.30f, last: false, posture: 1.9f, push: .4f, radius: .16f).Blow(25, 28, HitLevel.High, 6, .72f, 1.50f, RemWay.Down, last: false, posture: 1.9f, push: .3f, radius: .16f, stun: 13)
-            .Blow(44, 48, HitLevel.High, 11, .80f, 1.65f, RemWay.Up, launch: true, posture: 2.0f, push: 1.2f, radius: .16f)
+            .Blow(12, 15, HitLevel.Mid, 6, .58f, 1.18f, last: false, posture: 1.9f, push: .4f, radius: .16f).Blow(25, 28, HitLevel.High, 6, .58f, 1.38f, RemWay.Down, last: false, posture: 1.9f, push: .3f, radius: .16f, stun: 13)
+            .Blow(44, 48, HitLevel.High, 11, .58f, 1.52f, RemWay.Up, launch: true, posture: 2.0f, push: 1.2f, radius: .16f)
             .Gust(44, new Vector2(2f, 10f), .2f);
 
         /// <summary>Knee and Jaw Execution: a fist in the ribs, a knee where that has bent him, and he sinks under him and comes up through his jaw.</summary>
@@ -52,7 +52,7 @@ namespace Kage
             .Key(46, Fist(Tall().Chest(14f).Head(-14f), .58f, 1.80f), Ease.OutExpo).Key(56, Fist(Tall().Chest(15f).Head(-14f), .46f, 1.86f)).Key(82, Rests, Ease.InOutQuad)
             .Travel(3, 9, .25f).Travel(16, 24, .30f).Travel(38, 46, .20f).NoNearer(3, 46, .45f)
             .Blow(9, 12, HitLevel.Mid, 5, .85f, 1.15f, RemWay.Thrust, last: false, push: .2f).Blow(24, 27, HitLevel.Mid, 7, .62f, 1.05f, RemWay.Up, last: false, posture: 1.4f, push: .3f, radius: .17f, stun: 14)
-            .Blow(46, 50, HitLevel.High, 11, .78f, 1.70f, RemWay.Up, launch: true, posture: 1.6f, push: 1.0f, radius: .17f)
+            .Blow(46, 50, HitLevel.High, 11, .60f, 1.56f, RemWay.Up, launch: true, posture: 1.6f, push: 1.0f, radius: .17f)
             .Gust(46, new Vector2(1f, 11f), .2f);
 
         /// <summary>Skull-Crack: his forehead. Light blows do not stop him on the way to it, and it throws Kage off him.</summary>
@@ -60,7 +60,7 @@ namespace Kage
             .Key(5, Hands(Coiled().Head(-22f), .30f, 1.30f, .30f, 1.28f), Ease.OutQuad).Key(9, Hands(Coiled().Head(-26f), .26f, 1.30f, .26f, 1.28f))
             .Key(11, Hands(Driven().Chest(-34f).Head(30f), -.20f, 1.06f, -.22f, 1.04f), Ease.OutExpo).Key(20, Hands(Driven().Chest(-32f).Head(26f), -.20f, 1.06f, -.22f, 1.04f)).Key(46, Rests, Ease.InOutQuad)
             .Travel(4, 11, .30f).Armour(3, 10)
-            .Blow(11, 14, HitLevel.High, 5, .55f, 1.50f, RemWay.Thrust, posture: 2.0f, push: PushAway.Shove, radius: .18f, stun: PushAway.Stun)
+            .Blow(11, 14, HitLevel.High, 5, .48f, 1.42f, RemWay.Thrust, posture: 2.0f, push: PushAway.Shove, radius: .18f, stun: PushAway.Stun)
             .Gust(11, new Vector2(9f, 0f), .16f);
 
         // ================================================================ the legs
@@ -70,7 +70,7 @@ namespace Kage
             .Key(18, Hands(P().Hip(.16f, .10f, -8f).Chest(-6f).Head(4f), -.10f, 1.24f, .30f, 1.30f).LegN(98f, -118f, 10f).LegF(-20f, -40f), Ease.OutQuad).Key(25, Hands(P().Hip(.16f, .08f, -8f).Chest(-6f).Head(4f), -.10f, 1.24f, .30f, 1.30f).LegN(96f, -118f, 10f).LegF(-20f, -40f))
             .Key(33, Hands(Deep(), .04f, 1.00f, -.26f, 1.06f), Ease.InQuad).Key(42, Fist(Driven(), .72f, 1.45f), Ease.OutExpo).Key(50, Fist(Driven(), .68f, 1.40f)).Key(74, Rests, Ease.InOutQuad)
             .Floats((9, 0f), (16, .40f), (26, 0f)).Travel(9, 20, 2.50f).NoNearer(9, 26, .55f).Travel(34, 42, .35f)
-            .Blow(20, 25, HitLevel.Mid, 9, .70f, 1.25f, RemWay.Thrust, last: false, posture: 1.5f, push: 1.2f, radius: .18f, stun: 14).Blow(42, 45, HitLevel.High, 7, .90f, 1.45f, RemWay.Thrust, posture: 1.2f)
+            .Blow(20, 25, HitLevel.Mid, 9, .62f, 1.20f, RemWay.Thrust, last: false, posture: 1.5f, push: 1.2f, radius: .18f, stun: 14).Blow(42, 45, HitLevel.High, 7, .75f, 1.38f, RemWay.Thrust, posture: 1.2f)
             .Fx(9, 9, FxKind.Dust).Gust(10, new Vector2(12f, 2f), .24f);
 
         /// <summary>Spider Sweep: down on one hand, and the leg goes round along the deck: a guard held high does not see it. Then over his hands, and the other heel comes from above his own head.</summary>
@@ -80,7 +80,7 @@ namespace Kage
             .Key(34, Hands(P().Hip(-.04f, -.10f, 96f).Chest(40f).Head(-20f), .10f, .12f, -.10f, .12f).LegN(60f, -40f).LegF(20f, -60f), Ease.InOutQuad)
             .Key(42, Hands(P().Hip(.02f, -.06f, 60f).Chest(30f).Head(-16f), .04f, .30f, -.20f, .30f).LegN(150f, -8f, 20f).LegF(30f, -70f), Ease.OutExpo).Key(50, Hands(Deep(), .10f, .60f, -.20f, .60f)).Key(76, Rests, Ease.InOutQuad)
             .Travel(8, 16, .45f).Travel(30, 42, .35f)
-            .Blow(16, 20, HitLevel.Low, 7, 1.15f, .15f, last: false, push: .5f, radius: .13f, stun: 17).Blow(42, 47, HitLevel.High, 10, 1.05f, 1.55f, RemWay.Down, down: true, posture: 1.5f, radius: .17f)
+            .Blow(16, 20, HitLevel.Low, 7, 1.06f, .18f, last: false, push: .5f, radius: .13f, stun: 17).Blow(42, 47, HitLevel.High, 10, .96f, 1.58f, RemWay.Down, down: true, posture: 1.5f, radius: .17f)
             .Fx(8, 8, FxKind.Dust).Fx(16, 16, FxKind.Dust).Gust(42, new Vector2(5f, -7f), .2f);
 
         /// <summary>Crescent Whip Chain: shin, body, head, body, and then he stands on one leg and looks at him. The last is the one that hurts.</summary>
@@ -94,7 +94,7 @@ namespace Kage
                 .Key(78, Leg(116f, -4f), Ease.OutExpo).Key(86, Leg(104f, -12f)).Key(112, Rests, Ease.InOutQuad)
                 .Travel(5, 12, .30f).Travel(17, 25, .25f).Travel(31, 39, .25f).Travel(47, 55, .35f).Travel(68, 78, .40f)
                 .Blow(12, 14, HitLevel.Low, 4, .95f, .40f, last: false, push: .2f).Blow(25, 27, HitLevel.Mid, 5, 1.00f, 1.00f, last: false, push: .3f, stun: 16).Blow(39, 42, HitLevel.High, 6, 1.00f, 1.60f, last: false, push: .3f, radius: .15f, stun: 17)
-                .Blow(55, 58, HitLevel.Mid, 6, 1.10f, 1.15f, RemWay.Thrust, last: false, push: .6f, radius: .15f, stun: 14).Blow(78, 83, HitLevel.High, 10, 1.05f, 1.50f, down: true, posture: 1.6f, push: 3.4f, radius: .17f)
+                .Blow(55, 58, HitLevel.Mid, 6, 1.00f, 1.16f, RemWay.Thrust, last: false, push: .6f, radius: .15f, stun: 14).Blow(78, 83, HitLevel.High, 10, 1.05f, 1.50f, down: true, posture: 1.6f, push: 3.4f, radius: .17f)
                 .Gust(39, new Vector2(4f, 5f), .16f).Gust(78, new Vector2(9f, 2f), .22f);
         }
 
@@ -164,8 +164,8 @@ namespace Kage
             (m.isThrow, m.grabFrame, m.releaseFrame, m.grabRange, m.throwDmg) = (true, 0, 66, 2.2f, 15);
             (m.carryFrom, m.carryTo, m.throwKb) = (.90f, .90f, new Vector2(1.4f, -5f));
             // up as his arm goes up, still, over his head, and down faster than it went
-            m.carryPath = t => t < 14f ? (new Vector2(.90f, .52f * KMath.Apply(Ease.OutQuad, t / 14f)), 0f) : t < 50f ? (new Vector2(.90f, .52f + .015f * Mathf.Sin(t * .9f)), 4f)
-                : t < 58f ? (new Vector2(Mathf.Lerp(.90f, .55f, (t - 50f) / 8f), Mathf.Lerp(.52f, 1.05f, KMath.Apply(Ease.OutQuad, (t - 50f) / 8f))), 30f) : (Vector2.Lerp(new Vector2(.55f, 1.05f), new Vector2(.90f, .02f), KMath.Apply(Ease.InQuad, (t - 58f) / 8f)), 80f);
+            m.carryPath = t => t < 14f ? (Vector2.Lerp(new Vector2(.80f, 0f), new Vector2(.58f, .36f), KMath.Apply(Ease.OutQuad, t / 14f)), 0f) : t < 50f ? (new Vector2(.58f, .36f + .015f * Mathf.Sin(t * .9f)), 4f)
+                : t < 58f ? (Vector2.Lerp(new Vector2(.58f, .36f), new Vector2(.46f, 1.00f), KMath.Apply(Ease.OutQuad, (t - 50f) / 8f)), 30f) : (Vector2.Lerp(new Vector2(.46f, 1.00f), new Vector2(.72f, .02f), KMath.Apply(Ease.InQuad, (t - 58f) / 8f)), 80f);
             m.whiff = Lets(ChokeSlam, 34);
             return m;
         }

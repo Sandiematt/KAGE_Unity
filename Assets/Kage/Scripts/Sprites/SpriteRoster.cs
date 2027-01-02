@@ -198,6 +198,7 @@ namespace Kage
             ["kage_yamigama"] = (80, 50),
             ["kage_yari"] = (77, 34),
             ["akari"] = (198, 89),
+            ["corrupted_rem"] = (170, 76),
             ["garan"] = (141, 63),
             ["gonryu"] = (178, 80),
             ["hisame"] = (64, 29),

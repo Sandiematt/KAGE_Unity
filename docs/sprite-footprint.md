@@ -47,6 +47,7 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 | hollow_mimic | 184.35 | 36.17 | 16.14 | 0.86 |
 | hollow_shade | 148.92 | 30.43 | 13.61 | 1.11 |
 | hollow_ward | 310.52 | 60.91 | 27.12 | 1.37 |
+| corrupted_rem (2027-01-02) | – | 169.9 | 75.8 | 0.79 |
 | kasane | 826.86 | 161.84 | 72.10 | 1.94 |
 | kuroe | 393.60 | 78.70 | 35.06 | 2.01 |
 | moro (2026-12-31) | – | 241.3 | 107.4 | – |

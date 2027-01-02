@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: ec0e1c53d6c6c404a8347f0b0ad084af
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_00
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 2
+        width: 220
+        height: 242
+      alignment: 9
+      pivot: {x: 0.46704546, y: -0.03130165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82ab4273ba785f24ab5489aaa08d81e5
+      internalID: 215614419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_01
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 268
+        width: 226
+        height: 238
+      alignment: 9
+      pivot: {x: 0.43030974, y: -0.031827733}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1ea53d73d836b94994d83dda9e502d1
+      internalID: -416893025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 162
+        height: 262
+      alignment: 9
+      pivot: {x: 0.5941358, y: -0.027003817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73af4d3d24551324fb1b66d2dbcb32a8
+      internalID: -1760953217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_03
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 2
+        width: 172
+        height: 258
+      alignment: 9
+      pivot: {x: 0.5479651, y: -0.025484497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ad9b2b9bd4acd041a1c5326073915a2
+      internalID: -531106013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_04
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2
+        width: 194
+        height: 252
+      alignment: 9
+      pivot: {x: 0.4806701, y: -0.028075397}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 908004fe9084cda459b4f9204ab3b4d5
+      internalID: 1932457377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 752
+        width: 164
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5625, y: -0.021995192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0a6fde3e6f4c5942b220d8f22a1c893
+      internalID: 1820312561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_06
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 752
+        width: 170
+        height: 178
+      alignment: 9
+      pivot: {x: 0.525, y: -0.02289326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3c8367645911494abe8810ec05c32a6
+      internalID: 1588312989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_07
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 752
+        width: 194
+        height: 168
+      alignment: 9
+      pivot: {x: 0.4548969, y: -0.018303571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3acfa36a151d87418c0b32655bd3df0
+      internalID: -1195535008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_08
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 752
+        width: 204
+        height: 174
+      alignment: 9
+      pivot: {x: 0.43014705, y: -0.014798851}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e25415f537e7ab44ea0c1a649ede74ee
+      internalID: -530226710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_09
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 752
+        width: 176
+        height: 190
+      alignment: 9
+      pivot: {x: 0.484375, y: -0.010921053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c184daca938e344820c9127a62a584
+      internalID: 2108972118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_10
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 752
+        width: 168
+        height: 194
+      alignment: 9
+      pivot: {x: 0.49255952, y: -0.015850516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b985e7c156718284a9b271a1d07a30fc
+      internalID: 1411971909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_11
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 752
+        width: 160
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5046875, y: -0.015530303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b14caec406da14340b705d4b4cf46a2d
+      internalID: 758813155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_12
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 752
+        width: 186
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5766129, y: -0.015222772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b455c083be3bd4da4339903255f795
+      internalID: 1189335514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_13
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 512
+        width: 238
+        height: 224
+      alignment: 9
+      pivot: {x: 0.53256303, y: -0.08515625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2d09ccde011cfd42a6629e382c6feac
+      internalID: -385893497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_14
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 512
+        width: 238
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5283613, y: -0.0851087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3541777c384c1a24181abf8a0a0600bd
+      internalID: 968971969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_15
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 268
+        width: 238
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5262605, y: -0.07804622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 326a9f000358c094494356add4314103
+      internalID: 1621122654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_16
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 2
+        width: 238
+        height: 244
+      alignment: 9
+      pivot: {x: 0.52205884, y: -0.08022541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73ee4daccd715b429ac23af0e2bbcb7
+      internalID: 1539133767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_17
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 2
+        width: 240
+        height: 242
+      alignment: 9
+      pivot: {x: 0.496875, y: -0.078822315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2e2e6101f03cc44851b83c9a722f75
+      internalID: -131815812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_18
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 2
+        width: 240
+        height: 240
+      alignment: 9
+      pivot: {x: 0.48020834, y: -0.077395834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7957ef0b659cf641827d5650e428d93
+      internalID: 1649443668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_19
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 268
+        width: 236
+        height: 236
+      alignment: 9
+      pivot: {x: 0.4713983, y: -0.082944915}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0ca2c2d47bc6e94e8ee135f37fc6a2d
+      internalID: 1061751438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_20
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 268
+        width: 214
+        height: 240
+      alignment: 9
+      pivot: {x: 0.42172897, y: -0.0753125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc9e1135423e57846b8f77c4b9d34278
+      internalID: 1737953480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_21
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 268
+        width: 216
+        height: 240
+      alignment: 9
+      pivot: {x: 0.4247685, y: -0.0753125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c12a7a67e9e020c4db4826f2583dccc7
+      internalID: 267922062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_22
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 268
+        width: 214
+        height: 240
+      alignment: 9
+      pivot: {x: 0.42172897, y: -0.079479165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5e4a9e615e88de44b1465ca5a5898d2
+      internalID: -2001585364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_23
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 268
+        width: 214
+        height: 240
+      alignment: 9
+      pivot: {x: 0.41705608, y: -0.0815625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18ba3aa3ceb55fe4b8955725af8dedd7
+      internalID: -1421626412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_24
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 512
+        width: 236
+        height: 232
+      alignment: 9
+      pivot: {x: 0.4608051, y: -0.06713362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bafc2b33c0b90c441b9819ce5e63472c
+      internalID: -1545571429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_25
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 512
+        width: 214
+        height: 228
+      alignment: 9
+      pivot: {x: 0.4474299, y: -0.048574563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c07041af646f6447ab6f1fa3bb23088
+      internalID: -156877497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_26
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 512
+        width: 212
+        height: 222
+      alignment: 9
+      pivot: {x: 0.4634434, y: -0.047635134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1029c5fb6b1eba445be0c5d30f40f85e
+      internalID: 855635122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_27
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 512
+        width: 210
+        height: 216
+      alignment: 9
+      pivot: {x: 0.47738096, y: -0.044328704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58338a9a5241eab40b9bb22fcbf57169
+      internalID: 1255847144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_28
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 752
+        width: 212
+        height: 204
+      alignment: 9
+      pivot: {x: 0.47287735, y: -0.046936274}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed99809031647d644bf383fd3e1f882a
+      internalID: -1497734078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_29
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 752
+        width: 214
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4567757, y: -0.042450495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 017ca8193b7143941b56132cbf56e014
+      internalID: -1838784955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_30
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 512
+        width: 214
+        height: 208
+      alignment: 9
+      pivot: {x: 0.4474299, y: -0.041225962}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9eae080e5928c342b6f61dff010d785
+      internalID: 1861437527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_31
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 512
+        width: 216
+        height: 216
+      alignment: 9
+      pivot: {x: 0.44328704, y: -0.03738426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0a892ff5f4ee424f823e1a3d9f5d497
+      internalID: 1743067738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 512
+        width: 218
+        height: 236
+      alignment: 9
+      pivot: {x: 0.44380733, y: -0.036334746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a5060a65d6ceed4ebc7cac08d75bbbe
+      internalID: -6474917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_33
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 268
+        width: 218
+        height: 240
+      alignment: 9
+      pivot: {x: 0.44610092, y: -0.0315625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e19fe751ee9afec4ea223790552ded46
+      internalID: 1479701499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_34
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 2
+        width: 218
+        height: 242
+      alignment: 9
+      pivot: {x: 0.45068806, y: -0.035433885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e226473f61df95468043dec664e6d92
+      internalID: -989933363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 268
+        width: 220
+        height: 240
+      alignment: 9
+      pivot: {x: 0.4625, y: -0.035729166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105fd18d95504224eb6686c54a076276
+      internalID: 248290966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.voidRoar@eclipse_36
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 2
+        width: 222
+        height: 240
+      alignment: 9
+      pivot: {x: 0.4695946, y: -0.0086458335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74001fb2a875f71418f3cb872e6beb91
+      internalID: 87979598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b16e44feb1aea5045a1db1680cf0ff4f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rem.voidRoar@eclipse_00: 215614419
+      rem.voidRoar@eclipse_01: -416893025
+      rem.voidRoar@eclipse_02: -1760953217
+      rem.voidRoar@eclipse_03: -531106013
+      rem.voidRoar@eclipse_04: 1932457377
+      rem.voidRoar@eclipse_05: 1820312561
+      rem.voidRoar@eclipse_06: 1588312989
+      rem.voidRoar@eclipse_07: -1195535008
+      rem.voidRoar@eclipse_08: -530226710
+      rem.voidRoar@eclipse_09: 2108972118
+      rem.voidRoar@eclipse_10: 1411971909
+      rem.voidRoar@eclipse_11: 758813155
+      rem.voidRoar@eclipse_12: 1189335514
+      rem.voidRoar@eclipse_13: -385893497
+      rem.voidRoar@eclipse_14: 968971969
+      rem.voidRoar@eclipse_15: 1621122654
+      rem.voidRoar@eclipse_16: 1539133767
+      rem.voidRoar@eclipse_17: -131815812
+      rem.voidRoar@eclipse_18: 1649443668
+      rem.voidRoar@eclipse_19: 1061751438
+      rem.voidRoar@eclipse_20: 1737953480
+      rem.voidRoar@eclipse_21: 267922062
+      rem.voidRoar@eclipse_22: -2001585364
+      rem.voidRoar@eclipse_23: -1421626412
+      rem.voidRoar@eclipse_24: -1545571429
+      rem.voidRoar@eclipse_25: -156877497
+      rem.voidRoar@eclipse_26: 855635122
+      rem.voidRoar@eclipse_27: 1255847144
+      rem.voidRoar@eclipse_28: -1497734078
+      rem.voidRoar@eclipse_29: -1838784955
+      rem.voidRoar@eclipse_30: 1861437527
+      rem.voidRoar@eclipse_31: 1743067738
+      rem.voidRoar@eclipse_32: -6474917
+      rem.voidRoar@eclipse_33: 1479701499
+      rem.voidRoar@eclipse_34: -989933363
+      rem.voidRoar@eclipse_35: 248290966
+      rem.voidRoar@eclipse_36: 87979598
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

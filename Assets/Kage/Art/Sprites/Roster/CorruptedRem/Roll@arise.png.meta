@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: b83e2f257777a8e45b18e17f8af5a16e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Roll@arise_00
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 2
+        width: 150
+        height: 202
+      alignment: 9
+      pivot: {x: 0.45166665, y: 0.02190594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ece93c47b2c887844acd2461248e2bb4
+      internalID: -1673539525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_01
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 2
+        width: 136
+        height: 206
+      alignment: 9
+      pivot: {x: 0.49816176, y: 0.019053398}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 212f176f57daeb14eb710c191ad544c7
+      internalID: -1980274840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_02
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 2
+        width: 122
+        height: 202
+      alignment: 9
+      pivot: {x: 0.44467214, y: 0.019430693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22acb06a35679b848ae60105fd3e2010
+      internalID: -136281978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_03
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 218
+        width: 132
+        height: 192
+      alignment: 9
+      pivot: {x: 0.38825756, y: 0.023046875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb783015e48b62a45a9918d5298cc39a
+      internalID: 1015294314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_04
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 218
+        width: 140
+        height: 180
+      alignment: 9
+      pivot: {x: 0.36964285, y: 0.027361112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fccd497be7781744f9025a11dc2a01a0
+      internalID: 1315844419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_05
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 218
+        width: 152
+        height: 172
+      alignment: 9
+      pivot: {x: 0.37335527, y: 0.028633721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9720e549197821d468423bd06eff02b0
+      internalID: 1392117084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 418
+        width: 190
+        height: 162
+      alignment: 9
+      pivot: {x: 0.34605262, y: 0.030401235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d35b493112bf9ec44b7ef488a88d7122
+      internalID: -914865290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_07
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 418
+        width: 198
+        height: 158
+      alignment: 9
+      pivot: {x: 0.3901515, y: 0.028006328}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7cee0e9b1584344db7019c0f45bfd43
+      internalID: 1010168820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_08
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 584
+        width: 206
+        height: 146
+      alignment: 9
+      pivot: {x: 0.43082523, y: 0.009760274}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42bfbc39c238b5947ae3390c6f2ceab3
+      internalID: -1197529531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_09
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 738
+        width: 208
+        height: 132
+      alignment: 9
+      pivot: {x: 0.47716346, y: -0.08390152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11e6f93c2d4b8f84fb62fa98bffccb8e
+      internalID: -1569864521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 882
+        width: 202
+        height: 122
+      alignment: 9
+      pivot: {x: 0.5878713, y: -0.11536885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 925b61e9cb01b434a837546923b831f2
+      internalID: 1756931873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_11
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 738
+        width: 212
+        height: 138
+      alignment: 9
+      pivot: {x: 0.571934, y: -0.10561594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2678cc363957af4f896b8d916050c86
+      internalID: -1408107538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 738
+        width: 206
+        height: 140
+      alignment: 9
+      pivot: {x: 0.5934466, y: -0.12196428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32e9bb520f110e142ba95f5991b7e4af
+      internalID: 1589205692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 584
+        width: 192
+        height: 150
+      alignment: 9
+      pivot: {x: 0.61848956, y: -0.0005}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89bc5720ae546334881ba3f8c2362fea
+      internalID: 1188135190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_14
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 418
+        width: 186
+        height: 156
+      alignment: 9
+      pivot: {x: 0.6142473, y: 0.07323718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6513d62d316767948bf92b618e190ac5
+      internalID: 425798133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_15
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 584
+        width: 170
+        height: 148
+      alignment: 9
+      pivot: {x: 0.6338235, y: 0.09070946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 809fcefc70c048f45a7e752c8f665586
+      internalID: 685731638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_16
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 418
+        width: 148
+        height: 154
+      alignment: 9
+      pivot: {x: 0.6773649, y: 0.100162335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e4fb974ee36100488cc0e85d777e7d7
+      internalID: 2075415710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_17
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 584
+        width: 106
+        height: 150
+      alignment: 9
+      pivot: {x: 0.6910377, y: 0.116166666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68124d68303c23044b95fd1774d1b9f5
+      internalID: 462010494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_18
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 738
+        width: 126
+        height: 132
+      alignment: 9
+      pivot: {x: 0.58531743, y: 0.09791667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ef6ce9b2f51fb46871c3ee39fe4d7a
+      internalID: 1155462537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 882
+        width: 154
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5470779, y: 0.031653225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11a75d54f642bb944a1da345c824a63c
+      internalID: 349960666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_20
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 882
+        width: 166
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5256024, y: 0.029025424}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eaac56083e374a428dd36c569fa5e4b
+      internalID: -1428798354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_21
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 882
+        width: 182
+        height: 96
+      alignment: 9
+      pivot: {x: 0.51785713, y: 0.025260417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eccaccd856bebd4abed29eb670c726f
+      internalID: 1956470932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_22
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 882
+        width: 194
+        height: 114
+      alignment: 9
+      pivot: {x: 0.51159793, y: 0.03881579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4caddd3a1530f45aab8fc30f15f3b9
+      internalID: 1133520953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_23
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 738
+        width: 202
+        height: 126
+      alignment: 9
+      pivot: {x: 0.45173267, y: 0.02718254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 896dff7135fb8884e8ccf6520942fc77
+      internalID: 1404169853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_24
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 584
+        width: 188
+        height: 148
+      alignment: 9
+      pivot: {x: 0.4055851, y: 0.033277027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b84cd9b7c4fd24dba511f1871109db
+      internalID: -466212186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_25
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 418
+        width: 170
+        height: 162
+      alignment: 9
+      pivot: {x: 0.41617647, y: 0.042746913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4533f5bf33ddf7a44a50c03b1e90ae4b
+      internalID: 1640551426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_26
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 218
+        width: 156
+        height: 172
+      alignment: 9
+      pivot: {x: 0.43108973, y: 0.040261626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08753072092012f448b5ff519b3bc168
+      internalID: 1013536253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_27
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 218
+        width: 144
+        height: 178
+      alignment: 9
+      pivot: {x: 0.43229166, y: 0.016432585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a449f8ad38bb0404d894e9f6be4e1f29
+      internalID: -678693973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 218
+        width: 124
+        height: 196
+      alignment: 9
+      pivot: {x: 0.4657258, y: 0.02512755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b7e47bb1dc569f4f91e32437d40c5ba
+      internalID: -1819687971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_29
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 2
+        width: 118
+        height: 206
+      alignment: 9
+      pivot: {x: 0.47245762, y: 0.019053398}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e23d891ed3d444743a48db9933b04d50
+      internalID: -201701649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 116
+        height: 212
+      alignment: 9
+      pivot: {x: 0.46336207, y: 0.020872641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43f6b683b985aa14d8c850f7679b6f82
+      internalID: -1023019696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_31
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 2
+        width: 134
+        height: 208
+      alignment: 9
+      pivot: {x: 0.4533582, y: 0.023677886}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0e709500b9af74b9edf606592892ae
+      internalID: -608594205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@arise_32
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 2
+        width: 152
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4555921, y: 0.02190594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c230006a01948e409f9ac3605495224
+      internalID: -1366880747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 199d95cbd402a114cb2fc472d58a7550
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Roll@arise_00: -1673539525
+      Roll@arise_01: -1980274840
+      Roll@arise_02: -136281978
+      Roll@arise_03: 1015294314
+      Roll@arise_04: 1315844419
+      Roll@arise_05: 1392117084
+      Roll@arise_06: -914865290
+      Roll@arise_07: 1010168820
+      Roll@arise_08: -1197529531
+      Roll@arise_09: -1569864521
+      Roll@arise_10: 1756931873
+      Roll@arise_11: -1408107538
+      Roll@arise_12: 1589205692
+      Roll@arise_13: 1188135190
+      Roll@arise_14: 425798133
+      Roll@arise_15: 685731638
+      Roll@arise_16: 2075415710
+      Roll@arise_17: 462010494
+      Roll@arise_18: 1155462537
+      Roll@arise_19: 349960666
+      Roll@arise_20: -1428798354
+      Roll@arise_21: 1956470932
+      Roll@arise_22: 1133520953
+      Roll@arise_23: 1404169853
+      Roll@arise_24: -466212186
+      Roll@arise_25: 1640551426
+      Roll@arise_26: 1013536253
+      Roll@arise_27: -678693973
+      Roll@arise_28: -1819687971
+      Roll@arise_29: -201701649
+      Roll@arise_30: -1023019696
+      Roll@arise_31: -608594205
+      Roll@arise_32: -1366880747
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

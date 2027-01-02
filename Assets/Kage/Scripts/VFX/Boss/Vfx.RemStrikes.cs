@@ -338,6 +338,8 @@ namespace Kage
 
         // =====================================================================================  the shock
         static float _remShock = -9f;
+        /// <summary>What the two of them are for those two frames: violet enough that a bright sky does not take it for white and make it red (<see cref="BrightSky.Flash"/>).</summary>
+        static readonly Color RmShocked = KMath.Hex("#D8B6FF");
         /// <summary>
         /// The picture turned round for two frames: the sky goes black and the two of them white. Not more than once in two thirds of a second, and never for the player who has asked for less flashing
         /// (<see cref="GameFeel.ImpactFrame"/> is a soft dim then).
@@ -349,8 +351,8 @@ namespace Kage
             GameFeel.ImpactFrame(RmInk, 2f / 60f);
             GameFeel.Punch(.10f * strength);
             if (GameFeel.reduceFlash) return;
-            f.rig?.Flash(RmPale, .95f, 26f);
-            f.opponent?.rig?.Flash(RmPale, .95f, 26f);
+            f.rig?.Flash(RmShocked, .95f, 26f);
+            f.opponent?.rig?.Flash(RmShocked, .95f, 26f);
         }
 
         /// <summary>A star with four points on what the blow comes with: it can be guarded and parried.</summary>

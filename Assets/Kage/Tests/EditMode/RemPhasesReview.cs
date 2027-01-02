@@ -104,6 +104,9 @@ namespace Kage.Tests
                     met = R.move.hits.IndexOf(w);
                     K.input = does == "jump" ? new ScriptedInput().Add(8, dy: 1).Add(3000) : new ScriptedInput().Add(10, buttons: "G").Add(3000);
                 }
+                // what he sends at him as a mark first: the ten beats, his bolts
+                if (does == "parry" && Object.FindObjectsByType<Hazard>().Any(h => h.Owner == R && h.Alive && !h.Struck && h.TelegraphFrames - h.Age == 3 && Mathf.Abs(h.Centre.x - K.Pos.x) < h.Def.size.x * .5f + .4f))
+                    K.input = new ScriptedInput().Add(6, buttons: "G").Add(3000);
                 // what strikes by itself: a goblin in its leap, a wisp. With +cut he strikes at a goblin that has come near on the deck
                 bool comes = does == "parry" && (RemMind.Peek(R)?.Nears(true, .95f) == true || R.ctx.Projectiles.Any(p => p.Def.parryable && Mathf.Abs(p.Position.x - K.Pos.x) < .95f));
                 if ((comes || does == "cut" && RemMind.Peek(R)?.Nears(false, 1.3f) == true && K.state is not (FState.Hitstun or FState.Attack)) && i > turned + (comes ? 30 : 12))

@@ -1,0 +1,789 @@
+fileFormatVersion: 2
+guid: e4ed6295a13179441b22e1b89fe03eb0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Crouch@eclipse_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1644f23bcbc5554f968ba4bdef54b6b
+      internalID: -995009706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_01
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5eb2c4d07aad3c46b78834b0839ba65
+      internalID: -1434993188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_02
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c172c39dd96184c4581dc77dcb056891
+      internalID: -1305793948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_03
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37fa4ec915de0c44389330a20e7380d6
+      internalID: -501235191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_04
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93a5a3c199370d94eaffdcc8ebefc579
+      internalID: -1486895804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_05
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd253a114c7f8884089c90a94589600b
+      internalID: 350429435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_06
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 220
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2176e4953b1695f4095bf0f84f4a66e5
+      internalID: 880927717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba938f04cff926342ae470288f222d84
+      internalID: -1852142615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_08
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed87032012f8a3047bf67ddcbf585993
+      internalID: -462262681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_09
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33318f2fcbf8c244c904ae4bb924d32a
+      internalID: 432027916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_10
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e93b7e80c3bf1024fa175ff79f4ccb49
+      internalID: 1698457024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_11
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4be35b65e5e29bc4ab86b3e82bbae4f0
+      internalID: 180606298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_12
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22ed6978c33d40044b73935d77db9857
+      internalID: 1016416581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_13
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 438
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.43943298, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1445f4047227f3242abb72d769b12b2a
+      internalID: 1352459734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a215044a65c908445981e472873dec18
+      internalID: 1473876805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_15
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd65f4879a741ed41badda839d0a71e2
+      internalID: -1261672524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_16
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5c48f65d583e904e9b161dcc57d6ca0
+      internalID: 1860312414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_17
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d22afe733ab9ff41b0017c7fe88c4b6
+      internalID: 1287526539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_18
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73c56eb70800757419ce85ee6cd9fe92
+      internalID: -140452608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_19
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43bff1e6192bce4468442c205f91932c
+      internalID: -1901500610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_20
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 656
+        width: 194
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4420103, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6ef0c567bc21294d9f9f034b4ebc7d6
+      internalID: -736876191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e26ab9ae366ec9044b5d582f281ff57e
+      internalID: -1272837181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_22
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b01ff2cf711b347890dfa6a4369420
+      internalID: 2064420110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_23
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88054f22bd085ff428b95b7983fc8e57
+      internalID: 198860329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_24
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82aeaa99c4a100940a355daf36d634eb
+      internalID: -1473716825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_25
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c7184cc83d10d44a564c5f4f92d6f8
+      internalID: -622112759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_26
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a76e999df7dcfc442912659614f58d16
+      internalID: -380819842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@eclipse_27
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 2
+        width: 196
+        height: 214
+      alignment: 9
+      pivot: {x: 0.44005102, y: -0.033060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eff834c47d6a374fad0fe13a148e325
+      internalID: 262036995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d87200a60e277834cbf04228a721fc71
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Crouch@eclipse_00: -995009706
+      Crouch@eclipse_01: -1434993188
+      Crouch@eclipse_02: -1305793948
+      Crouch@eclipse_03: -501235191
+      Crouch@eclipse_04: -1486895804
+      Crouch@eclipse_05: 350429435
+      Crouch@eclipse_06: 880927717
+      Crouch@eclipse_07: -1852142615
+      Crouch@eclipse_08: -462262681
+      Crouch@eclipse_09: 432027916
+      Crouch@eclipse_10: 1698457024
+      Crouch@eclipse_11: 180606298
+      Crouch@eclipse_12: 1016416581
+      Crouch@eclipse_13: 1352459734
+      Crouch@eclipse_14: 1473876805
+      Crouch@eclipse_15: -1261672524
+      Crouch@eclipse_16: 1860312414
+      Crouch@eclipse_17: 1287526539
+      Crouch@eclipse_18: -140452608
+      Crouch@eclipse_19: -1901500610
+      Crouch@eclipse_20: -736876191
+      Crouch@eclipse_21: -1272837181
+      Crouch@eclipse_22: 2064420110
+      Crouch@eclipse_23: 198860329
+      Crouch@eclipse_24: -1473716825
+      Crouch@eclipse_25: -622112759
+      Crouch@eclipse_26: -380819842
+      Crouch@eclipse_27: 262036995
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 0f53f6d5c5262c448ab17007238d5101
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rem.headbutt_00
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 2
+        width: 152
+        height: 204
+      alignment: 9
+      pivot: {x: 0.42269737, y: 0.016789217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 713daa8ebaa84ce4aa561a39edb697d7
+      internalID: 845648764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_01
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 2
+        width: 144
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4878472, y: 0.024381189}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2426e3736ff940945b35b61c86123a37
+      internalID: 184238749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_02
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 2
+        width: 150
+        height: 198
+      alignment: 9
+      pivot: {x: 0.515, y: 0.01729798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3288402c15ec7a4fac990c42c11f1f5
+      internalID: 302023719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_03
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 2
+        width: 160
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5171875, y: 0.022809278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ed3d812d1f4f324a91dfedbec13abba
+      internalID: 329593062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_04
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 2
+        width: 162
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5138889, y: 0.018026317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 592208fe9f2bc2f49a363dd36b3daf1c
+      internalID: 32472283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_05
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 2
+        width: 164
+        height: 186
+      alignment: 9
+      pivot: {x: 0.50457317, y: 0.018413978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ddc12b9fd4778e4894f3a5d147131c0
+      internalID: -513259439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_06
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 2
+        width: 146
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5017123, y: 0.021805555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e77d6f075f328c04e8ce4e664a4f46d8
+      internalID: 851570433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_07
+      rect:
+        serializedVersion: 2
+        x: 2018
+        y: 2
+        width: 142
+        height: 178
+      alignment: 9
+      pivot: {x: 0.49119717, y: 0.016432585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46f40cdff40c613458f3d9b9e1f66e09
+      internalID: -2145614388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_08
+      rect:
+        serializedVersion: 2
+        x: 2164
+        y: 2
+        width: 142
+        height: 178
+      alignment: 9
+      pivot: {x: 0.49119717, y: 0.022050561}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9377233b02c822242a44f46293a3d41e
+      internalID: -1930689282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 210
+        width: 142
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49119717, y: 0.01661932}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18ae77a575b567c4aad22b5346749278
+      internalID: 305770684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_10
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 210
+        width: 142
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49119717, y: 0.022301136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b50e7cb7487ed174189b89b22d31b495
+      internalID: 909915284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_11
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 210
+        width: 142
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49119717, y: 0.025142046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 367b9f5c0bbeff74bb1e81faf399a73c
+      internalID: 1662320655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_12
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 210
+        width: 142
+        height: 174
+      alignment: 9
+      pivot: {x: 0.49119717, y: 0.016810345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2640139b400e32141a11536a616c6580
+      internalID: 1460389133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_13
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 210
+        width: 144
+        height: 170
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.023088235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9f6c902895bae84caf7657092792059
+      internalID: 1254365375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 210
+        width: 144
+        height: 166
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.017620482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d36ca2c7bd1b04ca29ae1296e3a460
+      internalID: 147936344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_15
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 210
+        width: 146
+        height: 158
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.024841772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a9b209c699b40b4b9ee50aa82d33c77
+      internalID: -2057731383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_16
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 210
+        width: 146
+        height: 156
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.021955129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45a0c007ae7bf7843be2db09ed32bf07
+      internalID: -134365825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_17
+      rect:
+        serializedVersion: 2
+        x: 2070
+        y: 210
+        width: 146
+        height: 156
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.028365385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22227eb1d58e6e3499461f99ed0d865a
+      internalID: 2031180772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_18
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 210
+        width: 146
+        height: 156
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.021955129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 498ea4e6dd849f04b99a5db8c1683329
+      internalID: 364153114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_19
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 210
+        width: 146
+        height: 158
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.021677215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f861ebda876aad24b9dc57c389c7bdff
+      internalID: 1685830284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_20
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 210
+        width: 146
+        height: 160
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.02140625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5722e30b216810946a4a4cf8c4178472
+      internalID: -1888648095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_21
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 210
+        width: 146
+        height: 160
+      alignment: 9
+      pivot: {x: 0.47773972, y: 0.01828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4df37a89a663fbb4c870ba412c564329
+      internalID: -270979760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_22
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 210
+        width: 144
+        height: 166
+      alignment: 9
+      pivot: {x: 0.47743055, y: 0.017620482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39679893e9338bd4bb9df5def22b4b33
+      internalID: -531887687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_23
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 210
+        width: 142
+        height: 172
+      alignment: 9
+      pivot: {x: 0.47711268, y: 0.025726745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06174ba209d069f439338295f1ad090f
+      internalID: 725729880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_24
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 210
+        width: 140
+        height: 176
+      alignment: 9
+      pivot: {x: 0.47678572, y: 0.025142046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4bb171bf8f769c42b011921489aa991
+      internalID: -595905723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_25
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 2
+        width: 134
+        height: 184
+      alignment: 9
+      pivot: {x: 0.4794776, y: 0.01861413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a9f823c178b844d9dd6d1da4609b57
+      internalID: 972518324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_26
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 2
+        width: 140
+        height: 194
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.025386598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 911306adecd791543bd51a269dfd5e47
+      internalID: 79428181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_27
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 2
+        width: 150
+        height: 200
+      alignment: 9
+      pivot: {x: 0.39166668, y: 0.017125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c2dd93728a0e55418f55697c512334f
+      internalID: -1831945954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_28
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 2
+        width: 152
+        height: 204
+      alignment: 9
+      pivot: {x: 0.37664473, y: 0.021691177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac1ed134ad164bb4598dcd950d10ab7e
+      internalID: 473991705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 156
+        height: 204
+      alignment: 9
+      pivot: {x: 0.38301283, y: 0.014338235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ce7752614283ef40b7f97e95b4f6bac
+      internalID: -1273721231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rem.headbutt_30
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 2
+        width: 154
+        height: 202
+      alignment: 9
+      pivot: {x: 0.375, y: 0.014480198}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 356caccb5bbd97249857ad8bae066d0e
+      internalID: -978456547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6410cc7e74c0af04e9fffdfc20b1b4a9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rem.headbutt_00: 845648764
+      rem.headbutt_01: 184238749
+      rem.headbutt_02: 302023719
+      rem.headbutt_03: 329593062
+      rem.headbutt_04: 32472283
+      rem.headbutt_05: -513259439
+      rem.headbutt_06: 851570433
+      rem.headbutt_07: -2145614388
+      rem.headbutt_08: -1930689282
+      rem.headbutt_09: 305770684
+      rem.headbutt_10: 909915284
+      rem.headbutt_11: 1662320655
+      rem.headbutt_12: 1460389133
+      rem.headbutt_13: 1254365375
+      rem.headbutt_14: 147936344
+      rem.headbutt_15: -2057731383
+      rem.headbutt_16: -134365825
+      rem.headbutt_17: 2031180772
+      rem.headbutt_18: 364153114
+      rem.headbutt_19: 1685830284
+      rem.headbutt_20: -1888648095
+      rem.headbutt_21: -270979760
+      rem.headbutt_22: -531887687
+      rem.headbutt_23: 725729880
+      rem.headbutt_24: -595905723
+      rem.headbutt_25: 972518324
+      rem.headbutt_26: 79428181
+      rem.headbutt_27: -1831945954
+      rem.headbutt_28: 473991705
+      rem.headbutt_29: -1273721231
+      rem.headbutt_30: -978456547
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

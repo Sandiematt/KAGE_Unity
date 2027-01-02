@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: cf0fb3c3ba9e12e48b8f11da6a3ecf52
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Roll@eclipse_00
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 2
+        width: 216
+        height: 240
+      alignment: 9
+      pivot: {x: 0.47337964, y: -0.029479166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5236389927e7ae4eaabd86bd9ae420e
+      internalID: 294295373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_01
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 2
+        width: 192
+        height: 234
+      alignment: 9
+      pivot: {x: 0.4752604, y: -0.03450855}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 631f758719903db4db54840c8d0429f7
+      internalID: -595101410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_02
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 2
+        width: 146
+        height: 218
+      alignment: 9
+      pivot: {x: 0.494863, y: -0.048509173}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a36690b195122284d8f2bcc85e288a1b
+      internalID: -1643777569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_03
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 248
+        width: 150
+        height: 208
+      alignment: 9
+      pivot: {x: 0.455, y: -0.058052886}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f90d2b4cdfb4fdf48baa219ccff61547
+      internalID: 211534762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_04
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 248
+        width: 164
+        height: 194
+      alignment: 9
+      pivot: {x: 0.41615853, y: -0.06481959}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebe40f0612fb49d4cbeb9ebe8c56b89e
+      internalID: -873123341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 462
+        width: 182
+        height: 178
+      alignment: 9
+      pivot: {x: 0.39148352, y: -0.0875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c02277b8d381e94d859827a4ffd8e61
+      internalID: -1017782122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_06
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 462
+        width: 218
+        height: 170
+      alignment: 9
+      pivot: {x: 0.35894495, y: -0.10926471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ca3e09c9a9c7d84f8b02d005dc3e9e3
+      internalID: -976793555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_07
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 462
+        width: 218
+        height: 162
+      alignment: 9
+      pivot: {x: 0.375, y: -0.11774691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59234767fda443b4c85d0fbd0969c5be
+      internalID: -1771707358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_08
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 644
+        width: 218
+        height: 156
+      alignment: 9
+      pivot: {x: 0.4071101, y: -0.103044875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba617c1993a93324a9cc4306f6926e4a
+      internalID: 1809317595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_09
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 644
+        width: 220
+        height: 152
+      alignment: 9
+      pivot: {x: 0.45113635, y: -0.06957237}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52adc32f9a30c3d44bf6934b16a327fb
+      internalID: 364401805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_10
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 462
+        width: 228
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5208333, y: -0.093055554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c0d2b397719984690a176c60b65295
+      internalID: -695197938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_11
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 248
+        width: 212
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5742925, y: -0.07458791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66256a855e9c9948b42f13e28ffcd31
+      internalID: 1585851985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_12
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 248
+        width: 216
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5659722, y: -0.03684896}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64ff5d44738892141a65bfb9892b0d81
+      internalID: -134410516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_13
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 248
+        width: 198
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5997475, y: -0.016356383}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 433d59cd6997bd642aedbb404c84a23a
+      internalID: -103051316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_14
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 462
+        width: 192
+        height: 166
+      alignment: 9
+      pivot: {x: 0.59505206, y: -0.04563253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499566d641233234aae7e1daf92b6374
+      internalID: 1589717549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_15
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 462
+        width: 174
+        height: 166
+      alignment: 9
+      pivot: {x: 0.61925286, y: 0.008584337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88ddd716a87cb79448b4a922fb3db213
+      internalID: 595675353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_16
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 462
+        width: 150
+        height: 166
+      alignment: 9
+      pivot: {x: 0.66833335, y: 0.026656626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712a873a91a2ced4f8b02b90e4d6af46
+      internalID: -1491714289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_17
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 462
+        width: 138
+        height: 160
+      alignment: 9
+      pivot: {x: 0.567029, y: 0.02453125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37ae88ff146c4144daeaa73626f963aa
+      internalID: -259452683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_18
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 644
+        width: 168
+        height: 148
+      alignment: 9
+      pivot: {x: 0.54613096, y: 0.023141893}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af5966989260f694c9effb062a905761
+      internalID: 1899989957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_19
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 644
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.55859375, y: -0.024826389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: add73dc93dbed7c44ae496cdef189033
+      internalID: 16042923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_20
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 644
+        width: 212
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5908019, y: -0.025905797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c03163875e2ec48b8670790881c9d3
+      internalID: 537030925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_21
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 644
+        width: 200
+        height: 124
+      alignment: 9
+      pivot: {x: 0.55625, y: 0.027620967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe856e70fbf6095438bc5a563a16faf8
+      internalID: -634450944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_22
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 644
+        width: 194
+        height: 140
+      alignment: 9
+      pivot: {x: 0.5090206, y: 0.035178572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6f8be0da1af0da4399ea71c3e3dfcd3
+      internalID: -1664163815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 644
+        width: 204
+        height: 158
+      alignment: 9
+      pivot: {x: 0.4644608, y: 0.04699367}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc877e99ab055b04993675f320d01dad
+      internalID: -1577832758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_24
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 248
+        width: 202
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47153464, y: 0.024583334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4e9cc320e5a1a8489c742aa88c7d8fb
+      internalID: 1956365324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_25
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 248
+        width: 180
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5125, y: -0.034605265}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 675a707f91d914248a9097c712631a72
+      internalID: -1071782186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 248
+        width: 192
+        height: 210
+      alignment: 9
+      pivot: {x: 0.4778646, y: -0.062261906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af86180f07b49dd429289204d193a177
+      internalID: 22674613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_27
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 2
+        width: 186
+        height: 224
+      alignment: 9
+      pivot: {x: 0.47446236, y: -0.049441963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04fe2ae2465f40b428b6c8257c43d772
+      internalID: 784994969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_28
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 2
+        width: 166
+        height: 236
+      alignment: 9
+      pivot: {x: 0.50150603, y: -0.036334746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148f141bc42550144a841e7587ec48ac
+      internalID: 733162093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_29
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 2
+        width: 152
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5378289, y: -0.032650862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fd41850bee39d7478fe752abbf75cb0
+      internalID: -345003645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_30
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 2
+        width: 144
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5677083, y: -0.033645835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a5accd368debd4fac5cd04509223eb
+      internalID: -2119446290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_31
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 2
+        width: 160
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5390625, y: -0.02303719}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 429926e8c09ac0a47ab6491e3299c409
+      internalID: -1734578576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll@eclipse_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 216
+        height: 242
+      alignment: 9
+      pivot: {x: 0.47800925, y: 0.012086777}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e67532f5b5ece2740ba8b90bda3a0c6a
+      internalID: -2055353432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 40a633d36397d68489d84359f4c3114d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Roll@eclipse_00: 294295373
+      Roll@eclipse_01: -595101410
+      Roll@eclipse_02: -1643777569
+      Roll@eclipse_03: 211534762
+      Roll@eclipse_04: -873123341
+      Roll@eclipse_05: -1017782122
+      Roll@eclipse_06: -976793555
+      Roll@eclipse_07: -1771707358
+      Roll@eclipse_08: 1809317595
+      Roll@eclipse_09: 364401805
+      Roll@eclipse_10: -695197938
+      Roll@eclipse_11: 1585851985
+      Roll@eclipse_12: -134410516
+      Roll@eclipse_13: -103051316
+      Roll@eclipse_14: 1589717549
+      Roll@eclipse_15: 595675353
+      Roll@eclipse_16: -1491714289
+      Roll@eclipse_17: -259452683
+      Roll@eclipse_18: 1899989957
+      Roll@eclipse_19: 16042923
+      Roll@eclipse_20: 537030925
+      Roll@eclipse_21: -634450944
+      Roll@eclipse_22: -1664163815
+      Roll@eclipse_23: -1577832758
+      Roll@eclipse_24: 1956365324
+      Roll@eclipse_25: -1071782186
+      Roll@eclipse_26: 22674613
+      Roll@eclipse_27: 784994969
+      Roll@eclipse_28: 733162093
+      Roll@eclipse_29: -345003645
+      Roll@eclipse_30: -2119446290
+      Roll@eclipse_31: -1734578576
+      Roll@eclipse_32: -2055353432
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

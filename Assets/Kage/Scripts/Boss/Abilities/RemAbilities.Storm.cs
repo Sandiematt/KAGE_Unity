@@ -26,7 +26,7 @@ namespace Kage
                 .Floats((73, 2.30f), (79, 2.30f), (88, 0f))
                 .Mark(6, RemCues.BlinkOut).Mark(9, RemCues.BlinkIn).Mark(38, RemCues.BlinkOut).Mark(41, RemCues.BlinkIn).Mark(70, RemCues.BlinkOut).Mark(73, RemCues.BlinkIn)
                 .Rend(20, 23, HitLevel.Low, 7, 1.70f, .30f, last: false, stun: 6)
-                .Rend(52, 55, HitLevel.Mid, 8, 1.75f, 1.25f, last: false, stun: 6)
+                .Rend(52, 55, HitLevel.Mid, 8, 1.70f, 1.25f, last: false, stun: 6)
                 .Rend(88, 93, HitLevel.Overhead, 12, 1.15f, .50f, push: 1f, stun: 5);
             Art(Eclipse, blink, 9, 13, 0f, 9f, .85f).weight = 1.15f;
 
@@ -62,7 +62,7 @@ namespace Kage
                 .Invuln(0, 18).VanishAgain(48, 51).NoPush(48, 74)
                 .Step(12, f => Shows(f, RemCues.MirageSplits, f.Pos, .30f, new Vector2((f.opponent ?? f).Pos.x - f.Pos.x, 0f)))
                 .Step(30, f => Shows(f, RemCues.MirageBreaks, (f.opponent ?? f).Pos)).Mark(48, RemCues.BlinkOut)
-                .Step(52, f => Beside(f, 1.35f)).Mark(52, RemCues.BlinkIn).Rend(70, 74, HitLevel.Mid, 12, 1.75f, 1.20f);
+                .Step(52, f => Beside(f, 1.35f)).Mark(52, RemCues.BlinkIn).Rend(70, 74, HitLevel.Mid, 12, 1.70f, 1.20f);
             var escape = Art(Eclipse, mirage, 12, 18, 0f, 6f, 1f);
             escape.escapeAfterHits = RaikonAscendant.FeintAfterHits;
         }

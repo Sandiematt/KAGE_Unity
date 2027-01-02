@@ -34,23 +34,23 @@ MOVES = dict(
     # ================================================================ Phase I, The Hollow Predator (100 to 65 %): bare hands, and a claw that reaches further than it should
     predator={
         'rem.clawRend': M('Void Claw Rend',56,[(13,16,'Mid',7,'Claw',1.55,1.25),(28,32,'Mid',8,'Claw',1.75,1.05)],[(6,13,.35),(20,28,.40)],takes=[B+'Mutant Swiping']),
-        'rem.quadFlurry': M('Predator Quad Flurry',88,[(10,12,'Mid',4,'Fist',.90,1.35),(19,21,'Mid',4,'Fist',.90,1.20),(28,30,'High',4,'Fist',.95,1.50),(50,54,'Mid',10,'Claw',1.80,1.20)],[(4,10,.25),(13,19,.15),(22,28,.15),(40,50,.45)],
+        'rem.quadFlurry': M('Predator Quad Flurry',88,[(10,12,'Mid',4,'Fist',.90,1.35),(19,21,'Mid',4,'Fist',.80,1.24),(28,30,'High',4,'Fist',.80,1.44),(50,54,'Mid',10,'Claw',1.80,1.20)],[(4,10,.25),(13,19,.15),(22,28,.15),(40,50,.45)],
                             beats={38:'dead still, the claw drawn back: the fourth comes late'},takes=[U+'Quad Punch',B+'Mutant Swiping']),
-        'rem.elbowRush': M('Bone-Break Elbow Rush',78,[(12,15,'Mid',6,'Elbow',.72,1.30),(25,28,'High',6,'Elbow',.72,1.50),(44,48,'High',11,'Fist',.80,1.65)],[(4,12,.65),(17,25,.35),(35,44,.35)],takes=[T+'Illegal Elbow Punch',U+'Elbow Uppercut Combo']),
-        'rem.kneeExecution': M('Knee and Jaw Execution',82,[(9,12,'Mid',5,'Fist',.85,1.15),(24,27,'Mid',7,'Knee',.62,1.05),(46,50,'High',11,'Fist',.78,1.70)],[(3,9,.25),(16,24,.30),(38,46,.20)],beats={36:'sunk under his guard, before the uppercut'},
+        'rem.elbowRush': M('Bone-Break Elbow Rush',78,[(12,15,'Mid',6,'Elbow',.58,1.18),(25,28,'High',6,'Elbow',.58,1.38),(44,48,'High',11,'Fist',.58,1.52)],[(4,12,.65),(17,25,.35),(35,44,.35)],takes=[T+'Illegal Elbow Punch',U+'Elbow Uppercut Combo']),
+        'rem.kneeExecution': M('Knee and Jaw Execution',82,[(9,12,'Mid',5,'Fist',.85,1.15),(24,27,'Mid',7,'Knee',.62,1.05),(46,50,'High',11,'Fist',.60,1.56)],[(3,9,.25),(16,24,.30),(38,46,.20)],beats={36:'sunk under his guard, before the uppercut'},
                                takes=[T+'Body Jab Cross',T+'Illegal Knee',T+'Knee Jabs To Uppercut']),
         'rem.chokeSlam': M('Throat Grasp',66,step=[(18,26,1.10)],beats={6:'the magenta tear, his left hand open and low behind him',26:'the hand closes on a throat 0.9 m ahead, until 31',38:'nothing in it: open until the end'},takes=[T+'Superhuman Choke Lift']),
         'rem.chokeHold': M('What the Hand Holds',100,beats={2:'he has Kage by the throat',14:'at arm\'s length, off the deck, and looked at',30:'the fissures run through Kage',46:'again',58:'over his head',66:'the deck, 0.9 m ahead of him'},takes=[T+'Superhuman Choke Lift']),
         'rem.takedown': M('Pounce',70,step=[(14,26,2.30)],beats={4:'on all fours, the magenta tear',14:'off the deck like a beast, flat',22:'his arms close, until 30',40:'down on his hands, nothing under them: open until the end'},lift=[(14,0),(20,.35),(26,0)],takes=[B+'Double Leg Takedown - Attacker']),
         'rem.takedownSlam': M('Carried Off',76,beats={2:'he has him round the legs',18:'Kage is over his shoulder',36:'the deck, 1.0 m ahead of him',50:'he crouches over him, his head on one side'},takes=[B+'Double Leg Takedown - Attacker',B+'Flying Shoulder Throw']),
-        'rem.flyingKnee': M('Predatory Flying Knee',74,[(20,25,'Mid',9,'Knee',.70,1.25),(42,45,'High',7,'Fist',.90,1.45)],[(9,20,2.50),(34,42,.35)],beats={9:'off the deck'},lift=[(9,0),(16,.40),(26,0)],takes=[U+'Flying Knee Punch Combo']),
-        'rem.spiderSweep': M('Spider Sweep',76,[(16,20,'Low',7,'Foot',1.15,.15),(42,47,'High',10,'Foot',1.05,1.55)],[(8,16,.45),(30,42,.35)],beats={8:'down on one hand, his head turned up at Kage',32:'over his hands, upside down'},takes=[CAP+'rasteira 1',CAP+'meia lua de compasso']),
-        'rem.mmaChain': M('Crescent Whip Chain',112,[(12,14,'Low',4,'Shin',.95,.40),(25,27,'Mid',5,'Foot',1.00,1.00),(39,42,'High',6,'Foot',1.00,1.60),(55,58,'Mid',6,'Foot',1.10,1.15),(78,83,'High',10,'Foot',1.05,1.50)],
+        'rem.flyingKnee': M('Predatory Flying Knee',74,[(20,25,'Mid',9,'Knee',.62,1.20),(42,45,'High',7,'Fist',.75,1.38)],[(9,20,2.50),(34,42,.35)],beats={9:'off the deck'},lift=[(9,0),(16,.40),(26,0)],takes=[U+'Flying Knee Punch Combo']),
+        'rem.spiderSweep': M('Spider Sweep',76,[(16,20,'Low',7,'Foot',1.06,.18),(42,47,'High',10,'Foot',.96,1.58)],[(8,16,.45),(30,42,.35)],beats={8:'down on one hand, his head turned up at Kage',32:'over his hands, upside down'},takes=[CAP+'rasteira 1',CAP+'meia lua de compasso']),
+        'rem.mmaChain': M('Crescent Whip Chain',112,[(12,14,'Low',4,'Shin',.95,.40),(25,27,'Mid',5,'Foot',1.00,1.00),(39,42,'High',6,'Foot',1.00,1.60),(55,58,'Mid',6,'Foot',1.00,1.16),(78,83,'High',10,'Foot',1.05,1.50)],
                           [(5,12,.30),(17,25,.25),(31,39,.25),(47,55,.35),(68,78,.40)],beats={66:'he stands on one leg, still: the last comes late'},
                           takes=[B+'Mma Kick(1)',B+'Mma Kick(2)',T+'Inside Crescent Kick',T+'Side Kick',U+'Roundhouse Kick',B+'Mma Kick(3)']),
         'rem.backflipUpper': M('Uncanny Backflip Upper',86,[(48,52,'High',12,'Claw',1.25,1.75)],[(4,20,-1.40),(38,48,2.00)],beats={2:'under the blow and backwards: nothing touches him until 22',24:'down on all fours',36:'coiled'},lift=[(4,0),(12,.80),(20,0)],takes=[CAP+'esquiva 2',CAP+'macaco side',U+'Back Flip To Uppercut']),
         'rem.flipCrush': M('Feral Flip Crush',70,[(32,37,'Overhead',13,'Foot',.95,.55)],[(12,30,1.80)],beats={12:'off the deck',22:'head down over it, his heel coming round'},lift=[(12,0),(23,1.15),(32,0)],takes=[B+'Flip Kick',CAP+'martelo 3',U+'Drop Kick']),
-        'rem.headbutt': M('Skull-Crack',46,[(11,14,'High',5,'Head',.55,1.50)],[(4,11,.30)],beats={3:'armoured until 10'},takes=[T+'Headbutt',T+'Body Block']),
+        'rem.headbutt': M('Skull-Crack',46,[(11,14,'High',5,'Head',.48,1.42)],[(4,11,.30)],beats={3:'armoured until 10'},takes=[T+'Headbutt',T+'Body Block']),
         'rem.phantomStep': M('Stalking Phantom Step',76,[(44,48,'Mid',10,'Claw',1.55,1.20)],beats={6:'he tips over sideways as if cut off a string',10:'through Kage, close over the deck: nothing touches him until 26',28:'behind him, crouched, still',34:'his head comes up first'},
                              takes=[AGILE+'Stand To Roll',CAP+'au to role',AGILE+'Dodging',U+'Hook Punch']),
     },
@@ -74,12 +74,12 @@ MOVES = dict(
     eclipse={
         'rem.eclipseDomain': M('Domain Expansion: Abyssal Eclipse',150,beats={10:'palms together',40:'off the deck',62:'dead silence: the world goes dark, until 74',74:'the domain is there',96:'the roar, until 116',132:'he hangs over the mirror'},takes=[D+'Praying',D+'Floating',S+'Mutant Roaring']),
         # ---- Raikon, Lightning Ascendant
-        'rem.voidBlinkFlurry': M('Void Blink Flurry',124,[(20,23,'Low',7,'Claw',1.70,.30),(52,55,'Mid',8,'Claw',1.75,1.25),(88,93,'Overhead',12,'Claw',1.15,.50)],beats={6:'gone until 9',38:'gone until 41, then behind Kage',70:'gone until 73, then over him'},
+        'rem.voidBlinkFlurry': M('Void Blink Flurry',124,[(20,23,'Low',7,'Claw',1.70,.30),(52,55,'Mid',8,'Claw',1.70,1.25),(88,93,'Overhead',12,'Claw',1.15,.50)],beats={6:'gone until 9',38:'gone until 41, then behind Kage',70:'gone until 73, then over him'},
                                  lift=[(73,2.30),(79,2.30),(88,0)],takes=[AGILE+'Dodging',B+'Mutant Swiping',S+'Mutant Jump Attack']),
         'rem.eclipseVerdict': M('Eclipse Verdict',132,[(88,92,'Mid',10,'Foot',1.00,1.10)],[(78,88,2.20)],beats={12:'the first rift over Kage',24:'the second',36:'the third',50:'a bolt, then one every 24 frames',74:'out of his stance, between the second bolt and the third'},lift=[(74,0),(80,1.50),(89,0)],takes=[MAGIC+'2H Cast Spell 01',AKARI+'Flying Kick',U+'Drop Kick']),
         'rem.voidSpearCage': M('Void Spear Cage',136,[(58,62,'Mid',9,'Claw',1.70,1.20),(92,96,'Mid',12,'Claw',1.70,1.20)],beats={18:'his foot comes down: four spears round Kage',46:'gone until 50, then across the cage',80:'gone until 84, then back across it'},takes=[D+'Stomp',B+'Mutant Swiping'],doom=(1,)),
         'rem.abyssalGuillotine': M('Abyssal Guillotine',124,[(78,83,'Overhead',15,'Claw',1.00,.40)],beats={12:'straight up',18:'gone until 70: only the storm eye overhead',58:'the mark under Kage stands still',83:'two waves run out along the deck'},lift=[(12,0),(18,5.00),(70,5.00),(78,0)],takes=[AKARI+'Jump',S+'Mutant Jump Attack'],doom=(0,)),
-        'rem.hollowMirage': M('Hollow Mirage',100,[(70,74,'Mid',12,'Claw',1.75,1.20)],beats={12:'there are two of him',30:'the one without eyes goes for Kage and breaks',48:'gone until 52, then behind Kage'},takes=[AGILE+'Dodging',B+'Mutant Swiping']),
+        'rem.hollowMirage': M('Hollow Mirage',100,[(70,74,'Mid',12,'Claw',1.70,1.20)],beats={12:'there are two of him',30:'the one without eyes goes for Kage and breaks',48:'gone until 52, then behind Kage'},takes=[AGILE+'Dodging',B+'Mutant Swiping']),
         # ---- Akari, Hannya, the Demon Unbound
         'rem.eclipsePrison': M('Eclipse Prison',172,[(66,69,'Mid',6,'Fist',.95,1.30),(102,105,'High',7,'Foot',1.00,1.50),(140,145,'Overhead',13,'Foot',.95,.60)],[(58,66,.60),(94,102,.50),(124,140,.90)],beats={22:'four rings stand round Kage',48:'the first pulse, then one every 36 frames'},
                                lift=[(124,0),(132,.90),(140,0)],takes=[MAGIC+'2H Magic Attack 01',U+'Quad Punch',B+'Mma Kick(1)',B+'Flip Kick']),
@@ -122,7 +122,7 @@ def timing():
             row = [m['total'],[[h[0],h[1]] for h in m['hits']]]
             moves[key] = row
             moves.update({f'{key}@{s}':row for s,keys in AGAIN.items() if key in keys})
-    return dict(speed=1.0, walk=.0240, run=.1200, speeds={key:1. for key in moves if key.startswith('rem.')}, moves=moves)
+    return dict(speed=1.0, walk=.0320, run=.1030, speeds={key:1. for key in moves if key.startswith('rem.')}, moves=moves)
 
 
 def reach():

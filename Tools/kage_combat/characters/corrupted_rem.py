@@ -62,7 +62,8 @@ CHARACTER = dict(
     canvas=1.9,         # the great claws ahead of him and his shawl behind
     rate=45,
     anchors=True,
-    stance={**KAGE, 'Idle':(52,57,8), 'Idle@arise':(52,59,16), 'Idle@eclipse':(52,60,18)},
+    stance={**KAGE, 'Idle':(52,57,8), 'Idle@arise':(52,59,16), 'Idle@eclipse':(52,60,18),
+            'Walk':(6,34,8), 'Walk@arise':(6,38,16), 'Walk@eclipse':(42,50,14), 'Run':(6,22,4), 'Run@arise':(6,30,10), 'Run@eclipse':(20,36,8), 'Block':(45,39,9), 'Block@arise':(45,39,9), 'Block@eclipse':(46,40,10)},
     game='corrupted_rem',
     sub_boss=True,
     played=TIMING,

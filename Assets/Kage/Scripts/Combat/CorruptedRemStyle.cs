@@ -40,6 +40,8 @@ namespace Kage
         static readonly int[] StalkFrom = { 28, 26, 25 }, StalkTo = { 45, 42, 36 }, StalkEvery = { 300, 360, 420 };
         const int Springs = 26;
         const float StalkNear = 1.5f, StalkFar = 5.5f;
+        /// <summary>His pace while he stalks, of what he walks at otherwise: he is in no hurry.</summary>
+        const float StalkPace = .60f;
         /// <summary>What he goes for him with out of it.</summary>
         static readonly string[][] OutOfAStalk =
         {
@@ -149,6 +151,7 @@ namespace Kage
         void Stalking(StyleView v, int now, int t)
         {
             _springs = now >= _stalkTo && now < _stalkTo + Springs;
+            v.Self.GroundMul = v.Self.Character.groundSpeedMul * (now < _stalkTo ? StalkPace : 1f);
             if (now < _stalkTo) return;
             if (_stalkAsked || now < _stalkAgain || now - _spent < 6 || !Kages(v) || v.Distance < StalkNear || v.Distance > StalkFar) return;
             _stalkAsked = true;
@@ -156,6 +159,7 @@ namespace Kage
             int frames = StalkFrom[t];
             while (frames < StalkTo[t] && v.Chance(.9f)) frames++;
             (_stalkTo, _stalkAgain, _springs) = (now + frames, now + StalkEvery[t], false);
+            v.Self.GroundMul = v.Self.Character.groundSpeedMul * StalkPace;
             Shows(v.Self, RemCues.Stalks, v.Self.Pos, frames / 60f, follow: v.Self.transform);
         }
         bool Stalks(StyleView v) => Now(v) < _stalkTo && v.Distance > Near[Tier(v)] * .8f;

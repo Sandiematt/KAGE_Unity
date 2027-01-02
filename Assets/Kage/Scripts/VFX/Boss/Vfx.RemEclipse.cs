@@ -192,7 +192,7 @@ namespace Kage
             {
                 bool should = RemLook.Phase(_f) == A.Eclipse && _f.state != FState.KO && _f.health > 0f && (entry < 0f || entry >= 74f);
                 if (should && !AbyssalEclipse.IsOpen(_f)) { if (entry < 0f && _f.PresentsCombat) AbyssalEclipse.Open(_f, true); }
-                else if (!should && _domain) AbyssalEclipse.Close(_f, RemLook.Phase(_f) != A.Eclipse);
+                else if (!should && (_domain || RemLook.Phase(_f) != A.Eclipse && entry < 0f && AbyssalEclipse.IsOpen(_f))) AbyssalEclipse.Close(_f, RemLook.Phase(_f) != A.Eclipse);
                 _domain = AbyssalEclipse.IsOpen(_f) && should;
             }
         }
